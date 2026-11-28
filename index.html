@@ -581,7 +581,7 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
     </div>
     <div class="privf-body">
       <div class="privf-translating" id="privfTranslating"><div class="spin"></div><span id="privfTranslatingTxt">Translating…</span></div>
-      <div class="privf-updated" id="privfUpdated">Last updated: 11 October 2026</div>
+      <div class="privf-updated" id="privfUpdated">Last updated: 28 November 2026</div>
       <div class="privf-tldr" id="privfTldr"></div>
       <div id="privfContent"></div>
       <div class="privf-section" id="privfLicenseSection">
@@ -945,7 +945,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.11.28.2';
+const APP_VERSION='2026.11.28.3';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -4235,7 +4235,7 @@ async function continueInit(){
 // ===== ПОЛНАЯ ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ (встроена в приложение) =====
 const PRIVACY_EN = {
   pTitle: "Privacy Policy",
-  pUpdated: "Last updated: 11 October 2026",
+  pUpdated: "Last updated: 28 November 2026",
   pTldr: "Yasno has no own backend or analytics. Preferences, consent, one last selected place and one last forecast are stored locally. Coordinates and city searches go directly to external services.",
   p1t: "1. Introduction",
   p1a: "Yasno is a free weather application developed and operated by Ivan Suslov. This Privacy Policy explains what data the app processes and how.",
@@ -4279,7 +4279,7 @@ const PRIVACY_EN = {
 
 const PRIVACY_RU = {
   pTitle: "Политика конфиденциальности",
-  pUpdated: "Обновлено: 11 октября 2026",
+  pUpdated: "Обновлено: 28 ноября 2026",
   pTldr: "У Yasno нет собственного сервера и аналитики. Настройки, согласие, последнее выбранное место и один последний прогноз хранятся локально. Координаты и поисковые запросы напрямую передаются внешним сервисам.",
   p1t: "1. Введение",
   p1a: "Yasno — бесплатное погодное приложение, разработанное и поддерживаемое Иваном Сусловым. Эта Политика конфиденциальности объясняет, какие данные обрабатывает приложение и как.",
@@ -4804,12 +4804,28 @@ const FORECAST_STORAGE_TEXT={
   ko:'선택한 예보 기간(5일 또는 7일)',hi:'चयनित पूर्वानुमान अवधि (5 या 7 दिन)',
   id:'Durasi prakiraan yang dipilih (5 atau 7 hari)',ar:'مدة التوقعات المختارة (5 أو 7 أيام)',tr:'Seçilen tahmin süresi (5 veya 7 gün)'
 };
+const SENIOR_STORAGE_TEXT={
+  en:'Senior mode state (on or off), to keep the selected interface size when you reopen the app',
+  ru:'Состояние «Режима для старших» (включён или выключен), чтобы сохранять выбранный размер интерфейса при повторном открытии приложения',
+  es:'Estado del modo para mayores (activado o desactivado), para conservar el tamaño de interfaz elegido al volver a abrir la aplicación',
+  pt:'Estado do modo para idosos (ativado ou desativado), para manter o tamanho de interface escolhido ao reabrir o aplicativo',
+  de:'Status des Seniorenmodus (ein oder aus), um die gewählte Oberfläche beim erneuten Öffnen der App in derselben Größe anzuzeigen',
+  fr:'État du mode seniors (activé ou désactivé), pour conserver la taille d’interface choisie à la réouverture de l’application',
+  it:'Stato della modalità anziani (attivata o disattivata), per mantenere le dimensioni scelte dell’interfaccia alla riapertura dell’app',
+  ja:'シニアモードの状態（オンまたはオフ）。アプリを再度開いたときに、選択したインターフェースのサイズを維持するために保存します',
+  ko:'앱을 다시 열 때 선택한 인터페이스 크기를 유지하기 위한 시니어 모드 상태(켜짐 또는 꺼짐)',
+  hi:'वरिष्ठ मोड की स्थिति (चालू या बंद), ताकि ऐप दोबारा खोलने पर इंटरफ़ेस का चुना हुआ आकार बना रहे',
+  id:'Status mode lansia (aktif atau nonaktif), untuk mempertahankan ukuran antarmuka yang dipilih saat aplikasi dibuka kembali',
+  ar:'حالة وضع كبار السن (مفعّل أو غير مفعّل)، للحفاظ على حجم الواجهة المختار عند إعادة فتح التطبيق',
+  tr:'Uygulama yeniden açıldığında seçilen arayüz boyutunu korumak için yaşlı modu durumu (açık veya kapalı)'
+};
 for(const [lang,policy] of [['en',PRIVACY_EN],['ru',PRIVACY_RU],...Object.entries(PRIVACY_I18N)]){
   policy.p5l5=FORECAST_STORAGE_TEXT[lang];
   const releaseStorage={en:'Last viewed application release, to show release notes once',ru:'Последнюю просмотренную версию приложения, чтобы показывать список изменений один раз',es:'Última versión vista, para mostrar las novedades una vez',pt:'Última versão vista, para mostrar as novidades uma vez',de:'Zuletzt angesehene Version, um Versionshinweise einmal anzuzeigen',fr:'Dernière version consultée, pour afficher les nouveautés une fois',it:'Ultima versione visualizzata, per mostrare le novità una volta',ja:'更新内容を一度だけ表示するための、最後に確認したアプリのバージョン',ko:'변경 내역을 한 번 표시하기 위한 마지막으로 확인한 앱 버전',hi:'बदलावों को एक बार दिखाने के लिए अंतिम देखा गया ऐप संस्करण',id:'Versi terakhir yang dilihat, untuk menampilkan catatan rilis sekali',ar:'آخر إصدار تم عرضه لإظهار سجل التغييرات مرة واحدة',tr:'Sürüm notlarını bir kez göstermek için son görüntülenen sürüm'};
   policy.p5l5+='; '+releaseStorage[lang];
   policy.p5l5+='; '+FAVORITES_LABELS[lang][8];
-  policy.pUpdated=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-11-14T12:00:00Z'));
+  policy.p5l6=SENIOR_STORAGE_TEXT[lang];
+  policy.pUpdated=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-11-28T12:00:00Z'));
 }
 let PRIVACY_STR = {...PRIVACY_EN};
 
@@ -4832,7 +4848,7 @@ function renderPrivacyContent(){
     {t:'p2t', ps:['p2a'], list:['p2l1','p2l2','p2l3','p2l4','p2l5'], after:['p2b']},
     {t:'p3t', ps:['p3a'], list:['p3l1','p3l2','p3l3']},
     {t:'p4t', ps:['p4a','p4b']},
-    {t:'p5t', ps:['p5a'], list:['p5l1','p5l2','p5l3','p5l4','p5l5'], after:['p5b']},
+    {t:'p5t', ps:['p5a'], list:['p5l1','p5l2','p5l3','p5l4','p5l5','p5l6'], after:['p5b']},
     {t:'p6t', ps:['p6a','p6b']},
     {t:'p7t', ps:['p7a']},
     {t:'p8t', ps:['p8a']},
