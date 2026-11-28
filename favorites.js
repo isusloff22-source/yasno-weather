@@ -20,7 +20,7 @@ function favoriteText(){return FAVORITES_LABELS[LANG]||FAVORITES_LABELS.en;}
 function favoritePlace(p){
  if(!p||p.geo||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||Math.abs(p.lat)>90||Math.abs(p.lon)>180) return null;
  const result={lat:p.lat,lon:p.lon};
- for(const k of ['name','nameEn','admin','adminEn','country','countryEn','cc','tz']) if(typeof p[k]==='string') result[k]=p[k].slice(0,240);
+ for(const k of ['name','nameEn','admin','adminEn','country','countryEn','cc','tz','osmKey','labelLang']) if(typeof p[k]==='string') result[k]=p[k].slice(0,240);
  if(!result.name&&!result.nameEn) return null;
  if(Number.isSafeInteger(p.omId)) result.omId=p.omId;
  return result;
@@ -44,6 +44,64 @@ function storeFavorites(next){
  try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(next));favoriteCities=next;return true;}
  catch(e){toast(favoriteText()[5]);return false;}
 }
+// Labels are keyed by coordinates/ID and language; never search by a translated name.
+const favoriteNameCache=new Map();
+let favoriteRefreshLang='',favoriteRefreshJob=null;
+function favoriteNameKey(p,lang){return lang+':'+(p.omId!=null?'om'+p.omId:p.osmKey||p.lat+','+p.lon);}
+async function localizedFavorite(p,lang){
+ const key=favoriteNameKey(p,lang);
+ if(favoriteNameCache.has(key)) return {...p,...favoriteNameCache.get(key)};
+ if(p.labelLang===lang){favoriteNameCache.set(key,{...p});return p;}
+ let loc=null;
+ if(p.omId!=null){
+  const row=await localizeByOmId(p.omId,lang);
+  if(row?.name)loc={name:row.name,admin:row.admin1||'',country:row.country||'',cc:(row.country_code||p.cc||'').toUpperCase()};
+ }else if(p.osmKey){
+  const match=/^(node|way|relation):(\d+)$/.exec(p.osmKey);
+  if(match){
+   try{
+    const r=await nominatimFetch('https://nominatim.openstreetmap.org/lookup?format=jsonv2&addressdetails=1&namedetails=1&osm_ids='+match[1][0].toUpperCase()+match[2]+'&accept-language='+lang);
+    const rows=await r.json(),row=rows[0],a=row?.address||{};
+    if(row?.name)loc={name:row.name,admin:a.state||a.region||a.province||'',country:a.country||'',cc:(a.country_code||p.cc||'').toUpperCase()};
+   }catch(e){}
+  }
+ }else{
+  // Legacy entries have no provider ID: accept only the same coordinate, never a nearby city.
+  const rows=await omSearch(p.nameEn||p.name,lang);
+  const row=rows?.find(x=>Math.abs(x.latitude-p.lat)<0.002&&Math.abs(x.longitude-p.lon)<0.002);
+  if(row)loc={name:row.name,admin:row.admin1||'',country:row.country||'',omId:row.id};
+ }
+ if(!loc)return p; // Offline: retain the saved name rather than fabricate a translation.
+ loc.labelLang=lang;
+ if(lang==='en')Object.assign(loc,{nameEn:loc.name,adminEn:loc.admin,countryEn:loc.country});
+ favoriteNameCache.set(key,loc);
+ return {...p,...loc};
+}
+function refreshFavoriteNames(){
+ const lang=LANG;
+ if(favoriteRefreshJob&&favoriteRefreshLang===lang)return favoriteRefreshJob;
+ favoriteRefreshLang=lang;
+ const job=(async()=>{
+  const visited=new Set();
+  while(true){
+   const original=favoriteCities.find(p=>!visited.has(favoriteNameKey(p,lang)));
+   if(!original)break;
+   visited.add(favoriteNameKey(original,lang));
+   if(LANG!==lang)return;
+   const p=await localizedFavorite(original,lang);
+   if(LANG!==lang)return;
+   const current=favoriteCities.find(x=>sameFavorite(x,original));
+   if(current&&p!==original&&p.labelLang===lang){
+    Object.assign(current,favoritePlace(p));
+    try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favoriteCities));}catch(e){}
+    renderFavorites();
+   }
+  }
+ })();
+ favoriteRefreshJob=job;
+ job.finally(()=>{if(favoriteRefreshJob===job)favoriteRefreshJob=null;});
+ return job;
+}
 function renderFavorites(){
  const labels=favoriteText(), box=document.getElementById('favoriteList'), star=document.getElementById('favoriteToggle');
  if(!box||!star) return;
@@ -65,15 +123,24 @@ function renderFavorites(){
   const row=document.createElement('div');row.className='favorite-row';
   const open=document.createElement('button');open.type='button';open.className='favorite-open';
   const active=sameFavorite(p,state.place);if(active) open.setAttribute('aria-current','true');
-  const name=document.createElement('strong');name.textContent=(LANG==='en'?p.nameEn||p.name:p.name||p.nameEn);
-  const sub=document.createElement('span');sub.textContent=(LANG==='en'?[p.adminEn||p.admin,p.countryEn||p.country]:[p.admin,p.country]).filter(Boolean).join(' · ');
+  const cached=favoriteNameCache.get(favoriteNameKey(p,LANG));
+  const shown=cached?{...p,...cached}:p;
+  const name=document.createElement('strong');name.textContent=(LANG==='en'?shown.nameEn||shown.name:shown.name||shown.nameEn);
+  const sub=document.createElement('span');sub.textContent=(LANG==='en'?[shown.adminEn||shown.admin,shown.countryEn||shown.country]:[shown.admin,shown.country]).filter(Boolean).join(' · ');
   open.append(name,sub);if(active){const mark=document.createElement('small');mark.textContent=labels[6];open.append(mark);}
-  open.onclick=()=>{
+  open.onclick=async()=>{
    const intent=++locationIntent;
+   const lang=LANG;
    if(state.ctrl) state.ctrl.abort();
    hidePickBar();goBtn.disabled=false;goBtn.textContent=t('find');
    document.getElementById('favoritesPanel').open=false;
-   loadWeather({...p},intent);
+   let localized=await localizedFavorite(p,lang);
+   if(intent!==locationIntent)return;
+   if(LANG!==lang)localized=await localizedFavorite(p,LANG);
+   if(intent===locationIntent){
+    await loadWeather({...localized},intent);
+    if(intent===locationIntent&&localized.labelLang!==LANG)refreshCityNameForLanguage();
+   }
   };
   const remove=document.createElement('button');remove.type='button';remove.className='favorite-remove';remove.textContent='×';
   remove.title=labels[2];remove.setAttribute('aria-label',labels[2]+': '+name.textContent);
@@ -85,8 +152,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('favoriteToggle').addEventListener('click',()=>{
   const p=favoritePlace(state.place);if(!p) return;
   const saved=favoriteCities.some(x=>sameFavorite(x,p));
-  if(storeFavorites(saved?favoriteCities.filter(x=>!sameFavorite(x,p)):[...favoriteCities,p])) renderFavorites();
+  if(storeFavorites(saved?favoriteCities.filter(x=>!sameFavorite(x,p)):[...favoriteCities,p])){
+   renderFavorites();
+   if(document.getElementById('favoritesPanel').open)refreshFavoriteNames();
+  }
  });
  renderFavorites();
+ document.getElementById('favoritesPanel').addEventListener('toggle',()=>{if(document.getElementById('favoritesPanel').open)refreshFavoriteNames();});
 });
 window.addEventListener('storage',e=>{if(e.key===FAVORITES_KEY||e.key===null){favoriteCities=readFavorites();renderFavorites();}});

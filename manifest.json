@@ -6,7 +6,7 @@
   "display_override": ["standalone", "minimal-ui"],
   "background_color": "#0d233a",
   "theme_color": "#0d233a",
-  "orientation": "portrait",
+  "orientation": "any",
   "scope": "./",
   "id": "com.github.isusloff22_source.yasno_weather/",
   "description": "Yasno - smart weather worldwide",

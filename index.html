@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <meta name="theme-color" content="#041e30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -535,6 +536,7 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
 <base target="_blank">
 <base target="_blank">
 <link rel="stylesheet" href="favorites.css">
+<link rel="stylesheet" href="comfort.css">
 </head>
 <body>
 <div id="geoModal" style="display:none">
@@ -711,6 +713,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     <button class="icoBtn" id="geo" title="My location">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
     </button>
+    <button class="icoBtn senior-toggle" id="seniorToggle" type="button" aria-pressed="false"><b aria-hidden="true">Aa</b><span id="seniorLabel">Senior mode</span></button>
     <button class="icoBtn" id="weatherLegendBtn" title="Weather phenomena" data-i18n-title="weatherLegend">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10"/><path d="M7 9h10"/><path d="M7 14h10"/><path d="M7 19h10"/><circle cx="4" cy="4" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="9" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="14" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="19" r=".8" fill="currentColor" stroke="none"/></svg>
     </button>
@@ -800,6 +803,15 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     </section>
 
     <section class="grid">
+      <section class="card span12" id="adviceCard" aria-labelledby="adviceTitle">
+        <h2 class="ctitle" id="adviceTitle"></h2>
+        <div class="advice-grid">
+          <article><h3 id="clothingTitle"></h3><p id="clothingAdvice">—</p></article>
+          <article><h3 id="roadTitle"></h3><p id="roadAdvice">—</p></article>
+          <article><h3 id="pressureTitle"></h3><p id="pressureAdvice">—</p></article>
+        </div>
+        <p class="c-sub" id="adviceNote"></p>
+      </section>
       <div class="card span12 reveal" style="--d:.24s">
         <div class="ctitle"><span class="ci" style="--chip:rgba(255,143,63,.16);--cic:#ffb27a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8 3 4"/></svg></span><span data-i18n="week">Temperature · week</span><small data-i18n="weeksub">daily & feels-like</small></div>
         <div id="chartBox"></div>
@@ -814,6 +826,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
             <div>
               <div class="moonname" id="moonName">—</div>
               <div class="c-sub" id="moonSub">—</div>
+              <div class="c-sub" id="moonReference"></div>
               <div class="c-sub" id="moonTimes">—</div>
               <div class="c-sub" id="moonNote" style="display:none;color:#c4b5fd"></div>
             </div>
@@ -926,10 +939,11 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script src="moon-times.js"></script>
 <script src="feedback.js"></script>
 <script src="favorites.js"></script>
+<script src="comfort.js"></script>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.11.21.1';
+const APP_VERSION='2026.11.28.1';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -951,7 +965,7 @@ const REVIEW_REMOVAL_NOTES={en:'The review button has been removed. Report a pro
 const WEEK_CHART_NOTES={en:'Weekly chart: readable days, aligned temperatures and separate precipitation. Swipe horizontally on small screens.',ru:'Недельный график: свободные подписи дней, ровные строки температур и отдельная полоса осадков. На небольшом экране можно листать по горизонтали.',es:'Gráfico semanal: días legibles, temperaturas alineadas y precipitaciones separadas. Desliza horizontalmente en pantallas pequeñas.',pt:'Gráfico semanal: dias legíveis, temperaturas alinhadas e precipitação separada. Deslize na horizontal em telas pequenas.',de:'Wochenkurve mit lesbaren Tagen, ausgerichteten Temperaturen und separatem Niederschlag. Auf kleinen Bildschirmen seitlich wischen.',fr:'Graphique hebdomadaire : jours lisibles, températures alignées et précipitations séparées. Défilement horizontal sur petit écran.',it:'Grafico settimanale: giorni leggibili, temperature allineate e precipitazioni separate. Scorri in orizzontale sugli schermi piccoli.',ja:'週間グラフ：読みやすい日付、整列した気温、独立した降水量表示。小さな画面では横にスクロールできます。',ko:'주간 그래프: 읽기 쉬운 날짜, 정렬된 기온과 별도 강수량 영역. 작은 화면에서는 가로로 스크롤하세요.',hi:'साप्ताहिक चार्ट: स्पष्ट दिन, व्यवस्थित तापमान और अलग वर्षा क्षेत्र। छोटी स्क्रीन पर क्षैतिज स्क्रॉल करें।',id:'Grafik mingguan: hari mudah dibaca, suhu sejajar dan curah hujan terpisah. Geser mendatar di layar kecil.',ar:'الرسم الأسبوعي: أيام واضحة ودرجات حرارة مرتبة ومساحة منفصلة للهطول. مرّر أفقيًا على الشاشات الصغيرة.',tr:'Haftalık grafik: okunaklı günler, hizalı sıcaklıklar ve ayrı yağış alanı. Küçük ekranlarda yatay kaydırın.'};
 const SEARCH_RELEASE_NOTES={en:'Improved place search: more results, international names, small villages and a scrollable list with place names and regions. Country or region after a comma remains optional.',ru:'Улучшен поиск мест: больше результатов, международные названия, небольшие деревни и прокручиваемый список с названиями и регионами. Страну или область через запятую указывать необязательно.',es:'Búsqueda mejorada: más resultados, nombres internacionales, pueblos pequeños y lista desplazable con nombres y regiones. País o región tras una coma opcionales.',pt:'Busca melhorada: mais resultados, nomes internacionais, pequenas localidades e lista rolável com nomes e regiões. País ou região após vírgula são opcionais.',de:'Verbesserte Ortssuche: mehr Treffer, internationale Namen, kleine Dörfer und eine scrollbare Liste mit Namen und Regionen. Land oder Region nach einem Komma bleiben optional.',fr:'Recherche améliorée : plus de résultats, noms internationaux, petits villages et liste défilante avec noms et régions. Pays ou région après une virgule facultatifs.',it:'Ricerca migliorata: più risultati, nomi internazionali, piccoli villaggi ed elenco scorrevole con nomi e regioni. Paese o regione dopo una virgola facoltativi.',ja:'地名検索を改善：検索結果、国際的な名称、小さな村に対応し、地名と地域をスクロール一覧で表示します。カンマの後の国や地域は任意です。',ko:'장소 검색 개선: 더 많은 결과, 국제 지명, 작은 마을과 지명·지역이 표시되는 스크롤 목록. 쉼표 뒤 국가나 지역은 선택 사항입니다.',hi:'स्थान खोज में सुधार: अधिक परिणाम, अंतरराष्ट्रीय नाम, छोटे गाँव और नाम व क्षेत्र वाली स्क्रॉल सूची। अल्पविराम के बाद देश या क्षेत्र लिखना वैकल्पिक है।',id:'Pencarian tempat ditingkatkan: lebih banyak hasil, nama internasional, desa kecil dan daftar gulir dengan nama serta wilayah. Negara atau wilayah setelah koma tetap opsional.',ar:'تحسين البحث عن الأماكن: نتائج أكثر وأسماء دولية وقرى صغيرة وقائمة قابلة للتمرير بأسماء الأماكن والمناطق. تحديد الدولة أو المنطقة بعد فاصلة اختياري.',tr:'Yer araması iyileştirildi: daha fazla sonuç, uluslararası adlar, küçük köyler ve adlarla bölgeleri gösteren kaydırılabilir liste. Virgülden sonra ülke veya bölge isteğe bağlıdır.'};
 const REVIEW_RETURN_NOTES={en:'The Google Play review button is back. It opens the app’s store page. Report a problem is unchanged.',ru:'Возвращена кнопка «Оставить отзыв в Google Play»: она открывает страницу приложения в магазине. «Сообщить о проблеме» без изменений.',es:'Vuelve el botón de reseñas de Google Play: abre la página de la app. Informar de un problema no cambia.',pt:'O botão de avaliação no Google Play voltou e abre a página do app. Relatar um problema não mudou.',de:'Die Google-Play-Bewertungsschaltfläche ist zurück und öffnet die App-Seite. Problem melden bleibt unverändert.',fr:'Le bouton d’avis Google Play est de retour et ouvre la page de l’application. Le signalement reste inchangé.',it:'Torna il pulsante per le recensioni su Google Play: apre la pagina dell’app. Segnala un problema resta invariato.',ja:'Google Playのレビューボタンを復元しました。アプリのストアページを開きます。問題報告に変更はありません。',ko:'Google Play 리뷰 버튼이 돌아왔습니다. 앱 스토어 페이지를 엽니다. 문제 신고는 변경되지 않았습니다.',hi:'Google Play समीक्षा बटन वापस आ गया है। यह ऐप का स्टोर पेज खोलता है। समस्या बताने में कोई बदलाव नहीं है।',id:'Tombol ulasan Google Play kembali dan membuka halaman aplikasi di toko. Laporkan masalah tidak berubah.',ar:'عاد زر مراجعة Google Play ويفتح صفحة التطبيق في المتجر. الإبلاغ عن مشكلة دون تغيير.',tr:'Google Play yorum düğmesi geri döndü ve uygulamanın mağaza sayfasını açar. Sorun bildir değişmedi.'};
-for(const lang of Object.keys(APP_UPDATE_LABELS)) APP_UPDATE_LABELS[lang][15]=REVIEW_RETURN_NOTES[lang]||REVIEW_RETURN_NOTES.en;
+for(const lang of Object.keys(APP_UPDATE_LABELS)) APP_UPDATE_LABELS[lang][15]=['senior','advice','weeksub','cloud'].map(key=>COMFORT_COPY[lang][COMFORT_KEYS.indexOf(key)]).join(' · ');
 let appUpdateRegistration=null,appUpdateBusy=false,appUpdateReloaded=false;
 let appUpdateTimer=null,appUpdateChecking=false,appUpdateStatus=14,appUpdateCheckedAt='',appUpdateWelcome=false,appUpdateControllerChanged=false;
 // Keep the open page distinct from a release found on the server.
@@ -2965,7 +2979,7 @@ function moonSVG(p,big,south){
   </svg>`;
 }
 function cityDateStr(offsetDays){
-  const tz=(state.place&&state.place.tz)||'UTC';
+  const tz=state.data?.timezone||state.place?.tz||'UTC';
   try{
     return new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'})
       .format(new Date(Date.now()+offsetDays*86400000));
@@ -3189,8 +3203,8 @@ setInterval(async () => {
   if (!state.data || !state.place || _autoRefreshBusy) return;
   _autoRefreshBusy = true;
   try {
-    if(state.place.geo === true) await requestGeo(true);
-    else await loadWeather(state.place);
+    // Keep the saved coordinates: only the location button requests a new position.
+    await loadWeather(state.place);
   } catch (e) {}
   finally {
     _autoRefreshBusy = false;
@@ -3203,8 +3217,8 @@ async function refreshCurrentWeatherIfStale(){
   if(age<300000) return;
   _autoRefreshBusy=true;
   try{
-    if(state.place.geo===true) await requestGeo(true);
-    else await loadWeather(state.place);
+    // Returning to the app updates weather, not device location.
+    await loadWeather(state.place);
   }catch(e){}
   finally{ _autoRefreshBusy=false; }
 }
@@ -3454,7 +3468,7 @@ async function requestGeo(silent=false){
     document.getElementById('splash-screen').classList.add('hidden');
     if(silent && saved){ await loadWeather(saved,intent); }
     else if(!silent && error && error.code===1){ showGeoModal(true); }
-    else { if(!silent) toast('Location unavailable'); q.focus(); }
+    else { if(!silent) toast(comfortText('geoError')); q.focus(); }
   };
   if(!navigator.geolocation){ await unavailable(); return; }
   btn.classList.add('spin');
@@ -3486,10 +3500,7 @@ async function requestGeo(silent=false){
     try{ navigator.geolocation.getCurrentPosition(success,fail,{timeout:9000}); }catch(e){ fail(e); }
   });
 }
-$('#geo').addEventListener('click',()=>{
-  let denied=false; try{ denied=localStorage.getItem('yasno-geo-denied')==='1'; }catch(e){}
-  if(denied) showGeoModal(true); else requestGeo(false);
-});
+$('#geo').addEventListener('click',()=>requestGeo(false));
 
 function showGeoModal(retry=false){
   document.getElementById('splash-screen').classList.add('hidden');
@@ -3608,100 +3619,19 @@ async function refreshCityNameForLanguage(){
     return;
   }
 
-  // Preferred path: Open-Meteo /v1/get by the place's unique id.
-  // Returns the SAME city with a localized name in the new language —
-  // no re-search, no string matching, no transliteration.
-  if(place.omId!=null){
-    const loc=await localizeByOmId(place.omId, lang);
-    if(intent!==cityNameLangIntent || LANG!==lang || state.place!==place) return;
-    if(loc && loc.name){
-      const updatedPlace={...place,
-        name:loc.name,
-        admin:loc.admin1||place.admin,
-        country:loc.country||place.country,
-        cc:(loc.country_code||place.cc||'').toUpperCase()
-      };
-      state.place=updatedPlace;
-      state.lastPlace=updatedPlace;
-      try{ localStorage.setItem(PLACE_KEY,JSON.stringify(updatedPlace)); }catch(e){}
-      saveWeatherCache();
-      renderAll(state.data,updatedPlace);
-      return;
-    }
+  // Use the same identity-based label resolution as the favorites list.
+  const localized=await localizedFavorite(place,lang);
+  if(intent!==cityNameLangIntent || LANG!==lang || state.place!==place)return;
+  if(localized!==place){
+    state.place=localized;state.lastPlace=localized;
+    try{localStorage.setItem(PLACE_KEY,JSON.stringify(localized));}catch(e){}
+    saveWeatherCache();renderAll(state.data,localized);
   }
-
-  // Fallback: older saved places (no omId) or /v1/get failures —
-  // re-search by name using the existing anchor logic below.
-  const anchors=[];
-  if(place.nameEn) anchors.push(place.nameEn);
-  const inputVal=(q.value||'').trim();
-  if(inputVal && !anchors.includes(inputVal)) anchors.push(inputVal);
-  if(place.name && !anchors.includes(place.name)) anchors.push(place.name);
-  if(!anchors.length) return;
-
-  const distKm=(lat1,lon1,lat2,lon2)=>{
-    const R=6371, rad=Math.PI/180;
-    const dLat=(lat2-lat1)*rad, dLon=(lon2-lon1)*rad;
-    const a=Math.sin(dLat/2)**2 + Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;
-    return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(Math.max(0,1-a)));
-  };
-
-  let localized=null, english=null, bestKm=Infinity;
-
-  for(const anchor of anchors){
-    let loc=null, en=null;
-    try{
-      if(lang==='en'){
-        loc=await omSearch(anchor,'en');
-        en=loc;
-      } else {
-        const both=await Promise.all([
-          omSearch(anchor, lang),
-          omSearch(anchor, 'en')
-        ]);
-        loc=both[0]; en=both[1];
-      }
-    }catch(e){ /* try the next anchor */ }
-    if(intent!==cityNameLangIntent || LANG!==lang || state.place!==place) return;
-    if(!loc || !loc.length) continue;
-
-    for(const c of loc){
-      const lat=+c.latitude, lon=+c.longitude;
-      if(!Number.isFinite(lat)||!Number.isFinite(lon)) continue;
-      const km=distKm(place.lat,place.lon,lat,lon);
-      if(km<bestKm){
-        bestKm=km; localized=c;
-        if(en){
-          const e=en.find(x=>x.id===c.id);
-          english=e||null;
-        } else {
-          english=null;
-        }
-      }
-    }
-    if(bestKm<3) break;
-  }
-
-  if(!localized || bestKm>100) return;
-
-  const updatedPlace={...place,
-    name:localized.name||place.name,
-    admin:localized.admin1||place.admin,
-    country:localized.country||place.country,
-    cc:(localized.country_code||place.cc||'').toUpperCase()
-  };
-  if(english && english.name) updatedPlace.nameEn=english.name;
-  else if(!updatedPlace.nameEn) updatedPlace.nameEn=localized.name;
-
-  state.place=updatedPlace;
-  state.lastPlace=updatedPlace;
-  try{ localStorage.setItem(PLACE_KEY,JSON.stringify(updatedPlace)); }catch(e){}
-  saveWeatherCache();
-  renderAll(state.data,updatedPlace);
 }
 
 function applyLang(){
   renderFavorites();
+  if(document.getElementById('favoritesPanel')?.open)refreshFavoriteNames();
   refreshAppUpdateText();
   refreshFeedbackLinks();
   document.documentElement.lang=LANG;
@@ -3733,6 +3663,7 @@ function applyLang(){
   const da=dirsArr();
   $('#cN').textContent=da[0]; $('#cE').textContent=da[4]; $('#cS').textContent=da[8]; $('#cW').textContent=da[12];
   const privfSel=$('#privfLangSel'); if(privfSel) privfSel.value=LANG;
+  refreshComfortUI();
   if(state.data&&state.place) renderAll(state.data,state.place);
 }
 
@@ -3745,7 +3676,7 @@ async function loadWeather(place,intent=locationIntent){
   const url='https://api.open-meteo.com/v1/forecast'
     +`?latitude=${place.lat}&longitude=${place.lon}`
     +'&current=temperature_2m,apparent_temperature,is_day,precipitation,rain,snowfall,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,surface_pressure,cloud_cover,visibility'
-    +'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,rain,snowfall,weather_code,is_day,visibility,uv_index,dew_point_2m,sunshine_duration,relative_humidity_2m'
+    +'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,rain,snowfall,weather_code,is_day,visibility,uv_index,dew_point_2m,sunshine_duration,relative_humidity_2m,pressure_msl,soil_temperature_0cm,snow_depth'
     +'&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,daylight_duration,sunshine_duration,uv_index_max,precipitation_sum,rain_sum,precipitation_probability_max,wind_speed_10m_max,snowfall_sum,pressure_msl_max,pressure_msl_min'
     +'&timezone=auto&forecast_days=7';
 
@@ -3860,8 +3791,8 @@ function cityTimeStr(iso){
 }
 function cap(s){ return s?s[0].toUpperCase()+s.slice(1):s; }
 function dayName(iso,i){ if(i===0) return t('today'); if(i===1) return t('tomorrow');
-  try{ return new Date(iso).toLocaleDateString(LANG,{weekday:'short'}); }catch(e){ return iso; } }
-function dateShort(iso){ try{ return new Date(iso).toLocaleDateString(LANG,{day:'numeric',month:'short'}); }catch(e){ return iso; } }
+  try{ return new Date(String(iso).slice(0,10)+'T12:00:00Z').toLocaleDateString(LANG,{weekday:'short',timeZone:'UTC'}); }catch(e){ return iso; } }
+function dateShort(iso){ try{ return new Date(String(iso).slice(0,10)+'T12:00:00Z').toLocaleDateString(LANG,{day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ return iso; } }
 function windDirName(deg){ return dirsArr()[Math.round(deg/22.5)%16]; }
 function uvInfo(v){ let l=0; for(const [th,i] of UV){ if(v>=th) l=i; } return t('uvL'+(l+1)); }
 
@@ -3950,6 +3881,7 @@ function renderAll(data,place){
   safe(()=>renderChart(data));
   safe(()=>renderMoon());
   safe(()=>renderDetails(data));
+  safe(()=>renderComfort(data));
   safe(()=>{
     const received=new Date(state.lastWeatherAt||Date.now());
     const stamp=state.cached?received.toLocaleString(LANG,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):received.toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'});
@@ -4020,8 +3952,8 @@ function renderDays5(data){
     html+=`<div class="dcard${i===0?' today':''}" style="--tint:${kk.tint||'#ffd166'};--d:${(i*0.07).toFixed(2)}s" title="${t('wx_'+wk).replace(/"/g,'&quot;')}">
       <div class="dhead"><b>${dayName(d.time[i],i)}</b><span>${dateShort(d.time[i])}</span></div>
       <div class="dico">${ICON[kk.icon]||ICON.cloud}</div>
-      <div class="dtemps"><b>${dispT(d.temperature_2m_max[i])}°</b><span>${t('night')} ${dispT(d.temperature_2m_min[i])}°</span></div>
-      <div class="dfeels">${t('legFeel')} <b>${dispT(d.apparent_temperature_max[i])}°</b></div>
+      <div class="dtemps"><b>${dispT(d.temperature_2m_max[i])}°</b><span>${comfortText('minimum')} ${dispT(d.temperature_2m_min[i])}°</span></div>
+      <div class="dfeels">${comfortText('feelsMaximum')} <b>${dispT(d.apparent_temperature_max[i])}°</b></div>
       <div class="dmetrics">
         <span class="row"><span class="lbl c-hum">${MI.drop}${t('hum')}</span><b class="v-hum">${hum!=null?hum+'%':'—'}</b></span>
         <span class="row"><span class="lbl c-press">${MI.gauge}${t('press')}</span><b class="v-press">${pmm}</b></span>
@@ -4038,18 +3970,18 @@ function renderMoon(){
   const mi=moonInfo(now);
   $('#moonEmo').innerHTML=moonSVG(mi.ph,true,south);
   $('#moonName').textContent=t('moonN'+(mi.idx+1));
-  $('#moonSub').textContent=`${t('illum')}: ${mi.illum}% · ${t('age')} ${mi.age.toFixed(1).replace('.',',')} ${t('days')}`;
+  $('#moonSub').textContent=`${comfortText('illumNow')}: ${mi.illum}% · ${t('age')} ${mi.age.toFixed(1).replace('.',',')} ${t('days')}`;
   const note=$('#moonNote');
   if(note){ note.style.display=south?'':'none'; note.textContent=south?'🌗 '+t('moonSouthNote'):''; }
   const a=state.astro;
-  if(a&&(a.moonrise?.[0]||a.moonset?.[0])){
+  if(a&&state.data?.daily?.time?.[0]===cityDateStr(0)&&(a.moonrise?.[0]||a.moonset?.[0])){
     $('#moonTimes').style.display='';
     $('#moonTimes').textContent=`${t('moonrise')} ${a.moonrise[0]?cityTimeStr(a.moonrise[0]):'—'} · ${t('moonset')} ${a.moonset&&a.moonset[0]?cityTimeStr(a.moonset[0]):'—'}`;
   } else $('#moonTimes').style.display='none';
   let h='';
   for(let i=0;i<7;i++){
     const ds=cityDateStr(i);
-    const m=moonInfo(new Date(ds+'T12:00:00Z'));
+    const m=i===0?mi:moonInfo(new Date(cityWallTimeMs(ds+'T12:00:00',state.data?.timezone||state.place?.tz||'UTC')));
     let wd;
     try{ wd=(i===0)?t('today'):new Date(ds+'T00:00:00Z').toLocaleDateString(LANG,{weekday:'short',timeZone:'UTC'}); }catch(e){ wd=ds; }
     h+=`<div class="mday"><span class="mw">${wd}</span>${moonSVG(m.ph,false,south)}<span class="mi">${m.illum}%</span></div>`;
@@ -4064,17 +3996,12 @@ function renderChart(data){
   const escapeText=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const names=days.map((_,i)=>dayName(d.time[i],i));
   // Keep readable day columns on phones instead of squeezing seven labels together.
-  const minSlot=Math.max(96,...names.map(name=>Array.from(name).length*9+24));
+  const minSlot=Math.max(seniorEnabled?160:96,...names.map(name=>Array.from(name).length*(seniorEnabled?13:9)+24));
   const W=Math.max(box.clientWidth||320,n*minSlot+24), H=324, pL=12, slot=(W-24)/n;
   const plotTop=104, plotBottom=232, rainTop=264, rainBottom=298;
   const x=i=>pL+slot*(i+.5);
-  const pts=days.map(iso=>{
-    let j=h.time.indexOf(iso+'T12:00');
-    if(j<0) j=h.time.findIndex(tt=>tt.slice(0,10)===iso);
-    return j;
-  });
-  const series=key=>pts.map(j=>j>=0&&Number.isFinite(h[key]?.[j])?h[key][j]:null);
-  const daily=series('temperature_2m'), feels=series('apparent_temperature');
+  // The chart and day cards use the same daily maximum series.
+  const daily=days.map((_,i)=>Number.isFinite(d.temperature_2m_max?.[i])?d.temperature_2m_max[i]:null), feels=days.map((_,i)=>Number.isFinite(d.apparent_temperature_max?.[i])?d.apparent_temperature_max[i]:null);
   const values=[...daily,...feels].filter(Number.isFinite);
   const lo=values.length?Math.min(...values)-2:0, hi=values.length?Math.max(...values)+2:1;
   const y=v=>plotBottom-(v-lo)/(hi-lo)*(plotBottom-plotTop);
@@ -4106,8 +4033,8 @@ function renderChart(data){
     bars+=`<text x="${cx}" y="316" text-anchor="middle" class="rain">${pv===null?'—':escapeText(fmt1(pv)+' '+t('mm'))}</text>`;
   }
   // Precipitation has its own bounded band and scale; it cannot enter the temperature plot.
-  box.innerHTML=`<svg id="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px" role="img" aria-label="${escapeText(t('week')+' · '+t('legDay')+' · '+t('legFeel')+' · '+t('legPrec'))}">
-    <style>#chart text{font:600 13px var(--mono);fill:#bdd0df}#chart .today{fill:#ffd166}#chart .date{font-size:11px;fill:#9bb4c7}#chart .value{font-size:16px}#chart .rain{font-size:12px;fill:#8fd8ff}</style>
+  box.innerHTML=`<svg id="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px" role="img" aria-label="${escapeText(t('week')+' · '+comfortText('maximum')+' · '+comfortText('feelsMaximum')+' · '+t('legPrec'))}">
+    <style>#chart text{font:600 ${seniorEnabled?18:13}px var(--mono);fill:#bdd0df}#chart .today{fill:#ffd166}#chart .date{font-size:${seniorEnabled?15:11}px;fill:#9bb4c7}#chart .value{font-size:${seniorEnabled?22:16}px}#chart .rain{font-size:${seniorEnabled?17:12}px;fill:#8fd8ff}</style>
     ${columns}
     <path d="${path(daily)}" fill="none" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="${path(feels)}" fill="none" stroke="#8fd8ff" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4131,7 +4058,7 @@ function renderDetails(data){
   $('#humArc').style.strokeDashoffset=(132*(1-hum/100)).toFixed(0);
   $('#humNeedle').style.transform=`rotate(${hum*1.8-90}deg)`;
   const tz=data.timezone||state.place?.tz||'UTC';
-  const nowKey=cityHourKey(tz);
+  const nowKey=state.cached?String(c.time).slice(0,13)+':00':cityHourKey(tz);
   const jNow=nowKey?h.time.findIndex(tt=>tt===nowKey):-1;
   const dew=jNow>=0?h.dew_point_2m[jNow]:null;
   $('#dewVal').textContent=dew!=null?dispT(dew)+'°':'';
@@ -4152,14 +4079,15 @@ function renderDetails(data){
   if(d.snowfall_sum[0]>0){ $('#snowWrap').style.display=''; $('#snowVal').textContent=fmt1(d.snowfall_sum[0])+' '+t('cm'); }
   else $('#snowWrap').style.display='none';
 
-  const vis=c.visibility!=null?c.visibility:(jNow>=0?h.visibility[jNow]:null);
+  $('#visVal').textContent='—';$('#visLbl').textContent='—';
+  const vis=c.visibility!=null?c.visibility:(jNow>=0?h.visibility?.[jNow]:null);
   if(vis!=null){
     $('#visVal').textContent=vis>=1000?(vis/1000).toFixed(vis>=10000?0:1).replace('.',',')+' '+t('km'):fmt(vis)+' '+t('m');
     $('#visLbl').textContent=vis>=10000?t('visL1'):vis>=4000?t('visL2'):vis>=1000?t('visL3'):t('visL4');
   }
-  const sunPct=Math.max(0,Math.min(100, d.sunshine_duration[0]/Math.max(d.daylight_duration[0],1)*100));
-  $('#sunPct').textContent=fmt(sunPct)+'%';
-  requestAnimationFrame(()=>$('#sunBar').style.width=sunPct.toFixed(0)+'%');
+  const sunPct=Number.isFinite(c.cloud_cover)?Math.max(0,Math.min(100,c.cloud_cover)):null;
+  $('#sunPct').textContent=sunPct===null?'—':fmt(sunPct)+'%';
+  $('#sunBar').style.width=(sunPct===null?0:sunPct)+'%';
 
   const aq=state.aqi;
   if(aq){
@@ -4294,55 +4222,11 @@ async function continueInit(){
     return;
   }
 
-  // Check the browser's actual geolocation permission when supported.
-  // The permission dialog itself must be requested from the user's button click.
-  let geoPermission='unknown';
-  try{
-    if(navigator.permissions && navigator.permissions.query){
-      const permission=await navigator.permissions.query({name:'geolocation'});
-      geoPermission=permission.state;
-    }
-  }catch(e){ /* Some browsers/WebViews do not support the Permissions API. */ }
-
-  const geoAsked=(()=>{ try{return localStorage.getItem('yasno-geo-asked')==='1';}catch(e){return false;} })();
-  let geoDenied=(()=>{ try{return localStorage.getItem('yasno-geo-denied')==='1';}catch(e){return false;} })();
-
-  if(geoPermission==='granted'){
-    try{ localStorage.removeItem('yasno-geo-denied'); }catch(e){}
-    geoDenied=false;
-  }else if(geoPermission==='denied'){
-    try{ localStorage.setItem('yasno-geo-denied','1'); }catch(e){}
-    geoDenied=true;
-  }
-
-  // Show the in-app retry prompt on every new entry after a denial.
-  // If the browser has permanently blocked the request, the prompt explains
-  // how to enable location in browser/app settings; manual city search remains available.
-  if(geoDenied){
-    if(saved) loadWeather(saved);
-    showGeoModal(true);
-    return;
-}
-
-  if(geoShortcutPending){
-    geoShortcutPending=false;
-    if(geoPermission==='granted') requestGeo();
-    else if(!geoAsked) showGeoModal();
-    else if(geoPermission==='prompt') showGeoModal(true);
-    else requestGeo();
-  } else if(geoPermission==='granted'){
-    if(saved){
-      if(saved.geo===true) requestGeo(true); else loadWeather(saved);
-    }else requestGeo();
-  } else if(!geoAsked){
-    showGeoModal();
-  } else if(geoPermission==='prompt'){
-    showGeoModal(true);
-  } else if(saved){
-    if(saved.geo===true) requestGeo(true); else loadWeather(saved);
-  } else {
-    document.getElementById('splash-screen').classList.add('hidden'); q.focus();
-  }
+  // Startup never requests device coordinates or opens a location prompt.
+  // Even a saved GPS place is only a last selected point, not a live fix.
+  geoShortcutPending=false;
+  if(saved) await loadWeather(saved);
+  else { document.getElementById('splash-screen').classList.add('hidden'); }
 }
 
 // ===== ПОЛНАЯ ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ (встроена в приложение) =====

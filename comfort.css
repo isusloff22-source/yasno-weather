@@ -1,0 +1,49 @@
+/* Existing visual language is preserved; only readable mode changes density. */
+html{scroll-padding-top:24px;overflow-x:clip}
+.foot>a{display:inline-flex;align-items:center;min-height:44px;padding:8px}
+.icoRow{flex:1 1 280px;min-width:0;max-width:100%;flex-wrap:wrap}
+#goBtn,.langToolBtn{min-height:44px}
+#privacyModal .priv-actions .priv-link{min-height:44px;padding:8px}
+.senior-mode .favorite-open small{font-size:17px}
+.senior-mode .sunrows2,.senior-mode .slabel{font-size:19px}
+.senior-mode .hu{font-size:36px}
+#app{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));padding-left:max(clamp(14px,4vw,36px),env(safe-area-inset-left,0px));padding-right:max(clamp(14px,4vw,36px),env(safe-area-inset-right,0px))}
+.senior-toggle.icoBtn{width:auto;min-width:48px;padding:8px 12px;border-radius:18px;display:flex;gap:8px;min-height:48px;height:auto;text-align:start}
+.senior-toggle b{font:700 20px var(--body)}#seniorLabel{font:500 12px/1.3 var(--body);max-width:110px}
+#seniorToggle[aria-pressed=true]{border-color:var(--acc);background:#15374a}
+.advice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.advice-grid h3{font:600 16px/1.4 var(--body);margin-bottom:8px;color:var(--acc2)}.advice-grid p{font-size:15px;line-height:1.6}#adviceNote,#moonReference{font-size:12px;line-height:1.6;color:var(--mut);margin-top:16px}#adviceTitle{font-weight:500}
+.senior-mode .langToolBtn{font-size:14px;min-height:44px;white-space:normal}
+.senior-mode #favoriteToggle{min-width:56px;min-height:56px}.senior-mode .favorite-open strong{font-size:23px}
+.senior-mode #appUpdate,.senior-mode #appUpdateDetails,.senior-mode #appUpdate button,.senior-mode #appUpdatesBtn{font-size:19px}
+.senior-mode .langToolBtn svg{width:18px;height:18px}
+#app .grid>.span12{min-width:0}
+@media(max-width:640px){#app{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.advice-grid{grid-template-columns:1fr;gap:20px}}
+#geoModal,#privacyModal,#privacyFullModal,#weatherLegendModal,#offlineModal,#weatherErrModal{padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.geo-box,.priv-box,.offline-box{max-height:calc(100dvh - 48px);overflow-y:auto}
+#toast{bottom:calc(26px + env(safe-area-inset-bottom,0px))}
+html.senior-mode{--mut:#d4e4f0;--dim:#bed5e5;--panel:#091e30;--panel2:#102c42;--line:rgba(190,220,240,.4)}
+.senior-mode body{font-size:22px;line-height:1.5}
+.senior-mode .top{gap:16px}.senior-mode .logo{flex-basis:auto;width:auto}.senior-mode .logo b{font-size:27px}.senior-mode .logo small{font-size:14px;letter-spacing:.04em;display:block;overflow:visible}
+.senior-mode .searchRow{flex-basis:100%;max-width:none;min-width:0}.senior-mode .search{min-width:0}
+.senior-mode #q{font-size:22px;min-height:62px;padding-inline:42px 46px}.senior-mode #goBtn{font-size:20px;padding:12px;min-width:0}
+.senior-mode .icoBtn{width:64px;height:64px}.senior-mode .icoBtn svg{width:28px;height:28px}.senior-mode .senior-toggle{width:auto;height:auto;min-height:64px}.senior-mode #seniorLabel{font-size:17px;max-width:150px}
+.senior-mode #langSel{width:210px;max-width:100%;font-size:18px;min-height:54px}.senior-mode .langToolBtn{font-size:14px;min-height:44px;white-space:normal}.senior-mode .langToolBtn svg{width:18px;height:18px}
+.senior-mode .seg button{font-size:19px;min-height:54px}.senior-mode #chipClock{font-size:19px;flex-wrap:wrap;margin-left:0}.senior-mode #cityDate{font-size:16px;white-space:normal}
+.senior-mode .hero{grid-template-columns:1fr;background:#091e30;padding:24px;border-radius:24px}.senior-mode .hcity{font-size:clamp(32px,6vw,56px)}.senior-mode .hsub{font-size:21px}.senior-mode .hdesc{font-size:24px}
+.senior-mode .hbig{font-size:clamp(82px,22vw,180px)}.senior-mode .hu{font-size:36px}.senior-mode .hico svg{width:150px;max-width:40vw}
+.senior-mode .hfact{font-size:20px}.senior-mode .hfact b{font-size:22px}.senior-mode .hfact span{flex-wrap:wrap}
+.senior-mode .shead{font-size:17px;letter-spacing:.04em;flex-wrap:wrap;gap:12px}.senior-mode .shead b{font-size:19px}.senior-mode .sunrow,.senior-mode .sunrows2{font-size:19px}.senior-mode .sunrow b{font-size:24px}.senior-mode .srow2{flex-wrap:wrap}.senior-mode .srow2 b{font-size:19px;white-space:normal}
+.senior-mode .ctitle{font-size:17px;letter-spacing:.04em;flex-wrap:wrap;line-height:1.5}.senior-mode .ctitle small{font-size:17px;margin-left:0}.senior-mode .ctitle .ci{width:38px;height:38px}.senior-mode .ctitle .ci svg{width:22px;height:22px}
+.senior-mode .hitem{min-width:110px;padding:20px 12px}.senior-mode .ht{font-size:17px}.senior-mode .htv{font-size:23px}.senior-mode .hp{font-size:16px;min-height:24px}.senior-mode .hitem svg{width:40px;height:40px}
+.senior-mode .days5{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.senior-mode .dcard{overflow:visible}.senior-mode .dhead{font-size:18px;flex-wrap:wrap;gap:8px}.senior-mode .dhead b{font-size:20px}.senior-mode .dico svg{width:68px;height:68px}
+.senior-mode .dtemps{flex-wrap:wrap}.senior-mode .dtemps b{font-size:40px}.senior-mode .dtemps span{font-size:21px}.senior-mode .dfeels{font-size:18px}.senior-mode .dfeels b{font-size:19px}.senior-mode .dmetrics{font-size:18px}.senior-mode .dmetrics b{font-size:19px}.senior-mode .dmetrics svg{width:19px;height:19px}.senior-mode .dmetrics .row{flex-wrap:wrap;gap:8px}
+.senior-mode #app .grid>.span4{grid-column:span 6}.senior-mode .card,.senior-mode .suncard{background:var(--panel);padding:24px}.senior-mode .hitem.now,.senior-mode .dcard.today{background:#223248}
+.senior-mode .c-big{font-size:clamp(38px,7vw,60px)}.senior-mode .c-big i{font-size:24px;white-space:normal}.senior-mode .c-sub{font-size:20px;line-height:1.5}.senior-mode .hrow2{font-size:19px;gap:12px}.senior-mode .hrow2 b{font-size:20px;white-space:normal}.senior-mode .compass{width:112px;height:112px}
+.senior-mode .legend{font-size:18px}.senior-mode #chartBox{direction:ltr}
+.senior-mode .moonmain{flex-wrap:wrap}.senior-mode .moonname{font-size:27px}.senior-mode .moonBig,.senior-mode .moonemo{width:150px;height:150px}.senior-mode .moonSmall{width:50px;height:50px}.senior-mode .mday{min-width:90px}.senior-mode .mday .mw{font-size:15px}.senior-mode .mday .mi{font-size:16px}.senior-mode .moonstrip{max-width:100%}
+.senior-mode #favoritesHint,.senior-mode #favoriteList p{font-size:19px}.senior-mode .favorite-open span{font-size:18px}.senior-mode #favoritesSummary{font-size:22px}.senior-mode .favorite-remove{width:56px;min-height:56px}
+.senior-mode .advice-grid{grid-template-columns:1fr}.senior-mode .advice-grid h3{font-size:23px}.senior-mode .advice-grid p{font-size:22px}.senior-mode #adviceNote,.senior-mode #moonReference{font-size:17px}
+.senior-mode .foot{font-size:18px}.senior-mode .foot .feedback-link{font-size:20px}.senior-mode .pbtn,.senior-mode #d5Toggle{font-size:18px!important;min-height:48px}.senior-mode #errBar,.senior-mode #pickBar,.senior-mode #toast{font-size:20px;line-height:1.5}.senior-mode #errRetry{font-size:20px;white-space:normal}
+.senior-mode .geo-box h2,.senior-mode .offline-box h2,.senior-mode .priv-box h2,.senior-mode .weather-legend-head h2{font-size:28px}.senior-mode .geo-box p,.senior-mode .offline-box p,.senior-mode .priv-box p,.senior-mode .privf-section p,.senior-mode .privf-section ul li{font-size:20px}.senior-mode .geo-actions button,.senior-mode .offline-actions button,.senior-mode .priv-actions button,.senior-mode .privf-actions button{font-size:20px;min-height:54px}.senior-mode .privf-head h2{font-size:19px}.senior-mode .privf-section h3{font-size:21px}.senior-mode .privf-tldr{font-size:20px}.senior-mode .privf-license{font-size:16px}.senior-mode .weather-legend-list{grid-template-columns:1fr}.senior-mode .weather-legend-name{font-size:19px}.senior-mode .weather-legend-item svg{width:64px;height:64px}
+.senior-mode :is(.card,.dcard,.suncard,.favorite-open,.hsub,.ctitle,.geo-box,.priv-box,.offline-box){overflow-wrap:anywhere;min-width:0}
+@media(max-width:700px){.senior-mode #app .grid>.span4{grid-column:span 12}.senior-mode .days5{grid-template-columns:minmax(0,1fr)}.senior-mode .searchRow{flex-wrap:wrap}.senior-mode .search{flex-basis:100%}.senior-mode #goBtn{width:100%}.senior-mode .sunrow{gap:16px;flex-wrap:wrap}.senior-mode .suncard{padding:20px}.senior-mode .moonwrap{display:block}}
