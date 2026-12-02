@@ -529,9 +529,32 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
 #appUpdate button:disabled{opacity:.65;cursor:wait}
 #appUpdate button[hidden]{display:none}
 #appUpdateDetails{white-space:pre-line;color:#c7dfef;font-size:13px}
-#appUpdatesBtn{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 13px var(--body);cursor:pointer}
-#appUpdatesBtn[data-ready="true"]{border-color:#ffd166;color:#ffd166}
-#appUpdatesBtn:focus-visible{outline:3px solid #8fd8ff;outline-offset:3px}
+#appUpdatesBtn{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 13px var(--body);cursor:pointer};transition:.25s}
+#appUpdatesBtn:hover{border-color:rgba(255,209,102,.5);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#appUpdatesBtn:active{transform:none;box-shadow:none;background:rgba(255,209,102,.16);border-color:rgba(255,209,102,.7)}
+#appUpdatesBtn[data-ready="true"],#appUpdatesBtn[data-ready="true"]:hover{border-color:#ffd166;color:#ffd166}
+.icoLbl{font:500 12px/1.3 var(--body);min-width:0}
+#unitsPanel{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:0 16px;min-width:0}
+#unitsPanel summary{display:grid;grid-template-columns:18px minmax(0,1fr) 10px;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;cursor:pointer;list-style:none;min-height:56px;padding:10px 0}
+#unitsPanel summary::-webkit-details-marker{display:none}
+#unitsPanel summary svg{grid-row:1;width:18px;height:18px;color:var(--acc2)}
+#unitsPanel summary b{grid-row:1;font:600 13px var(--body);color:var(--ink);min-width:0;overflow-wrap:anywhere}
+#unitsCurrent{grid-column:2;grid-row:2;font:500 12px var(--mono);color:var(--dim);min-width:0;overflow-wrap:anywhere}
+#unitsPanel summary::after{content:'';grid-column:3;grid-row:1/3;width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;padding:3px;transform:rotate(45deg);transition:transform .2s;justify-self:center}
+#unitsPanel[open] summary::after{transform:rotate(-135deg)}
+.units-body{display:flex;flex-direction:column;gap:12px;padding:2px 0 16px}
+.units-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.units-label{flex:none;min-width:118px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.upills{display:flex;flex-wrap:wrap;gap:8px;min-width:0;flex:1 1 220px}
+.upill{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(6,18,30,.55);color:var(--mut);font:600 13px var(--mono);cursor:pointer;transition:.25s}
+.upill:hover{border-color:rgba(255,209,102,.5);color:var(--ink)}
+.upill:active{background:rgba(255,209,102,.16)}
+.upill.on{background:linear-gradient(180deg,#ffd166,#ffb703);color:#231a04;border-color:transparent}
+.upill:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.srow2 b.polar-day{color:#ffd166}
+.srow2 b.polar-night{color:#9fdcff}
+.foot .feedback-link svg{width:18px;height:18px;flex:none;color:var(--acc2)}
+@media(max-width:560px){.units-row{flex-direction:column;align-items:stretch}.units-label{min-width:0}.upills{flex-basis:auto}}
 </style>
 <base target="_blank">
 <base target="_blank">
@@ -711,15 +734,18 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     <div class="headerControls">
     <div class="icoRow">
     <button id="appUpdatesBtn" type="button" aria-controls="appUpdate" aria-expanded="false">Updates</button>
-    <button class="icoBtn" id="geo" title="My location">
+    <button class="icoBtn" id="geo" title="My location" data-i18n-title="geoBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+      <span class="icoLbl" data-i18n="geoBtn">My location</span>
     </button>
     <button class="icoBtn senior-toggle" id="seniorToggle" type="button" aria-pressed="false"><b aria-hidden="true">Aa</b><span id="seniorLabel">Senior mode</span></button>
     <button class="icoBtn" id="weatherLegendBtn" title="Weather phenomena" data-i18n-title="weatherLegend">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10"/><path d="M7 9h10"/><path d="M7 14h10"/><path d="M7 19h10"/><circle cx="4" cy="4" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="9" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="14" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="19" r=".8" fill="currentColor" stroke="none"/></svg>
+      <span class="icoLbl" data-i18n="weatherLegend">Weather phenomena</span>
     </button>
     <button class="icoBtn" id="legalBtn" title="Privacy Policy" data-i18n-title="privacyTitle" aria-label="Privacy Policy and SunCalc license">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M8 12h8M8 16h8"/></svg>
+      <span class="icoLbl" data-i18n="privacyTitle">Privacy Policy</span>
     </button>
     <button class="icoBtn" id="installBtn" style="display:none" title="Install app">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
@@ -738,7 +764,34 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
         </button>
       </div>
     </div>
-    <div class="seg" id="unit"><button data-u="c">°C</button><button data-u="f">°F</button></div>
+    <div class="seg" id="unit"><button data-u="c">°C</button><button data-u="f">°F</button><button data-u="k">K</button></div>
+    <details id="unitsPanel">
+      <summary id="unitsSummary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 13 4 4-4 4"/><path d="M20 17H4"/></svg>
+        <b data-i18n="units">Units of measurement</b>
+        <small id="unitsCurrent">m/s · mmHg · US AQI</small>
+      </summary>
+      <div class="units-body">
+        <div class="units-row"><span class="units-label" data-i18n="windSpeed">Wind speed</span><div class="upills" id="windUnit">
+          <button type="button" class="upill" data-v="ms" data-i18n="ms">m/s</button>
+          <button type="button" class="upill" data-v="kmh" data-i18n="kmh">km/h</button>
+          <button type="button" class="upill" data-v="mph" data-i18n="mph">mph</button>
+          <button type="button" class="upill" data-v="kn" data-i18n="kn">kn</button>
+          <button type="button" class="upill" data-v="bft" data-i18n="bftName">Beaufort</button>
+        </div></div>
+        <div class="units-row"><span class="units-label" data-i18n="press">Pressure</span><div class="upills" id="pressureUnit">
+          <button type="button" class="upill" data-v="mmhg" data-i18n="mmhg">mmHg</button>
+          <button type="button" class="upill" data-v="hpa" data-i18n="hpa">hPa</button>
+          <button type="button" class="upill" data-v="mbar" data-i18n="mbar">mbar</button>
+          <button type="button" class="upill" data-v="kpa" data-i18n="kpa">kPa</button>
+          <button type="button" class="upill" data-v="inhg">inHg</button>
+        </div></div>
+        <div class="units-row"><span class="units-label" data-i18n="aqi">Air quality</span><div class="upills" id="aqiScale">
+          <button type="button" class="upill" data-v="us">US AQI</button>
+          <button type="button" class="upill" data-v="eu">EU AQI</button>
+        </div></div>
+      </div>
+    </details>
     </div>
     <div id="chipClock">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -857,6 +910,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
             <div class="c-big" id="windVal">--<i>km/h</i></div>
             <div class="c-sub" id="windDir">—</div>
             <div class="c-sub" id="windGust"></div>
+            <div class="c-sub" id="windGustMax"></div>
           </div>
         </div>
       </div>
@@ -873,13 +927,15 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
           </svg>
         </div>
         <div class="hrow2"><span data-i18n="dew">Dew point</span><b id="dewVal">--</b></div>
+        <div class="hrow2"><span data-i18n="wetBulb">Wet-bulb temperature</span><b id="wetBulbVal">--</b></div>
       </div>
 
       <div class="card span4 reveal" style="--d:.36s">
         <div class="ctitle"><span class="ci" style="--chip:rgba(192,132,252,.14);--cic:#d8b4fe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5-3.5"/></svg></span><span data-i18n="press">Pressure</span></div>
         <div class="c-big" id="pressVal">--<i data-i18n="mmhg">mmHg</i></div>
         <div class="c-sub" id="pressHpa"></div>
-        <div class="hrow2" style="margin-top:16px"><span data-i18n="range">24 h range</span><b id="pressRange">--</b></div>
+        <div class="hrow2"><span data-i18n="pressTend3">Last 3 h</span><b id="pressTend">--</b></div>
+        <div class="hrow2"><span data-i18n="range">24 h range</span><b id="pressRange">--</b></div>
       </div>
 
       <div class="card span4 reveal" style="--d:.4s">
@@ -887,6 +943,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
         <div class="c-big" id="uvVal">--</div>
         <div class="c-sub" id="uvLbl">—</div>
         <div class="uvscale"><b id="uvDot"></b></div>
+        <div class="hrow2"><span data-i18n="solarRad">Solar radiation</span><b id="solarVal">--</b></div>
       </div>
 
       <div class="card span4 reveal" style="--d:.44s">
@@ -906,7 +963,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 
       <div class="card span4 reveal" style="--d:.52s">
         <div class="ctitle"><span class="ci" style="--chip:rgba(52,211,153,.14);--cic:#6ee7b7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c4 4.6 4 9.4 0 13-4-3.6-4-8.4 0-13z"/><path d="M12 16v5M8 21h8"/></svg></span><span data-i18n="aqi">Air quality</span></div>
-        <div class="c-big" id="aqiVal">--</div>
+        <div class="c-big" id="aqiVal">--<i>US AQI</i></div>
         <div class="c-sub" id="aqiLbl">—</div>
         <div class="hrow2"><span>PM2.5</span><b id="pm25">--</b></div>
         <div class="hrow2"><span>PM10</span><b id="pm10">--</b></div>
@@ -916,6 +973,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 
   <footer class="foot reveal" style="--d:.55s">
     <div class="feedback-actions">
+      <button class="feedback-link" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span id="shareLabel">Share app</span></button>
       <a class="feedback-link" id="reviewLink" href="https://play.google.com/store/apps/details?id=com.github.isusloff22_source.yasno_weather" target="_blank" rel="noopener noreferrer">Leave a review on Google Play</a>
       <a class="feedback-link" id="reportLink" href="mailto:yasno.weather@proton.me" target="_self">Report a problem</a>
     </div>
@@ -945,7 +1003,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.11.28.3';
+const APP_VERSION='2026.12.01.1';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -967,8 +1025,22 @@ const REVIEW_REMOVAL_NOTES={en:'The review button has been removed. Report a pro
 const WEEK_CHART_NOTES={en:'Weekly chart: readable days, aligned temperatures and separate precipitation. Swipe horizontally on small screens.',ru:'Недельный график: свободные подписи дней, ровные строки температур и отдельная полоса осадков. На небольшом экране можно листать по горизонтали.',es:'Gráfico semanal: días legibles, temperaturas alineadas y precipitaciones separadas. Desliza horizontalmente en pantallas pequeñas.',pt:'Gráfico semanal: dias legíveis, temperaturas alinhadas e precipitação separada. Deslize na horizontal em telas pequenas.',de:'Wochenkurve mit lesbaren Tagen, ausgerichteten Temperaturen und separatem Niederschlag. Auf kleinen Bildschirmen seitlich wischen.',fr:'Graphique hebdomadaire : jours lisibles, températures alignées et précipitations séparées. Défilement horizontal sur petit écran.',it:'Grafico settimanale: giorni leggibili, temperature allineate e precipitazioni separate. Scorri in orizzontale sugli schermi piccoli.',ja:'週間グラフ：読みやすい日付、整列した気温、独立した降水量表示。小さな画面では横にスクロールできます。',ko:'주간 그래프: 읽기 쉬운 날짜, 정렬된 기온과 별도 강수량 영역. 작은 화면에서는 가로로 스크롤하세요.',hi:'साप्ताहिक चार्ट: स्पष्ट दिन, व्यवस्थित तापमान और अलग वर्षा क्षेत्र। छोटी स्क्रीन पर क्षैतिज स्क्रॉल करें।',id:'Grafik mingguan: hari mudah dibaca, suhu sejajar dan curah hujan terpisah. Geser mendatar di layar kecil.',ar:'الرسم الأسبوعي: أيام واضحة ودرجات حرارة مرتبة ومساحة منفصلة للهطول. مرّر أفقيًا على الشاشات الصغيرة.',tr:'Haftalık grafik: okunaklı günler, hizalı sıcaklıklar ve ayrı yağış alanı. Küçük ekranlarda yatay kaydırın.'};
 const SEARCH_RELEASE_NOTES={en:'Improved place search: more results, international names, small villages and a scrollable list with place names and regions. Country or region after a comma remains optional.',ru:'Улучшен поиск мест: больше результатов, международные названия, небольшие деревни и прокручиваемый список с названиями и регионами. Страну или область через запятую указывать необязательно.',es:'Búsqueda mejorada: más resultados, nombres internacionales, pueblos pequeños y lista desplazable con nombres y regiones. País o región tras una coma opcionales.',pt:'Busca melhorada: mais resultados, nomes internacionais, pequenas localidades e lista rolável com nomes e regiões. País ou região após vírgula são opcionais.',de:'Verbesserte Ortssuche: mehr Treffer, internationale Namen, kleine Dörfer und eine scrollbare Liste mit Namen und Regionen. Land oder Region nach einem Komma bleiben optional.',fr:'Recherche améliorée : plus de résultats, noms internationaux, petits villages et liste défilante avec noms et régions. Pays ou région après une virgule facultatifs.',it:'Ricerca migliorata: più risultati, nomi internazionali, piccoli villaggi ed elenco scorrevole con nomi e regioni. Paese o regione dopo una virgola facoltativi.',ja:'地名検索を改善：検索結果、国際的な名称、小さな村に対応し、地名と地域をスクロール一覧で表示します。カンマの後の国や地域は任意です。',ko:'장소 검색 개선: 더 많은 결과, 국제 지명, 작은 마을과 지명·지역이 표시되는 스크롤 목록. 쉼표 뒤 국가나 지역은 선택 사항입니다.',hi:'स्थान खोज में सुधार: अधिक परिणाम, अंतरराष्ट्रीय नाम, छोटे गाँव और नाम व क्षेत्र वाली स्क्रॉल सूची। अल्पविराम के बाद देश या क्षेत्र लिखना वैकल्पिक है।',id:'Pencarian tempat ditingkatkan: lebih banyak hasil, nama internasional, desa kecil dan daftar gulir dengan nama serta wilayah. Negara atau wilayah setelah koma tetap opsional.',ar:'تحسين البحث عن الأماكن: نتائج أكثر وأسماء دولية وقرى صغيرة وقائمة قابلة للتمرير بأسماء الأماكن والمناطق. تحديد الدولة أو المنطقة بعد فاصلة اختياري.',tr:'Yer araması iyileştirildi: daha fazla sonuç, uluslararası adlar, küçük köyler ve adlarla bölgeleri gösteren kaydırılabilir liste. Virgülden sonra ülke veya bölge isteğe bağlıdır.'};
 const REVIEW_RETURN_NOTES={en:'The Google Play review button is back. It opens the app’s store page. Report a problem is unchanged.',ru:'Возвращена кнопка «Оставить отзыв в Google Play»: она открывает страницу приложения в магазине. «Сообщить о проблеме» без изменений.',es:'Vuelve el botón de reseñas de Google Play: abre la página de la app. Informar de un problema no cambia.',pt:'O botão de avaliação no Google Play voltou e abre a página do app. Relatar um problema não mudou.',de:'Die Google-Play-Bewertungsschaltfläche ist zurück und öffnet die App-Seite. Problem melden bleibt unverändert.',fr:'Le bouton d’avis Google Play est de retour et ouvre la page de l’application. Le signalement reste inchangé.',it:'Torna il pulsante per le recensioni su Google Play: apre la pagina dell’app. Segnala un problema resta invariato.',ja:'Google Playのレビューボタンを復元しました。アプリのストアページを開きます。問題報告に変更はありません。',ko:'Google Play 리뷰 버튼이 돌아왔습니다. 앱 스토어 페이지를 엽니다. 문제 신고는 변경되지 않았습니다.',hi:'Google Play समीक्षा बटन वापस आ गया है। यह ऐप का स्टोर पेज खोलता है। समस्या बताने में कोई बदलाव नहीं है।',id:'Tombol ulasan Google Play kembali dan membuka halaman aplikasi di toko. Laporkan masalah tidak berubah.',ar:'عاد زر مراجعة Google Play ويفتح صفحة التطبيق في المتجر. الإبلاغ عن مشكلة دون تغيير.',tr:'Google Play yorum düğmesi geri döndü ve uygulamanın mağaza sayfasını açar. Sorun bildir değişmedi.'};
-const HEADER_UPDATE_NOTES={en:'Aligned header controls with wrapping labels. Added a lightbulb icon to tips.',ru:'Кнопки шапки выровнены в сетку с переносом длинных подписей. В заголовке советов добавлена лампочка.',es:'Controles de cabecera alineados con texto adaptable. Icono de bombilla en los consejos.',pt:'Controles do cabeçalho alinhados com quebra de texto. Ícone de lâmpada nas dicas.',de:'Kopfzeile ausgerichtet, lange Beschriftungen umbrechen. Glühbirnensymbol bei den Tipps.',fr:'Commandes alignées avec retour à la ligne des libellés. Icône d’ampoule dans les conseils.',it:'Comandi allineati con testo a capo. Icona della lampadina nei consigli.',ja:'ヘッダーのボタンを整列し、長い文字は折り返します。ヒントに電球アイコンを追加しました。',ko:'상단 버튼을 정렬하고 긴 문구는 줄바꿈합니다. 도움말에 전구 아이콘을 추가했습니다.',hi:'शीर्ष बटन व्यवस्थित हैं और लंबे नाम अगली पंक्ति में आते हैं। सुझावों में बल्ब का चिह्न जोड़ा गया।',id:'Kontrol atas dirapikan dengan teks yang dapat membungkus. Ikon lampu ditambahkan pada tips.',ar:'ترتيب أزرار الرأس في شبكة مع التفاف النص الطويل. إضافة رمز مصباح للنصائح.',tr:'Üst düğmeler hizalandı, uzun metinler satıra kaydırılır. Önerilere ampul simgesi eklendi.'};
-for(const lang of Object.keys(APP_UPDATE_LABELS)) APP_UPDATE_LABELS[lang][15]=HEADER_UPDATE_NOTES[lang];
+const UNITS_RELEASE_NOTES={
+en:'• New card metrics: maximum wind gust for 24 hours, wet-bulb temperature, solar radiation, pressure change over the last 3 hours and polar day / polar night labels.\n• Flexible units of measurement: Kelvin, wind speed (m/s, km/h, mph, knots, Beaufort), pressure (mmHg, hPa, mbar, kPa, inHg) and US or EU air quality index. The choice is saved on the device.\n• Header buttons have clear text labels and a highlighted press state; a Share app button has been added at the bottom.',
+ru:'• Новые показатели карточек: максимальный порыв ветра за 24 часа, температура смоченного термометра, солнечная радиация, изменение давления за последние 3 часа и подписи «Полярный день» / «Полярная ночь».\n• Гибкие единицы измерения: Кельвин, скорость ветра (м/с, км/ч, миль/ч, узлы, Бофорт), давление (мм рт. ст., гПа, мбар, кПа, inHg) и шкала качества воздуха US или EU. Выбор сохраняется на устройстве.\n• У кнопок шапки понятные подписи и подсветка нажатия; внизу добавлена кнопка «Поделиться приложением».',
+es:'• Nuevas métricas en las tarjetas: ráfaga máxima en 24 horas, temperatura de bulbo húmedo, radiación solar, cambio de presión en las últimas 3 horas y etiquetas de día polar / noche polar.\n• Unidades flexibles: Kelvin, velocidad del viento (m/s, km/h, mph, nudos, Beaufort), presión (mmHg, hPa, mbar, kPa, inHg) e índice de calidad del aire US o EU. La elección se guarda en el dispositivo.\n• Los botones superiores tienen rótulos claros y resaltado al pulsar; se añadió el botón «Compartir aplicación» en la parte inferior.',
+pt:'• Novas métricas nos cartões: rajada máxima em 24 horas, temperatura de bulbo úmido, radiação solar, variação de pressão nas últimas 3 horas e rótulos de dia polar / noite polar.\n• Unidades flexíveis: Kelvin, velocidade do vento (m/s, km/h, mph, nós, Beaufort), pressão (mmHg, hPa, mbar, kPa, inHg) e índice de qualidade do ar US ou EU. A escolha fica salva no dispositivo.\n• Os botões do topo têm rótulos claros e destaque ao pressionar; um botão “Compartilhar aplicativo” foi adicionado no rodapé.',
+de:'• Neue Kennwerte in den Karten: maximale Böen innerhalb von 24 Stunden, Feuchtkugeltemperatur, Sonnenstrahlung, Luftdruckänderung der letzten 3 Stunden und Beschriftungen für Polartag / Polarnacht.\n• Flexible Maßeinheiten: Kelvin, Windgeschwindigkeit (m/s, km/h, mph, Knoten, Beaufort), Luftdruck (mmHg, hPa, mbar, kPa, inHg) und Luftqualitätsindex US oder EU. Die Auswahl wird auf dem Gerät gespeichert.\n• Kopfschaltflächen haben klare Beschriftungen und eine hervorgehobene Drückansicht; unten wurde eine Schaltfläche „App teilen“ hinzugefügt.',
+fr:'• Nouvelles mesures dans les cartes : rafale maximale sur 24 heures, température de thermomètre mouillé, rayonnement solaire, variation de pression sur les 3 dernières heures et mentions jour polaire / nuit polaire.\n• Unités flexibles : Kelvin, vitesse du vent (m/s, km/h, mph, nœuds, Beaufort), pression (mmHg, hPa, mbar, kPa, inHg) et indice de qualité de l’air US ou EU. Le choix est enregistré sur l’appareil.\n• Les boutons d’en-tête ont des libellés clairs et un état pressé mis en évidence ; un bouton « Partager l’application » a été ajouté en bas.',
+it:'• Nuovi indicatori nelle schede: raffica massima in 24 ore, temperatura di bulbo umido, radiazione solare, variazione di pressione nelle ultime 3 ore e diciture giorno polare / notte polare.\n• Unità flessibili: Kelvin, velocità del vento (m/s, km/h, mph, nodi, Beaufort), pressione (mmHg, hPa, mbar, kPa, inHg) e indice di qualità dell’aria US o EU. La scelta viene salvata sul dispositivo.\n• I pulsanti dell’intestazione hanno etichette chiare e uno stato premuto evidenziato; in basso è stato aggiunto il pulsante «Condividi app».',
+ja:'• カードの新しい指標：24時間の最大突風、湿球温度、日射量、直近3時間の気圧変化、「白夜」「極夜」の表示。\n• 柔軟な測定単位：ケルビン、風速（m/s、km/h、mph、ノット、ビューフォート）、気圧（mmHg、hPa、mbar、kPa、inHg）、大気質指数は US または EU。選択は端末に保存されます。\n• ヘッダーのボタンにわかりやすいラベルと押下時のハイライトを付け、下部に「アプリを共有」ボタンを追加しました。',
+ko:'• 카드의 새로운 지표: 24시간 최대 돌풍, 습구 온도, 일사량, 최근 3시간 기압 변화, 백야 / 극야 표시.\n• 유연한 측정 단위: 켈빈, 풍속(m/s, km/h, mph, 노트, 보퍼트), 기압(mmHg, hPa, mbar, kPa, inHg), 대기질 지수 US 또는 EU. 선택은 기기에 저장됩니다.\n• 헤더 버튼에 명확한 라벨과 누름 강조 표시가 생겼고, 하단에 ‘앱 공유’ 버튼이 추가되었습니다.',
+hi:'• कार्ड में नए मापदंड: 24 घंटों में अधिकतम झोंका, गीले बल्ब का तापमान, सौर विकिरण, पिछले 3 घंटों में दबाव परिवर्तन और ध्रुवीय दिवस / ध्रुवीय रात्रि के लेबल।\n• लचीली इकाइयाँ: केल्विन, हवा की गति (m/s, km/h, mph, kn, ब्यूफोर्ट), दबाव (mmHg, hPa, mbar, kPa, inHg) और US या EU वायु गुणवत्ता सूचकांक। पसंद डिवाइस पर सहेजी जाती है।\n• हेडर बटनों में स्पष्ट लेबल और दबाने की हाइलाइट है; नीचे «ऐप साझा करें» बटन जोड़ा गया है।',
+id:'• Metrik baru pada kartu: hembusan kencang maksimum dalam 24 jam, suhu bola basah, radiasi matahari, perubahan tekanan dalam 3 jam terakhir, serta label siang polar / malam polar.\n• Satuan yang fleksibel: Kelvin, kecepatan angin (m/s, km/h, mph, kn, Beaufort), tekanan (mmHg, hPa, mbar, kPa, inHg), dan indeks kualitas udara US atau EU. Pilihan disimpan di perangkat.\n• Tombol di bagian atas kini memiliki label yang jelas dan sorotan saat ditekan; tombol «Bagikan aplikasi» ditambahkan di bagian bawah.',
+ar:'• مؤشرات جديدة في البطاقات: أقصى هبّات رياح خلال 24 ساعة، درجة حرارة البصلة الرطبة، الإشعاع الشمسي، تغير الضغط خلال آخر 3 ساعات، وتسميات النهار القطبي / الليل القطبي.\n• وحدات مرنة: كلفن، سرعة الرياح (m/s، km/h، mph، عقدة، بيوفورت)، الضغط (mmHg، hPa، mbar، kPa، inHg) ومؤشر جودة الهواء الأمريكي أو الأوروبي. يُحفظ الاختيار على الجهاز.\n• أزرار الرأس لها تسميات واضحة وإبراز عند الضغط؛ وأُضيف زر «مشاركة التطبيق» في الأسفل.',
+tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ıslak termometre sıcaklığı, güneş radyasyonu, son 3 saatteki basınç değişimi ve kutup günü / kutup gecesi etiketleri.\n• Esnek ölçü birimleri: Kelvin, rüzgâr hızı (m/s, km/h, mph, kn, Beaufort), basınç (mmHg, hPa, mbar, kPa, inHg) ve US veya EU hava kalitesi indeksi. Seçim cihazda saklanır.\n• Üstteki düğmelerde anlaşılır etiketler ve basma vurgusu var; alta «Uygulamayı paylaş» düğmesi eklendi.'
+};
+for(const lang of Object.keys(APP_UPDATE_LABELS)) APP_UPDATE_LABELS[lang][15]=UNITS_RELEASE_NOTES[lang];
 let appUpdateRegistration=null,appUpdateBusy=false,appUpdateReloaded=false;
 let appUpdateTimer=null,appUpdateChecking=false,appUpdateStatus=14,appUpdateCheckedAt='',appUpdateWelcome=false,appUpdateControllerChanged=false;
 // Keep the open page distinct from a release found on the server.
@@ -1191,7 +1263,7 @@ const I18N = {
     "today": "Сегодня",
     "tomorrow": "Завтра",
     "kmh": "км/ч",
-    "mmhg": "мм рт.ст.",
+    "mmhg": "мм рт. ст.",
     "hpa": "гПа",
     "mm": "мм",
     "cm": "см",
@@ -2833,6 +2905,28 @@ const I18N = {
 }
 
 // ========== ТОЛЬКО ВСТРОЕННЫЕ РУЧНЫЕ ПЕРЕВОДЫ ==========
+// Strings for unit settings and the extended metric cards, merged into I18N at load time.
+const EXT_KEYS=['geoBtn','units','windSpeed','gustMax','wetBulb','solarRad','wm2','pressTend3','polarDay','polarNight','mph','kn','bft','bftName','mbar','kpa','aqiEuL1','aqiEuL2','aqiEuL3','aqiEuL4','aqiEuL5','aqiEuL6'];
+const EXT_COPY={
+en:['My location','Units of measurement','Wind speed','Max gust in 24 h','Wet-bulb temperature','Solar radiation','W/m²','Last 3 h','Polar day','Polar night','mph','kn','Bft','Beaufort','mbar','kPa','Good','Fair','Moderate','Poor','Very poor','Extremely poor'],
+ru:['Моё местоположение','Единицы измерения','Скорость ветра','Макс. порыв за 24 ч','Температура смоченного термометра','Солнечная радиация','Вт/м²','За 3 ч','Полярный день','Полярная ночь','миль/ч','уз.','Б','Бофорт','мбар','кПа','Хорошее','Приемлемое','Умеренное','Плохое','Очень плохое','Крайне плохое'],
+es:['Mi ubicación','Unidades de medida','Velocidad del viento','Ráfaga máx. en 24 h','Temperatura de bulbo húmedo','Radiación solar','W/m²','Últimas 3 h','Día polar','Noche polar','mph','kn','Bft','Beaufort','mbar','kPa','Buena','Aceptable','Moderada','Mala','Muy mala','Extremadamente mala'],
+pt:['Minha localização','Unidades de medida','Velocidade do vento','Rajada máx. em 24 h','Temperatura de bulbo úmido','Radiação solar','W/m²','Últimas 3 h','Dia polar','Noite polar','mph','kn','Bft','Beaufort','mbar','kPa','Boa','Razoável','Moderada','Ruim','Muito ruim','Extremamente ruim'],
+de:['Mein Standort','Maßeinheiten','Windgeschwindigkeit','Max. Böe in 24 h','Feuchtkugeltemperatur','Sonnenstrahlung','W/m²','Letzte 3 h','Polartag','Polarnacht','mph','kn','Bft','Beaufort','mbar','kPa','Gut','Mäßig','Mittel','Schlecht','Sehr schlecht','Extrem schlecht'],
+fr:['Ma position','Unités de mesure','Vitesse du vent','Rafale max sur 24 h','Température de thermomètre mouillé','Rayonnement solaire','W/m²','3 dernières h','Jour polaire','Nuit polaire','mph','kn','Bft','Beaufort','mbar','kPa','Bonne','Correcte','Moyenne','Médiocre','Mauvaise','Extrêmement mauvaise'],
+it:['La mia posizione','Unità di misura','Velocità del vento','Raffica max in 24 h','Temperatura di bulbo umido','Radiazione solare','W/m²','Ultime 3 ore','Giorno polare','Notte polare','mph','kn','Bft','Beaufort','mbar','kPa','Buona','Discreta','Media','Scarsa','Molto scarsa','Estremamente scarsa'],
+ja:['現在地','表示単位','風速','24時間の最大突風','湿球温度','日射量','W/m²','直近3時間','白夜','極夜','mph','kn','Bft','ビューフォート','mbar','kPa','良い','おおむね良好','普通','やや悪い','悪い','非常に悪い'],
+ko:['내 위치','측정 단위','풍속','24시간 최대 돌풍','습구 온도','일사량','W/m²','최근 3시간','백야','극야','mph','kn','Bft','보퍼트','mbar','kPa','좋음','양호','보통','나쁨','매우 나쁨','심각'],
+hi:['मेरी लोकेशन','माप इकाइयाँ','हवा की गति','24 घंटे में अधिकतम झोंका','गीले बल्ब का तापमान','सौर विकिरण','W/m²','पिछले 3 घंटे','ध्रुवीय दिवस','ध्रुवीय रात्रि','mph','kn','Bft','ब्यूफोर्ट','mbar','kPa','अच्छी','ठीक-ठाक','मध्यम','खराब','बहुत खराब','अत्यंत खराब'],
+id:['Lokasi saya','Satuan ukuran','Kecepatan angin','Hembusan kencang maks. 24 jam','Suhu bola basah','Radiasi matahari','W/m²','3 jam terakhir','Siang polar','Malam polar','mph','kn','Bft','Beaufort','mbar','kPa','Baik','Cukup baik','Sedang','Buruk','Sangat buruk','Ekstrem'],
+ar:['موقعي','وحدات القياس','سرعة الرياح','أقصى هبّات خلال 24 ساعة','درجة حرارة البصلة الرطبة','الإشعاع الشمسي','واط/م²','آخر 3 ساعات','نهار قطبي','ليل قطبي','mph','kn','Bft','بيوفورت','mbar','kPa','جيدة','مقبولة','متوسطة','سيئة','سيئة جدًا','سيئة للغاية'],
+tr:['Konumum','Ölçü birimleri','Rüzgâr hızı','24 saatlik maks. hamle','Islak termometre sıcaklığı','Güneş radyasyonu','W/m²','Son 3 saat','Kutup günü','Kutup gecesi','mph','kn','Bft','Beaufort','mbar','kPa','İyi','Makul','Orta','Kötü','Çok kötü','Aşırı kötü']
+};
+for(const [lang,row] of Object.entries(EXT_COPY)){
+ const dict={};EXT_KEYS.forEach((key,i)=>{dict[key]=row[i];});
+ if(lang==='en')Object.assign(STR_EN,dict);else if(I18N[lang])Object.assign(I18N[lang],dict);
+}
+
 function translateDict(code){
   if(code==='en') return {...STR_EN};
   if(code==='ru') return {...I18N.ru};
@@ -3065,10 +3159,14 @@ const ICON = {
 
 const $ = s => document.querySelector(s);
 let savedUnit='c';
-try{ if(localStorage.getItem('yasno-unit')==='f') savedUnit='f'; }catch(e){}
+try{ const u=localStorage.getItem('yasno-unit'); if(u==='f'||u==='k') savedUnit=u; }catch(e){}
 let savedDays=5;
 try{ if(localStorage.getItem('yasno-forecast-days')==='7') savedDays=7; }catch(e){}
-const state = { unit:savedUnit, data:null, place:null, ctrl:null, lastPlace:null, astro:null, lastWeatherAt:0, cached:false, aqi:null, d5n:savedDays };
+let savedWindUnit='ms', savedPressureUnit='mmhg', savedAqiScale='us';
+try{ const w=localStorage.getItem('yasno-wind-unit'); if(['ms','kmh','mph','kn','bft'].includes(w)) savedWindUnit=w; }catch(e){}
+try{ const pr=localStorage.getItem('yasno-pressure-unit'); if(['mmhg','hpa','mbar','kpa','inhg'].includes(pr)) savedPressureUnit=pr; }catch(e){}
+try{ if(localStorage.getItem('yasno-aqi-scale')==='eu') savedAqiScale='eu'; }catch(e){}
+const state = { unit:savedUnit, windUnit:savedWindUnit, pressureUnit:savedPressureUnit, aqiScale:savedAqiScale, data:null, place:null, ctrl:null, lastPlace:null, astro:null, lastWeatherAt:0, cached:false, aqi:null, d5n:savedDays };
 let locationIntent=0, geoRequestId=0;
 let geoShortcutPending=new URLSearchParams(location.search).get('action')==='geo';
 const WEATHER_CACHE_KEY='yasno-last-weather';
@@ -3128,7 +3226,30 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const fmt = n => Math.round(n).toString().replace('-','−');
 const fmt1 = n => n.toFixed(1).replace('.',',').replace('-','−');
-const dispT = tval => state.unit==='c' ? fmt(tval) : fmt(tval*9/5+32);
+const fmt2 = n => n.toFixed(2).replace('.',',').replace('-','−');
+const deg = () => state.unit==='k' ? '\u00a0K' : '°';
+const dispT = tval => state.unit==='c' ? fmt(tval) : state.unit==='f' ? fmt(tval*9/5+32) : fmt(tval+273.15);
+const BFT_KMH=[1,6,12,20,29,39,50,62,75,89,103,118];
+function beaufort(kmh){ for(let i=0;i<BFT_KMH.length;i++){ if(kmh<BFT_KMH[i]) return i; } return 12; }
+function windNum(kmh){ const u=state.windUnit; if(u==='bft') return String(beaufort(kmh)); if(u==='ms') return fmt1(kmh/3.6); if(u==='mph') return fmt(kmh/1.609344); if(u==='kn') return fmt(kmh/1.852); return fmt(kmh); }
+function windUnitLabel(){ return state.windUnit==='bft'?t('bft'):t(state.windUnit); }
+function pressNum(hPa){ const u=state.pressureUnit; if(u==='kpa') return fmt1(hPa/10); if(u==='inhg') return fmt2(hPa*0.02953); return fmt(u==='mmhg'?hPa*0.750062:hPa); }
+function pressUnitLabel(){ return state.pressureUnit==='inhg'?'inHg':t(state.pressureUnit); }
+function pressDiffNum(dHp){ const u=state.pressureUnit, mag=u==='kpa'?fmt2(Math.abs(dHp)/10):u==='inhg'?fmt2(Math.abs(dHp)*0.02953):u==='mmhg'?fmt(Math.abs(dHp)*0.750062):fmt1(Math.abs(dHp)); return mag==='0'||mag==='0,0'||mag==='0,00'?mag:(dHp>0?'+':'−')+mag; }
+function aqiScaleLabel(){ return state.aqiScale==='eu'?'EU AQI':'US AQI'; }
+function maxGust24h(hourly,jNow){ const arr=hourly&&hourly.wind_gusts_10m; if(!Array.isArray(arr)||jNow==null||jNow<0) return null; let max=null; for(let i=jNow;i<Math.min(jNow+24,arr.length);i++){ const g=arr[i]; if(Number.isFinite(g)&&(max===null||g>max)) max=g; } return max; }
+function refreshUnitsUI(){
+ $('#unit').querySelectorAll('button').forEach(b=>{const on=b.dataset.u===state.unit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+ [['windUnit','windUnit'],['pressureUnit','pressureUnit'],['aqiScale','aqiScale']].forEach(pair=>{
+  $('#'+pair[0]).querySelectorAll('button').forEach(b=>{const on=b.dataset.v===state[pair[1]];b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+ });
+ $('#unitsCurrent').textContent=windUnitLabel()+' · '+pressUnitLabel()+' · '+aqiScaleLabel();
+}
+function applyUnits(){
+ try{ localStorage.setItem('yasno-unit',state.unit); localStorage.setItem('yasno-wind-unit',state.windUnit); localStorage.setItem('yasno-pressure-unit',state.pressureUnit); localStorage.setItem('yasno-aqi-scale',state.aqiScale); }catch(e){}
+ refreshUnitsUI();
+ if(state.data) renderAll(state.data,state.place);
+}
 const pad = n => String(n).padStart(2,'0');
 
 function toast(msg){ const tEl=$('#toast');
@@ -3548,10 +3669,15 @@ $('#privAccept').addEventListener('click',()=>{
 $('#unit').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b||b.classList.contains('on')) return;
   state.unit=b.dataset.u;
-  try{ localStorage.setItem('yasno-unit',state.unit); }catch(e){}
-  $('#unit').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  if(state.data) renderAll(state.data,state.place);
+  applyUnits();
 });
+for(const group of [['windUnit','windUnit'],['pressureUnit','pressureUnit'],['aqiScale','aqiScale']]){
+  $('#'+group[0]).addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b||b.classList.contains('on')) return;
+    state[group[1]]=b.dataset.v;
+    applyUnits();
+  });
+}
 $('#d5Toggle').addEventListener('click',()=>{
   state.d5n=state.d5n===5?7:5;
   try{ localStorage.setItem('yasno-forecast-days',String(state.d5n)); }catch(e){}
@@ -3637,6 +3763,7 @@ function applyLang(){
   if(document.getElementById('favoritesPanel')?.open)refreshFavoriteNames();
   refreshAppUpdateText();
   refreshFeedbackLinks();
+  refreshShareButton();
   document.documentElement.lang=LANG;
   document.documentElement.dir=RTL.has(LANG)?'rtl':'ltr';
   document.title=LANG==='en'?'Yasno — smart weather worldwide':'Yasno — '+t('tagline');
@@ -3650,7 +3777,7 @@ function applyLang(){
     if(desc) desc.textContent=t('geoDeniedDesc');
     $('#geoAllow').textContent=t('geoRetry'); $('#geoDecline').textContent=t('geoLater');
   }
-  $('#unit').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.u===state.unit));
+  refreshUnitsUI();
   $('#installBtn').title=t('install');
   $('[data-i18n="d5"]').textContent=t('d5').replace('5',String(state.d5n));
   const d5t=$('#d5Toggle'); if(d5t) d5t.textContent=(state.d5n===5?t('d5more'):t('d5less'));
@@ -3678,8 +3805,8 @@ async function loadWeather(place,intent=locationIntent){
   state.lastPlace=place;
   const url='https://api.open-meteo.com/v1/forecast'
     +`?latitude=${place.lat}&longitude=${place.lon}`
-    +'&current=temperature_2m,apparent_temperature,is_day,precipitation,rain,snowfall,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,surface_pressure,cloud_cover,visibility'
-    +'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,rain,snowfall,weather_code,is_day,visibility,uv_index,dew_point_2m,sunshine_duration,relative_humidity_2m,pressure_msl,soil_temperature_0cm,snow_depth'
+    +'&current=temperature_2m,apparent_temperature,is_day,precipitation,rain,snowfall,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,surface_pressure,cloud_cover,visibility,wet_bulb_temperature_2m,shortwave_radiation'
+    +'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,rain,snowfall,weather_code,is_day,visibility,uv_index,dew_point_2m,wet_bulb_temperature_2m,shortwave_radiation,wind_gusts_10m,sunshine_duration,relative_humidity_2m,pressure_msl,soil_temperature_0cm,snow_depth'
     +'&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,daylight_duration,sunshine_duration,uv_index_max,precipitation_sum,rain_sum,precipitation_probability_max,wind_speed_10m_max,snowfall_sum,pressure_msl_max,pressure_msl_min'
     +'&timezone=auto&forecast_days=7';
 
@@ -3707,11 +3834,11 @@ async function loadWeather(place,intent=locationIntent){
 
   let aqiData=null;
   try{
-    const ra=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=us_aqi,pm2_5,pm10&timezone=auto`,2,ctrl.signal);
+    const ra=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=us_aqi,european_aqi,pm2_5,pm10&timezone=auto`,2,ctrl.signal);
     aqiData=await ra.json();
   }catch(e){ aqiData=null; }
   if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
-  state.aqi=(aqiData&&aqiData.current&&aqiData.current.us_aqi!=null)?aqiData.current:null;
+  state.aqi=(aqiData&&aqiData.current&&(aqiData.current.us_aqi!=null||aqiData.current.european_aqi!=null||aqiData.current.pm2_5!=null||aqiData.current.pm10!=null))?aqiData.current:null;
 
   hideErr(); hidePickBar(); hideOfflineScreen(); hideWeatherErrorScreen();
   state.data=data; state.place=place; state.cached=false;
@@ -3839,13 +3966,12 @@ function renderAll(data,place){
     $('#citySub').innerHTML=subHtml;
 
     $('#condText').textContent=t('wx_'+wk);
-    $('#unitLab').textContent='°'+state.unit.toUpperCase();
+    $('#unitLab').textContent=state.unit==='k'?'K':'°'+state.unit.toUpperCase();
     animNum($('#tempNow'),c.temperature_2m,dispT);
     tempColor(c.temperature_2m);
     $('#heroIco').innerHTML=ICON[k.icon]||ICON.cloud;
-    $('#feels').textContent=dispT(c.apparent_temperature)+'°';
-    const wImp=state.unit==='f';
-    $('#fWind').textContent=(wImp?fmt(c.wind_speed_10m/1.609)+' mph':fmt(c.wind_speed_10m)+' '+t('kmh'))+'   ('+fmt1(c.wind_speed_10m/3.6)+' '+t('ms')+')';
+    $('#feels').textContent=dispT(c.apparent_temperature)+deg();
+    $('#fWind').textContent=windNum(c.wind_speed_10m)+' '+windUnitLabel();
     $('#fHum').textContent=c.relative_humidity_2m+'%';
     if(c.precipitation>0){ $('#fPrecipWrap').style.display=''; $('#fPrecip').textContent=fmt1(c.precipitation)+' '+t('mm'); }
     else $('#fPrecipWrap').style.display='none';
@@ -3875,8 +4001,11 @@ function renderAll(data,place){
     }
     const ast=state.astro||{};
     const dawnS=ast.dawn?cityTimeStr(ast.dawn):'--:--', duskS=ast.dusk?cityTimeStr(ast.dusk):'--:--';
-    const twEl=$('#twilight'); if(twEl) twEl.textContent=dawnS+' – '+duskS;
-    const goEl=$('#golden'); if(goEl) goEl.textContent=dawnS+'–'+$('#sunrise').textContent+' · '+$('#sunset').textContent+'–'+duskS;
+    const polarDay=dl>=86340, polarNight=dl<=60;
+    const twEl=$('#twilight');
+    if(twEl){ twEl.textContent=polarDay?t('polarDay'):polarNight?t('polarNight'):(dawnS+' – '+duskS); twEl.classList.toggle('polar-day',polarDay); twEl.classList.toggle('polar-night',polarNight); }
+    const goEl=$('#golden');
+    if(goEl){ goEl.textContent=polarDay?t('polarDay'):polarNight?t('polarNight'):(dawnS+'–'+$('#sunrise').textContent+' · '+$('#sunset').textContent+'–'+duskS); goEl.classList.toggle('polar-day',polarDay); goEl.classList.toggle('polar-night',polarNight); }
   });
 
   safe(()=>renderHours(data));
@@ -3927,7 +4056,7 @@ function renderHours(data){
     html+=`<div class="hitem${i===idx?' now':''}" style="animation:popS .5s ${((i-idx)*0.028).toFixed(2)}s both" title="${t('wx_'+hk).replace(/"/g,'&quot;')}">
       <span class="ht">${i===idx&&!state.cached?t('now'):cityTimeStr(h.time[i])}</span>
       ${ICON[KIND[hk].icon]||ICON.cloud}
-      <span class="htv">${dispT(h.temperature_2m[i])}°</span>
+      <span class="htv">${dispT(h.temperature_2m[i])}${deg()}</span>
       <span class="hp">${prob>=15?prob+'%':''}</span>
     </div>`;
   }
@@ -3950,13 +4079,13 @@ function renderDays5(data){
     const kk=KIND[wk];
     const hums=(byDay[d.time[i]]||[]).map(j=>h.relative_humidity_2m[j]).filter(v=>v!=null);
     const hum=hums.length?Math.round(hums.reduce((a,b)=>a+b,0)/hums.length):null;
-    const pmm=Math.round((d.pressure_msl_min[i]+d.pressure_msl_max[i])/2*0.750062);
+    const pmm=pressNum((d.pressure_msl_min[i]+d.pressure_msl_max[i])/2)+(state.pressureUnit==='mmhg'?'':' '+pressUnitLabel());
     const prob=d.precipitation_probability_max[i];
     html+=`<div class="dcard${i===0?' today':''}" style="--tint:${kk.tint||'#ffd166'};--d:${(i*0.07).toFixed(2)}s" title="${t('wx_'+wk).replace(/"/g,'&quot;')}">
       <div class="dhead"><b>${dayName(d.time[i],i)}</b><span>${dateShort(d.time[i])}</span></div>
       <div class="dico">${ICON[kk.icon]||ICON.cloud}</div>
-      <div class="dtemps"><b>${dispT(d.temperature_2m_max[i])}°</b><span>${comfortText('minimum')} ${dispT(d.temperature_2m_min[i])}°</span></div>
-      <div class="dfeels">${comfortText('feelsMaximum')} <b>${dispT(d.apparent_temperature_max[i])}°</b></div>
+      <div class="dtemps"><b>${dispT(d.temperature_2m_max[i])}${deg()}</b><span>${comfortText('minimum')} ${dispT(d.temperature_2m_min[i])}${deg()}</span></div>
+      <div class="dfeels">${comfortText('feelsMaximum')} <b>${dispT(d.apparent_temperature_max[i])}${deg()}</b></div>
       <div class="dmetrics">
         <span class="row"><span class="lbl c-hum">${MI.drop}${t('hum')}</span><b class="v-hum">${hum!=null?hum+'%':'—'}</b></span>
         <span class="row"><span class="lbl c-press">${MI.gauge}${t('press')}</span><b class="v-press">${pmm}</b></span>
@@ -4028,7 +4157,7 @@ function renderChart(data){
     // Values have fixed rows, aligned with their day and colour, never with a sloping line.
     for(const [values,color,row] of [[daily,'#ffd166',69],[feels,'#8fd8ff',91]]){
       const v=values[i];
-      columns+=`<text x="${cx}" y="${row}" text-anchor="middle" class="value" style="fill:${color}">${v===null?'—':dispT(v)+'°'}</text>`;
+      columns+=`<text x="${cx}" y="${row}" text-anchor="middle" class="value" style="fill:${color}">${v===null?'—':dispT(v)+deg()}</text>`;
       if(v!==null) dots+=`<circle cx="${cx}" cy="${y(v).toFixed(1)}" r="4.5" fill="${color}" stroke="#0a1a28" stroke-width="2"/>`;
     }
     const pv=rain[i], bh=pv===null?0:pv/maxRain*(rainBottom-rainTop);
@@ -4049,11 +4178,9 @@ function renderChart(data){
 
 function renderDetails(data){
   const c=data.current, d=data.daily, h=data.hourly;
-  const wImp=state.unit==='f';
-  const wUnit=wImp?'mph':t('kmh');
-  $('#windVal').innerHTML=(wImp?fmt(c.wind_speed_10m/1.609):fmt(c.wind_speed_10m))+`<i>${wUnit}</i><i>   (${fmt1(c.wind_speed_10m/3.6)} ${t('ms')})</i>`;
+  $('#windVal').innerHTML=windNum(c.wind_speed_10m)+`<i>${windUnitLabel()}</i>`;
   $('#windDir').textContent=`${windDirName(c.wind_direction_10m)} · ${Math.round(c.wind_direction_10m)}°`;
-  $('#windGust').textContent=c.wind_gusts_10m>c.wind_speed_10m+2?`${t('gust')} ${fmt(wImp?c.wind_gusts_10m/1.609:c.wind_gusts_10m)} ${wUnit}`:'';
+  $('#windGust').textContent=c.wind_gusts_10m>c.wind_speed_10m+2?`${t('gust')} ${windNum(c.wind_gusts_10m)} ${windUnitLabel()}`:'';
   $('#windNeedle').style.transform=`rotate(${c.wind_direction_10m}deg)`;
 
   const hum=c.relative_humidity_2m;
@@ -4064,17 +4191,28 @@ function renderDetails(data){
   const nowKey=state.cached?String(c.time).slice(0,13)+':00':cityHourKey(tz);
   const jNow=nowKey?h.time.findIndex(tt=>tt===nowKey):-1;
   const dew=jNow>=0?h.dew_point_2m[jNow]:null;
-  $('#dewVal').textContent=dew!=null?dispT(dew)+'°':'';
+  $('#dewVal').textContent=dew!=null?dispT(dew)+deg():'—';
+  const wb=jNow>=0?(h.wet_bulb_temperature_2m||[])[jNow]:null;
+  $('#wetBulbVal').textContent=wb!=null?dispT(wb)+deg():'—';
+  const gMax=maxGust24h(h,jNow);
+  const gmEl=$('#windGustMax');
+  if(gmEl){
+    if(gMax!=null){ gmEl.style.display=''; gmEl.textContent=t('gustMax')+': '+windNum(gMax)+' '+windUnitLabel(); }
+    else { gmEl.style.display='none'; gmEl.textContent=''; }
+  }
 
-  const impP=state.unit==='f';
-  $('#pressVal').innerHTML=(impP?fmt1(c.pressure_msl*0.02953):fmt(c.pressure_msl*0.750062))+`<i>${impP?'inHg':t('mmhg')}</i>`;
-  $('#pressHpa').textContent=fmt(c.pressure_msl)+' '+t('hpa');
-  $('#pressRange').textContent=impP?`${fmt1(d.pressure_msl_min[0]*0.02953)}–${fmt1(d.pressure_msl_max[0]*0.02953)} inHg`:`${fmt(d.pressure_msl_min[0]*0.750062)}–${fmt(d.pressure_msl_max[0]*0.750062)}`;
+  $('#pressVal').innerHTML=pressNum(c.pressure_msl)+`<i>${pressUnitLabel()}</i>`;
+  $('#pressHpa').textContent=state.pressureUnit==='mmhg'?fmt(c.pressure_msl)+' '+t('hpa'):fmt(c.pressure_msl*0.750062)+' '+t('mmhg');
+  $('#pressRange').textContent=`${pressNum(d.pressure_msl_min[0])}–${pressNum(d.pressure_msl_max[0])}`+(state.pressureUnit==='mmhg'?'':' '+pressUnitLabel());
+  const p3=(jNow>=3&&Number.isFinite(c.pressure_msl)&&Number.isFinite((h.pressure_msl||[])[jNow-3]))?c.pressure_msl-h.pressure_msl[jNow-3]:null;
+  $('#pressTend').textContent=p3!=null?pressDiffNum(p3)+' '+pressUnitLabel():'—';
 
   const uvNow=jNow>=0?h.uv_index[jNow]:0;
   $('#uvVal').textContent=fmt1(uvNow);
   $('#uvLbl').textContent=uvInfo(uvNow)+(d.uv_index_max[0]>uvNow+1?` · ${t('toNoon')} ${fmt1(d.uv_index_max[0])}`:'');
   $('#uvDot').style.left=Math.min(uvNow/11*100,100)+'%';
+  const rad=jNow>=0?(h.shortwave_radiation||[])[jNow]:null;
+  $('#solarVal').textContent=rad!=null?fmt(rad)+' '+t('wm2'):'—';
 
   $('#precipVal').innerHTML=fmt1(d.precipitation_sum[0])+`<i>${t('mm')}</i>`;
   const prob=d.precipitation_probability_max[0];
@@ -4092,12 +4230,15 @@ function renderDetails(data){
   $('#sunPct').textContent=sunPct===null?'—':fmt(sunPct)+'%';
   $('#sunBar').style.width=(sunPct===null?0:sunPct)+'%';
 
-  const aq=state.aqi;
-  if(aq){
-    const v=Math.round(aq.us_aqi);
-    $('#aqiVal').textContent=v;
-    let aqiTxt=t('aqiL6'), aqiCol='#b91c1c';
-    for(const [th,key,col] of [[50,'aqiL1','#39d353'],[100,'aqiL2','#ffd166'],[150,'aqiL3','#ff8c00'],[200,'aqiL4','#e5383b'],[300,'aqiL5','#9d4edd']]){
+  const aq=state.aqi, euAqi=state.aqiScale==='eu';
+  const raw=aq?(euAqi?aq.european_aqi:aq.us_aqi):null;
+  $('#aqiVal').innerHTML=(aq&&raw!=null?String(Math.round(raw)):'--')+`<i>${aqiScaleLabel()}</i>`;
+  if(aq&&raw!=null){
+    const v=Math.round(raw);
+    let aqiTxt=euAqi?t('aqiEuL6'):t('aqiL6'), aqiCol=euAqi?'#800080':'#b91c1c';
+    const bands=euAqi?[[20,'aqiEuL1','#50f0e6'],[40,'aqiEuL2','#50ccaa'],[60,'aqiEuL3','#f0e641'],[80,'aqiEuL4','#ff5050'],[100,'aqiEuL5','#960032']]
+                      :[[50,'aqiL1','#39d353'],[100,'aqiL2','#ffd166'],[150,'aqiL3','#ff8c00'],[200,'aqiL4','#e5383b'],[300,'aqiL5','#9d4edd']];
+    for(const [th,key,col] of bands){
       if(v<=th){ aqiTxt=t(key); aqiCol=col; break; }
     }
     $('#aqiLbl').textContent=aqiTxt;
@@ -4105,11 +4246,10 @@ function renderDetails(data){
     $('#pm25').textContent=aq.pm2_5!=null?fmt1(aq.pm2_5)+' µg/m³':'—';
     $('#pm10').textContent=aq.pm10!=null?fmt1(aq.pm10)+' µg/m³':'—';
   } else {
-    $('#aqiVal').textContent='--';
     $('#aqiLbl').textContent='—';
     $('#aqiLbl').style.color='';
-    $('#pm25').textContent='--';
-    $('#pm10').textContent='--';
+    $('#pm25').textContent=aq&&aq.pm2_5!=null?fmt1(aq.pm2_5)+' µg/m³':'--';
+    $('#pm10').textContent=aq&&aq.pm10!=null?fmt1(aq.pm10)+' µg/m³':'--';
   }
 }
 async function hasInternetConnection(){
@@ -4251,15 +4391,19 @@ const PRIVACY_EN = {
   p3t: "3. Location data",
   p3a: "If you allow geolocation, coordinates are sent directly from your device to Open-Meteo for a forecast and to Nominatim for reverse geocoding.",
   p3l1: "Coordinates are sent directly from your device to the weather API (Open-Meteo) — they never pass through our servers.",
-  p3l2: "Yasno does not keep a location history; it stores only the last selected place locally, as described in section 5.",
+  p3l2: "Yasno does not keep a location history. It stores only the last selected place and the cities you explicitly add to favourites locally, as described in section 5.",
   p3l3: "You can always disable location in your device settings or type the city manually.",
   p4t: "4. Weather data",
   p4a: "Forecasts are requested from Open-Meteo. City search and reverse geocoding use OpenStreetMap Nominatim. Font files are requested from Google Fonts.",
-  p4b: "Open-Meteo receives coordinates for forecasts; Nominatim receives coordinates for reverse geocoding and the place names you search. Google receives font requests. These providers may also receive your IP address and standard connection data. Yasno has no own backend or analytics.",
+  p4l1: "Weather API (Open-Meteo): coordinates to return the weather data — current conditions and hourly and daily series: temperature, feels-like and wet-bulb temperature, humidity and dew point, wind speed, direction and gusts, pressure, cloud cover, precipitation and snow, visibility, UV index and solar radiation, sunshine duration, soil temperature, day length and sun times.",
+  p4l2: "Air quality API (Open-Meteo): coordinates to return the US and European air quality indices and PM2.5 / PM10 concentrations.",
+  p4l3: "Nominatim (OpenStreetMap): coordinates for reverse geocoding and the city names you type into search.",
+  p4l4: "Google Fonts: requests for font files — no coordinates or weather queries are sent.",
+  p4b: "These providers may also receive your IP address and standard connection data. Yasno has no own backend or analytics. Nothing else is transmitted: no identifiers, no location history, no usage statistics.",
   p5t: "5. Local storage",
   p5a: "Yasno stores these items locally on your device:",
   p5l1: "Selected language",
-  p5l2: "Temperature unit (°C / °F)",
+  p5l2: "Selected units of measurement (temperature °C / °F / K, wind speed, pressure and air quality index scale)",
   p5l3: "The last selected place, including its coordinates, and one last forecast with its original receive time, for reuse and offline viewing",
   p5l4: "Your consent to this policy and whether the location prompt has been shown",
   p5b: "These items are stored locally on your device. Requests described in section 4 go directly to the named providers. The service worker does not cache API responses. Offline, Yasno shows only the last forecast it received, with its original receive time in the Updated field. Clear app data to delete the local items.",
@@ -4295,15 +4439,19 @@ const PRIVACY_RU = {
   p3t: "3. Данные о местоположении",
   p3a: "Если вы разрешите геолокацию, координаты устройства напрямую передаются в Open-Meteo для прогноза и в Nominatim для обратного геокодирования.",
   p3l1: "Координаты отправляются напрямую с вашего устройства в погодный API (Open-Meteo) — они никогда не проходят через наши серверы.",
-  p3l2: "Yasno не ведёт историю местоположений; последнее выбранное место хранится локально, как описано в разделе 5.",
+  p3l2: "Yasno не ведёт историю местоположений. Локально хранятся только последнее выбранное место и города, которые вы явно добавили в избранное, как описано в разделе 5.",
   p3l3: "Вы всегда можете отключить геолокацию в настройках устройства или ввести город вручную.",
   p4t: "4. Погодные данные",
   p4a: "Прогнозы запрашиваются у Open-Meteo. Поиск городов и обратное геокодирование выполняются через OpenStreetMap Nominatim. Файлы шрифтов запрашиваются у Google Fonts.",
-  p4b: "Open-Meteo получает координаты для прогноза; Nominatim — координаты для обратного геокодирования и названия мест, которые вы ищете. Google получает запросы шрифтов. Эти сервисы также могут получать ваш IP-адрес и стандартные данные соединения. У Yasno нет собственного сервера и аналитики.",
+  p4l1: "Погодный API (Open-Meteo): координаты для возврата данных о погоде — текущие условия и почасовые и дневные серии: температура, ощущаемая и смоченного термометра, влажность и точка росы, скорость, направление и порывы ветра, давление, облачность, осадки и снег, видимость, УФ-индекс и солнечная радиация, продолжительность солнечного сияния, температура почвы, длина светового дня и времена солнца.",
+  p4l2: "API качества воздуха (Open-Meteo): координаты для возврата американского и европейского индексов качества воздуха и концентраций PM2.5 / PM10.",
+  p4l3: "Nominatim (OpenStreetMap): координаты для обратного геокодирования и названия городов, которые вы вводите в поиск.",
+  p4l4: "Google Fonts: запросы файлов шрифтов — координаты и погодные запросы не передаются.",
+  p4b: "Эти сервисы также могут получать ваш IP-адрес и стандартные данные соединения. У Yasno нет собственного сервера и аналитики. Ничего другого не передаётся: ни идентификаторов, ни истории местоположений, ни статистики использования.",
   p5t: "5. Локальное хранилище",
   p5a: "Yasno хранит на вашем устройстве локально следующие данные:",
   p5l1: "Выбранный язык",
-  p5l2: "Единицу температуры (°C / °F)",
+  p5l2: "Выбранные единицы измерения (температура °C / °F / K, скорость ветра, давление и шкала индекса качества воздуха)",
   p5l3: "Последнее выбранное место, включая координаты, и один последний прогноз с исходным временем получения — для повторного открытия и просмотра без сети",
   p5l4: "Ваше согласие с этой Политикой конфиденциальности и отметку о том, что запрос разрешения геолокации уже показывался",
   p5b: "Эти данные хранятся локально на устройстве. Запросы из раздела 4 напрямую отправляются указанным сервисам. Service worker не кеширует ответы API. Без сети Yasno показывает только последний полученный прогноз, сохраняя исходное время получения в поле «Обновлено». Чтобы удалить локальные данные, очистите данные приложения.",
@@ -4340,15 +4488,19 @@ const PRIVACY_I18N = {
     "p3t": "3. Datos de ubicación",
     "p3a": "Si permites la geolocalización, las coordenadas se envían directamente desde tu dispositivo a Open-Meteo para el pronóstico y a Nominatim para la geocodificación inversa.",
     "p3l1": "Las coordenadas se envían directamente desde tu dispositivo a la API meteorológica (Open-Meteo) y nunca pasan por nuestros servidores.",
-    "p3l2": "Yasno no conserva un historial de ubicaciones; solo guarda localmente el último lugar elegido, como se explica en la sección 5.",
+    "p3l2": "Yasno no conserva un historial de ubicaciones. Solo guarda localmente el último lugar elegido y las ciudades que añades explícitamente a favoritos, como se explica en la sección 5.",
     "p3l3": "Puedes desactivar la ubicación en los ajustes de tu dispositivo o escribir la ciudad manualmente.",
     "p4t": "4. Datos meteorológicos",
     "p4a": "Los pronósticos se solicitan a Open-Meteo. La búsqueda de ciudades y la geocodificación inversa usan OpenStreetMap Nominatim. Los archivos de fuentes se solicitan a Google Fonts.",
-    "p4b": "Open-Meteo recibe coordenadas para los pronósticos; Nominatim recibe coordenadas para la geocodificación inversa y los nombres de lugares que buscas. Google recibe solicitudes de fuentes. Estos servicios también pueden recibir tu dirección IP y datos de conexión estándar. Yasno no tiene backend ni analítica propios.",
+    "p4l1": "API meteorológica (Open-Meteo): coordenadas para devolver los datos del tiempo — condiciones actuales y series horarias y diarias: temperatura, sensación térmica y temperatura de bulbo húmedo, humedad y punto de rocío, velocidad, dirección y ráfagas del viento, presión, nubosidad, precipitación y nieve, visibilidad, índice UV y radiación solar, duración de la insolación, temperatura del suelo, duración del día y horas del sol.",
+    "p4l2": "API de calidad del aire (Open-Meteo): coordenadas para devolver los índices de calidad del aire de EE. UU. y europeo y las concentraciones de PM2.5 / PM10.",
+    "p4l3": "Nominatim (OpenStreetMap): coordenadas para la geocodificación inversa y los nombres de las ciudades que escribes en la búsqueda.",
+    "p4l4": "Google Fonts: solicitudes de archivos de fuentes; no se envían coordenadas ni consultas meteorológicas.",
+    "p4b": "Estos servicios también pueden recibir tu dirección IP y datos de conexión estándar. Yasno no tiene backend ni analítica propios. No se transmite nada más: ni identificadores, ni historial de ubicaciones, ni estadísticas de uso.",
     "p5t": "5. Almacenamiento local",
     "p5a": "Yasno guarda estos elementos localmente en tu dispositivo:",
     "p5l1": "Idioma seleccionado",
-    "p5l2": "Unidad de temperatura (°C / °F)",
+    "p5l2": "Unidades de medida seleccionadas (temperatura °C / °F / K, velocidad del viento, presión y escala del índice de calidad del aire)",
     "p5l3": "El último lugar elegido, incluidas sus coordenadas, y el último pronóstico con su hora original de recepción, para volver a abrirlo y consultarlo sin conexión",
     "p5l4": "Tu consentimiento a esta política y si ya se mostró la solicitud de permiso de ubicación",
     "p5b": "Estos elementos se guardan localmente en tu dispositivo. Las solicitudes descritas en la sección 4 se envían directamente a los servicios indicados. El service worker no almacena en caché respuestas de la API. Sin conexión, Yasno muestra solo el último pronóstico recibido y su hora original en el campo «Actualizado». Borra los datos de la aplicación para eliminar los elementos locales.",
@@ -4383,15 +4535,19 @@ const PRIVACY_I18N = {
     "p3t": "3. Dados de localização",
     "p3a": "Se você permitir a geolocalização, as coordenadas são enviadas diretamente do seu dispositivo ao Open-Meteo para a previsão e ao Nominatim para a geocodificação reversa.",
     "p3l1": "As coordenadas são enviadas diretamente do seu dispositivo para a API de clima (Open-Meteo) e nunca passam pelos nossos servidores.",
-    "p3l2": "O Yasno não mantém histórico de localização; guarda localmente apenas o último local selecionado, como descrito na seção 5.",
+    "p3l2": "O Yasno não mantém histórico de localização. Guarda localmente apenas o último local selecionado e as cidades que você adiciona explicitamente aos favoritos, como descrito na seção 5.",
     "p3l3": "Você pode desativar a localização nas configurações do dispositivo ou digitar a cidade manualmente.",
     "p4t": "4. Dados meteorológicos",
     "p4a": "As previsões são solicitadas ao Open-Meteo. A busca de cidades e a geocodificação reversa usam o OpenStreetMap Nominatim. Os arquivos de fontes são solicitados ao Google Fonts.",
-    "p4b": "O Open-Meteo recebe coordenadas para as previsões; o Nominatim recebe coordenadas para a geocodificação reversa e os nomes de lugares pesquisados. O Google recebe solicitações de fontes. Esses serviços também podem receber seu endereço IP e dados comuns de conexão. O Yasno não tem servidor próprio nem análise de uso.",
+    "p4l1": "API de clima (Open-Meteo): coordenadas para retornar os dados do tempo — condições atuais e séries horárias e diárias: temperatura, sensação térmica e temperatura de bulbo úmido, umidade e ponto de orvalho, velocidade, direção e rajadas do vento, pressão, nebulosidade, precipitação e neve, visibilidade, índice UV e radiação solar, duração da insolação, temperatura do solo, duração do dia e horários do sol.",
+    "p4l2": "API de qualidade do ar (Open-Meteo): coordenadas para retornar os índices de qualidade do ar dos EUA e europeu e as concentrações de PM2.5 / PM10.",
+    "p4l3": "Nominatim (OpenStreetMap): coordenadas para a geocodificação reversa e os nomes das cidades que você digita na busca.",
+    "p4l4": "Google Fonts: solicitações de arquivos de fontes; coordenadas e consultas meteorológicas não são enviadas.",
+    "p4b": "Esses serviços também podem receber seu endereço IP e dados comuns de conexão. O Yasno não tem servidor próprio nem análise de uso. Nada mais é transmitido: nem identificadores, nem histórico de localização, nem estatísticas de uso.",
     "p5t": "5. Armazenamento local",
     "p5a": "O Yasno armazena estes itens localmente no seu dispositivo:",
     "p5l1": "Idioma selecionado",
-    "p5l2": "Unidade de temperatura (°C / °F)",
+    "p5l2": "Unidades de medida selecionadas (temperatura °C / °F / K, velocidade do vento, pressão e escala do índice de qualidade do ar)",
     "p5l3": "O último local selecionado, incluindo as coordenadas, e a última previsão com o horário original de recebimento, para reabrir e consultar sem conexão",
     "p5l4": "Seu consentimento com esta política e se a solicitação de permissão de localização já foi exibida",
     "p5b": "Estes itens ficam armazenados localmente no seu dispositivo. As solicitações descritas na seção 4 são enviadas diretamente aos serviços indicados. O service worker não armazena respostas da API em cache. Sem conexão, o Yasno mostra apenas a última previsão recebida, com o horário original no campo “Atualizado”. Apague os dados do aplicativo para remover os itens locais.",
@@ -4426,15 +4582,19 @@ const PRIVACY_I18N = {
     "p3t": "3. Standortdaten",
     "p3a": "Wenn du die Standortbestimmung erlaubst, werden die Koordinaten deines Geräts direkt an Open-Meteo für die Vorhersage und an Nominatim für die umgekehrte Geokodierung gesendet.",
     "p3l1": "Die Koordinaten werden direkt von deinem Gerät an die Wetter-API (Open-Meteo) gesendet und passieren niemals unsere Server.",
-    "p3l2": "Yasno führt keinen Standortverlauf; lokal wird nur der zuletzt ausgewählte Ort gespeichert, wie in Abschnitt 5 beschrieben.",
+    "p3l2": "Yasno führt keinen Standortverlauf. Lokal werden nur der zuletzt ausgewählte Ort und die Städte gespeichert, die du ausdrücklich zu den Favoriten hinzufügst, wie in Abschnitt 5 beschrieben.",
     "p3l3": "Du kannst den Standort jederzeit in den Geräteeinstellungen deaktivieren oder die Stadt manuell eingeben.",
     "p4t": "4. Wetterdaten",
     "p4a": "Vorhersagen werden bei Open-Meteo abgerufen. Stadtsuche und umgekehrte Geokodierung verwenden OpenStreetMap Nominatim. Schriftdateien werden bei Google Fonts angefragt.",
-    "p4b": "Open-Meteo erhält Koordinaten für Vorhersagen; Nominatim erhält Koordinaten für die umgekehrte Geokodierung und die von dir gesuchten Ortsnamen. Google erhält Anfragen für Schriftdateien. Diese Anbieter können auch deine IP-Adresse und übliche Verbindungsdaten erhalten. Yasno hat kein eigenes Backend und keine eigene Analyse.",
+    "p4l1": "Wetter-API (Open-Meteo): Koordinaten, um die Wetterdaten zu liefern — aktuelle Werte sowie stündliche und tägliche Reihen: Temperatur, gefühlte und Feuchtkugeltemperatur, Luftfeuchte und Taupunkt, Windgeschwindigkeit, -richtung und -böen, Luftdruck, Bewölkung, Niederschlag und Schnee, Sichtweite, UV-Index und Sonnenstrahlung, Sonnenscheindauer, Bodentemperatur, Tageslänge und Sonnenzeiten.",
+    "p4l2": "Luftqualitäts-API (Open-Meteo): Koordinaten, um den US-amerikanischen und den europäischen Luftqualitätsindex sowie die PM2.5-/PM10-Konzentrationen zu liefern.",
+    "p4l3": "Nominatim (OpenStreetMap): Koordinaten für die umgekehrte Geokodierung und die Städtenamen, die du in die Suche eingibst.",
+    "p4l4": "Google Fonts: Anfragen für Schriftdateien; Koordinaten und Wetteranfragen werden nicht übermittelt.",
+    "p4b": "Diese Anbieter können auch deine IP-Adresse und übliche Verbindungsdaten erhalten. Yasno hat kein eigenes Backend und keine eigene Analyse. Nichts anderes wird übertragen: keine Kennungen, kein Standortverlauf, keine Nutzungsstatistiken.",
     "p5t": "5. Lokaler Speicher",
     "p5a": "Yasno speichert diese Daten lokal auf deinem Gerät:",
     "p5l1": "Ausgewählte Sprache",
-    "p5l2": "Temperatureinheit (°C / °F)",
+    "p5l2": "Gewählte Maßeinheiten (Temperatur °C / °F / K, Windgeschwindigkeit, Luftdruck und Skala des Luftqualitätsindex)",
     "p5l3": "Den zuletzt ausgewählten Ort einschließlich Koordinaten und die letzte Vorhersage mit ihrem ursprünglichen Empfangszeitpunkt, zur erneuten Anzeige und Offline-Nutzung",
     "p5l4": "Deine Zustimmung zu dieser Erklärung und ob die Standortabfrage bereits angezeigt wurde",
     "p5b": "Diese Daten werden lokal auf deinem Gerät gespeichert. Die in Abschnitt 4 beschriebenen Anfragen gehen direkt an die genannten Anbieter. Der Service Worker speichert keine API-Antworten im Cache. Offline zeigt Yasno nur die zuletzt empfangene Vorhersage mit ihrem ursprünglichen Empfangszeitpunkt im Feld „Aktualisiert“. Lösche die App-Daten, um die lokalen Daten zu entfernen.",
@@ -4469,15 +4629,19 @@ const PRIVACY_I18N = {
     "p3t": "3. Données de localisation",
     "p3a": "Si vous autorisez la géolocalisation, les coordonnées de votre appareil sont envoyées directement à Open-Meteo pour les prévisions et à Nominatim pour le géocodage inverse.",
     "p3l1": "Les coordonnées sont envoyées directement de votre appareil à l’API météo (Open-Meteo) et ne passent jamais par nos serveurs.",
-    "p3l2": "Yasno ne conserve pas d’historique de localisation ; seul le dernier lieu choisi est stocké localement, comme indiqué à la section 5.",
+    "p3l2": "Yasno ne conserve pas d’historique de localisation. Seuls le dernier lieu choisi et les villes que vous ajoutez explicitement aux favoris sont stockés localement, comme indiqué à la section 5.",
     "p3l3": "Vous pouvez désactiver la localisation dans les réglages de votre appareil ou saisir la ville manuellement.",
     "p4t": "4. Données météo",
     "p4a": "Les prévisions sont demandées à Open-Meteo. La recherche de villes et le géocodage inverse utilisent OpenStreetMap Nominatim. Les fichiers de polices sont demandés à Google Fonts.",
-    "p4b": "Open-Meteo reçoit les coordonnées nécessaires aux prévisions ; Nominatim reçoit les coordonnées pour le géocodage inverse et les noms de lieux recherchés. Google reçoit les requêtes de polices. Ces services peuvent aussi recevoir votre adresse IP et des données de connexion standard. Yasno n’a ni serveur propre ni outil d’analyse.",
+    "p4l1": "API météo (Open-Meteo) : coordonnées pour renvoyer les données météo — conditions actuelles et séries horaires et quotidiennes : température, ressentie et température de thermomètre mouillé, humidité et point de rosée, vitesse, direction et rafales du vent, pression, nébulosité, précipitations et neige, visibilité, indice UV et rayonnement solaire, durée d’ensoleillement, température du sol, durée du jour et heures du soleil.",
+    "p4l2": "API qualité de l’air (Open-Meteo) : coordonnées pour renvoyer les indices de qualité de l’air américain et européen ainsi que les concentrations de PM2.5 / PM10.",
+    "p4l3": "Nominatim (OpenStreetMap) : coordonnées pour le géocodage inverse et noms des villes que vous saisissez dans la recherche.",
+    "p4l4": "Google Fonts : requêtes de fichiers de polices ; aucune coordonnée ni requête météo n’est envoyée.",
+    "p4b": "Ces services peuvent aussi recevoir votre adresse IP et des données de connexion standard. Yasno n’a ni serveur propre ni outil d’analyse. Rien d’autre n’est transmis : ni identifiants, ni historique de localisation, ni statistiques d’utilisation.",
     "p5t": "5. Stockage local",
     "p5a": "Yasno stocke localement sur votre appareil les éléments suivants :",
     "p5l1": "Langue sélectionnée",
-    "p5l2": "Unité de température (°C / °F)",
+    "p5l2": "Unités de mesure choisies (température °C / °F / K, vitesse du vent, pression et échelle de l’indice de qualité de l’air)",
     "p5l3": "Le dernier lieu choisi, coordonnées comprises, et la dernière prévision avec son heure de réception d’origine, pour la rouvrir et la consulter hors connexion",
     "p5l4": "Votre consentement à cette politique et le fait que la demande d’autorisation de localisation ait été affichée",
     "p5b": "Ces éléments sont stockés localement sur votre appareil. Les requêtes décrites à la section 4 sont envoyées directement aux services indiqués. Le service worker ne met pas en cache les réponses de l’API. Hors connexion, Yasno affiche uniquement la dernière prévision reçue, avec son heure d’origine dans le champ « Mis à jour ». Effacez les données de l’application pour supprimer les éléments locaux.",
@@ -4512,15 +4676,19 @@ const PRIVACY_I18N = {
     "p3t": "3. Dati sulla posizione",
     "p3a": "Se autorizzi la geolocalizzazione, le coordinate del dispositivo vengono inviate direttamente a Open-Meteo per le previsioni e a Nominatim per la geocodifica inversa.",
     "p3l1": "Le coordinate vengono inviate direttamente dal dispositivo all’API meteo (Open-Meteo) e non passano mai dai nostri server.",
-    "p3l2": "Yasno non conserva una cronologia delle posizioni; salva localmente solo l’ultimo luogo selezionato, come descritto nella sezione 5.",
+    "p3l2": "Yasno non conserva una cronologia delle posizioni. Salva localmente solo l’ultimo luogo selezionato e le città che aggiungi esplicitamente ai preferiti, come descritto nella sezione 5.",
     "p3l3": "Puoi disattivare la posizione nelle impostazioni del dispositivo o inserire manualmente la città.",
     "p4t": "4. Dati meteo",
     "p4a": "Le previsioni sono richieste a Open-Meteo. La ricerca delle città e la geocodifica inversa usano OpenStreetMap Nominatim. I file dei caratteri sono richiesti a Google Fonts.",
-    "p4b": "Open-Meteo riceve le coordinate per le previsioni; Nominatim riceve le coordinate per la geocodifica inversa e i nomi dei luoghi cercati. Google riceve le richieste dei caratteri. Questi servizi possono ricevere anche il tuo indirizzo IP e i normali dati di connessione. Yasno non ha un backend né analisi proprie.",
+    "p4l1": "API meteo (Open-Meteo): coordinate per restituire i dati meteo — condizioni attuali e serie orarie e giornaliere: temperatura, percepita e di bulbo umido, umidità e punto di rugiada, velocità, direzione e raffiche del vento, pressione, copertura nuvolosa, precipitazioni e neve, visibilità, indice UV e radiazione solare, durata dell’insolazione, temperatura del suolo, durata del giorno e orari del sole.",
+    "p4l2": "API qualità dell’aria (Open-Meteo): coordinate per restituire gli indici di qualità dell’aria USA ed europeo e le concentrazioni di PM2.5 / PM10.",
+    "p4l3": "Nominatim (OpenStreetMap): coordinate per la geocodifica inversa e nomi delle città che digiti nella ricerca.",
+    "p4l4": "Google Fonts: richieste di file di caratteri; non vengono inviate coordinate né richieste meteo.",
+    "p4b": "Questi servizi possono ricevere anche il tuo indirizzo IP e i normali dati di connessione. Yasno non ha un backend né analisi proprie. Non viene trasmesso nulla d’altro: né identificatori, né cronologia delle posizioni, né statistiche di utilizzo.",
     "p5t": "5. Archiviazione locale",
     "p5a": "Yasno salva localmente sul dispositivo questi elementi:",
     "p5l1": "Lingua selezionata",
-    "p5l2": "Unità di temperatura (°C / °F)",
+    "p5l2": "Unità di misura selezionate (temperatura °C / °F / K, velocità del vento, pressione e scala dell’indice di qualità dell’aria)",
     "p5l3": "L’ultimo luogo selezionato, comprese le coordinate, e l’ultima previsione con l’ora originale di ricezione, per riaprirla e consultarla offline",
     "p5l4": "Il tuo consenso a questa informativa e l’indicazione che la richiesta di autorizzazione alla posizione è già stata mostrata",
     "p5b": "Questi elementi sono salvati localmente sul dispositivo. Le richieste descritte nella sezione 4 vanno direttamente ai servizi indicati. Il service worker non memorizza nella cache le risposte API. Offline, Yasno mostra solo l’ultima previsione ricevuta, con l’ora originale nel campo “Aggiornato”. Cancella i dati dell’app per rimuovere gli elementi locali.",
@@ -4555,15 +4723,19 @@ const PRIVACY_I18N = {
     "p3t": "3. 位置情報",
     "p3a": "位置情報を許可すると、端末の座標は予報取得のためOpen-Meteoへ、逆ジオコーディングのためNominatimへ直接送信されます。",
     "p3l1": "座標は端末から天気API（Open-Meteo）へ直接送信され、私たちのサーバーを経由することはありません。",
-    "p3l2": "Yasnoは位置履歴を保存せず、第5項に記載のとおり最後に選択した場所だけを端末内に保存します。",
+    "p3l2": "Yasnoは位置情報の履歴を保持しません。セクション5に記載のとおり、最後に選択した場所と、明示的にお気に入りに追加した都市のみを端末に保存します。",
     "p3l3": "端末の設定で位置情報をいつでも無効にするか、都市を手動で入力できます。",
     "p4t": "4. 天気データ",
     "p4a": "予報はOpen-Meteoにリクエストします。都市検索と逆ジオコーディングにはOpenStreetMap Nominatimを使います。フォントファイルはGoogle Fontsから取得します。",
-    "p4b": "Open-Meteoには予報用の座標が送信されます。Nominatimには逆ジオコーディング用の座標と検索した場所の名前が送信されます。Googleにはフォントのリクエストが送信されます。各サービスはIPアドレスなど通常の接続情報も受け取る場合があります。Yasno独自のバックエンドや分析機能はありません。",
+    "p4l1": "天気API（Open-Meteo）：天気データを返すための座標。現在の状況と時間別・日別の系列：気温、体感温度、湿球温度、湿度と露点、風速・風向・突風、気圧、雲量、降水と雪、視程、UV指数と日射量、日照時間、地中温度、昼の長さと太陽の時刻。",
+    "p4l2": "大気質API（Open-Meteo）：米国式と欧州式の大気質指数とPM2.5 / PM10の濃度を返すための座標。",
+    "p4l3": "Nominatim（OpenStreetMap）：逆ジオコーディング用の座標と、検索に入力した都市名。",
+    "p4l4": "Google Fonts：フォントファイルのリクエスト。座標や天気の照会は送信されません。",
+    "p4b": "これらのサービスはIPアドレスと一般的な接続情報も受け取る場合があります。Yasnoには独自のバックエンドや分析機能はありません。その他の情報（識別子、位置情報の履歴、利用統計）は一切送信されません。",
     "p5t": "5. ローカルストレージ",
     "p5a": "Yasnoは次の項目を端末内に保存します。",
     "p5l1": "選択した言語",
-    "p5l2": "温度単位（°C / °F）",
+    "p5l2": "選択した測定単位（温度 °C / °F / K、風速、気圧、大気質指数のスケール）",
     "p5l3": "最後に選択した場所（座標を含む）と最新の予報1件（元の取得時刻付き）。再表示やオフライン閲覧に使います",
     "p5l4": "このポリシーへの同意と、位置情報の許可を求める画面が表示済みかどうか",
     "p5b": "これらの項目は端末内に保存されます。第4項のリクエストは記載したサービスへ直接送信されます。Service WorkerはAPI応答をキャッシュしません。オフラインでは最後に取得した予報だけを表示し、元の取得時刻を「更新」欄に表示します。ローカルデータはアプリデータを消去すると削除できます。",
@@ -4598,15 +4770,19 @@ const PRIVACY_I18N = {
     "p3t": "3. 위치 데이터",
     "p3a": "위치 정보를 허용하면 기기 좌표가 예보를 위해 Open-Meteo로, 역지오코딩을 위해 Nominatim으로 직접 전송됩니다.",
     "p3l1": "좌표는 기기에서 날씨 API(Open-Meteo)로 직접 전송되며 당사 서버를 거치지 않습니다.",
-    "p3l2": "Yasno는 위치 기록을 보관하지 않으며, 5절에 설명된 마지막 선택 장소만 기기에 저장합니다.",
+    "p3l2": "Yasno는 위치 기록을 보관하지 않습니다. 5절에 설명된 대로 마지막으로 선택한 장소와 사용자가 명시적으로 즐겨찾기에 추가한 도시만 기기에 저장합니다.",
     "p3l3": "기기 설정에서 언제든 위치 정보를 끄거나 도시를 직접 입력할 수 있습니다.",
     "p4t": "4. 날씨 데이터",
     "p4a": "예보는 Open-Meteo에 요청합니다. 도시 검색과 역지오코딩에는 OpenStreetMap Nominatim을 사용합니다. 글꼴 파일은 Google Fonts에 요청합니다.",
-    "p4b": "Open-Meteo에는 예보를 위한 좌표가 전달됩니다. Nominatim에는 역지오코딩용 좌표와 검색한 장소 이름이 전달됩니다. Google에는 글꼴 요청이 전달됩니다. 이 서비스들은 IP 주소와 일반적인 연결 정보도 받을 수 있습니다. Yasno에는 자체 백엔드나 분석 기능이 없습니다.",
+    "p4l1": "날씨 API(Open-Meteo): 날씨 데이터를 반환하기 위한 좌표. 현재 상태와 시간별·일별 데이터: 기온, 체감 온도와 습구 온도, 습도와 이슬점, 풍속·풍향·돌풍, 기압, 구름, 강수와 눈, 가시거리, UV 지수와 일사량, 일조 시간, 지표 온도, 낮의 길이와 태양 시각.",
+    "p4l2": "대기질 API(Open-Meteo): 미국식·유럽식 대기질 지수와 PM2.5 / PM10 농도를 반환하기 위한 좌표.",
+    "p4l3": "Nominatim(OpenStreetMap): 역지오코딩용 좌표와 검색에 입력한 도시 이름.",
+    "p4l4": "Google Fonts: 글꼴 파일 요청. 좌표나 날씨 조회는 전송되지 않습니다.",
+    "p4b": "이 서비스들은 IP 주소와 일반적인 연결 정보도 받을 수 있습니다. Yasno에는 자체 백엔드나 분석 기능이 없습니다. 그 외의 정보(식별자, 위치 기록, 사용 통계)는 전송되지 않습니다.",
     "p5t": "5. 로컬 저장소",
     "p5a": "Yasno는 다음 항목을 기기에 로컬로 저장합니다:",
     "p5l1": "선택한 언어",
-    "p5l2": "온도 단위(°C / °F)",
+    "p5l2": "선택한 측정 단위(온도 °C / °F / K, 풍속, 기압, 대기질 지수 척도)",
     "p5l3": "좌표를 포함한 마지막 선택 장소와 원래 수신 시각이 기록된 최신 예보 하나. 다시 열거나 오프라인에서 보는 데 사용됩니다",
     "p5l4": "이 정책에 대한 동의와 위치 권한 안내가 이미 표시되었는지 여부",
     "p5b": "위 항목은 기기에 로컬로 저장됩니다. 4절에 설명된 요청은 해당 서비스로 직접 전송됩니다. 서비스 워커는 API 응답을 캐시하지 않습니다. 오프라인에서는 마지막으로 받은 예보만 표시하며 원래 수신 시각을 “업데이트” 항목에 표시합니다. 앱 데이터를 지우면 로컬 항목이 삭제됩니다.",
@@ -4641,15 +4817,19 @@ const PRIVACY_I18N = {
     "p3t": "3. स्थान डेटा",
     "p3a": "यदि आप लोकेशन की अनुमति देते हैं, तो डिवाइस के निर्देशांक पूर्वानुमान के लिए सीधे Open-Meteo और रिवर्स जियोकोडिंग के लिए Nominatim को भेजे जाते हैं।",
     "p3l1": "निर्देशांक सीधे आपके डिवाइस से मौसम API (Open-Meteo) को भेजे जाते हैं और वे हमारे सर्वर से कभी नहीं गुजरते।",
-    "p3l2": "Yasno स्थानों का इतिहास नहीं रखता; अनुभाग 5 में बताए अनुसार केवल आख़िरी चुना गया स्थान डिवाइस पर सहेजता है।",
+    "p3l2": "Yasno स्थानों का इतिहास नहीं रखता। अनुभाग 5 में बताए अनुसार केवल आख़िरी चुना गया स्थान और वे शहर, जिन्हें आप स्पष्ट रूप से पसंदीदा में जोड़ते हैं, डिवाइस पर सहेजे जाते हैं।",
     "p3l3": "आप डिवाइस सेटिंग में स्थान को कभी भी बंद कर सकते हैं या शहर मैन्युअल रूप से लिख सकते हैं।",
     "p4t": "4. मौसम डेटा",
     "p4a": "पूर्वानुमान Open-Meteo से माँगे जाते हैं। शहर की खोज और रिवर्स जियोकोडिंग के लिए OpenStreetMap Nominatim का उपयोग होता है। फ़ॉन्ट फ़ाइलें Google Fonts से माँगी जाती हैं।",
-    "p4b": "Open-Meteo को पूर्वानुमान के लिए निर्देशांक मिलते हैं; Nominatim को रिवर्स जियोकोडिंग के निर्देशांक और खोजे गए स्थानों के नाम मिलते हैं। Google को फ़ॉन्ट अनुरोध मिलते हैं। इन सेवाओं को आपका IP पता और सामान्य कनेक्शन डेटा भी मिल सकता है। Yasno का अपना बैकएंड या विश्लेषिकी नहीं है।",
+    "p4l1": "मौसम API (Open-Meteo): मौसम डेटा लौटाने के लिए निर्देशांक — वर्तमान स्थिति और प्रति घंटा व प्रतिदिन श्रृंखलाएँ: तापमान, अनुभूत और गीले बल्ब का तापमान, आर्द्रता और ओसांक, हवा की गति, दिशा और झोंके, दबाव, बादल, वर्षा और बर्फ़, दृश्यता, UV सूचकांक और सौर विकिरण, धूप की अवधि, मिट्टी का तापमान, दिन की लंबाई और सूर्य के समय।",
+    "p4l2": "वायु गुणवत्ता API (Open-Meteo): अमेरिकी और यूरोपीय वायु गुणवत्ता सूचकांक तथा PM2.5 / PM10 सांद्रता लौटाने के लिए निर्देशांक।",
+    "p4l3": "Nominatim (OpenStreetMap): रिवर्स जियोकोडिंग के लिए निर्देशांक और खोज में लिखे गए शहरों के नाम।",
+    "p4l4": "Google Fonts: फ़ॉन्ट फ़ाइलों के अनुरोध; निर्देशांक या मौसम संबंधी जानकारी नहीं भेजी जाती।",
+    "p4b": "इन सेवाओं को आपका IP पता और सामान्य कनेक्शन डेटा भी मिल सकता है। Yasno का अपना बैकएंड या विश्लेषिकी नहीं है। इसके अलावा कुछ भी नहीं भेजा जाता: न पहचानकर्ता, न स्थान इतिहास, न उपयोग आँकड़े।",
     "p5t": "5. स्थानीय संग्रहण",
     "p5a": "Yasno निम्नलिखित चीज़ें आपके डिवाइस पर स्थानीय रूप से सहेजता है:",
     "p5l1": "चयनित भाषा",
-    "p5l2": "तापमान इकाई (°C / °F)",
+    "p5l2": "चयनित माप इकाइयाँ (तापमान °C / °F / K, हवा की गति, दबाव और वायु गुणवत्ता सूचकांक का पैमाना)",
     "p5l3": "आख़िरी चुना गया स्थान, निर्देशांकों सहित, और मूल प्राप्ति समय वाला एक नवीनतम पूर्वानुमान, ताकि उसे फिर खोल सकें और ऑफ़लाइन देख सकें",
     "p5l4": "इस नीति के लिए आपकी सहमति और क्या लोकेशन अनुमति का अनुरोध दिखाया जा चुका है",
     "p5b": "ये चीज़ें डिवाइस पर स्थानीय रूप से सहेजी जाती हैं। अनुभाग 4 में बताए अनुरोध सीधे संबंधित सेवाओं को भेजे जाते हैं। Service worker API जवाबों को कैश नहीं करता। ऑफ़लाइन होने पर Yasno केवल आख़िरी प्राप्त पूर्वानुमान दिखाता है और “अपडेट” में उसका मूल प्राप्ति समय दिखाता है। स्थानीय चीज़ें हटाने के लिए ऐप डेटा साफ़ करें।",
@@ -4684,15 +4864,19 @@ const PRIVACY_I18N = {
     "p3t": "3. Data lokasi",
     "p3a": "Jika Anda mengizinkan geolokasi, koordinat perangkat dikirim langsung ke Open-Meteo untuk prakiraan dan ke Nominatim untuk geocoding terbalik.",
     "p3l1": "Koordinat dikirim langsung dari perangkat Anda ke API cuaca (Open-Meteo) dan tidak pernah melalui server kami.",
-    "p3l2": "Yasno tidak menyimpan riwayat lokasi; hanya tempat terakhir yang dipilih yang disimpan secara lokal seperti dijelaskan di bagian 5.",
+    "p3l2": "Yasno tidak menyimpan riwayat lokasi. Hanya tempat terakhir yang dipilih dan kota yang Anda tambahkan secara eksplisit ke favorit yang disimpan secara lokal, seperti dijelaskan di bagian 5.",
     "p3l3": "Anda dapat menonaktifkan lokasi kapan saja di pengaturan perangkat atau mengetikkan kota secara manual.",
     "p4t": "4. Data cuaca",
     "p4a": "Prakiraan diminta dari Open-Meteo. Pencarian kota dan geocoding terbalik menggunakan OpenStreetMap Nominatim. Berkas font diminta dari Google Fonts.",
-    "p4b": "Open-Meteo menerima koordinat untuk prakiraan; Nominatim menerima koordinat untuk geocoding terbalik dan nama tempat yang Anda cari. Google menerima permintaan font. Layanan ini juga dapat menerima alamat IP dan data koneksi standar Anda. Yasno tidak memiliki backend atau analitik sendiri.",
+    "p4l1": "API cuaca (Open-Meteo): koordinat untuk mengembalikan data cuaca — kondisi saat ini serta rangkaian per jam dan harian: suhu, suhu terasa dan suhu bola basah, kelembapan dan titik embun, kecepatan, arah dan hembusan angin, tekanan, tutupan awan, presipitasi dan salju, jarak pandang, indeks UV dan radiasi matahari, durasi penyinaran, suhu tanah, panjang siang dan waktu matahari.",
+    "p4l2": "API kualitas udara (Open-Meteo): koordinat untuk mengembalikan indeks kualitas udara AS dan Eropa serta konsentrasi PM2.5 / PM10.",
+    "p4l3": "Nominatim (OpenStreetMap): koordinat untuk geocoding terbalik dan nama kota yang Anda ketik di pencarian.",
+    "p4l4": "Google Fonts: permintaan berkas font; koordinat dan kueri cuaca tidak dikirim.",
+    "p4b": "Layanan ini juga dapat menerima alamat IP dan data koneksi standar Anda. Yasno tidak memiliki backend atau analitik sendiri. Tidak ada data lain yang dikirim: tidak ada pengenal, riwayat lokasi, atau statistik penggunaan.",
     "p5t": "5. Penyimpanan lokal",
     "p5a": "Yasno menyimpan item berikut secara lokal di perangkat Anda:",
     "p5l1": "Bahasa yang dipilih",
-    "p5l2": "Satuan suhu (°C / °F)",
+    "p5l2": "Satuan ukuran yang dipilih (suhu °C / °F / K, kecepatan angin, tekanan dan skala indeks kualitas udara)",
     "p5l3": "Tempat terakhir yang dipilih, termasuk koordinatnya, dan satu prakiraan terbaru dengan waktu penerimaan aslinya untuk dibuka kembali dan dilihat saat offline",
     "p5l4": "Persetujuan Anda terhadap kebijakan ini dan apakah permintaan izin lokasi sudah pernah ditampilkan",
     "p5b": "Item ini disimpan secara lokal di perangkat. Permintaan yang dijelaskan di bagian 4 dikirim langsung ke layanan terkait. Service worker tidak menyimpan respons API dalam cache. Saat offline, Yasno hanya menampilkan prakiraan terakhir yang diterima beserta waktu penerimaan aslinya di kolom “Diperbarui”. Hapus data aplikasi untuk menghapus item lokal.",
@@ -4727,15 +4911,19 @@ const PRIVACY_I18N = {
     "p3t": "3. بيانات الموقع",
     "p3a": "إذا سمحت بتحديد الموقع، تُرسل إحداثيات جهازك مباشرةً إلى Open-Meteo للتوقعات وإلى Nominatim للترميز الجغرافي العكسي.",
     "p3l1": "تُرسل الإحداثيات مباشرة من جهازك إلى واجهة الطقس (Open-Meteo) ولا تمر عبر خوادمنا مطلقًا.",
-    "p3l2": "لا يحتفظ Yasno بسجل للمواقع؛ بل يحفظ محليًا آخر مكان محدد فقط، كما هو موضح في القسم 5.",
+    "p3l2": "لا يحتفظ Yasno بسجل للمواقع. يحفظ محليًا آخر مكان محدد فقط والمدن التي تضيفها صراحةً إلى المفضلة، كما هو موضح في القسم 5.",
     "p3l3": "يمكنك تعطيل الموقع في إعدادات جهازك في أي وقت أو كتابة المدينة يدويًا.",
     "p4t": "4. بيانات الطقس",
     "p4a": "تُطلب التوقعات من Open-Meteo. ويستخدم البحث عن المدن والترميز الجغرافي العكسي OpenStreetMap Nominatim. وتُطلب ملفات الخطوط من Google Fonts.",
-    "p4b": "يتلقى Open-Meteo الإحداثيات للتوقعات؛ ويتلقى Nominatim الإحداثيات للترميز الجغرافي العكسي وأسماء الأماكن التي تبحث عنها. وتتلقى Google طلبات الخطوط. وقد تتلقى هذه الخدمات أيضًا عنوان IP وبيانات الاتصال المعتادة. لا يملك Yasno خادمًا خلفيًا أو تحليلات خاصة به.",
+    "p4l1": "واجهة الطقس (Open-Meteo): الإحداثيات لإرجاع بيانات الطقس — الظروف الحالية والسلاسل الساعية واليومية: درجة الحرارة والمحسوسة ودرجة حرارة البصلة الرطبة، الرطوبة ونقطة الندى، سرعة الرياح واتجاهها وهبّاتها، الضغط، الغيوم، الهطول والثلج، مدى الرؤية، مؤشر UV والإشعاع الشمسي، مدة السطوع، حرارة التربة، طول النهار وأوقات الشمس.",
+    "p4l2": "واجهة جودة الهواء (Open-Meteo): الإحداثيات لإرجاع مؤشري جودة الهواء الأمريكي والأوروبي وتركيزات PM2.5 / PM10.",
+    "p4l3": "Nominatim (OpenStreetMap): الإحداثيات للترميز الجغرافي العكسي وأسماء المدن التي تكتبها في البحث.",
+    "p4l4": "Google Fonts: طلبات ملفات الخطوط؛ لا تُرسل إحداثيات ولا استعلامات طقس.",
+    "p4b": "قد تتلقى هذه الخدمات أيضًا عنوان IP وبيانات الاتصال المعتادة. لا يملك Yasno خادمًا خلفيًا أو تحليلات خاصة به. لا يُرسل أي شيء آخر: لا معرّفات، ولا سجل مواقع، ولا إحصاءات استخدام.",
     "p5t": "5. التخزين المحلي",
     "p5a": "يحفظ Yasno العناصر التالية محليًا على جهازك:",
     "p5l1": "اللغة المختارة",
-    "p5l2": "وحدة الحرارة (°C / °F)",
+    "p5l2": "وحدات القياس المختارة (الحرارة °C / °F / K، سرعة الرياح، الضغط ومقياس مؤشر جودة الهواء)",
     "p5l3": "آخر مكان محدد، بما في ذلك إحداثياته، وتوقع واحد أخير مع وقت استلامه الأصلي، لإعادة فتحه ومشاهدته دون اتصال",
     "p5l4": "موافقتك على هذه السياسة وما إذا كان طلب إذن الموقع قد ظهر من قبل",
     "p5b": "تُحفظ هذه العناصر محليًا على جهازك. تُرسل الطلبات الموضحة في القسم 4 مباشرةً إلى الخدمات المذكورة. لا يخزن عامل الخدمة استجابات API مؤقتًا. دون اتصال، يعرض Yasno آخر توقع تلقاه فقط مع وقت استلامه الأصلي في خانة «تم التحديث». امسح بيانات التطبيق لحذف العناصر المحلية.",
@@ -4770,15 +4958,19 @@ const PRIVACY_I18N = {
     "p3t": "3. Konum verileri",
     "p3a": "Konum iznini verirseniz cihaz koordinatları tahmin için doğrudan Open-Meteo’ya, ters geocoding için Nominatim’e gönderilir.",
     "p3l1": "Koordinatlar doğrudan cihazınızdan hava durumu API’sine (Open-Meteo) gönderilir ve sunucularımızdan geçmez.",
-    "p3l2": "Yasno konum geçmişi tutmaz; 5. bölümde açıklandığı gibi yalnızca son seçilen yeri yerel olarak saklar.",
+    "p3l2": "Yasno konum geçmişi tutmaz. 5. bölümde açıklandığı gibi yalnızca son seçilen yer ve açıkça favorilere eklediğiniz şehirler yerel olarak saklanır.",
     "p3l3": "Konumu cihaz ayarlarından istediğiniz zaman kapatabilir veya şehri manuel olarak yazabilirsiniz.",
     "p4t": "4. Hava durumu verileri",
     "p4a": "Tahminler Open-Meteo’dan istenir. Şehir arama ve ters geocoding için OpenStreetMap Nominatim kullanılır. Yazı tipi dosyaları Google Fonts’tan istenir.",
-    "p4b": "Open-Meteo tahminler için koordinatları alır; Nominatim ters geocoding için koordinatları ve aradığınız yer adlarını alır. Google yazı tipi isteklerini alır. Bu hizmetler IP adresinizi ve standart bağlantı bilgilerini de alabilir. Yasno’nun kendi arka ucu veya analiz sistemi yoktur.",
+    "p4l1": "Hava durumu API’si (Open-Meteo): hava durumu verilerini döndürmek için koordinatlar — mevcut koşullar ile saatlik ve günlük seriler: sıcaklık, hissedilen ve ıslak termometre sıcaklığı, nem ve çiy noktası, rüzgâr hızı, yönü ve hamleleri, basınç, bulutluluk, yağış ve kar, görüş mesafesi, UV indeksi ve güneş radyasyonu, güneşlenme süresi, toprak sıcaklığı, gündüz uzunluğu ve güneş saatleri.",
+    "p4l2": "Hava kalitesi API’si (Open-Meteo): ABD ve Avrupa hava kalitesi indeksleri ile PM2.5 / PM10 konsantrasyonlarını döndürmek için koordinatlar.",
+    "p4l3": "Nominatim (OpenStreetMap): ters geocoding için koordinatlar ve aramaya yazdığınız şehir adları.",
+    "p4l4": "Google Fonts: yazı tipi dosyası istekleri; koordinat veya hava durumu sorgusu gönderilmez.",
+    "p4b": "Bu hizmetler IP adresinizi ve standart bağlantı bilgilerinizi de alabilir. Yasno’nun kendi arka ucu veya analiz sistemi yoktur. Başka hiçbir şey iletilmez: tanımlayıcı, konum geçmişi veya kullanım istatistiği gönderilmez.",
     "p5t": "5. Yerel depolama",
     "p5a": "Yasno aşağıdaki öğeleri cihazınızda yerel olarak saklar:",
     "p5l1": "Seçilen dil",
-    "p5l2": "Sıcaklık birimi (°C / °F)",
+    "p5l2": "Seçilen ölçü birimleri (sıcaklık °C / °F / K, rüzgâr hızı, basınç ve hava kalitesi indeksi ölçeği)",
     "p5l3": "Koordinatlarıyla birlikte son seçilen yer ve yeniden açıp çevrimdışı görüntülemek için özgün alınma zamanı korunan en son tahmin",
     "p5l4": "Bu politikaya verdiğiniz onay ve konum izni isteğinin daha önce gösterilip gösterilmediği",
     "p5b": "Bu öğeler cihazınızda yerel olarak saklanır. 4. bölümde açıklanan istekler doğrudan belirtilen hizmetlere gönderilir. Service worker API yanıtlarını önbelleğe almaz. Çevrimdışıyken Yasno yalnızca aldığı son tahmini gösterir ve özgün alınma zamanını “Güncellendi” alanında korur. Yerel öğeleri silmek için uygulama verilerini temizleyin.",
@@ -4819,13 +5011,13 @@ const SENIOR_STORAGE_TEXT={
   ar:'حالة وضع كبار السن (مفعّل أو غير مفعّل)، للحفاظ على حجم الواجهة المختار عند إعادة فتح التطبيق',
   tr:'Uygulama yeniden açıldığında seçilen arayüz boyutunu korumak için yaşlı modu durumu (açık veya kapalı)'
 };
+const RELEASE_STORAGE_TEXT={en:'Last viewed application release, to show release notes once',ru:'Последнюю просмотренную версию приложения, чтобы показывать список изменений один раз',es:'Última versión vista, para mostrar las novedades una vez',pt:'Última versão vista, para mostrar as novidades uma vez',de:'Zuletzt angesehene Version, um Versionshinweise einmal anzuzeigen',fr:'Dernière version consultée, pour afficher les nouveautés une fois',it:'Ultima versione visualizzata, per mostrare le novità una volta',ja:'更新内容を一度だけ表示するための、最後に確認したアプリのバージョン',ko:'변경 내역을 한 번 표시하기 위한 마지막으로 확인한 앱 버전',hi:'बदलावों को एक बार दिखाने के लिए अंतिम देखा गया ऐप संस्करण',id:'Versi terakhir yang dilihat, untuk menampilkan catatan rilis sekali',ar:'آخر إصدار تم عرضه لإظهار سجل التغييرات مرة واحدة',tr:'Sürüm notlarını bir kez göstermek için son görüntülenen sürüm'};
 for(const [lang,policy] of [['en',PRIVACY_EN],['ru',PRIVACY_RU],...Object.entries(PRIVACY_I18N)]){
   policy.p5l5=FORECAST_STORAGE_TEXT[lang];
-  const releaseStorage={en:'Last viewed application release, to show release notes once',ru:'Последнюю просмотренную версию приложения, чтобы показывать список изменений один раз',es:'Última versión vista, para mostrar las novedades una vez',pt:'Última versão vista, para mostrar as novidades uma vez',de:'Zuletzt angesehene Version, um Versionshinweise einmal anzuzeigen',fr:'Dernière version consultée, pour afficher les nouveautés une fois',it:'Ultima versione visualizzata, per mostrare le novità una volta',ja:'更新内容を一度だけ表示するための、最後に確認したアプリのバージョン',ko:'변경 내역을 한 번 표시하기 위한 마지막으로 확인한 앱 버전',hi:'बदलावों को एक बार दिखाने के लिए अंतिम देखा गया ऐप संस्करण',id:'Versi terakhir yang dilihat, untuk menampilkan catatan rilis sekali',ar:'آخر إصدار تم عرضه لإظهار سجل التغييرات مرة واحدة',tr:'Sürüm notlarını bir kez göstermek için son görüntülenen sürüm'};
-  policy.p5l5+='; '+releaseStorage[lang];
-  policy.p5l5+='; '+FAVORITES_LABELS[lang][8];
-  policy.p5l6=SENIOR_STORAGE_TEXT[lang];
-  policy.pUpdated=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-11-28T12:00:00Z'));
+  policy.p5l6=RELEASE_STORAGE_TEXT[lang];
+  policy.p5l7=FAVORITES_LABELS[lang][8];
+  policy.p5l8=SENIOR_STORAGE_TEXT[lang];
+  policy.pUpdated=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-12-01T12:00:00Z'));
 }
 let PRIVACY_STR = {...PRIVACY_EN};
 
@@ -4847,8 +5039,8 @@ function renderPrivacyContent(){
     {t:'p1t', ps:['p1a','p1b']},
     {t:'p2t', ps:['p2a'], list:['p2l1','p2l2','p2l3','p2l4','p2l5'], after:['p2b']},
     {t:'p3t', ps:['p3a'], list:['p3l1','p3l2','p3l3']},
-    {t:'p4t', ps:['p4a','p4b']},
-    {t:'p5t', ps:['p5a'], list:['p5l1','p5l2','p5l3','p5l4','p5l5','p5l6'], after:['p5b']},
+    {t:'p4t', ps:['p4a'], list:['p4l1','p4l2','p4l3','p4l4'], after:['p4b']},
+    {t:'p5t', ps:['p5a'], list:['p5l1','p5l2','p5l3','p5l4','p5l5','p5l6','p5l7','p5l8'], after:['p5b']},
     {t:'p6t', ps:['p6a','p6b']},
     {t:'p7t', ps:['p7a']},
     {t:'p8t', ps:['p8a']},

@@ -42,3 +42,56 @@ function refreshFeedbackLinks() {
  report.href = 'mailto:yasno.weather@proton.me?subject=' + encodeURIComponent('YASNO: ' + labels[1]) + '&body=' + encodeURIComponent(body);
  document.getElementById('feedbackEmail').textContent = labels[7] + ' yasno.weather@proton.me';
 }
+
+// Share button: system share sheet with the store link, clipboard fallback with a toast.
+const SHARE_STORE_URL = 'https://play.google.com/store/apps/details?id=com.github.isusloff22_source.yasno_weather';
+const SHARE_LABELS = {
+ en: ['Share app','Download YASNO: Weather Forecast ☀️','Link copied','Could not copy the link'],
+ ru: ['Поделиться приложением','Загрузить приложение YASNO: Weather Forecast ☀️','Ссылка скопирована','Не удалось скопировать ссылку'],
+ es: ['Compartir aplicación','Descarga YASNO: Weather Forecast ☀️','Enlace copiado','No se pudo copiar el enlace'],
+ pt: ['Compartilhar aplicativo','Baixe o YASNO: Weather Forecast ☀️','Link copiado','Não foi possível copiar o link'],
+ de: ['App teilen','Lade YASNO: Weather Forecast ☀️ herunter','Link kopiert','Link konnte nicht kopiert werden'],
+ fr: ['Partager l’application','Télécharge YASNO: Weather Forecast ☀️','Lien copié','Impossible de copier le lien'],
+ it: ['Condividi app','Scarica YASNO: Weather Forecast ☀️','Link copiato','Impossibile copiare il link'],
+ ja: ['アプリを共有','YASNO: Weather Forecast をダウンロード ☀️','リンクをコピーしました','リンクをコピーできませんでした'],
+ ko: ['앱 공유','YASNO: Weather Forecast 앱을 다운로드하세요 ☀️','링크가 복사되었습니다','링크를 복사하지 못했습니다'],
+ hi: ['ऐप साझा करें','YASNO: Weather Forecast ऐप डाउनलोड करें ☀️','लिंक कॉपी हो गया','लिंक कॉपी नहीं हो सका'],
+ id: ['Bagikan aplikasi','Unduh YASNO: Weather Forecast ☀️','Tautan disalin','Tautan tidak dapat disalin'],
+ ar: ['مشاركة التطبيق','حمّل تطبيق YASNO: Weather Forecast ☀️','تم نسخ الرابط','تعذّر نسخ الرابط'],
+ tr: ['Uygulamayı paylaş','YASNO: Weather Forecast uygulamasını indirin ☀️','Bağlantı kopyalandı','Bağlantı kopyalanamadı']
+};
+async function copyShareText(text) {
+ try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+ try {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.appendChild(area);
+  area.select();
+  const ok = document.execCommand('copy');
+  area.remove();
+  return ok;
+ } catch (e) { return false; }
+}
+async function shareApp() {
+ const labels = SHARE_LABELS[LANG] || SHARE_LABELS.en;
+ // Called directly inside the click handler so the share sheet keeps user activation.
+ if (navigator.share) {
+  try { await navigator.share({ title: 'YASNO: Weather Forecast', text: labels[1], url: SHARE_STORE_URL }); return; }
+  catch (e) { if (e && e.name === 'AbortError') return; }
+ }
+ const ok = await copyShareText(labels[1] + '\r\n' + SHARE_STORE_URL);
+ toast(ok ? labels[2] : labels[3]);
+}
+function refreshShareButton() {
+ const btn = document.getElementById('shareBtn');
+ if (!btn) return;
+ const labels = SHARE_LABELS[LANG] || SHARE_LABELS.en;
+ const label = document.getElementById('shareLabel');
+ if (label) label.textContent = labels[0];
+ btn.title = labels[0];
+ btn.setAttribute('aria-label', labels[0]);
+}
+const shareBtnNode = document.getElementById('shareBtn');
+if (shareBtnNode) shareBtnNode.addEventListener('click', shareApp);
