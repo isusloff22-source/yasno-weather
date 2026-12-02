@@ -553,7 +553,6 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
 .upill:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .srow2 b.polar-day{color:#ffd166}
 .srow2 b.polar-night{color:#9fdcff}
-.foot .feedback-link svg{width:18px;height:18px;flex:none;color:var(--acc2)}
 @media(max-width:560px){.units-row{flex-direction:column;align-items:stretch}.units-label{min-width:0}.upills{flex-basis:auto}}
 </style>
 <base target="_blank">
@@ -973,7 +972,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 
   <footer class="foot reveal" style="--d:.55s">
     <div class="feedback-actions">
-      <button class="feedback-link" id="shareBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span id="shareLabel">Share app</span></button>
+      <button class="feedback-link" id="shareBtn" type="button"><span id="shareLabel">Share app</span></button>
       <a class="feedback-link" id="reviewLink" href="https://play.google.com/store/apps/details?id=com.github.isusloff22_source.yasno_weather" target="_blank" rel="noopener noreferrer">Leave a review on Google Play</a>
       <a class="feedback-link" id="reportLink" href="mailto:yasno.weather@proton.me" target="_self">Report a problem</a>
     </div>
@@ -1003,7 +1002,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.12.01.2';
+const APP_VERSION='2026.12.01.3';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
