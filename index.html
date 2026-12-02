@@ -289,7 +289,7 @@ body.night #stars{opacity:1}
 .foot{margin-top:34px;text-align:center;color:var(--dim);font-size:12.5px;line-height:1.7}
 .foot a{color:var(--acc2);text-decoration:none;border-bottom:1px dashed rgba(143,216,255,.4)}
 .foot b{color:var(--mut)}
-.feedback-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.feedback-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 14px;padding:0 2px;margin-bottom:12px}
 .foot .feedback-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(6,18,30,.55);color:var(--ink);font:500 14px/1.5 var(--body);text-decoration:none;transition:background .2s,border-color .2s}
 .foot .feedback-link:hover{background:rgba(6,18,30,.8);border-color:var(--acc2)}
 .foot .feedback-link:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
@@ -533,8 +533,8 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
 #appUpdatesBtn:hover{border-color:rgba(255,209,102,.5);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
 #appUpdatesBtn:active{transform:none;box-shadow:none;background:rgba(255,209,102,.16);border-color:rgba(255,209,102,.7)}
 #appUpdatesBtn[data-ready="true"],#appUpdatesBtn[data-ready="true"]:hover{border-color:#ffd166;color:#ffd166}
-.icoLbl{font:500 12px/1.3 var(--body);min-width:0}
-#unitsPanel{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:0 16px;min-width:0}
+.icoLbl{font:500 clamp(10px,2.7vw,13px)/1.3 var(--body);min-width:0;white-space:nowrap}
+#unitsPanel{flex:1 0 100%;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:0 16px}
 #unitsPanel summary{display:grid;grid-template-columns:18px minmax(0,1fr) 10px;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;cursor:pointer;list-style:none;min-height:56px;padding:10px 0}
 #unitsPanel summary::-webkit-details-marker{display:none}
 #unitsPanel summary svg{grid-row:1;width:18px;height:18px;color:var(--acc2)}
@@ -765,6 +765,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
       </div>
     </div>
     <div class="seg" id="unit"><button data-u="c">°C</button><button data-u="f">°F</button><button data-u="k">K</button></div>
+    </div>
     <details id="unitsPanel">
       <summary id="unitsSummary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 13 4 4-4 4"/><path d="M20 17H4"/></svg>
@@ -792,7 +793,6 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
         </div></div>
       </div>
     </details>
-    </div>
     <div id="chipClock">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
       <span id="cityTime">--:--:--</span><span id="cityDate">--</span>
@@ -1003,7 +1003,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.12.01.1';
+const APP_VERSION='2026.12.01.2';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
