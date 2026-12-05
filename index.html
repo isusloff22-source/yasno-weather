@@ -529,7 +529,7 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
 #appUpdate button:disabled{opacity:.65;cursor:wait}
 #appUpdate button[hidden]{display:none}
 #appUpdateDetails{white-space:pre-line;color:#c7dfef;font-size:13px}
-#appUpdatesBtn{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 13px var(--body);cursor:pointer};transition:.25s}
+#appUpdatesBtn{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 13px var(--body);cursor:pointer;transition:.25s}
 #appUpdatesBtn:hover{border-color:rgba(255,209,102,.5);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
 #appUpdatesBtn:active{transform:none;box-shadow:none;background:rgba(255,209,102,.16);border-color:rgba(255,209,102,.7)}
 #appUpdatesBtn[data-ready="true"],#appUpdatesBtn[data-ready="true"]:hover{border-color:#ffd166;color:#ffd166}
@@ -559,6 +559,7 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
 <base target="_blank">
 <link rel="stylesheet" href="favorites.css">
 <link rel="stylesheet" href="comfort.css">
+<link rel="stylesheet" href="settings.css">
 </head>
 <body>
 <div id="geoModal" style="display:none">
@@ -999,10 +1000,12 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script src="feedback.js"></script>
 <script src="favorites.js"></script>
 <script src="comfort.js"></script>
+<script src="settings-copy.js"></script>
+<script src="settings.js"></script>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.12.01.3';
+const APP_VERSION='2026.12.05.1';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1039,7 +1042,7 @@ id:'• Metrik baru pada kartu: hembusan kencang maksimum dalam 24 jam, suhu bol
 ar:'• مؤشرات جديدة في البطاقات: أقصى هبّات رياح خلال 24 ساعة، درجة حرارة البصلة الرطبة، الإشعاع الشمسي، تغير الضغط خلال آخر 3 ساعات، وتسميات النهار القطبي / الليل القطبي.\n• وحدات مرنة: كلفن، سرعة الرياح (m/s، km/h، mph، عقدة، بيوفورت)، الضغط (mmHg، hPa، mbar، kPa، inHg) ومؤشر جودة الهواء الأمريكي أو الأوروبي. يُحفظ الاختيار على الجهاز.\n• أزرار الرأس لها تسميات واضحة وإبراز عند الضغط؛ وأُضيف زر «مشاركة التطبيق» في الأسفل.',
 tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ıslak termometre sıcaklığı, güneş radyasyonu, son 3 saatteki basınç değişimi ve kutup günü / kutup gecesi etiketleri.\n• Esnek ölçü birimleri: Kelvin, rüzgâr hızı (m/s, km/h, mph, kn, Beaufort), basınç (mmHg, hPa, mbar, kPa, inHg) ve US veya EU hava kalitesi indeksi. Seçim cihazda saklanır.\n• Üstteki düğmelerde anlaşılır etiketler ve basma vurgusu var; alta «Uygulamayı paylaş» düğmesi eklendi.'
 };
-for(const lang of Object.keys(APP_UPDATE_LABELS)) APP_UPDATE_LABELS[lang][15]=UNITS_RELEASE_NOTES[lang];
+for(const lang of Object.keys(APP_UPDATE_LABELS)) APP_UPDATE_LABELS[lang][15]=SETTINGS_COPY[lang].release;
 let appUpdateRegistration=null,appUpdateBusy=false,appUpdateReloaded=false;
 let appUpdateTimer=null,appUpdateChecking=false,appUpdateStatus=14,appUpdateCheckedAt='',appUpdateWelcome=false,appUpdateControllerChanged=false;
 // Keep the open page distinct from a release found on the server.
@@ -3321,23 +3324,23 @@ function cityClock(){
   }catch(e){}
 }
 setInterval(cityClock,1000);
-let _autoRefreshBusy = false;
-setInterval(async () => {
-  if (!state.data || !state.place || _autoRefreshBusy) return;
-  _autoRefreshBusy = true;
-  try {
-    // Keep the saved coordinates: only the location button requests a new position.
-    await loadWeather(state.place);
-  } catch (e) {}
-  finally {
-    _autoRefreshBusy = false;
-  }
-}, 900000);
+let _autoRefreshBusy=false, weatherRefreshTimer=null;
+function normalRefreshMinutes(value){const n=Number(value);return [15,30,45,60,90,120,180,240,300].includes(n)?n:15;}
+let autoRefreshMinutes=15;
+try{autoRefreshMinutes=normalRefreshMinutes(localStorage.getItem('yasno-refresh-minutes'));}catch(e){}
+function scheduleWeatherRefresh(){
+  clearTimeout(weatherRefreshTimer);
+  const remaining=autoRefreshMinutes*60000-(Date.now()-(state.lastWeatherAt||Date.now()));
+  weatherRefreshTimer=setTimeout(async()=>{
+    try{await refreshCurrentWeatherIfStale();}finally{scheduleWeatherRefresh();}
+  },Math.max(60000,remaining));
+}
+scheduleWeatherRefresh();
 
 async function refreshCurrentWeatherIfStale(){
-  if(!state.place || _autoRefreshBusy) return;
+  if(!state.place || _autoRefreshBusy || state.weatherLoading || document.visibilityState==='hidden' || !navigator.onLine) return;
   const age=Date.now()-(state.lastWeatherAt||0);
-  if(age<300000) return;
+  if(age<autoRefreshMinutes*60000) return;
   _autoRefreshBusy=true;
   try{
     // Returning to the app updates weather, not device location.
@@ -3352,7 +3355,7 @@ window.addEventListener('online',()=>refreshCurrentWeatherIfStale());
 
 (function pullToRefresh(){
   let startY=null, busyPull=false;
-  const modalOpen=()=>!!(document.querySelector('#offlineModal.show, #weatherErrModal.show')||($('#geoModal')&&$('#geoModal').style.display==='flex'));
+  const modalOpen=()=>!!(document.querySelector('dialog[open], #privacyFullModal.show, #weatherLegendModal.show, #offlineModal.show, #weatherErrModal.show')||($('#geoModal')&&$('#geoModal').style.display==='flex'));
   window.addEventListener('touchstart',e=>{ startY=(window.scrollY<=0&&!modalOpen())?e.touches[0].clientY:null; },{passive:true});
   window.addEventListener('touchmove',e=>{
     if(startY==null||busyPull) return;
@@ -3793,6 +3796,7 @@ function applyLang(){
   $('#cN').textContent=da[0]; $('#cE').textContent=da[4]; $('#cS').textContent=da[8]; $('#cW').textContent=da[12];
   const privfSel=$('#privfLangSel'); if(privfSel) privfSel.value=LANG;
   refreshComfortUI();
+  refreshSettingsUI();
   if(state.data&&state.place) renderAll(state.data,state.place);
 }
 
@@ -3801,6 +3805,8 @@ async function loadWeather(place,intent=locationIntent){
   if(state.ctrl) state.ctrl.abort();
   const ctrl=new AbortController();
   state.ctrl=ctrl;
+  state.weatherLoading=true;
+  try{
   state.lastPlace=place;
   const url='https://api.open-meteo.com/v1/forecast'
     +`?latitude=${place.lat}&longitude=${place.lon}`
@@ -3853,6 +3859,9 @@ async function loadWeather(place,intent=locationIntent){
   saveWeatherCache();
   try{ renderAll(data,place); }catch(err){ console.warn(err); }
   document.getElementById('splash-screen').classList.add('hidden');
+  }finally{
+    if(state.ctrl===ctrl){state.weatherLoading=false;scheduleWeatherRefresh();}
+  }
 }
 
 function safe(fn){ try{ fn(); }catch(e){ console.warn(e); } }
@@ -4019,6 +4028,7 @@ function renderAll(data,place){
     $('#updAt').textContent=t('updated')+' '+stamp+(state.cached?' · '+cachedForecastLabel():'');
   });
 
+  safe(()=>renderMini(data,place));
   if(renderAll._seen){
     freezeReveals();
   } else {
@@ -5016,7 +5026,8 @@ for(const [lang,policy] of [['en',PRIVACY_EN],['ru',PRIVACY_RU],...Object.entrie
   policy.p5l6=RELEASE_STORAGE_TEXT[lang];
   policy.p5l7=FAVORITES_LABELS[lang][8];
   policy.p5l8=SENIOR_STORAGE_TEXT[lang];
-  policy.pUpdated=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-12-01T12:00:00Z'));
+  policy.p5l9=SETTINGS_COPY[lang].privacyInterval;
+  policy.pUpdated=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-12-05T12:00:00Z'));
 }
 let PRIVACY_STR = {...PRIVACY_EN};
 
@@ -5039,7 +5050,7 @@ function renderPrivacyContent(){
     {t:'p2t', ps:['p2a'], list:['p2l1','p2l2','p2l3','p2l4','p2l5'], after:['p2b']},
     {t:'p3t', ps:['p3a'], list:['p3l1','p3l2','p3l3']},
     {t:'p4t', ps:['p4a'], list:['p4l1','p4l2','p4l3','p4l4'], after:['p4b']},
-    {t:'p5t', ps:['p5a'], list:['p5l1','p5l2','p5l3','p5l4','p5l5','p5l6','p5l7','p5l8'], after:['p5b']},
+    {t:'p5t', ps:['p5a'], list:['p5l1','p5l2','p5l3','p5l4','p5l5','p5l6','p5l7','p5l8','p5l9'], after:['p5b']},
     {t:'p6t', ps:['p6a','p6b']},
     {t:'p7t', ps:['p7a']},
     {t:'p8t', ps:['p8a']},
