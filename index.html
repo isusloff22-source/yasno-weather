@@ -1005,7 +1005,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.12.05.1';
+const APP_VERSION='2026.12.05.2';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -3325,7 +3325,7 @@ function cityClock(){
 }
 setInterval(cityClock,1000);
 let _autoRefreshBusy=false, weatherRefreshTimer=null;
-function normalRefreshMinutes(value){const n=Number(value);return [15,30,45,60,90,120,180,240,300].includes(n)?n:15;}
+function normalRefreshMinutes(value){const n=Number(value);return n===90?120:[15,30,45,60,120,180,240,300].includes(n)?n:15;}
 let autoRefreshMinutes=15;
 try{autoRefreshMinutes=normalRefreshMinutes(localStorage.getItem('yasno-refresh-minutes'));}catch(e){}
 function scheduleWeatherRefresh(){
