@@ -12,7 +12,7 @@
  <div class="settings-body">
  <section id="settingsUnits"><h3 data-i18n="units">Units of measurement</h3><div class="settings-field"><span data-settings="temperature"></span><div id="temperatureSlot"></div></div></section>
  <section><h3 data-settings="interface"></h3><label class="settings-field"><span data-settings="language"></span><span id="languageSlot"></span></label></section>
- <section><h3 data-settings="automation"></h3><label class="settings-field"><span data-settings="interval"></span><select id="refreshInterval" aria-describedby="intervalHint"></select></label><p id="intervalHint" data-settings="intervalHint"></p><button type="button" id="geoPermissionBtn"><span data-settings="permission"></span><b id="geoPermissionStatus" aria-live="polite"></b></button><button type="button" id="miniBtn" data-settings="mini"></button><p data-settings="miniHint"></p></section>
+ <section><h3 data-settings="automation"></h3><label class="settings-field"><span data-settings="interval"></span><select id="refreshInterval" aria-describedby="intervalHint"></select></label><p id="intervalHint" data-settings="intervalHint"></p><button type="button" id="geoPermissionBtn"><span data-settings="permission"></span><b id="geoPermissionStatus" aria-live="polite"></b></button></section>
  <section id="settingsLinks"><h3 data-settings="links"></h3><div id="settingsResources"></div></section></div>`;
  document.body.append(modal);
  byId('temperatureSlot').append(byId('unit'));
@@ -31,7 +31,6 @@
  modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
  // Close the native dialog before opening the existing overlaid information windows.
  ['weatherLegendBtn','legalBtn'].forEach(id=>byId(id).addEventListener('click',()=>modal.close()));
- byId('miniBtn').addEventListener('click',()=>{modal.close();setMiniMode(true);});
  byId('refreshInterval').addEventListener('change',e=>{
   autoRefreshMinutes=normalRefreshMinutes(e.target.value);
   try{localStorage.setItem('yasno-refresh-minutes',String(autoRefreshMinutes));}catch(err){}
