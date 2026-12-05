@@ -5,7 +5,7 @@
  const button=document.createElement('button');
  button.id='settingsBtn';button.type='button';button.className='icoBtn';
  button.setAttribute('aria-controls','settingsModal');button.setAttribute('aria-expanded','false');
- button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 2 3 3-1 3 2 3-2 3 1 2-3-1-3 2-2-2-3-3-1-1-3Z"/><circle cx="12" cy="12" r="3"/></svg><span data-settings="settings"></span>';
+ button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="miter" d="M10 2h4v3l1.54.64 2.12-2.13 2.83 2.83-2.13 2.12L19 10h3v4h-3l-.64 1.54 2.13 2.12-2.83 2.83-2.12-2.13L14 19v3h-4v-3l-1.54-.64-2.12 2.13-2.83-2.83 2.13-2.12L5 14H2v-4h3l.64-1.54-2.13-2.12 2.83-2.83 2.12 2.13L10 5Z"/><circle cx="12" cy="12" r="3"/></svg><span data-settings="settings"></span>';
  document.querySelector('.headerControls .icoRow').append(button);
  const modal=document.createElement('dialog');modal.id='settingsModal';modal.setAttribute('aria-labelledby','settingsTitle');
  modal.innerHTML=`<div class="settings-head"><h2 id="settingsTitle" data-settings="settings"></h2><button id="settingsClose" type="button">✕</button></div>
@@ -38,52 +38,31 @@
   scheduleWeatherRefresh();refreshCurrentWeatherIfStale();
  });
  byId('geoPermissionBtn').addEventListener('click',async()=>{
-  if(geoPermissionState==='denied'||geoPermissionState==='granted'){showSettingsHelp('permission',installedYasno()?'geoApp':'geoBrowser',false,byId('geoPermissionBtn'));return;}
+  if(geoPermissionState==='denied'||geoPermissionState==='granted'){showSettingsHelp('permission',installedYasno()?'geoApp':'geoBrowser',byId('geoPermissionBtn'));return;}
   modal.close();await requestGeo(false);await readGeoPermission();
  });
  const mini=document.createElement('section');mini.id='miniScreen';mini.hidden=true;
- mini.innerHTML='<article class="mini-card"><h1 id="miniCity">—</h1><div id="miniIcon" aria-hidden="true"></div><p id="miniCondition">—</p><div id="miniTemperature">—</div><p><span data-i18n="feels">Feels like</span> <b id="miniFeels">—</b></p><p><span data-i18n="wind">Wind</span> <b id="miniWind">—</b></p><p id="miniUpdated" role="status">—</p><button id="miniFull" type="button" data-settings="full"></button><button id="miniShortcut" type="button" data-settings="shortcut"></button></article>';
+ mini.innerHTML='<article class="mini-card"><h1 id="miniCity">—</h1><div id="miniIcon" aria-hidden="true"></div><p id="miniCondition">—</p><div id="miniTemperature">—</div><p><span data-i18n="feels">Feels like</span> <b id="miniFeels">—</b></p><p><span data-i18n="wind">Wind</span> <b id="miniWind">—</b></p><p id="miniUpdated" role="status">—</p><button id="miniFull" type="button" data-settings="full"></button></article>';
  document.body.append(mini);byId('miniFull').addEventListener('click',()=>setMiniMode(false));
- byId('miniShortcut').addEventListener('click',requestMiniShortcut);
  const help=document.createElement('dialog');help.id='settingsHelp';help.setAttribute('aria-labelledby','settingsHelpTitle');help.setAttribute('aria-describedby','settingsHelpText');
- help.innerHTML='<div class="settings-head"><h2 id="settingsHelpTitle"></h2><button id="settingsHelpClose" type="button">✕</button></div><div class="settings-body"><p id="settingsHelpText"></p><button id="copyMiniLink" type="button" data-settings="copyMini"></button><p id="miniCopyStatus" role="status"></p></div>';
+ help.innerHTML='<div class="settings-head"><h2 id="settingsHelpTitle"></h2><button id="settingsHelpClose" type="button">✕</button></div><div class="settings-body"><p id="settingsHelpText"></p></div>';
  document.body.append(help);
  byId('settingsHelpClose').addEventListener('click',()=>help.close());
- byId('copyMiniLink').addEventListener('click',copyMiniLink);
  help.addEventListener('close',()=>{if(settingsHelpOpener?.isConnected)settingsHelpOpener.focus();});
  syncMiniMode();window.addEventListener('popstate',syncMiniMode);
 })();
 let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=null;
-function installedYasno(){return isPlayApp()||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
-function showSettingsHelp(titleKey,textKey,copy,opener){
+function installedYasno(){
+ // Used only to choose location guidance, never to change the review button.
+ let androidApp=false;
+ try{const ref=new URL(document.referrer);androidApp=ref.protocol==='android-app:'&&ref.hostname==='com.github.isusloff22_source.yasno_weather';}catch(e){}
+ return androidApp||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+}
+function showSettingsHelp(titleKey,textKey,opener){
  const help=document.getElementById('settingsHelp');settingsHelpOpener=opener;
  document.getElementById('settingsHelpTitle').textContent=settingsText(titleKey);
  document.getElementById('settingsHelpText').textContent=settingsText(textKey);
- document.getElementById('copyMiniLink').hidden=!copy;
- document.getElementById('miniCopyStatus').textContent='';
  help.showModal();
-}
-async function requestMiniShortcut(){
- // The manifest start_url installs the full PWA, not a distinct mini widget.
- // Always leave the exact mini-page link available after the native prompt.
- if(deferredPrompt&&!installedYasno()){
-  const prompt=deferredPrompt;deferredPrompt=null;
-  try{await prompt.prompt();await prompt.userChoice;}catch(e){}
- }
- showSettingsHelp('shortcut','shortcutHint',true,document.getElementById('miniShortcut'));
-}
-async function copyMiniLink(){
- const url=new URL(location.href);url.searchParams.set('mode','mini');url.searchParams.delete('action');url.hash='';
- const labels=SHARE_LABELS[LANG]||SHARE_LABELS.en;
- let ok=false;
- try{await navigator.clipboard.writeText(url.href);ok=true;}catch(e){
-  // A native modal makes nodes outside it inert; keep the fallback inside.
-  const area=document.createElement('textarea');area.value=url.href;area.readOnly=true;
-  area.style.cssText='position:fixed;top:0;left:0;opacity:0';
-  const help=document.getElementById('settingsHelp');help.append(area);
-  try{area.select();ok=document.execCommand('copy');}catch(err){}finally{area.remove();}
- }
- document.getElementById('miniCopyStatus').textContent=ok?labels[2]:labels[3];
 }
 window.addEventListener('storage',e=>{
  if(e.key==='yasno-refresh-minutes'){
