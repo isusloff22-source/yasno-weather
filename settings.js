@@ -90,12 +90,17 @@ async function readGeoPermission(){
  refreshSettingsUI();
 }
 function syncMiniMode(){
- const mini=new URLSearchParams(location.search).get('mode')==='mini';
+ let mini=new URLSearchParams(location.search).get('mode')==='mini';
+ try{
+  if(mini)localStorage.setItem('yasno-mini-mode','1');
+  else mini=localStorage.getItem('yasno-mini-mode')==='1';
+ }catch(e){} // URL-based switching still works when storage is unavailable.
  document.documentElement.classList.toggle('mini-mode',mini);
  document.getElementById('miniScreen').hidden=!mini;
  document.getElementById('app').inert=mini;
 }
 function setMiniMode(on){
+ try{localStorage.setItem('yasno-mini-mode',on?'1':'0');}catch(e){}
  const url=new URL(location.href);if(on)url.searchParams.set('mode','mini');else url.searchParams.delete('mode');
  history.pushState(null,'',url);syncMiniMode();
  if(state.data)renderAll(state.data,state.place);
