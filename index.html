@@ -733,7 +733,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 
     <div class="headerControls">
     <div class="icoRow">
-    <button id="appUpdatesBtn" type="button" aria-controls="appUpdate" aria-expanded="false">Updates</button>
+    <button id="appUpdatesBtn" type="button" aria-controls="appUpdate" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/><path d="M12 8v4l3 2"/></svg><span id="appUpdatesLabel">Updates</span></button>
     <button class="icoBtn" id="geo" title="My location" data-i18n-title="geoBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
       <span class="icoLbl" data-i18n="geoBtn">My location</span>
@@ -754,13 +754,13 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     <div class="langTools">
       <select id="langSel" title="Language"></select>
       <div class="langToolActions">
-        <button class="langToolBtn" id="changeCityBtn" type="button" title="Change city" aria-label="Change city">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
-          <span id="changeCityLabel">Change city</span>
+        <button class="icoBtn" id="miniHeaderBtn" type="button" title="Mini mode" aria-label="Mini mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="11" y="11" width="7" height="7" rx="1.5"/><path d="M6 6l3 3M6 9h3V6"/></svg>
+          <span data-settings="mini">Mini mode</span>
         </button>
-        <button class="langToolBtn" id="refreshPageBtn" type="button" title="Refresh page" aria-label="Refresh page">
+        <button class="langToolBtn" id="refreshPageBtn" type="button" title="Refresh data" aria-label="Refresh data">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4.9 9a7.5 7.5 0 0 1 12.4-2L20 12M4 17v-5h5"/><path d="M19.1 15a7.5 7.5 0 0 1-12.4 2L4 12"/></svg>
-          <span id="refreshPageLabel">Refresh</span>
+          <span id="refreshPageLabel">Refresh data</span>
         </button>
       </div>
     </div>
@@ -1005,7 +1005,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.12.05.3';
+const APP_VERSION='2026.12.05.5';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1052,7 +1052,7 @@ const updateElement=id=>document.getElementById(id);
 function refreshAppUpdateText(){
  const l=APP_UPDATE_LABELS[LANG]||APP_UPDATE_LABELS.en;
  const ready=!!appUpdateRegistration?.waiting||appUpdateControllerChanged;
- updateElement('appUpdatesBtn').textContent=l[0]+(ready?' •':'');
+ updateElement('appUpdatesLabel').textContent=l[0]+(ready?' •':'');
  updateElement('appUpdatesBtn').dataset.ready=String(ready);
  updateElement('appUpdatesBtn').setAttribute('aria-expanded',String(!updateElement('appUpdate').hidden));
  updateElement('appUpdate').setAttribute('aria-label',l[0]);
@@ -3385,11 +3385,7 @@ $('#refreshPageBtn').addEventListener('click',async()=>{
     else q.focus();
   }finally{ btn.disabled=false; }
 });
-$('#changeCityBtn').addEventListener('click',()=>{
-  q.focus();
-  q.select();
-  q.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
-});
+$('#miniHeaderBtn').addEventListener('click',()=>setMiniMode(true));
 clearBtn.addEventListener('click',()=>{ q.value=''; clearBtn.classList.remove('show'); hidePickBar(); q.focus(); });
 q.addEventListener('input',()=>clearBtn.classList.toggle('show',!!q.value));
 
@@ -3783,12 +3779,10 @@ function applyLang(){
   $('#installBtn').title=t('install');
   $('[data-i18n="d5"]').textContent=t('d5').replace('5',String(state.d5n));
   const d5t=$('#d5Toggle'); if(d5t) d5t.textContent=(state.d5n===5?t('d5more'):t('d5less'));
-  const langToolLabels={
-    en:['Refresh','Change city'],ru:['Обновить','Сменить город'],es:['Actualizar','Cambiar ciudad'],pt:['Atualizar','Mudar cidade'],de:['Aktualisieren','Stadt ändern'],fr:['Actualiser','Changer de ville'],it:['Aggiorna','Cambia città'],ja:['更新','都市を変更'],ko:['새로고침','도시 변경'],hi:['रीफ़्रेश','शहर बदलें'],id:['Muat ulang','Ganti kota'],ar:['تحديث','تغيير المدينة'],tr:['Yenile','Şehri değiştir']
-  }[LANG]||['Refresh','Change city'];
-  const refreshPageBtn=$('#refreshPageBtn'), changeCityBtn=$('#changeCityBtn');
-  if(refreshPageBtn){ refreshPageBtn.title=langToolLabels[0]; refreshPageBtn.setAttribute('aria-label',langToolLabels[0]); $('#refreshPageLabel').textContent=langToolLabels[0]; }
-  if(changeCityBtn){ changeCityBtn.title=langToolLabels[1]; changeCityBtn.setAttribute('aria-label',langToolLabels[1]); $('#changeCityLabel').textContent=langToolLabels[1]; }
+  const refreshLabel={en:'Refresh data',ru:'Обновить данные',es:'Actualizar datos',pt:'Atualizar dados',de:'Daten aktualisieren',fr:'Actualiser les données',it:'Aggiorna dati',ja:'データを更新',ko:'데이터 새로고침',hi:'डेटा अपडेट करें',id:'Perbarui data',ar:'تحديث البيانات',tr:'Verileri yenile'}[LANG]||'Refresh data';
+  const refreshPageBtn=$('#refreshPageBtn'),miniHeaderBtn=$('#miniHeaderBtn');
+  refreshPageBtn.title=refreshLabel;refreshPageBtn.setAttribute('aria-label',refreshLabel);$('#refreshPageLabel').textContent=refreshLabel;
+  miniHeaderBtn.title=settingsText('mini');miniHeaderBtn.setAttribute('aria-label',settingsText('mini'));
   const wlBtn=$('#weatherLegendBtn'); if(wlBtn) wlBtn.title=t('weatherLegend');
   const legalBtn=$('#legalBtn'); if(legalBtn) legalBtn.title=t('privacyTitle');
   if($('#weatherLegendModal')?.classList.contains('show')) renderWeatherLegend();

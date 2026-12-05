@@ -6,6 +6,8 @@ html[dir=rtl] #app .top .headerControls button{direction:rtl}
 #app .top .searchRow{order:0;flex-basis:100%;max-width:none}
 #app .top #chipClock{order:1}
 #settingsBtn{border:1px solid var(--line);background:var(--panel)}
+#app .headerControls #refreshPageBtn{color:var(--ink)}
+#app .headerControls #appUpdatesBtn svg{width:20px;height:20px;color:var(--acc2)}
 #settingsModal{color:var(--ink);background:#091e30;border:1px solid var(--line);border-radius:24px;width:min(680px,calc(100% - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 80px #0008;text-align:start}
 #settingsModal::backdrop{background:#020c19bb;backdrop-filter:blur(6px)}
 body:has(#settingsModal[open]){overflow:hidden}

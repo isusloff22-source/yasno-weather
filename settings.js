@@ -21,7 +21,7 @@
  byId('settingsResources').append(byId('weatherLegendBtn'),byId('legalBtn'),byId('installBtn'));
  byId('settingsLinks').append(document.querySelector('.feedback-actions'),byId('feedbackEmail'));
  const row=document.querySelector('.headerControls .icoRow');
- row.replaceChildren(byId('appUpdatesBtn'),byId('geo'),button,byId('seniorToggle'),byId('refreshPageBtn'),byId('changeCityBtn'));
+ row.replaceChildren(byId('appUpdatesBtn'),byId('geo'),button,byId('seniorToggle'),byId('refreshPageBtn'),byId('miniHeaderBtn'));
  // Keep both the visual order and keyboard order directly above the search field.
  document.querySelector('.top').insertBefore(document.querySelector('.headerControls'),document.querySelector('.searchRow'));
  document.querySelector('.langTools').remove();
