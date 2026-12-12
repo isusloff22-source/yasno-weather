@@ -1079,7 +1079,8 @@ function closeAppUpdates(){
  updateElement('appUpdate').hidden=true;
  appUpdateWelcome=false;
  refreshAppUpdateText();
- updateElement('appUpdatesBtn').focus();
+ const updatesButton=updateElement('appUpdatesBtn');
+ (updatesButton.closest('dialog')?.open?updatesButton:document.getElementById('settingsBtn')).focus();
 }
 async function checkAppUpdates(){
  if(appUpdateChecking)return;
@@ -3138,16 +3139,17 @@ function normNMItem(p){
 const SUN_S = '<g class="rays" stroke="#ffc61a" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M23 7v5M23 34v5M7 23h5M34 23h5M11.7 11.7l3.5 3.5M30.8 30.8l3.5 3.5M34.3 11.7l-3.5 3.5M15.2 30.8l-3.5 3.5"/></g><circle cx="23" cy="23" r="8" fill="url(#gSun)"/>';
 const ICON = {
   sun:`<svg viewBox="0 0 64 64"><g class="rays" stroke="#ffc61a" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4.3 4.3M44.7 44.7 49 49M49 15l-4.3 4.3M19.3 44.7 15 49"/></g><circle cx="32" cy="32" r="11.5" fill="url(#gSun)"/></svg>`,
-  moon:`<svg viewBox="0 0 64 64"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A16.5 16.5 0 0 1 41 12z"/><circle cx="14" cy="14" r="1.4" fill="#fdf6d8"/><circle cx="52" cy="44" r="1.1" fill="#fdf6d8" opacity=".8"/></svg>`,
+  moon:`<svg viewBox="0 0 64 64"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A16.5 16.5 0 0 1 41 12z"/></svg>`,
   ptcl:`<svg viewBox="0 0 64 64"><g transform="translate(5 3) scale(.72)"><g class="rays" stroke="#ffc61a" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4.3 4.3M44.7 44.7 49 49M49 15l-4.3 4.3M19.3 44.7 15 49"/></g><circle cx="32" cy="32" r="11.5" fill="url(#gSun)"/></g><path fill="url(#gCloud)" d="M24 48a8 8 0 0 1 1.2-15.9A11 11 0 0 1 46.5 34 8 8 0 0 1 45 50H24z"/></svg>`,
+  ptclNight:`<svg viewBox="0 0 64 64"><g transform="translate(3 1) scale(.72)"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A16.5 16.5 0 0 1 41 12z"/></g><path fill="url(#gCloud)" d="M24 48a8 8 0 0 1 1.2-15.9A11 11 0 0 1 46.5 34 8 8 0 0 1 45 50H24z"/></svg>`,
   cloud:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" opacity=".75" d="M30 30a6.5 6.5 0 0 1 1-12.9A9 9 0 0 1 48 18.5 6.5 6.5 0 0 1 47 31z"/><path fill="url(#gCloud)" d="M21 47a8.5 8.5 0 0 1 1.3-16.9A12 12 0 0 1 45.5 32 8.5 8.5 0 0 1 44 49H21z"/></svg>`,
   over:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" opacity=".7" d="M25 29a7 7 0 0 1 1-13.9A10 10 0 0 1 47 18 7 7 0 0 1 46 31z"/><path fill="url(#gCloudDark)" d="M18 49a9 9 0 0 1 1.4-17.8A13 13 0 0 1 46 34a9 9 0 0 1-1.5 17H18z"/></svg>`,
   fog:`<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path fill="url(#gCloud)" stroke="none" d="M22 32a7 7 0 0 1 1-13.9A9.5 9.5 0 0 1 41.5 20 7 7 0 0 1 41 34H22z"/><g stroke="#b9cfdc" stroke-width="3"><path d="M17 41h30"/><path d="M13 48h36"/><path d="M19 55h26"/></g></svg>`,
-  fog2:`<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path fill="url(#gCloudDark)" stroke="none" d="M22 32a7 7 0 0 1 1-13.9A9.5 9.5 0 0 1 41.5 20 7 7 0 0 1 41 34H22z"/><g stroke="#cfe8ff" stroke-width="2.4"><path d="M12 42h40"/><path d="M9 49h46"/><path d="M14 56h36"/></g><g fill="#eaf6ff"><circle cx="18" cy="38" r="1.3"/><circle cx="47" cy="38" r="1.3"/><circle cx="22" cy="59" r="1.2"/><circle cx="43" cy="59" r="1.2"/></g></svg>`,
+  fog2:`<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path fill="url(#gCloudDark)" stroke="none" d="M22 32a7 7 0 0 1 1-13.9A9.5 9.5 0 0 1 41.5 20 7 7 0 0 1 41 34H22z"/><g stroke="#cfe8ff" stroke-width="2.4"><path d="M12 42h40"/><path d="M9 49h46"/><path d="M14 56h36"/></g><g stroke="#eaf6ff" stroke-width="1.2"><path d="M19 35v6m-2.6-4.5 5.2 3m-5.2 0 5.2-3M44 43v5m-2.2-3.8 4.4 2.6m-4.4 0 4.4-2.6M31 52v7m-3-5.3 6 3.6m-6 0 6-3.6"/></g><g fill="#eaf6ff"><circle cx="47" cy="37" r="1.1"/><circle cx="17" cy="58" r=".9"/></g></svg>`,
   drz:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M23 45v5M31 47v6M39 45v5"/></g></svg>`,
   rain:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M22 44l-2.5 8M32 46l-2.5 8M42 44l-2.5 8"/></g></svg>`,
   hrain:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 34a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M19 42l-3 9M28 44l-3 9M37 44l-3 9M46 42l-3 9"/></g></svg>`,
-  frz:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="#aee6ec" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M24 44l-2 7M38 44l-2 7"/></g><g fill="#eafcff"><circle cx="27" cy="50" r="1.35"/><circle cx="33" cy="53" r="1.15"/><circle cx="43" cy="49" r="1.25"/><circle cx="18" cy="54" r="1.05"/></g></svg>`,
+  frz:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="#aee6ec" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M24 44l-2 7M38 44l-2 7"/></g><g stroke="#eafcff" stroke-width="1.25" stroke-linecap="round" fill="none"><path d="M30 43v6m-2.6-4.5 5.2 3m-5.2 0 5.2-3M43 50v8m-3.5-6 7 4m-7 0 7-4M22 55v5m-2.2-3.8 4.4 2.6m-4.4 0 4.4-2.6"/></g><g fill="#eafcff"><circle cx="32" cy="55" r="1.1"/><circle cx="17" cy="47" r=".9"/></g></svg>`,
   ssn:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M20 44l-2.5 8M31 46l-2.5 8M42 44l-2.5 8"/></g><g fill="#eaf6ff"><circle cx="24" cy="48" r="1.35"/><circle cx="35" cy="51" r="1.15"/><circle cx="46" cy="49" r="1.25"/><circle cx="14" cy="51" r="1.05"/></g></svg>`,
   snow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g fill="#eaf6ff"><circle cx="22" cy="46" r="2.2"/><circle cx="32" cy="52" r="2.2"/><circle cx="42" cy="46" r="2.2"/><circle cx="27" cy="57" r="1.7" fill="#cfe8ff"/><circle cx="37" cy="58" r="1.7" fill="#cfe8ff"/></g></svg>`,
   hsnow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 34a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g fill="#eaf6ff"><circle cx="19" cy="44" r="2.2"/><circle cx="29" cy="49" r="2.2"/><circle cx="39" cy="44" r="2.2"/><circle cx="49" cy="49" r="2" fill="#cfe8ff"/><circle cx="24" cy="56" r="1.9" fill="#cfe8ff"/><circle cx="34" cy="59" r="1.9" fill="#cfe8ff"/><circle cx="44" cy="56" r="1.9" fill="#cfe8ff"/></g></svg>`,
@@ -3376,15 +3378,17 @@ q.addEventListener('keydown',e=>{
   if(e.key==='Escape') clearBtn.click();
 });
 goBtn.addEventListener('click',submitSearch);
-$('#refreshPageBtn').addEventListener('click',async()=>{
-  const btn=$('#refreshPageBtn');
-  if(btn.disabled) return;
-  btn.disabled=true;
+async function refreshWeatherData(){
+  const buttons=[$('#refreshPageBtn'),$('#miniRefresh')];
+  if(buttons.some(btn=>btn.disabled)) return;
+  buttons.forEach(btn=>{btn.disabled=true;btn.setAttribute('aria-busy','true');});
   try{
     if(state.place){ toast(t('refreshing')); await loadWeather(state.place); }
+    else if(document.documentElement.classList.contains('mini-mode')) $('#miniFull').focus();
     else q.focus();
-  }finally{ btn.disabled=false; }
-});
+  }finally{buttons.forEach(btn=>{btn.disabled=false;btn.removeAttribute('aria-busy');});}
+}
+$('#refreshPageBtn').addEventListener('click',refreshWeatherData);
 $('#miniHeaderBtn').addEventListener('click',()=>setMiniMode(true));
 clearBtn.addEventListener('click',()=>{ q.value=''; clearBtn.classList.remove('show'); hidePickBar(); q.focus(); });
 q.addEventListener('input',()=>clearBtn.classList.toggle('show',!!q.value));
@@ -3782,9 +3786,10 @@ function applyLang(){
   const refreshLabel={en:'Refresh data',ru:'Обновить данные',es:'Actualizar datos',pt:'Atualizar dados',de:'Daten aktualisieren',fr:'Actualiser les données',it:'Aggiorna dati',ja:'データを更新',ko:'데이터 새로고침',hi:'डेटा अपडेट करें',id:'Perbarui data',ar:'تحديث البيانات',tr:'Verileri yenile'}[LANG]||'Refresh data';
   const refreshPageBtn=$('#refreshPageBtn'),miniHeaderBtn=$('#miniHeaderBtn');
   refreshPageBtn.title=refreshLabel;refreshPageBtn.setAttribute('aria-label',refreshLabel);$('#refreshPageLabel').textContent=refreshLabel;
+  $('#miniRefreshLabel').textContent=refreshLabel;$('#miniRefresh').title=refreshLabel;
   miniHeaderBtn.title=settingsText('mini');miniHeaderBtn.setAttribute('aria-label',settingsText('mini'));
   const wlBtn=$('#weatherLegendBtn'); if(wlBtn) wlBtn.title=t('weatherLegend');
-  const legalBtn=$('#legalBtn'); if(legalBtn) legalBtn.title=t('privacyTitle');
+  const legalBtn=$('#legalBtn'); if(legalBtn){legalBtn.title=t('privacyTitle');legalBtn.setAttribute('aria-label',t('privacyTitle'));}
   if($('#weatherLegendModal')?.classList.contains('show')) renderWeatherLegend();
   const da=dirsArr();
   $('#cN').textContent=da[0]; $('#cE').textContent=da[4]; $('#cS').textContent=da[8]; $('#cW').textContent=da[12];
@@ -3944,6 +3949,15 @@ function freezeReveals(){
   });
 }
 
+function placeTitle(place){
+  if(place.geo) return t('yourPlace')+(place.geoCity?' ('+place.geoCity+')':'');
+  return LANG==='en'?(place.nameEn||place.name||''):(place.name||place.nameEn||'');
+}
+// Missing is_day in an old cached forecast does not imply nighttime.
+function weatherIcon(wk,isDay){
+  const icon=isDay===0?(wk==='clear'?'moon':wk==='ptcl'?'ptclNight':KIND[wk].icon):KIND[wk].icon;
+  return ICON[icon]||ICON.cloud;
+}
 function renderAll(data,place){
   renderFavorites();
   const c=data.current, d=data.daily, h=data.hourly;
@@ -3958,7 +3972,7 @@ function renderAll(data,place){
     function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     const primary = LANG==='en' ? (place.nameEn||place.name||'') : (place.name||place.nameEn||'');
     if(place.geo){
-      $('#cityName').innerHTML=`<span class="geoLbl">${t('yourPlace')}</span>`;
+      $('#cityName').innerHTML=`<span class="geoLbl">${esc(placeTitle(place))}</span>`;
     }else{
       $('#cityName').textContent=primary;
     }
@@ -3971,7 +3985,7 @@ function renderAll(data,place){
     $('#unitLab').textContent=state.unit==='k'?'K':'°'+state.unit.toUpperCase();
     animNum($('#tempNow'),c.temperature_2m,dispT);
     tempColor(c.temperature_2m);
-    $('#heroIco').innerHTML=ICON[k.icon]||ICON.cloud;
+    $('#heroIco').innerHTML=weatherIcon(wk,c.is_day);
     $('#feels').textContent=dispT(c.apparent_temperature)+deg();
     $('#fWind').textContent=windNum(c.wind_speed_10m)+' '+windUnitLabel();
     $('#fHum').textContent=c.relative_humidity_2m+'%';
@@ -4058,7 +4072,7 @@ function renderHours(data){
     const hk=kindForHour(h,i);
     html+=`<div class="hitem${i===idx?' now':''}" style="animation:popS .5s ${((i-idx)*0.028).toFixed(2)}s both" title="${t('wx_'+hk).replace(/"/g,'&quot;')}">
       <span class="ht">${i===idx&&!state.cached?t('now'):cityTimeStr(h.time[i])}</span>
-      ${ICON[KIND[hk].icon]||ICON.cloud}
+      ${weatherIcon(hk,h.is_day?.[i])}
       <span class="htv">${dispT(h.temperature_2m[i])}${deg()}</span>
       <span class="hp">${prob>=15?prob+'%':''}</span>
     </div>`;
@@ -5117,7 +5131,9 @@ const WEATHER_STATES=[
 function renderWeatherLegend(){
   const list=$('#weatherLegendList');
   if(!list) return;
-  list.innerHTML=WEATHER_STATES.map(([n,key,icon])=>`<div class="weather-legend-item"><span class="weather-legend-num">${n}</span>${ICON[icon]||ICON.cloud}<span class="weather-legend-name">${t(key)}</span></div>`).join('');
+  const states=WEATHER_STATES.map(([n,key,icon])=>[n,t(key),icon]);
+  states.push(['19',settingsText('clearNight'),'moon'],['20',settingsText('partlyCloudyNight'),'ptclNight']);
+  list.innerHTML=states.map(([n,label,icon])=>`<div class="weather-legend-item"><span class="weather-legend-num">${n}</span>${ICON[icon]||ICON.cloud}<span class="weather-legend-name">${label}</span></div>`).join('');
 }
 function setWeatherLegend(open){
   const modal=$('#weatherLegendModal');

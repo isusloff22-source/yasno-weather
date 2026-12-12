@@ -35,4 +35,24 @@ const SETTINGS_COPY=Object.fromEntries(Object.entries(SETTINGS_ROWS).map(([lang,
  ...Object.fromEntries(SETTINGS_KEYS.map((key,i)=>[key,row[i]])),
  ...Object.fromEntries(SETTINGS_POLISH_KEYS.map((key,i)=>[key,SETTINGS_POLISH_ROWS[lang][i]]))
 }]));
+const SETTINGS_VISUAL_COPY={
+ en:['Language','Clear sky (night)','Partly cloudy (night)','Choose the desired mode'],
+ ru:['Язык','Ясно (ночь)','Переменная облачность (ночь)','Выберите нужный режим'],
+ es:['Idioma','Despejado (noche)','Parcialmente nublado (noche)','Elige el modo que prefieras'],
+ pt:['Idioma','Céu limpo (noite)','Parcialmente nublado (noite)','Escolha o modo desejado'],
+ de:['Sprache','Klar (Nacht)','Teilweise bewölkt (Nacht)','Gewünschten Modus auswählen'],
+ fr:['Langue','Ciel dégagé (nuit)','Partiellement nuageux (nuit)','Choisissez le mode souhaité'],
+ it:['Lingua','Sereno (notte)','Parzialmente nuvoloso (notte)','Scegli la modalità desiderata'],
+ ja:['言語','晴れ（夜）','晴れ時々曇り（夜）','希望するモードを選択'],
+ ko:['언어','맑음 (밤)','구름 조금 (밤)','원하는 모드를 선택하세요'],
+ hi:['भाषा','साफ़ आसमान (रात)','आंशिक रूप से बादल (रात)','अपना पसंदीदा मोड चुनें'],
+ id:['Bahasa','Cerah (malam)','Berawan sebagian (malam)','Pilih mode yang diinginkan'],
+ ar:['اللغة','صافٍ (ليلًا)','غائم جزئيًا (ليلًا)','اختر الوضع المطلوب'],
+ tr:['Dil','Açık (gece)','Parçalı bulutlu (gece)','İstediğiniz modu seçin']
+};
+for(const [lang,[languageButton,clearNight,partlyCloudyNight,mode]] of Object.entries(SETTINGS_VISUAL_COPY)){
+ Object.assign(SETTINGS_COPY[lang],{languageButton,clearNight,partlyCloudyNight});
+ // Keep the device-specific steps, but never prescribe granting permission.
+ for(const key of ['geoBrowser','geoApp']) SETTINGS_COPY[lang][key]=SETTINGS_COPY[lang][key].replace(/([→←])[^→←]+$/,(_,arrow)=>arrow+' '+mode+(lang==='hi'?'।':lang==='ja'?'。':'.'));
+}
 function settingsText(key){return (SETTINGS_COPY[LANG]||SETTINGS_COPY.en)[key];}

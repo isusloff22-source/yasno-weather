@@ -11,17 +11,27 @@
  modal.innerHTML=`<div class="settings-head"><h2 id="settingsTitle" data-settings="settings"></h2><button id="settingsClose" type="button">✕</button></div>
  <div class="settings-body">
  <section id="settingsUnits"><h3 data-i18n="units">Units of measurement</h3><div class="settings-field"><span data-settings="temperature"></span><div id="temperatureSlot"></div></div></section>
- <section><h3 data-settings="interface"></h3><label class="settings-field"><span data-settings="language"></span><span id="languageSlot"></span></label></section>
  <section><h3 data-settings="automation"></h3><label class="settings-field"><span data-settings="interval"></span><select id="refreshInterval" aria-describedby="intervalHint"></select></label><p id="intervalHint" data-settings="intervalHint"></p><button type="button" id="geoPermissionBtn"><span data-settings="permission"></span><b id="geoPermissionStatus" aria-live="polite"></b></button></section>
  <section id="settingsLinks"><h3 data-settings="links"></h3><div id="settingsResources"></div></section></div>`;
  document.body.append(modal);
  byId('temperatureSlot').append(byId('unit'));
- byId('languageSlot').append(byId('langSel'));
+ const languageButton=document.createElement('button');languageButton.id='languageBtn';languageButton.type='button';languageButton.className='icoBtn';
+ languageButton.setAttribute('aria-controls','languageModal');languageButton.setAttribute('aria-expanded','false');
+ languageButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg><span data-settings="languageButton"></span>';
+ const languageModal=document.createElement('dialog');languageModal.id='languageModal';languageModal.setAttribute('aria-labelledby','languageTitle');
+ languageModal.innerHTML='<div class="settings-head"><h2 id="languageTitle" data-settings="languageButton"></h2><button id="languageClose" type="button">✕</button></div><div class="settings-body"><label class="settings-field"><span data-settings="language"></span><span id="languageSlot"></span></label></div>';
+ document.body.append(languageModal);byId('languageSlot').append(byId('langSel'));
+ languageButton.addEventListener('click',()=>{refreshSettingsUI();languageModal.showModal();languageButton.setAttribute('aria-expanded','true');byId('langSel').focus();});
+ byId('languageClose').addEventListener('click',()=>languageModal.close());
+ languageModal.addEventListener('close',()=>{languageButton.setAttribute('aria-expanded','false');languageButton.focus();});
+ const icon=path=>'<svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+ byId('geoPermissionBtn').insertAdjacentHTML('afterbegin',icon('<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'));
+ byId('refreshInterval').previousElementSibling.insertAdjacentHTML('beforebegin',icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'));
  const units=byId('unitsPanel');units.open=true;byId('settingsUnits').append(units);
- byId('settingsResources').append(byId('weatherLegendBtn'),byId('legalBtn'),byId('installBtn'));
+ byId('settingsResources').append(byId('appUpdatesBtn'),byId('weatherLegendBtn'),byId('legalBtn'),byId('installBtn'));
  byId('settingsLinks').append(document.querySelector('.feedback-actions'),byId('feedbackEmail'));
  const row=document.querySelector('.headerControls .icoRow');
- row.replaceChildren(byId('appUpdatesBtn'),byId('geo'),button,byId('seniorToggle'),byId('refreshPageBtn'),byId('miniHeaderBtn'));
+ row.replaceChildren(languageButton,byId('geo'),button,byId('seniorToggle'),byId('refreshPageBtn'),byId('miniHeaderBtn'));
  // Keep both the visual order and keyboard order directly above the search field.
  document.querySelector('.top').insertBefore(document.querySelector('.headerControls'),document.querySelector('.searchRow'));
  document.querySelector('.langTools').remove();
@@ -30,7 +40,7 @@
  modal.addEventListener('close',()=>{document.body.append(byId('toast'));button.setAttribute('aria-expanded','false');if(!document.documentElement.classList.contains('mini-mode'))button.focus();});
  modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
  // Close the native dialog before opening the existing overlaid information windows.
- ['weatherLegendBtn','legalBtn'].forEach(id=>byId(id).addEventListener('click',()=>modal.close()));
+ ['appUpdatesBtn','weatherLegendBtn','legalBtn'].forEach(id=>byId(id).addEventListener('click',()=>modal.close()));
  byId('refreshInterval').addEventListener('change',e=>{
   autoRefreshMinutes=normalRefreshMinutes(e.target.value);
   try{localStorage.setItem('yasno-refresh-minutes',String(autoRefreshMinutes));}catch(err){}
@@ -41,8 +51,9 @@
   modal.close();await requestGeo(false);await readGeoPermission();
  });
  const mini=document.createElement('section');mini.id='miniScreen';mini.hidden=true;
- mini.innerHTML='<article class="mini-card"><h1 id="miniCity">—</h1><div id="miniIcon" aria-hidden="true"></div><p id="miniCondition">—</p><div id="miniTemperature">—</div><p><span data-i18n="feels">Feels like</span> <b id="miniFeels">—</b></p><p><span data-i18n="wind">Wind</span> <b id="miniWind">—</b></p><p id="miniUpdated" role="status">—</p><button id="miniFull" type="button" data-settings="full"></button></article>';
+ mini.innerHTML='<article class="mini-card"><h1 id="miniCity">—</h1><div id="miniIcon" aria-hidden="true"></div><p id="miniCondition">—</p><div id="miniTemperature">—</div><p><span data-i18n="feels">Feels like</span> <b id="miniFeels">—</b></p><p><span data-i18n="wind">Wind</span> <b id="miniWind">—</b></p><p id="miniUpdated" role="status">—</p><div class="mini-actions"><button id="miniFull" type="button" data-settings="full"></button><button id="miniRefresh" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7.5 7.5 0 0 1 12-2l3 5M19 15a7.5 7.5 0 0 1-12 2l-3-5"/></svg><span id="miniRefreshLabel"></span></button></div></article>';
  document.body.append(mini);byId('miniFull').addEventListener('click',()=>setMiniMode(false));
+ byId('miniRefresh').addEventListener('click',()=>refreshWeatherData());
  const help=document.createElement('dialog');help.id='settingsHelp';help.setAttribute('aria-labelledby','settingsHelpTitle');help.setAttribute('aria-describedby','settingsHelpText');
  help.innerHTML='<div class="settings-head"><h2 id="settingsHelpTitle"></h2><button id="settingsHelpClose" type="button">✕</button></div><div class="settings-body"><p id="settingsHelpText"></p></div>';
  document.body.append(help);
@@ -72,6 +83,8 @@ function refreshSettingsUI(){
  document.querySelectorAll('[data-settings]').forEach(e=>e.textContent=settingsText(e.dataset.settings));
  const closeLabel=(APP_UPDATE_LABELS[LANG]||APP_UPDATE_LABELS.en)[3];
  document.getElementById('settingsClose').setAttribute('aria-label',closeLabel);
+ document.getElementById('languageClose').setAttribute('aria-label',closeLabel);
+ document.getElementById('langSel').title=settingsText('language');
  document.getElementById('settingsHelpClose').setAttribute('aria-label',closeLabel);
  const select=document.getElementById('refreshInterval');
  select.replaceChildren(...[15,30,45,60,120,180,240,300].map((n,i)=>{const o=document.createElement('option');o.value=n;o.textContent=settingsText('intervals')[i];return o;}));
@@ -110,8 +123,10 @@ function renderMini(data,place){
  const put=(id,text)=>document.getElementById(id).textContent=text;
  const c=data.current;let wk=WC[c.weather_code]||'over';
  if(c.rain>0&&c.snowfall>0)wk=pickHigher(wk,'ssn');
- put('miniCity',place.geo?(place.geoCity||t('yourPlace')):(LANG==='en'?(place.nameEn||place.name):(place.name||place.nameEn)));
- document.getElementById('miniIcon').innerHTML=ICON[!c.is_day&&KIND[wk].icon==='sun'?'moon':KIND[wk].icon]||ICON.cloud;
+ put('miniCity',placeTitle(place));
+ document.getElementById('miniIcon').innerHTML=weatherIcon(wk,c.is_day);
+ const temperature=document.getElementById('miniTemperature');
+ temperature.classList.add('hbig');temperature.classList.toggle('hot',c.temperature_2m>=25);temperature.classList.toggle('cold',c.temperature_2m<=0);
  put('miniCondition',t('wx_'+wk));
  put('miniTemperature',dispT(c.temperature_2m)+(state.unit==='k'?'K':'°'+state.unit.toUpperCase()));
  put('miniFeels',Number.isFinite(c.apparent_temperature)?dispT(c.apparent_temperature)+deg():'—');
