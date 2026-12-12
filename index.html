@@ -560,6 +560,7 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
 <link rel="stylesheet" href="favorites.css">
 <link rel="stylesheet" href="comfort.css">
 <link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="day-details.css">
 </head>
 <body>
 <div id="geoModal" style="display:none">
@@ -1001,11 +1002,12 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script src="favorites.js"></script>
 <script src="comfort.js"></script>
 <script src="settings-copy.js"></script>
+<script src="day-details-copy.js"></script>
 <script src="settings.js"></script>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.12.05.5';
+const APP_VERSION='2026.12.12.5';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1042,7 +1044,7 @@ id:'• Metrik baru pada kartu: hembusan kencang maksimum dalam 24 jam, suhu bol
 ar:'• مؤشرات جديدة في البطاقات: أقصى هبّات رياح خلال 24 ساعة، درجة حرارة البصلة الرطبة، الإشعاع الشمسي، تغير الضغط خلال آخر 3 ساعات، وتسميات النهار القطبي / الليل القطبي.\n• وحدات مرنة: كلفن، سرعة الرياح (m/s، km/h، mph، عقدة، بيوفورت)، الضغط (mmHg، hPa، mbar، kPa، inHg) ومؤشر جودة الهواء الأمريكي أو الأوروبي. يُحفظ الاختيار على الجهاز.\n• أزرار الرأس لها تسميات واضحة وإبراز عند الضغط؛ وأُضيف زر «مشاركة التطبيق» في الأسفل.',
 tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ıslak termometre sıcaklığı, güneş radyasyonu, son 3 saatteki basınç değişimi ve kutup günü / kutup gecesi etiketleri.\n• Esnek ölçü birimleri: Kelvin, rüzgâr hızı (m/s, km/h, mph, kn, Beaufort), basınç (mmHg, hPa, mbar, kPa, inHg) ve US veya EU hava kalitesi indeksi. Seçim cihazda saklanır.\n• Üstteki düğmelerde anlaşılır etiketler ve basma vurgusu var; alta «Uygulamayı paylaş» düğmesi eklendi.'
 };
-for(const lang of Object.keys(APP_UPDATE_LABELS)) APP_UPDATE_LABELS[lang][15]=SETTINGS_COPY[lang].release;
+for(const lang of Object.keys(APP_UPDATE_LABELS)) APP_UPDATE_LABELS[lang][15]=DAY_DETAILS_COPY[lang].title.replace('{date}','5 / 7')+' · '+DAY_DETAILS_COPY[lang].hours+' · '+DAY_DETAILS_COPY[lang].summary;
 let appUpdateRegistration=null,appUpdateBusy=false,appUpdateReloaded=false;
 let appUpdateTimer=null,appUpdateChecking=false,appUpdateStatus=14,appUpdateCheckedAt='',appUpdateWelcome=false,appUpdateControllerChanged=false;
 // Keep the open page distinct from a release found on the server.
@@ -3810,7 +3812,7 @@ async function loadWeather(place,intent=locationIntent){
   const url='https://api.open-meteo.com/v1/forecast'
     +`?latitude=${place.lat}&longitude=${place.lon}`
     +'&current=temperature_2m,apparent_temperature,is_day,precipitation,rain,snowfall,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,surface_pressure,cloud_cover,visibility,wet_bulb_temperature_2m,shortwave_radiation'
-    +'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,rain,snowfall,weather_code,is_day,visibility,uv_index,dew_point_2m,wet_bulb_temperature_2m,shortwave_radiation,wind_gusts_10m,sunshine_duration,relative_humidity_2m,pressure_msl,soil_temperature_0cm,snow_depth'
+    +'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,rain,snowfall,weather_code,is_day,visibility,uv_index,dew_point_2m,wet_bulb_temperature_2m,shortwave_radiation,wind_speed_10m,wind_gusts_10m,sunshine_duration,relative_humidity_2m,pressure_msl,soil_temperature_0cm,snow_depth'
     +'&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,daylight_duration,sunshine_duration,uv_index_max,precipitation_sum,rain_sum,precipitation_probability_max,wind_speed_10m_max,snowfall_sum,pressure_msl_max,pressure_msl_min'
     +'&timezone=auto&forecast_days=7';
 
@@ -3838,10 +3840,12 @@ async function loadWeather(place,intent=locationIntent){
 
   let aqiData=null;
   try{
-    const ra=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=us_aqi,european_aqi,pm2_5,pm10&timezone=auto`,2,ctrl.signal);
+    const ra=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=us_aqi,european_aqi,pm2_5,pm10&hourly=us_aqi,european_aqi&forecast_days=7&timezone=auto`,2,ctrl.signal);
     aqiData=await ra.json();
   }catch(e){ aqiData=null; }
   if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
+  // Store hourly AQI with this forecast, never reuse another location's air data.
+  data.yasnoAqiHourly=Array.isArray(aqiData?.hourly?.time)?aqiData.hourly:null;
   state.aqi=(aqiData&&aqiData.current&&(aqiData.current.us_aqi!=null||aqiData.current.european_aqi!=null||aqiData.current.pm2_5!=null||aqiData.current.pm10!=null))?aqiData.current:null;
 
   hideErr(); hidePickBar(); hideOfflineScreen(); hideWeatherErrorScreen();
@@ -4037,6 +4041,7 @@ function renderAll(data,place){
   });
 
   safe(()=>renderMini(data,place));
+  if(typeof renderSelectedForecastDay==='function')safe(()=>renderSelectedForecastDay());
   if(renderAll._seen){
     freezeReveals();
   } else {
@@ -4098,7 +4103,7 @@ function renderDays5(data){
     const hum=hums.length?Math.round(hums.reduce((a,b)=>a+b,0)/hums.length):null;
     const pmm=pressNum((d.pressure_msl_min[i]+d.pressure_msl_max[i])/2)+(state.pressureUnit==='mmhg'?'':' '+pressUnitLabel());
     const prob=d.precipitation_probability_max[i];
-    html+=`<div class="dcard${i===0?' today':''}" style="--tint:${kk.tint||'#ffd166'};--d:${(i*0.07).toFixed(2)}s" title="${t('wx_'+wk).replace(/"/g,'&quot;')}">
+    html+=`<button type="button" data-forecast-day="${d.time[i]}" aria-haspopup="dialog" aria-controls="dayDetailsModal" class="dcard${i===0?' today':''}" style="--tint:${kk.tint||'#ffd166'};--d:${(i*0.07).toFixed(2)}s" title="${t('wx_'+wk).replace(/"/g,'&quot;')}">
       <div class="dhead"><b>${dayName(d.time[i],i)}</b><span>${dateShort(d.time[i])}</span></div>
       <div class="dico">${ICON[kk.icon]||ICON.cloud}</div>
       <div class="dtemps"><b>${dispT(d.temperature_2m_max[i])}${deg()}</b><span>${comfortText('minimum')} ${dispT(d.temperature_2m_min[i])}${deg()}</span></div>
@@ -4108,7 +4113,8 @@ function renderDays5(data){
         <span class="row"><span class="lbl c-press">${MI.gauge}${t('press')}</span><b class="v-press">${pmm}</b></span>
         <span class="row"><span class="lbl c-prob">${MI.umb}${t('precS')}</span><b class="v-prob">${prob!=null?prob+'%':'—'}</b></span>
       </div>
-    </div>`;
+      <span class="day-details-hint"><span class="day-details-hint-full">${dayDetailsText('hint')}</span><span class="day-details-hint-short">${dayDetailsText('short')}</span></span>
+    </button>`;
   }
   $('#days5').innerHTML=html;
 }
@@ -5149,5 +5155,6 @@ $('#weatherLegendBtn').addEventListener('click',()=>setWeatherLegend(true));
 $('#weatherLegendClose').addEventListener('click',()=>setWeatherLegend(false));
 document.querySelector('#weatherLegendModal .weather-legend-back').addEventListener('click',()=>setWeatherLegend(false));
 </script>
+<script src="day-details.js"></script>
 </body>
 </html>

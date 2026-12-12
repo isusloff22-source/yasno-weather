@@ -1,0 +1,39 @@
+.days5>.dcard{display:block;width:100%;min-width:0;text-align:start;color:var(--ink);font:inherit;cursor:pointer;container-type:inline-size}
+.days5>.dcard:focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-color:var(--acc2)}
+.day-details-hint{display:block;margin-top:12px;color:var(--acc2);font-size:clamp(10px,3.9cqi,12px);line-height:1.5;white-space:nowrap}
+.day-details-hint-short{display:none}
+@container(max-width:240px){.day-details-hint-full{display:none}.day-details-hint-short{display:inline}}
+#dayDetailsModal{margin:auto;width:min(980px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:22px;background:#0b2133;color:var(--ink);font-family:var(--body);overscroll-behavior:contain}
+#dayDetailsModal::backdrop{background:rgba(0,8,18,.75);backdrop-filter:blur(5px)}
+.day-details-open{overflow:hidden}
+.day-details-head{padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+#dayDetailsBack{min-height:44px;padding:8px 12px;margin:-4px 0 12px -12px;border:1px solid transparent;border-radius:12px;color:var(--acc2);text-align:start;font-size:14px;transition:border-color .2s}
+#dayDetailsBack:hover{border-color:var(--acc2)}
+.day-details-head h2{font:600 clamp(19px,3vw,26px)/1.4 var(--body);margin:0;overflow-wrap:anywhere}
+.day-details-head p{color:var(--mut);margin-top:8px;overflow-wrap:anywhere}
+.day-details-body{padding:20px 24px 24px}
+.day-details-body h3{font:600 16px/1.5 var(--body);margin:0 0 12px}
+#daySummary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 24px;margin:0}
+#daySummary dt{color:var(--mut);font-size:13px;line-height:1.5}
+#daySummary dd{font:600 22px/1.5 var(--mono);margin:4px 0 0;overflow-wrap:anywhere}
+#daySummary small{color:var(--mut);font-size:12px}
+#dayTemperatureNote,#dayDetailsSource{color:var(--mut);font-size:12px;line-height:1.6;margin:16px 0 24px}
+#dayDetailsSource{margin-bottom:0}
+#dayHours{direction:ltr;max-width:100%;margin:0;min-height:44px}
+#dayHours .day-hour{align-items:stretch;width:200px;min-width:200px;gap:8px;padding:16px;direction:inherit;cursor:default}
+#dayHours .ht{text-align:center;color:var(--ink);font-size:15px}
+.day-hour-icon{text-align:center}.day-hour-icon svg{width:40px;height:40px}
+.day-hour-condition{font-size:13px;line-height:1.5;min-height:3em;text-align:center;color:var(--mut)}
+.day-hour dl{display:grid;gap:10px;margin:0}
+.day-hour dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.day-hour dt{font-size:12px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere}
+.day-hour dd{margin:0;font:600 13px/1.5 var(--mono);white-space:nowrap}
+[dir=rtl] #dayHours .day-hour{direction:rtl}
+.senior-mode #dayDetailsModal{background:#18283b;--mut:#d4e4ef}
+.senior-mode .day-details-hint{font-size:16px}.senior-mode .day-details-hint-full{display:none}.senior-mode .day-details-hint-short{display:inline}
+.senior-mode #dayDetailsBack{font-size:19px;min-height:48px}.senior-mode .day-details-head h2{font-size:28px}
+.senior-mode #daySummary dt,.senior-mode .day-hour dt{font-size:18px}.senior-mode #daySummary dd{font-size:28px}
+.senior-mode #daySummary small,.senior-mode #dayTemperatureNote,.senior-mode #dayDetailsSource{font-size:16px}
+.senior-mode #dayHours .day-hour{width:280px;min-width:280px}.senior-mode .day-hour dd{font-size:19px}.senior-mode .day-hour-condition{font-size:18px}
+@media(max-width:480px){.day-details-head,.day-details-body{padding:16px}#daySummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#daySummary dd{font-size:19px}.senior-mode #daySummary{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.days5>.dcard,#dayDetailsBack{transition:none}.days5>.dcard:hover,#dayHours .day-hour:hover{transform:none}}
