@@ -60,7 +60,10 @@ function renderSelectedForecastDay(){
  const humidity=average('relative_humidity_2m');
  if(humidity!=null)metric(t('hum'),fmt(humidity)+'%',text('mean'));
  const pressure=average('pressure_msl');
- if(pressure!=null)metric(t('press'),pressNum(pressure)+' '+pressUnitLabel(),text('mean'));
+ if(pressure!=null){
+  metric(t('press'),pressNum(pressure)+' '+pressUnitLabel(),text('mean'));
+  summary.lastElementChild.classList.add('day-summary-pressure');
+ }
  const aq=data.yasnoAqiHourly,key=state.aqiScale==='eu'?'european_aqi':'us_aqi';
  const aqValues=[];
  aq?.time?.forEach((time,i)=>{if(time.slice(0,10)===selectedForecastDay)aqValues.push(aq[key]?.[i]);});
