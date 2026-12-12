@@ -50,7 +50,24 @@ const SETTINGS_VISUAL_COPY={
  ar:['اللغة','صافٍ (ليلًا)','غائم جزئيًا (ليلًا)','اختر الوضع المطلوب'],
  tr:['Dil','Açık (gece)','Parçalı bulutlu (gece)','İstediğiniz modu seçin']
 };
+const SETTINGS_DAY_COPY={
+ en:['Clear sky (day)','Partly cloudy (day)'],
+ ru:['Ясно (день)','Переменная облачность (день)'],
+ es:['Despejado (día)','Parcialmente nublado (día)'],
+ pt:['Céu limpo (dia)','Parcialmente nublado (dia)'],
+ de:['Klar (Tag)','Teilweise bewölkt (Tag)'],
+ fr:['Ciel dégagé (jour)','Partiellement nuageux (jour)'],
+ it:['Sereno (giorno)','Parzialmente nuvoloso (giorno)'],
+ ja:['晴れ（昼）','晴れ時々曇り（昼）'],
+ ko:['맑음 (낮)','구름 조금 (낮)'],
+ hi:['साफ़ आसमान (दिन)','आंशिक रूप से बादल (दिन)'],
+ id:['Cerah (siang)','Berawan sebagian (siang)'],
+ ar:['صافٍ (نهارًا)','غائم جزئيًا (نهارًا)'],
+ tr:['Açık (gündüz)','Parçalı bulutlu (gündüz)']
+};
 for(const [lang,[languageButton,clearNight,partlyCloudyNight,mode]] of Object.entries(SETTINGS_VISUAL_COPY)){
+ const [clearDay,partlyCloudyDay]=SETTINGS_DAY_COPY[lang];
+ Object.assign(SETTINGS_COPY[lang],{clearDay,partlyCloudyDay});
  Object.assign(SETTINGS_COPY[lang],{languageButton,clearNight,partlyCloudyNight});
  // Keep the device-specific steps, but never prescribe granting permission.
  for(const key of ['geoBrowser','geoApp']) SETTINGS_COPY[lang][key]=SETTINGS_COPY[lang][key].replace(/([→←])[^→←]+$/,(_,arrow)=>arrow+' '+mode+(lang==='hi'?'।':lang==='ja'?'。':'.'));
