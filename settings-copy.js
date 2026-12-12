@@ -72,4 +72,20 @@ for(const [lang,[languageButton,clearNight,partlyCloudyNight,mode]] of Object.en
  // Keep the device-specific steps, but never prescribe granting permission.
  for(const key of ['geoBrowser','geoApp']) SETTINGS_COPY[lang][key]=SETTINGS_COPY[lang][key].replace(/([→←])[^→←]+$/,(_,arrow)=>arrow+' '+mode+(lang==='hi'?'।':lang==='ja'?'。':'.'));
 }
+const GEO_MANUAL_INTRO={
+ en:'If the system location permission prompt does not appear, open settings manually:',
+ ru:'Если системное окно запроса геолокации не появляется, откройте настройки вручную:',
+ es:'Si no aparece la ventana del sistema para solicitar acceso a la ubicación, abre los ajustes manualmente:',
+ pt:'Se a janela do sistema para solicitar acesso à localização não aparecer, abra as configurações manualmente:',
+ de:'Wenn die Systemabfrage für den Standortzugriff nicht erscheint, öffne die Einstellungen manuell:',
+ fr:'Si la fenêtre système de demande d’accès à la position ne s’affiche pas, ouvrez les paramètres manuellement :',
+ it:'Se la finestra di sistema per richiedere l’accesso alla posizione non appare, apri le impostazioni manualmente:',
+ ja:'位置情報の許可を求めるシステム画面が表示されない場合は、設定を手動で開いてください：',
+ ko:'위치 권한을 요청하는 시스템 창이 나타나지 않으면 설정을 직접 여세요:',
+ hi:'यदि स्थान की अनुमति माँगने वाली सिस्टम विंडो दिखाई नहीं देती है, तो सेटिंग मैन्युअल रूप से खोलें:',
+ id:'Jika jendela sistem untuk meminta izin lokasi tidak muncul, buka pengaturan secara manual:',
+ ar:'إذا لم تظهر نافذة النظام لطلب إذن الموقع، فافتح الإعدادات يدويًا:',
+ tr:'Sistemin konum izni penceresi görünmüyorsa ayarları elle açın:'
+};
+for(const [lang,intro] of Object.entries(GEO_MANUAL_INTRO)) SETTINGS_COPY[lang].geoManualIntro=intro;
 function settingsText(key){return (SETTINGS_COPY[LANG]||SETTINGS_COPY.en)[key];}
