@@ -6,12 +6,8 @@ dayDetailsDialog.id='dayDetailsModal';
 dayDetailsDialog.setAttribute('aria-labelledby','dayDetailsTitle');
 dayDetailsDialog.innerHTML='<header class="day-details-head"><button type="button" id="dayDetailsBack" autofocus></button><h2 id="dayDetailsTitle"></h2><p id="dayDetailsPlace"></p></header><div class="day-details-body"><h3 id="daySummaryTitle"></h3><dl id="daySummary"></dl><p id="dayTemperatureNote"></p><h3 id="dayHoursTitle"></h3><div class="strip" id="dayHours" tabindex="0"></div><p id="dayDetailsSource"></p></div>';
 document.body.append(dayDetailsDialog);
-document.getElementById('dayDetailsBack').addEventListener('click',()=>dayDetailsDialog.close());
-dayDetailsDialog.addEventListener('click',e=>{
- if(e.target!==dayDetailsDialog)return;
- const r=dayDetailsDialog.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dayDetailsDialog.close();
-});
+document.getElementById('dayDetailsBack').addEventListener('click',()=>YasnoMotion.closeDialog(dayDetailsDialog));
+YasnoMotion.setupDialog(dayDetailsDialog);
 dayDetailsDialog.addEventListener('close',()=>{
  const day=selectedForecastDay;selectedForecastDay=null;
  document.documentElement.classList.remove('day-details-open');
@@ -28,7 +24,7 @@ function renderSelectedForecastDay(){
  if(!selectedForecastDay||!state.data)return;
  const data=state.data,d=data.daily,h=data.hourly;
  const di=d.time.indexOf(selectedForecastDay);
- if(di<0){if(dayDetailsDialog.open)dayDetailsDialog.close();else selectedForecastDay=null;return;}
+ if(di<0){if(dayDetailsDialog.open)YasnoMotion.closeDialog(dayDetailsDialog);else selectedForecastDay=null;return;}
  const text=dayDetailsText;
  const put=(id,value)=>document.getElementById(id).textContent=value;
  const date=new Intl.DateTimeFormat(LANG,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(selectedForecastDay+'T12:00:00Z'));

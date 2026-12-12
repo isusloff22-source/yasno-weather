@@ -359,9 +359,9 @@ body.night #stars{opacity:1}
 .geo-actions button{padding:12px 22px;border-radius:999px;font:600 14px var(--body);border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;transition:.2s}
 .geo-actions button:hover{transform:translateY(-2px)}
 .geo-lang{margin-bottom:16px}
-#geoLangSel{appearance:none;-webkit-appearance:none;width:100%;max-width:240px;padding:10px 34px 10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(6,18,30,.55) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" fill="none"><path d="M1 1l4 4 4-4" stroke="%238fd8ff" stroke-width="1.6" stroke-linecap="round"/></svg>') no-repeat right 12px center;color:var(--ink);font:600 13px var(--mono);cursor:pointer;transition:.25s}
-#geoLangSel:hover{border-color:rgba(255,209,102,.5)}
-#geoLangSel option{background:#0a1a28;color:#eef7ff}
+#geoLangSel,#privacyLangSel{appearance:none;-webkit-appearance:none;width:100%;max-width:240px;padding:10px 34px 10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(6,18,30,.55) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" fill="none"><path d="M1 1l4 4 4-4" stroke="%238fd8ff" stroke-width="1.6" stroke-linecap="round"/></svg>') no-repeat right 12px center;color:var(--ink);font:600 13px var(--mono);cursor:pointer;transition:.25s}
+#geoLangSel:hover,#privacyLangSel:hover{border-color:rgba(255,209,102,.5)}
+#geoLangSel option,#privacyLangSel option{background:#0a1a28;color:#eef7ff}
 #geoAllow{background:linear-gradient(180deg,#ffd166,#ffb703);color:#231a04;border-color:transparent;box-shadow:0 6px 18px rgba(255,183,3,.3)}
 #geoAllow:hover{box-shadow:0 10px 24px rgba(255,183,3,.42)}
 #splash-screen {
@@ -561,6 +561,7 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
 <link rel="stylesheet" href="comfort.css">
 <link rel="stylesheet" href="settings.css">
 <link rel="stylesheet" href="day-details.css">
+<link rel="stylesheet" href="ui-motion.css">
 </head>
 <body>
 <div id="geoModal" style="display:none">
@@ -583,6 +584,7 @@ button.priv-link{background:none;border:none;border-bottom:1px dashed rgba(143,2
   <div class="priv-back"></div>
   <div class="priv-box">
     <div class="priv-icon">🛡️</div>
+    <div class="geo-lang"><select id="privacyLangSel" title="Language" aria-label="Language"></select></div>
     <h2 data-i18n="privacyTitle">Privacy Policy</h2>
     <p data-i18n="privacyText">To use Yasno, you must agree to our Privacy Policy. Yasno is developed and operated by Ivan Suslov. We do not collect personal data — your location and search queries are processed only on your device.</p>
     <div class="priv-actions" style="flex-direction:column;align-items:center;gap:10px;margin-top:14px">
@@ -986,6 +988,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 </div>
 
 <div id="toast" role="status"></div>
+<div id="appUpdateShade" hidden aria-hidden="true"></div>
 <section id="appUpdate" hidden aria-label="Application update" tabindex="-1">
   <h2 id="appUpdateTitle" style="font-size:18px;margin:0 0 12px"></h2>
   <p id="appUpdateText" role="status" aria-live="polite"></p>
@@ -1003,6 +1006,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
 <script src="comfort.js"></script>
 <script src="settings-copy.js"></script>
 <script src="day-details-copy.js"></script>
+<script src="ui-motion.js"></script>
 <script src="settings.js"></script>
 <script>
 'use strict';
@@ -1073,14 +1077,15 @@ function refreshAppUpdateText(){
 }
 function showAppUpdate(){refreshAppUpdateText();}
 function openAppUpdates(){
- updateElement('appUpdate').hidden=false;
+ YasnoMotion.show(updateElement('appUpdate'),()=>{updateElement('appUpdate').hidden=false;});
+ YasnoMotion.show(updateElement('appUpdateShade'),()=>{updateElement('appUpdateShade').hidden=false;});
  refreshAppUpdateText();
  updateElement('appUpdateLater').focus();
 }
 function closeAppUpdates(){
- updateElement('appUpdate').hidden=true;
+ YasnoMotion.finish(updateElement('appUpdate'),()=>{updateElement('appUpdate').hidden=true;refreshAppUpdateText();});
+ YasnoMotion.finish(updateElement('appUpdateShade'),()=>{updateElement('appUpdateShade').hidden=true;});
  appUpdateWelcome=false;
- refreshAppUpdateText();
  const updatesButton=updateElement('appUpdatesBtn');
  (updatesButton.closest('dialog')?.open?updatesButton:document.getElementById('settingsBtn')).focus();
 }
@@ -2939,7 +2944,10 @@ function translateDict(code){
   return {...STR_EN, __fallback:1};
 }
 const WEATHER_ERROR_TITLES={en:'Weather data unavailable',ru:'Данные о погоде недоступны',es:'Datos meteorológicos no disponibles',pt:'Dados meteorológicos indisponíveis',de:'Wetterdaten nicht verfügbar',fr:'Données météo indisponibles',it:'Dati meteorologici non disponibili',ja:'気象データを取得できません',ko:'날씨 데이터를 불러올 수 없습니다',hi:'मौसम का डेटा उपलब्ध नहीं है',id:'Data cuaca tidak tersedia',ar:'بيانات الطقس غير متاحة',tr:'Hava durumu verileri kullanılamıyor'};
-function t(key){ return key==='weatherErrorTitle' ? (WEATHER_ERROR_TITLES[LANG]||WEATHER_ERROR_TITLES.en) : (STR[key] || STR_EN[key] || key); }
+function t(key){
+  if(key==='geoDeniedDesc') return settingsText(installedYasno()?'geoApp':'geoBrowser');
+  return key==='weatherErrorTitle' ? (WEATHER_ERROR_TITLES[LANG]||WEATHER_ERROR_TITLES.en) : (STR[key] || STR_EN[key] || key);
+}
 function dirsArr(){ return (STR.dirs || STR_EN.dirs || 'N,NNE,NE,ENE,E,ESE,SE,SSE,S,SSW,SW,WSW,W,WNW,NW,NNW').split(','); }
 
 function weatherDesc(code){
@@ -3141,9 +3149,9 @@ function normNMItem(p){
 const SUN_S = '<g class="rays" stroke="#ffc61a" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M23 7v5M23 34v5M7 23h5M34 23h5M11.7 11.7l3.5 3.5M30.8 30.8l3.5 3.5M34.3 11.7l-3.5 3.5M15.2 30.8l-3.5 3.5"/></g><circle cx="23" cy="23" r="8" fill="url(#gSun)"/>';
 const ICON = {
   sun:`<svg viewBox="0 0 64 64"><g class="rays" stroke="#ffc61a" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4.3 4.3M44.7 44.7 49 49M49 15l-4.3 4.3M19.3 44.7 15 49"/></g><circle cx="32" cy="32" r="11.5" fill="url(#gSun)"/></svg>`,
-  moon:`<svg viewBox="0 0 64 64"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A16.5 16.5 0 0 1 41 12z"/></svg>`,
+  moon:`<svg viewBox="0 0 64 64"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A15.2 15.2 0 0 1 41 12z"/></svg>`,
   ptcl:`<svg viewBox="0 0 64 64"><g transform="translate(5 3) scale(.72)"><g class="rays" stroke="#ffc61a" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4.3 4.3M44.7 44.7 49 49M49 15l-4.3 4.3M19.3 44.7 15 49"/></g><circle cx="32" cy="32" r="11.5" fill="url(#gSun)"/></g><path fill="url(#gCloud)" d="M24 48a8 8 0 0 1 1.2-15.9A11 11 0 0 1 46.5 34 8 8 0 0 1 45 50H24z"/></svg>`,
-  ptclNight:`<svg viewBox="0 0 64 64"><g transform="translate(3 1) scale(.72)"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A16.5 16.5 0 0 1 41 12z"/></g><path fill="url(#gCloud)" d="M24 48a8 8 0 0 1 1.2-15.9A11 11 0 0 1 46.5 34 8 8 0 0 1 45 50H24z"/></svg>`,
+  ptclNight:`<svg viewBox="0 0 64 64"><g transform="translate(0 -1) scale(.72) rotate(-24 32 32)"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A15.2 15.2 0 0 1 41 12z"/></g><path fill="url(#gCloud)" d="M24 48a8 8 0 0 1 1.2-15.9A11 11 0 0 1 46.5 34 8 8 0 0 1 45 50H24z"/></svg>`,
   cloud:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" opacity=".75" d="M30 30a6.5 6.5 0 0 1 1-12.9A9 9 0 0 1 48 18.5 6.5 6.5 0 0 1 47 31z"/><path fill="url(#gCloud)" d="M21 47a8.5 8.5 0 0 1 1.3-16.9A12 12 0 0 1 45.5 32 8.5 8.5 0 0 1 44 49H21z"/></svg>`,
   over:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" opacity=".7" d="M25 29a7 7 0 0 1 1-13.9A10 10 0 0 1 47 18 7 7 0 0 1 46 31z"/><path fill="url(#gCloudDark)" d="M18 49a9 9 0 0 1 1.4-17.8A13 13 0 0 1 46 34a9 9 0 0 1-1.5 17H18z"/></svg>`,
   fog:`<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path fill="url(#gCloud)" stroke="none" d="M22 32a7 7 0 0 1 1-13.9A9.5 9.5 0 0 1 41.5 20 7 7 0 0 1 41 34H22z"/><g stroke="#b9cfdc" stroke-width="3"><path d="M17 41h30"/><path d="M13 48h36"/><path d="M19 55h26"/></g></svg>`,
@@ -3228,7 +3236,9 @@ function nominatimFetch(url){
   nominatimQueue=result.then(()=>{},()=>{});
   return result;
 }
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let RM=motionPreference.matches;
+motionPreference.addEventListener('change',event=>{RM=event.matches;});
 
 const fmt = n => Math.round(n).toString().replace('-','−');
 const fmt1 = n => n.toFixed(1).replace('.',',').replace('-','−');
@@ -3644,11 +3654,12 @@ function showGeoModal(retry=false){
     allow.textContent=t('geoOk');
     decline.textContent=t('geoNo');
   }
-  $('#geoModal').style.display='flex';
+  YasnoMotion.show($('#geoModal'),()=>{$('#geoModal').style.display='flex';});
 }
 function hideGeoModal(){
-  $('#geoModal').style.display='none';
+  YasnoMotion.finish($('#geoModal'),()=>{$('#geoModal').style.display='none';});
 }
+document.querySelector('#geoModal .geo-back').addEventListener('click',hideGeoModal);
 $('#geoAllow').addEventListener('click',()=>{ 
     try { localStorage.setItem('yasno-geo-asked','1'); } catch(e){}
     hideGeoModal(); 
@@ -3660,10 +3671,10 @@ $('#geoDecline').addEventListener('click',()=>{
     q.focus(); 
 });
 function showPrivacyModal(){
-  $('#privacyModal').style.display='flex';
+  YasnoMotion.show($('#privacyModal'),()=>{$('#privacyModal').style.display='flex';});
 }
 function hidePrivacyModal(){
-  $('#privacyModal').style.display='none';
+  YasnoMotion.finish($('#privacyModal'),()=>{$('#privacyModal').style.display='none';});
 }
 $('#privAccept').addEventListener('click',()=>{
   try{ localStorage.setItem('privacy-accepted','true'); }catch(e){}
@@ -3692,28 +3703,17 @@ $('#d5Toggle').addEventListener('click',()=>{
 });
 
 function buildLangSelect(){
-  const sel=$('#langSel');
-  sel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
-  sel.value=LANG;
-  sel.addEventListener('change',async e=>{
-    const code=e.target.value;
-    LANG=code;
-    try{ localStorage.setItem('yasno-lang',code); }catch(err){}
-    if(code==='en'){ STR={...STR_EN}; applyLang(); refreshCityNameForLanguage(); return; }
-    STR=await translateDict(code);
-    applyLang();
-    refreshCityNameForLanguage();
-  });  
-  const geoSel=$('#geoLangSel');
-  if(geoSel){
-    geoSel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
-    geoSel.value=LANG;
-    geoSel.addEventListener('change',async e=>{
+  for(const id of ['langSel','geoLangSel','privacyLangSel']){
+    const sel=$('#'+id);
+    sel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
+    sel.value=LANG;
+    sel.addEventListener('change',async e=>{
       const code=e.target.value;
       LANG=code;
       try{ localStorage.setItem('yasno-lang',code); }catch(err){}
-      if(code==='en'){ STR={...STR_EN}; applyLang(); refreshCityNameForLanguage(); return; }
-      STR=await translateDict(code);
+      const translated=code==='en'?{...STR_EN}:await translateDict(code);
+      if(LANG!==code) return;
+      STR=translated;
       applyLang();
       refreshCityNameForLanguage();
     });
@@ -3774,7 +3774,10 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
     $('#langSel').value=LANG;
-  const geoSel=$('#geoLangSel'); if(geoSel) geoSel.value=LANG;
+  for(const id of ['geoLangSel','privacyLangSel']){
+    const select=$('#'+id); if(!select)continue;
+    select.value=LANG;select.title=settingsText('language');select.setAttribute('aria-label',settingsText('language'));
+  }
   const geoModal=$('#geoModal');
   if(geoModal && geoModal.style.display==='flex' && geoModal.dataset.retry==='1'){
     const desc=geoModal.querySelector('[data-i18n="geoDesc"]');
@@ -3873,7 +3876,7 @@ function animNum(el,to,fmtFn){
   if(RM){ el.textContent=fmtFn(to); el.dataset.v=to; return; }
   const from=parseFloat(el.dataset.v); const start=isFinite(from)?from:to;
   el.dataset.v=to; const t0=performance.now(), D=650;
-  (function step(tt){ const p=Math.min(1,(tt-t0)/D), e=1-Math.pow(1-p,3);
+  (function step(tt){ const p=RM?1:Math.min(1,(tt-t0)/D), e=1-Math.pow(1-p,3);
     el.textContent=fmtFn(start+(to-start)*e); if(p<1) requestAnimationFrame(step); })(t0);
 }
 
@@ -5106,9 +5109,12 @@ function renderPrivacyContent(){
   }
 })();
 
+function closeLegalModal(){
+ YasnoMotion.finish($('#privacyFullModal'),()=>$('#privacyFullModal').classList.remove('show'));
+}
 function openLegalModal(showLicense=false){
   $('#privfLangSel').value = LANG;
-  $('#privacyFullModal').classList.add('show');
+  YasnoMotion.show($('#privacyFullModal'),()=>$('#privacyFullModal').classList.add('show'));
   PRIVACY_STR = translatePrivacy(LANG);
   renderPrivacyContent();
   const body=$('#privacyFullModal .privf-body');
@@ -5118,12 +5124,8 @@ function openLegalModal(showLicense=false){
 $('#openFullPrivacy').addEventListener('click', () => openLegalModal(false));
 $('#openSunCalcLicense').addEventListener('click', () => openLegalModal(true));
 $('#legalBtn').addEventListener('click', () => openLegalModal(false));
-$('#privfClose').addEventListener('click', () => {
-  $('#privacyFullModal').classList.remove('show');
-});
-document.querySelector('#privacyFullModal .privf-back').addEventListener('click', () => {
-  $('#privacyFullModal').classList.remove('show');
-});
+$('#privfClose').addEventListener('click', closeLegalModal);
+document.querySelector('#privacyFullModal .privf-back').addEventListener('click', closeLegalModal);
 
 
 const WEATHER_STATES=[
@@ -5147,10 +5149,18 @@ function renderWeatherLegend(){
 function setWeatherLegend(open){
   const modal=$('#weatherLegendModal');
   if(!modal) return;
-  modal.classList.toggle('show',open);
+  if(open)YasnoMotion.show(modal,()=>modal.classList.add('show'));
+  else YasnoMotion.finish(modal,()=>modal.classList.remove('show'));
   modal.setAttribute('aria-hidden',open?'false':'true');
   if(open) renderWeatherLegend();
 }
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
+ if(!$('#appUpdate').hidden)return;
+ if($('#weatherLegendModal').classList.contains('show'))setWeatherLegend(false);
+ else if($('#privacyFullModal').classList.contains('show'))closeLegalModal();
+ else if($('#geoModal').style.display==='flex')hideGeoModal();
+});
 $('#weatherLegendBtn').addEventListener('click',()=>setWeatherLegend(true));
 $('#weatherLegendClose').addEventListener('click',()=>setWeatherLegend(false));
 document.querySelector('#weatherLegendModal .weather-legend-back').addEventListener('click',()=>setWeatherLegend(false));

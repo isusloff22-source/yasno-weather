@@ -22,10 +22,10 @@
  languageModal.innerHTML='<div class="settings-head"><h2 id="languageTitle" data-settings="languageButton"></h2><button id="languageClose" type="button">✕</button></div><div class="settings-body"><label class="settings-field"><span data-settings="language"></span><span id="languageSlot"></span></label></div>';
  document.body.append(languageModal);byId('languageSlot').append(byId('langSel'));
  languageButton.addEventListener('click',()=>{refreshSettingsUI();languageModal.showModal();languageButton.setAttribute('aria-expanded','true');byId('langSel').focus();});
- byId('languageClose').addEventListener('click',()=>languageModal.close());
+ byId('languageClose').addEventListener('click',()=>YasnoMotion.closeDialog(languageModal));
  languageModal.addEventListener('close',()=>{languageButton.setAttribute('aria-expanded','false');languageButton.focus();});
  const icon=path=>'<svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
- byId('geoPermissionBtn').insertAdjacentHTML('afterbegin',icon('<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'));
+ byId('geoPermissionBtn').insertAdjacentHTML('afterbegin',icon('<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path id="geoPermissionMark" d=""/>'));
  byId('refreshInterval').previousElementSibling.insertAdjacentHTML('beforebegin',icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'));
  const units=byId('unitsPanel');units.open=true;byId('settingsUnits').append(units);
  byId('settingsResources').append(byId('appUpdatesBtn'),byId('weatherLegendBtn'),byId('legalBtn'),byId('installBtn'));
@@ -35,12 +35,20 @@
  // Keep both the visual order and keyboard order directly above the search field.
  document.querySelector('.top').insertBefore(document.querySelector('.headerControls'),document.querySelector('.searchRow'));
  document.querySelector('.langTools').remove();
- byId('settingsClose').addEventListener('click',()=>modal.close());
+ byId('settingsClose').addEventListener('click',()=>YasnoMotion.closeDialog(modal));
  button.addEventListener('click',()=>{refreshSettingsUI();modal.append(byId('toast'));modal.showModal();button.setAttribute('aria-expanded','true');readGeoPermission();});
- modal.addEventListener('close',()=>{document.body.append(byId('toast'));button.setAttribute('aria-expanded','false');if(!document.documentElement.classList.contains('mini-mode'))button.focus();});
- modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});
+ modal.addEventListener('close',()=>{document.body.append(byId('toast'));button.setAttribute('aria-expanded','false');if(!document.documentElement.classList.contains('mini-mode')&&byId('appUpdate').hidden)button.focus();});
+ // Backdrop and Escape dismissal share the same animated close path.
  // Close the native dialog before opening the existing overlaid information windows.
- ['appUpdatesBtn','weatherLegendBtn','legalBtn'].forEach(id=>byId(id).addEventListener('click',()=>modal.close()));
+ ['appUpdatesBtn','weatherLegendBtn','legalBtn'].forEach(id=>byId(id).addEventListener('click',event=>{
+  event.stopImmediatePropagation();
+  YasnoMotion.finish(modal,()=>{
+   modal.close();
+   if(id==='appUpdatesBtn')openAppUpdates();
+   else if(id==='weatherLegendBtn')setWeatherLegend(true);
+   else openLegalModal(false);
+  });
+ },{capture:true}));
  byId('refreshInterval').addEventListener('change',e=>{
   autoRefreshMinutes=normalRefreshMinutes(e.target.value);
   try{localStorage.setItem('yasno-refresh-minutes',String(autoRefreshMinutes));}catch(err){}
@@ -48,7 +56,7 @@
  });
  byId('geoPermissionBtn').addEventListener('click',async()=>{
   if(geoPermissionState==='denied'||geoPermissionState==='granted'){showSettingsHelp('permission',installedYasno()?'geoApp':'geoBrowser',byId('geoPermissionBtn'));return;}
-  modal.close();await requestGeo(false);await readGeoPermission();
+  YasnoMotion.finish(modal,async()=>{modal.close();await requestGeo(false);await readGeoPermission();});
  });
  const mini=document.createElement('section');mini.id='miniScreen';mini.hidden=true;
  mini.innerHTML='<article class="mini-card"><h1 id="miniCity">—</h1><div id="miniIcon" aria-hidden="true"></div><p id="miniCondition">—</p><div id="miniTemperature">—</div><p><span data-i18n="feels">Feels like</span> <b id="miniFeels">—</b></p><p><span data-i18n="wind">Wind</span> <b id="miniWind">—</b></p><p id="miniUpdated" role="status">—</p><div class="mini-actions"><button id="miniFull" type="button" data-settings="full"></button><button id="miniRefresh" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7.5 7.5 0 0 1 12-2l3 5M19 15a7.5 7.5 0 0 1-12 2l-3-5"/></svg><span id="miniRefreshLabel"></span></button></div></article>';
@@ -57,7 +65,8 @@
  const help=document.createElement('dialog');help.id='settingsHelp';help.setAttribute('aria-labelledby','settingsHelpTitle');help.setAttribute('aria-describedby','settingsHelpText');
  help.innerHTML='<div class="settings-head"><h2 id="settingsHelpTitle"></h2><button id="settingsHelpClose" type="button">✕</button></div><div class="settings-body"><p id="settingsHelpText"></p></div>';
  document.body.append(help);
- byId('settingsHelpClose').addEventListener('click',()=>help.close());
+ YasnoMotion.setupDialog(modal);YasnoMotion.setupDialog(languageModal);YasnoMotion.setupDialog(help);
+ byId('settingsHelpClose').addEventListener('click',()=>YasnoMotion.closeDialog(help));
  help.addEventListener('close',()=>{if(settingsHelpOpener?.isConnected)settingsHelpOpener.focus();});
  syncMiniMode();window.addEventListener('popstate',syncMiniMode);
 })();
@@ -91,6 +100,9 @@ function refreshSettingsUI(){
  select.value=String(autoRefreshMinutes);
  document.getElementById('langSel').setAttribute('aria-label',settingsText('language'));
  document.getElementById('geoPermissionStatus').textContent=settingsText(geoPermissionState);
+ const marks={granted:'m8.5 12 2.5 2.5 4.5-5',denied:'m9 9 6 6m0-6-6 6'};
+ // A clean shield also covers prompt/default and unsupported Permissions API.
+ document.getElementById('geoPermissionMark').setAttribute('d',marks[geoPermissionState]||'');
  if(!state.data)document.getElementById('miniCity').textContent=comfortText('ph');
 }
 async function readGeoPermission(){
@@ -112,12 +124,18 @@ function syncMiniMode(){
  document.getElementById('app').inert=mini;
 }
 function setMiniMode(on){
- try{localStorage.setItem('yasno-mini-mode',on?'1':'0');}catch(e){}
+ if(document.documentElement.classList.contains('mini-mode')===on)return;
  const url=new URL(location.href);if(on)url.searchParams.set('mode','mini');else url.searchParams.delete('mode');
- history.pushState(null,'',url);syncMiniMode();
- if(state.data)renderAll(state.data,state.place);
- if(!on)requestAnimationFrame(()=>{if(state.data)renderChart(state.data);document.getElementById('settingsBtn').focus();});
- else document.getElementById('miniFull').focus();
+ const screen=document.getElementById(on?'app':'miniScreen');
+ YasnoMotion.finish(screen,()=>{
+  try{localStorage.setItem('yasno-mini-mode',on?'1':'0');}catch(e){}
+  history.pushState(null,'',url);syncMiniMode();
+  const app=document.getElementById('app');
+  if(!on){app.classList.add('motion-enter');setTimeout(()=>app.classList.remove('motion-enter'),200);}
+  if(state.data)renderAll(state.data,state.place);
+  if(!on)requestAnimationFrame(()=>{if(state.data)renderChart(state.data);document.getElementById('settingsBtn').focus();});
+  else document.getElementById('miniFull').focus();
+ });
 }
 function renderMini(data,place){
  const put=(id,text)=>document.getElementById(id).textContent=text;

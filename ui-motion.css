@@ -1,0 +1,27 @@
+/* Only opacity/transform move; dimensions and weather backgrounds stay untouched. */
+:root{--ui-ease:cubic-bezier(.22,1,.36,1)}
+@keyframes ui-window-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ui-window-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes ui-shade-in{from{opacity:0}to{opacity:1}}
+@keyframes ui-shade-out{from{opacity:1}to{opacity:0}}
+:is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal)[open],#appUpdate:not([hidden]),#miniScreen:not([hidden]) .mini-card,#app.motion-enter{animation:ui-window-in 200ms var(--ui-ease) both}
+:is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal)::backdrop{animation:ui-shade-in 200ms var(--ui-ease) both}
+:is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal).motion-closing,#appUpdate.motion-closing,#miniScreen.motion-closing .mini-card,#app.motion-closing{animation:ui-window-out 200ms var(--ui-ease) both}
+:is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal).motion-closing::backdrop{animation:ui-shade-out 200ms var(--ui-ease) both}
+:is(#geoModal,#privacyModal,#privacyFullModal,#weatherLegendModal)>:is(.geo-box,.priv-box,.privf-box,.weather-legend-box){animation:ui-window-in 200ms var(--ui-ease) both}
+:is(#geoModal,#privacyModal,#privacyFullModal,#weatherLegendModal)>:is(.geo-back,.priv-back,.privf-back,.weather-legend-back){animation:ui-shade-in 200ms var(--ui-ease) both}
+:is(#geoModal,#privacyModal,#privacyFullModal,#weatherLegendModal).motion-closing>:is(.geo-box,.priv-box,.privf-box,.weather-legend-box){animation:ui-window-out 200ms var(--ui-ease) both}
+:is(#geoModal,#privacyModal,#privacyFullModal,#weatherLegendModal).motion-closing>:is(.geo-back,.priv-back,.privf-back,.weather-legend-back){animation:ui-shade-out 200ms var(--ui-ease) both}
+.days5>button.dcard{animation:none}
+/* Updates remain a non-blocking panel; their shade never captures input. */
+#appUpdateShade{position:fixed;inset:0;z-index:100009;background:#030b174d;pointer-events:none;animation:ui-shade-in 200ms var(--ui-ease) both}
+#appUpdateShade[hidden]{display:none}
+#appUpdateShade.motion-closing{animation:ui-shade-out 200ms var(--ui-ease) both}
+#app .headerControls button,#settingsModal :is(button,a.feedback-link),.days5>button.dcard{transition:transform 140ms var(--ui-ease),border-color 140ms var(--ui-ease),box-shadow 140ms var(--ui-ease),background-color 140ms var(--ui-ease)!important}
+#app .headerControls :is(#languageBtn,#geo,#settingsBtn,#seniorToggle,#refreshPageBtn,#miniHeaderBtn):enabled:active,#settingsModal :is(button:enabled,a.feedback-link):active,.days5>button.dcard:enabled:active{transform:scale(.98);box-shadow:none}
+/* Match the stronger resource-button rules without changing their hover style. */
+#settingsModal :is(#appUpdatesBtn,#geoPermissionBtn,#weatherLegendBtn,#legalBtn,#installBtn,#shareBtn):enabled:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){
+ :is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal,#appUpdate,#appUpdateShade,#app,#miniScreen),:is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal)::backdrop,#miniScreen .mini-card,:is(#geoModal,#privacyModal,#privacyFullModal,#weatherLegendModal)>*{animation:none!important}
+ #app .headerControls button,#settingsModal :is(button,a.feedback-link),.days5>button.dcard{transition:none!important;transform:none!important}
+}
