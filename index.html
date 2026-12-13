@@ -94,8 +94,9 @@ body.night #stars{opacity:1}
 .logo{display:flex;align-items:center;gap:11px;user-select:none;width:200px;flex:0 0 200px;min-width:0}
 .logo svg{width:36px;height:36px;filter:drop-shadow(0 0 12px rgba(255,183,3,.5));flex:none}
 .logo b{font:700 19px/1 var(--disp);letter-spacing:.08em}
-.logo small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 9.5px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-top:4px;max-width:100%}
-.logo > div{min-width:0;flex:1}
+.logo small{display:block;white-space:pre;font:400 9.5px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-top:4px;max-width:100%}
+.logo > div{min-width:max-content}
+.top .logo{flex-basis:max-content;min-width:200px}
 .searchRow{display:flex;gap:10px;flex:1;min-width:260px;max-width:640px}
 .search{position:relative;flex:1}
 .search>svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mut);pointer-events:none}
@@ -195,6 +196,8 @@ body.night #stars{opacity:1}
 
 .ctitle{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--mut);margin-bottom:14px}
+.ctitle.week-title{display:grid;grid-template-columns:auto minmax(0,1fr) fit-content(35%);align-items:center;overflow-wrap:anywhere}
+.ctitle.week-title small{margin:0;text-align:right;text-wrap:balance}
 .ctitle .ci{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;flex:none;
   background:var(--chip,rgba(255,255,255,.08))}
 .ctitle .ci svg{width:14px;height:14px;color:var(--cic,#ffd166)}
@@ -211,6 +214,15 @@ body.night #stars{opacity:1}
   background:linear-gradient(180deg,rgba(255,183,3,.16),rgba(255,183,3,.04))}
 .ht{font:500 12px var(--mono);color:var(--mut)}
 .hitem svg{width:27px;height:27px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+/* Stretch with the weather cards; long translations must not size the strip. */
+.hitem.sun-event{align-self:stretch;justify-content:space-between;color:#ffd166}
+#hourStrip .hitem{flex-basis:0;padding-inline:4px}
+#hourStrip .sun-event{contain:size;gap:3px}
+.sun-event-icon{display:grid;place-items:center;flex:1}
+.sun-event .sun-event-icon svg{width:32px;height:32px;color:#ffb552;filter:drop-shadow(0 3px 8px #ffae384d)}
+.sun-event-label{max-width:100%;font-size:11px;line-height:1.2;text-align:center;color:#ffdca0;overflow-wrap:anywhere;hyphens:auto}
+.senior-mode .sun-event-label{font-size:16px}
+.senior-mode .sun-event .sun-event-icon svg{width:40px;height:40px}
 .htv{font:700 16px var(--mono)}
 .hp{font:500 11px var(--mono);color:var(--acc2);min-height:13px}
 
@@ -722,7 +734,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
         </g>
         <circle cx="32" cy="32" r="12" fill="url(#gSun)"/>
       </svg>
-      <div><b>YASNO</b><small data-i18n="tagline">smart weather · worldwide</small></div>
+      <div><b>YASNO</b><small data-i18n="tagline">smart weather
+worldwide</small></div>
     </div>
 
     <div class="searchRow">
@@ -856,7 +869,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     </section>
 
     <section class="reveal" style="--d:.19s">
-      <div class="ctitle"><span class="ci" style="--chip:rgba(124,199,255,.16);--cic:#7cc7ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span data-i18n="d5">5-day forecast</span><small data-i18n="d5sub">feels-like · humidity · pressure</small><button class="pbtn" id="d5Toggle" type="button" style="margin-left:10px;padding:5px 14px;font-size:12px">7 days</button></div>
+      <div class="ctitle"><span class="ci" style="--chip:rgba(124,199,255,.16);--cic:#7cc7ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span data-i18n="d5">5-day forecast</span><small data-i18n="d5sub">feels like, humidity, pressure, precipitation</small><button class="pbtn" id="d5Toggle" type="button" style="margin-left:10px;padding:5px 14px;font-size:12px">7 days</button></div>
       <div class="days5" id="days5"></div>
     </section>
 
@@ -871,7 +884,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
         <p class="c-sub" id="adviceNote"></p>
       </section>
       <div class="card span12 reveal" style="--d:.24s">
-        <div class="ctitle"><span class="ci" style="--chip:rgba(255,143,63,.16);--cic:#ffb27a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8 3 4"/></svg></span><span data-i18n="week">Temperature · week</span><small data-i18n="weeksub">daily & feels-like</small></div>
+        <div class="ctitle week-title"><span class="ci" style="--chip:rgba(255,143,63,.16);--cic:#ffb27a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8 3 4"/></svg></span><span data-i18n="week">Weekly temperature chart</span><small data-i18n="weeksub">daily maxima</small></div>
         <div id="chartBox"></div>
         <div class="legend"><span class="l1"><i></i><span data-i18n="legDay">daily</span></span><span class="l2"><i></i><span data-i18n="legFeel">feels like</span></span><span class="l3"><i></i><span data-i18n="legPrec">precipitation</span></span></div>
       </div>
@@ -1159,11 +1172,11 @@ try{
 }catch(e){}
 
 const STR_EN={
- tagline:'smart weather · worldwide', ph:'City, village, island, region…',
+ tagline:'smart weather\nworldwide', ph:'City, village, island, region…',
  find:'Search', searching:'Searching…',
  hours:'Next hours', now:'Now',
- d5:'5-day forecast', d5sub:'feels-like · humidity · pressure · precip',
- week:'Temperature · week', weeksub:'daily & feels-like',
+ d5:'5-day forecast', d5sub:'feels like, humidity, pressure, precipitation',
+ week:'WEEKLY TEMPERATURE CHART', weeksub:'daily maxima',
  legDay:'daily', legFeel:'feels like',
  wind:'Wind', hum:'Humidity', press:'Pressure', uv:'UV index', prec:'Precipitation (24 h)', vis:'Visibility',
  feels:'Feels like', precS:'Precip', night:'at night',
@@ -1221,16 +1234,16 @@ let STR={...STR_EN};
 // ========== ВСТРОЕННЫЕ ТОЧНЫЕ ПЕРЕВОДЫ ==========
 const I18N = {
   "ru": {
-    "tagline": "умная погода · по всему миру",
+    "tagline": "умная погода\nпо всему миру",
     "ph": "Город, деревня, остров, регион…",
     "find": "Поиск",
     "searching": "Поиск…",
     "hours": "Ближайшие часы",
     "now": "Сейчас",
     "d5": "Прогноз на 5 дней",
-    "d5sub": "по ощущениям · влажность · давление · осадки",
-    "week": "Температура · неделя",
-    "weeksub": "дневная и по ощущениям",
+    "d5sub": "по ощущениям, влажность, давление, осадки",
+    "week": "ГРАФИК ТЕМПЕРАТУРЫ НА НЕДЕЛЮ",
+    "weeksub": "суточные максимумы",
     "legDay": "дневная",
     "legFeel": "по ощущениям",
     "wind": "Ветер",
@@ -1362,16 +1375,16 @@ const I18N = {
     "ms": "м/с"
   },
   "es": {
-    "tagline": "clima inteligente · en todo el mundo",
+    "tagline": "clima inteligente\nen todo el mundo",
     "ph": "Ciudad, pueblo, isla, región…",
     "find": "Buscar",
     "searching": "Buscando…",
     "hours": "Próximas horas",
     "now": "Ahora",
     "d5": "Pronóstico de 5 días",
-    "d5sub": "sensación térmica · humedad · presión · precipitación",
-    "week": "Temperatura · semana",
-    "weeksub": "diaria y sensación térmica",
+    "d5sub": "sensación térmica, humedad, presión, precipitación",
+    "week": "Gráfico semanal de temperaturas",
+    "weeksub": "máximas diarias",
     "legDay": "diurna",
     "legFeel": "sensación térmica",
     "wind": "Viento",
@@ -1503,16 +1516,16 @@ const I18N = {
     "ms": "m/s"
   },
   "pt": {
-    "tagline": "clima inteligente · em todo o mundo",
+    "tagline": "clima inteligente\nem todo o mundo",
     "ph": "Cidade, vila, ilha, região…",
     "find": "Pesquisar",
     "searching": "Pesquisando…",
     "hours": "Próximas horas",
     "now": "Agora",
     "d5": "Previsão de 5 dias",
-    "d5sub": "sensação térmica · umidade · pressão · precipitação",
-    "week": "Temperatura · semana",
-    "weeksub": "diária e sensação térmica",
+    "d5sub": "sensação térmica, umidade, pressão, precipitação",
+    "week": "Gráfico semanal de temperaturas",
+    "weeksub": "máximas diárias",
     "legDay": "diurna",
     "legFeel": "sensação térmica",
     "wind": "Vento",
@@ -1644,16 +1657,16 @@ const I18N = {
     "ms": "m/s"
   },
   "de": {
-    "tagline": "intelligentes Wetter · weltweit",
+    "tagline": "intelligentes Wetter\nweltweit",
     "ph": "Stadt, Dorf, Insel, Region…",
     "find": "Suchen",
     "searching": "Suche…",
     "hours": "Nächste Stunden",
     "now": "Jetzt",
     "d5": "5-Tage-Prognose",
-    "d5sub": "Gefühlte Temperatur · Luftfeuchtigkeit · Druck · Niederschlag",
-    "week": "Temperatur · Woche",
-    "weeksub": "täglich und gefühlt",
+    "d5sub": "Gefühlte Temperatur, Luftfeuchtigkeit, Druck, Niederschlag",
+    "week": "Temperaturdiagramm für die Woche",
+    "weeksub": "Tageshöchstwerte",
     "legDay": "tagsüber",
     "legFeel": "gefühlt",
     "wind": "Wind",
@@ -1785,16 +1798,16 @@ const I18N = {
     "ms": "m/s"
   },
   "fr": {
-    "tagline": "météo intelligente · dans le monde entier",
+    "tagline": "météo intelligente\ndans le monde entier",
     "ph": "Ville, village, île, région…",
     "find": "Rechercher",
     "searching": "Recherche…",
     "hours": "Prochaines heures",
     "now": "Maintenant",
     "d5": "Prévisions sur 5 jours",
-    "d5sub": "ressenti · humidité · pression · précipitations",
-    "week": "Température · semaine",
-    "weeksub": "quotidienne et ressentie",
+    "d5sub": "ressenti, humidité, pression, précipitations",
+    "week": "Courbe des températures de la semaine",
+    "weeksub": "maximales quotidiennes",
     "legDay": "journée",
     "legFeel": "ressenti",
     "wind": "Vent",
@@ -1926,16 +1939,16 @@ const I18N = {
     "ms": "m/s"
   },
   "it": {
-    "tagline": "meteo intelligente · in tutto il mondo",
+    "tagline": "meteo intelligente\nin tutto il mondo",
     "ph": "Città, paese, isola, regione…",
     "find": "Cerca",
     "searching": "Ricerca…",
     "hours": "Prossime ore",
     "now": "Ora",
     "d5": "Previsioni a 5 giorni",
-    "d5sub": "percepita · umidità · pressione · precipitazioni",
-    "week": "Temperatura · settimana",
-    "weeksub": "giornaliera e percepita",
+    "d5sub": "percepita, umidità, pressione, precipitazioni",
+    "week": "Grafico settimanale delle temperature",
+    "weeksub": "massime giornaliere",
     "legDay": "diurna",
     "legFeel": "percepita",
     "wind": "Vento",
@@ -2067,16 +2080,16 @@ const I18N = {
     "ms": "m/s"
   },
   "ja": {
-    "tagline": "スマート天気 · 世界中で",
+    "tagline": "スマート天気\n世界中で",
     "ph": "都市、町、島、地域…",
     "find": "検索",
     "searching": "検索中…",
     "hours": "今後の時間",
     "now": "現在",
     "d5": "5日間の予報",
-    "d5sub": "体感温度 · 湿度 · 気圧 · 降水",
-    "week": "気温 · 週間",
-    "weeksub": "日中と体感温度",
+    "d5sub": "体感温度, 湿度, 気圧, 降水",
+    "week": "週間気温グラフ",
+    "weeksub": "日ごとの最高値",
     "legDay": "日中",
     "legFeel": "体感温度",
     "wind": "風",
@@ -2208,16 +2221,16 @@ const I18N = {
     "ms": "m/s"
   },
   "ko": {
-    "tagline": "스마트 날씨 · 전 세계",
+    "tagline": "스마트 날씨\n전 세계",
     "ph": "도시, 마을, 섬, 지역…",
     "find": "검색",
     "searching": "검색 중…",
     "hours": "다음 시간",
     "now": "현재",
     "d5": "5일 예보",
-    "d5sub": "체감 · 습도 · 기압 · 강수",
-    "week": "기온 · 주간",
-    "weeksub": "일별 및 체감",
+    "d5sub": "체감, 습도, 기압, 강수",
+    "week": "주간 기온 그래프",
+    "weeksub": "일별 최고값",
     "legDay": "낮",
     "legFeel": "체감",
     "wind": "바람",
@@ -2349,16 +2362,16 @@ const I18N = {
     "ms": "m/s"
   },
   "hi": {
-    "tagline": "स्मार्ट मौसम · पूरी दुनिया में",
+    "tagline": "स्मार्ट मौसम\nपूरी दुनिया में",
     "ph": "शहर, गाँव, द्वीप, क्षेत्र…",
     "find": "खोजें",
     "searching": "खोज रहे हैं…",
     "hours": "अगले घंटे",
     "now": "अभी",
     "d5": "5-दिन का पूर्वानुमान",
-    "d5sub": "महसूस तापमान · नमी · दबाव · वर्षा",
-    "week": "तापमान · सप्ताह",
-    "weeksub": "दैनिक और महसूस तापमान",
+    "d5sub": "महसूस तापमान, नमी, दबाव, वर्षा",
+    "week": "साप्ताहिक तापमान चार्ट",
+    "weeksub": "दैनिक अधिकतम",
     "legDay": "दिन का",
     "legFeel": "महसूस तापमान",
     "wind": "हवा",
@@ -2490,16 +2503,16 @@ const I18N = {
     "ms": "मी/से"
   },
   "id": {
-    "tagline": "cuaca pintar · di seluruh dunia",
+    "tagline": "cuaca pintar\ndi seluruh dunia",
     "ph": "Kota, desa, pulau, wilayah…",
     "find": "Cari",
     "searching": "Mencari…",
     "hours": "Jam berikutnya",
     "now": "Sekarang",
     "d5": "Prakiraan 5 hari",
-    "d5sub": "terasa · kelembapan · tekanan · hujan",
-    "week": "Suhu · minggu",
-    "weeksub": "harian & terasa",
+    "d5sub": "terasa, kelembapan, tekanan, hujan",
+    "week": "Grafik suhu mingguan",
+    "weeksub": "maksimum harian",
     "legDay": "siang",
     "legFeel": "terasa",
     "wind": "Angin",
@@ -2631,16 +2644,16 @@ const I18N = {
     "ms": "m/dtk"
   },
   "ar": {
-    "tagline": "طقس ذكي · حول العالم",
+    "tagline": "طقس ذكي\nحول العالم",
     "ph": "مدينة، قرية، جزيرة، منطقة…",
     "find": "بحث",
     "searching": "جارٍ البحث…",
     "hours": "الساعات القادمة",
     "now": "الآن",
     "d5": "توقعات 5 أيام",
-    "d5sub": "المحسوس · الرطوبة · الضغط · هطول",
-    "week": "درجة الحرارة · الأسبوع",
-    "weeksub": "يوميًا والمحسوس",
+    "d5sub": "المحسوس، الرطوبة، الضغط، هطول",
+    "week": "الرسم البياني الأسبوعي لدرجات الحرارة",
+    "weeksub": "القيم العظمى اليومية",
     "legDay": "نهارًا",
     "legFeel": "المحسوس",
     "wind": "الرياح",
@@ -2772,16 +2785,16 @@ const I18N = {
     "ms": "م/ث"
   },
   "tr": {
-    "tagline": "akıllı hava durumu · dünya genelinde",
+    "tagline": "akıllı hava durumu\ndünya genelinde",
     "ph": "Şehir, köy, ada, bölge…",
     "find": "Ara",
     "searching": "Aranıyor…",
     "hours": "Önümüzdeki saatler",
     "now": "Şimdi",
     "d5": "5 günlük tahmin",
-    "d5sub": "hissedilen · nem · basınç · yağış",
-    "week": "Sıcaklık · hafta",
-    "weeksub": "günlük ve hissedilen",
+    "d5sub": "hissedilen, nem, basınç, yağış",
+    "week": "Haftalık sıcaklık grafiği",
+    "weeksub": "günlük en yüksekler",
     "legDay": "gündüz",
     "legFeel": "hissedilen",
     "wind": "Rüzgar",
@@ -3327,6 +3340,9 @@ function setScene(k,isDay){
 
 function cityClock(){
   if(!state.place) return;
+  for(const card of document.querySelectorAll('#hourStrip .sun-event')){
+    if(Number(card.dataset.ms)<=Date.now())card.remove();
+  }
   const tz=(state.data&&state.data.timezone)||state.place.tz;
   try{
     if(tz && tz!=='auto'){
@@ -4062,23 +4078,64 @@ function cityHourKey(tz){
   }catch(e){}
   return '';
 }
+function sunEventIcon(type){
+  const arrow=type==='sunrise'?'M24 18V5m-6 6 6-6 6 6':'M24 5v13m-6-6 6 6 6-6';
+  return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${arrow}"/><path d="M13 35a11 11 0 0 1 22 0Z" fill="#ff922b" fill-opacity=".65"/><path d="M4 35h40M12 41h24M5 28l3 1m4-10 3 3m21-3-3 3m10 6-3 1"/></svg>`;
+}
+function sunEventsForDay(data,di){
+  const d=data.daily, day=d?.time?.[di]; if(!day)return [];
+  const tz=data.timezone||state.place?.tz||'UTC';
+  const types=['sunrise','sunset'], times={};
+  for(const type of types){
+    const iso=d[type]?.[di];
+    if(typeof iso==='string' && iso.startsWith(day+'T') && /T(?:[01]\d|2[0-3]):[0-5]\d$/.test(iso))times[type]=iso;
+  }
+  if((!times.sunrise||!times.sunset) && window.YasnoMoonTimes?.getSunTimes && state.place){
+    // SunCalc chooses a solar cycle at UTC midnight. Keep only the city's requested date.
+    const midnight=Date.parse(day+'T00:00:00Z');
+    const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    for(const offset of [0,1,-1,2]){
+      let sun;
+      try{sun=YasnoMoonTimes.getSunTimes(new Date(midnight+offset*86400000),state.place.lat,state.place.lon);}
+      catch(e){break;}
+      for(const type of types){
+        if(times[type]||!sun[type])continue;
+        const p={};fmt.formatToParts(sun[type]).forEach(x=>{p[x.type]=x.value;});
+        if(`${p.year}-${p.month}-${p.day}`===day)times[type]=`${day}T${p.hour}:${p.minute}`;
+      }
+      if(times.sunrise&&times.sunset)break;
+    }
+  }
+  return types.filter(type=>times[type]).map(type=>({type,iso:times[type],ms:cityWallTimeMs(times[type],tz)}));
+}
+function renderSunEvent(event,animationIndex=0){
+  const label=t(event.type);
+  return `<div class="hitem sun-event" data-ms="${event.ms}" style="animation:popS .5s ${(animationIndex*.028).toFixed(2)}s both" title="${label.replace(/"/g,'&quot;')}"><span class="ht">${event.iso.slice(11,16)}</span><span class="sun-event-icon">${sunEventIcon(event.type)}</span><span class="sun-event-label">${label}</span></div>`;
+}
 function renderHours(data){
   const h=data.hourly, box=$('#hourStrip');
   const tz=data.timezone||state.place?.tz||'UTC';
   const currentHourStr=state.cached?data.current.time.slice(0,13)+':00':cityHourKey(tz);
   let idx=currentHourStr ? h.time.indexOf(currentHourStr) : -1;
   if(idx<0){
-    // Fallback only if the exact current city hour is unavailable in the response.
     const currentIso=data.current&&data.current.time;
     idx=currentIso ? h.time.findIndex(tt=>tt>=currentIso) : -1;
     if(idx<0) idx=0;
     else if(currentIso && h.time[idx]>currentIso) idx=Math.max(0,idx-1);
   }
-  let html='';
-  for(let i=idx; i<Math.min(idx+24, h.time.length); i++){
-    const prob=h.precipitation_probability[i];
-    const hk=kindForHour(h,i);
-    html+=`<div class="hitem${i===idx?' now':''}" style="animation:popS .5s ${((i-idx)*0.028).toFixed(2)}s both" title="${t('wx_'+hk).replace(/"/g,'&quot;')}">
+  const firstMs=cityWallTimeMs(h.time[idx],tz), lastIndex=Math.min(idx+24,h.time.length)-1;
+  const lastMs=cityWallTimeMs(h.time[lastIndex],tz);
+  const events=[];
+  for(let di=0;di<(data.daily?.time?.length||0);di++)events.push(...sunEventsForDay(data,di));
+  const timeline=[];
+  for(let i=idx;i<=lastIndex;i++)timeline.push({ms:cityWallTimeMs(h.time[i],tz),i});
+  for(const event of events)if(event.ms>=firstMs&&event.ms<=lastMs&&event.ms>Date.now())timeline.push(event);
+  timeline.sort((a,b)=>a.ms-b.ms);
+  let html='';let animationIndex=0;
+  for(const item of timeline){
+    if(item.type){html+=renderSunEvent(item,animationIndex++);continue;}
+    const i=item.i,prob=h.precipitation_probability[i],hk=kindForHour(h,i);
+    html+=`<div class="hitem${i===idx?' now':''}" style="animation:popS .5s ${((animationIndex++)*.028).toFixed(2)}s both" title="${t('wx_'+hk).replace(/"/g,'&quot;')}">
       <span class="ht">${i===idx&&!state.cached?t('now'):cityTimeStr(h.time[i])}</span>
       ${weatherIcon(hk,h.is_day?.[i])}
       <span class="htv">${dispT(h.temperature_2m[i])}${deg()}</span>
@@ -4128,13 +4185,13 @@ function renderMoon(){
   const mi=moonInfo(now);
   $('#moonEmo').innerHTML=moonSVG(mi.ph,true,south);
   $('#moonName').textContent=t('moonN'+(mi.idx+1));
-  $('#moonSub').textContent=`${comfortText('illumNow')}: ${mi.illum}% · ${t('age')} ${mi.age.toFixed(1).replace('.',',')} ${t('days')}`;
+  $('#moonSub').textContent=`${comfortText('illumNow')}: ${mi.illum}%${LANG==='ar'?'،':','} ${t('age')} ${mi.age.toFixed(1).replace('.',',')} ${t('days')}`;
   const note=$('#moonNote');
   if(note){ note.style.display=south?'':'none'; note.textContent=south?'🌗 '+t('moonSouthNote'):''; }
   const a=state.astro;
   if(a&&state.data?.daily?.time?.[0]===cityDateStr(0)&&(a.moonrise?.[0]||a.moonset?.[0])){
     $('#moonTimes').style.display='';
-    $('#moonTimes').textContent=`${t('moonrise')} ${a.moonrise[0]?cityTimeStr(a.moonrise[0]):'—'} · ${t('moonset')} ${a.moonset&&a.moonset[0]?cityTimeStr(a.moonset[0]):'—'}`;
+    $('#moonTimes').textContent=`${t('moonrise')} ${a.moonrise[0]?cityTimeStr(a.moonrise[0]):'—'}${LANG==='ar'?'،':','} ${t('moonset')} ${a.moonset&&a.moonset[0]?cityTimeStr(a.moonset[0]):'—'}`;
   } else $('#moonTimes').style.display='none';
   let h='';
   for(let i=0;i<7;i++){
