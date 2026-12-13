@@ -61,15 +61,33 @@ function renderSelectedForecastDay(){
   summary.lastElementChild.classList.add('day-summary-pressure');
  }
  const aq=data.yasnoAqiHourly,key=state.aqiScale==='eu'?'european_aqi':'us_aqi';
- const aqValues=[];
- aq?.time?.forEach((time,i)=>{if(time.slice(0,10)===selectedForecastDay)aqValues.push(aq[key]?.[i]);});
- const aqi=aqValues.length>=23?completeMean(aqValues):null;
- if(aqi!=null)metric(text('aqi'),fmt(aqi)+' '+aqiScaleLabel());
+ const aqHours=[];
+ aq?.time?.forEach((time,i)=>{if(time.slice(0,10)===selectedForecastDay)aqHours.push(i);});
+ const airMean=field=>aqHours.length>=23?completeMean(aqHours.map(i=>aq[field]?.[i])):null;
+ const aqi=airMean(key);
+ const components=Object.fromEntries(airComponents.map(([field])=>[field,airMean(field)]));
+ const hasComponents=Object.values(components).some(Number.isFinite);
+ if(aqi!=null||hasComponents){
+  metric(text('aqi'),(aqi==null?'—':fmt(aqi))+' '+aqiScaleLabel());
+  if(hasComponents){
+   const item=summary.lastElementChild,grid=document.createElement('div');
+   item.classList.add('day-air');
+   grid.className='air-grid';
+   renderAirComponents(grid,components);
+   item.querySelector('dd').append(grid);
+  }
+ }
  document.getElementById('daySummaryTitle').hidden=!summary.children.length;
  summary.hidden=!summary.children.length;
  document.getElementById('dayTemperatureNote').hidden=!hasTemperature;
  const strip=document.getElementById('dayHours');strip.setAttribute('aria-label',text('hours'));strip.replaceChildren();
- for(const i of indices){
+ const timeline=[];
+ for(const i of indices)timeline.push({ms:cityWallTimeMs(h.time[i],data.timezone||state.place?.tz||'UTC'),i});
+ for(const event of sunEventsForDay(data,di))timeline.push(event);
+ timeline.sort((a,b)=>a.ms-b.ms);
+ for(const entry of timeline){
+  if(entry.type){strip.insertAdjacentHTML('beforeend',renderSunEvent(entry,timeline.indexOf(entry)));continue;}
+  const i=entry.i;
   const item=document.createElement('article');item.className='hitem day-hour';
   const time=document.createElement('time');time.dateTime=h.time[i];time.textContent=h.time[i].slice(11,16);time.className='ht';
   item.append(time);
@@ -89,5 +107,5 @@ function renderSelectedForecastDay(){
   item.append(values);strip.append(item);
  }
  if(!indices.length){const p=document.createElement('p');p.textContent=text('empty');strip.append(p);}
- put('dayDetailsSource',(state.cached?cachedForecastLabel()+' · ':'')+'Open-Meteo'+(aqi!=null?' · CAMS':'')+' · '+document.getElementById('updAt').textContent);
+ put('dayDetailsSource',(state.cached?cachedForecastLabel()+' · ':'')+'Open-Meteo'+(aqi!=null||hasComponents?' · CAMS':'')+' · '+document.getElementById('updAt').textContent);
 }

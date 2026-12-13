@@ -262,6 +262,17 @@ body.night #stars{opacity:1}
 .c-big{font:700 clamp(28px,4vw,44px)/1.1 var(--disp);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
 .c-big i{font:600 clamp(14px,3vw,18px) var(--mono);font-style:normal;color:var(--mut);margin-left:0}
 .c-sub{color:var(--mut);font-size:13.5px;margin-top:7px}
+.air-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.air-cell{background:rgba(128,150,180,.09);border-radius:12px;padding:8px 2px;text-align:center;
+  color:var(--mut);font:500 12px/1.4 var(--body);overflow-wrap:anywhere}
+.air-cell::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
+  margin-inline-end:5px;background:var(--level,var(--mut));vertical-align:middle}
+.air-cell b{display:block;color:var(--ink);font:600 17px/1.4 var(--mono)}
+@media(min-width:740px){.air-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.senior-mode .air-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.senior-mode .air-cell{font-size:16px}
+.senior-mode .air-cell b{font-size:24px}
+#daySummary .day-air{grid-column:1/-1;min-width:0}
 .span4{grid-column:span 4}.span12{grid-column:span 12}
 #chartBox{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(143,216,255,.45) transparent}
 #chart{height:auto;display:block}
@@ -977,12 +988,11 @@ worldwide</small></div>
         <div class="hrow2"><span data-i18n="clear">Clear sky</span><b id="sunPct">--%</b></div>
       </div>
 
-      <div class="card span4 reveal" style="--d:.52s">
+      <div class="card span12 reveal" style="--d:.52s">
         <div class="ctitle"><span class="ci" style="--chip:rgba(52,211,153,.14);--cic:#6ee7b7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c4 4.6 4 9.4 0 13-4-3.6-4-8.4 0-13z"/><path d="M12 16v5M8 21h8"/></svg></span><span data-i18n="aqi">Air quality</span></div>
         <div class="c-big" id="aqiVal">--<i>US AQI</i></div>
         <div class="c-sub" id="aqiLbl">—</div>
-        <div class="hrow2"><span>PM2.5</span><b id="pm25">--</b></div>
-        <div class="hrow2"><span>PM10</span><b id="pm10">--</b></div>
+        <div id="airComponents" class="air-grid"></div>
       </div>
     </section>
   </main>
@@ -3265,6 +3275,29 @@ function windUnitLabel(){ return state.windUnit==='bft'?t('bft'):t(state.windUni
 function pressNum(hPa){ const u=state.pressureUnit; if(u==='kpa') return fmt1(hPa/10); if(u==='inhg') return fmt2(hPa*0.02953); return fmt(u==='mmhg'?hPa*0.750062:hPa); }
 function pressUnitLabel(){ return state.pressureUnit==='inhg'?'inHg':t(state.pressureUnit); }
 function pressDiffNum(dHp){ const u=state.pressureUnit, mag=u==='kpa'?fmt2(Math.abs(dHp)/10):u==='inhg'?fmt2(Math.abs(dHp)*0.02953):u==='mmhg'?fmt(Math.abs(dHp)*0.750062):fmt1(Math.abs(dHp)); return mag==='0'||mag==='0,0'||mag==='0,00'?mag:(dHp>0?'+':'−')+mag; }
+// Visual concentration bands in μg/m³, not individual AQI scores.
+const airComponents=[
+  ['pm2_5','PM2.5',10,25], ['pm10','PM10',20,50], ['ozone','O₃',60,120],
+  ['nitrogen_dioxide','NO₂',40,90], ['carbon_monoxide','CO',4000,10000], ['sulphur_dioxide','SO₂',100,350]
+];
+const airFields=['us_aqi','european_aqi',...airComponents.map(([key])=>key)].join(',');
+function renderAirComponents(grid,values){
+  const unit=LANG==='ru'?'мкг/м³':'μg/m³';
+  grid.replaceChildren();
+  for(const [key,label,low,high] of airComponents){
+    const value=values?.[key],cell=document.createElement('div'),number=document.createElement('b');
+    cell.className='air-cell';
+    cell.dir='ltr';
+    cell.textContent=label;
+    number.textContent='—';
+    if(Number.isFinite(value)){
+      number.textContent=value>=1000?String(Math.round(value)):fmt1(value);
+      cell.style.setProperty('--level',value<=low?'#39d353':value<=high?'#ffd166':'#f87171');
+    }
+    cell.append(number,unit);
+    grid.append(cell);
+  }
+}
 function aqiScaleLabel(){ return state.aqiScale==='eu'?'EU AQI':'US AQI'; }
 function maxGust24h(hourly,jNow){ const arr=hourly&&hourly.wind_gusts_10m; if(!Array.isArray(arr)||jNow==null||jNow<0) return null; let max=null; for(let i=jNow;i<Math.min(jNow+24,arr.length);i++){ const g=arr[i]; if(Number.isFinite(g)&&(max===null||g>max)) max=g; } return max; }
 function refreshUnitsUI(){
@@ -3859,13 +3892,13 @@ async function loadWeather(place,intent=locationIntent){
 
   let aqiData=null;
   try{
-    const ra=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=us_aqi,european_aqi,pm2_5,pm10&hourly=us_aqi,european_aqi&forecast_days=7&timezone=auto`,2,ctrl.signal);
+    const ra=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=${airFields}&hourly=${airFields}&forecast_days=7&timezone=auto`,2,ctrl.signal);
     aqiData=await ra.json();
   }catch(e){ aqiData=null; }
   if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
   // Store hourly AQI with this forecast, never reuse another location's air data.
   data.yasnoAqiHourly=Array.isArray(aqiData?.hourly?.time)?aqiData.hourly:null;
-  state.aqi=(aqiData&&aqiData.current&&(aqiData.current.us_aqi!=null||aqiData.current.european_aqi!=null||aqiData.current.pm2_5!=null||aqiData.current.pm10!=null))?aqiData.current:null;
+  state.aqi=aqiData?.current??null;
 
   hideErr(); hidePickBar(); hideOfflineScreen(); hideWeatherErrorScreen();
   state.data=data; state.place=place; state.cached=false;
@@ -4314,6 +4347,7 @@ function renderDetails(data){
   $('#sunBar').style.width=(sunPct===null?0:sunPct)+'%';
 
   const aq=state.aqi, euAqi=state.aqiScale==='eu';
+  renderAirComponents($('#airComponents'),aq);
   const raw=aq?(euAqi?aq.european_aqi:aq.us_aqi):null;
   $('#aqiVal').innerHTML=(aq&&raw!=null?String(Math.round(raw)):'--')+`<i>${aqiScaleLabel()}</i>`;
   if(aq&&raw!=null){
@@ -4326,13 +4360,9 @@ function renderDetails(data){
     }
     $('#aqiLbl').textContent=aqiTxt;
     $('#aqiLbl').style.color=aqiCol;
-    $('#pm25').textContent=aq.pm2_5!=null?fmt1(aq.pm2_5)+' µg/m³':'—';
-    $('#pm10').textContent=aq.pm10!=null?fmt1(aq.pm10)+' µg/m³':'—';
   } else {
     $('#aqiLbl').textContent='—';
     $('#aqiLbl').style.color='';
-    $('#pm25').textContent=aq&&aq.pm2_5!=null?fmt1(aq.pm2_5)+' µg/m³':'--';
-    $('#pm10').textContent=aq&&aq.pm10!=null?fmt1(aq.pm10)+' µg/m³':'--';
   }
 }
 async function hasInternetConnection(){
