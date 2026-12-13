@@ -68,7 +68,7 @@
  YasnoMotion.setupDialog(modal);YasnoMotion.setupDialog(languageModal);YasnoMotion.setupDialog(help);
  byId('settingsHelpClose').addEventListener('click',()=>YasnoMotion.closeDialog(help));
  help.addEventListener('close',()=>{if(settingsHelpOpener?.isConnected)settingsHelpOpener.focus();});
- syncMiniMode();window.addEventListener('popstate',syncMiniMode);
+ syncMiniMode(true);window.addEventListener('popstate',()=>{syncMiniMode();if(state.data)renderAll(state.data,state.place);});
 })();
 let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=null;
 function installedYasno(){
@@ -113,11 +113,14 @@ async function readGeoPermission(){
  }catch(e){geoPermissionState='unknown';}
  refreshSettingsUI();
 }
-function syncMiniMode(){
+function syncMiniMode(initial=false){
  let mini=new URLSearchParams(location.search).get('mode')==='mini';
  try{
   if(mini)localStorage.setItem('yasno-mini-mode','1');
-  else mini=localStorage.getItem('yasno-mini-mode')==='1';
+  else if(initial){
+   mini=localStorage.getItem('yasno-mini-mode')==='1';
+   if(mini){const url=new URL(location.href);url.searchParams.set('mode','mini');history.replaceState(history.state,'',url);}
+  }else localStorage.setItem('yasno-mini-mode','0');
  }catch(e){} // URL-based switching still works when storage is unavailable.
  document.documentElement.classList.toggle('mini-mode',mini);
  document.getElementById('miniScreen').hidden=!mini;
@@ -142,10 +145,10 @@ function renderMini(data,place){
  const c=data.current;let wk=WC[c.weather_code]||'over';
  if(c.rain>0&&c.snowfall>0)wk=pickHigher(wk,'ssn');
  put('miniCity',placeTitle(place));
- document.getElementById('miniIcon').innerHTML=weatherIcon(wk,c.is_day);
+ document.getElementById('miniIcon').innerHTML=WC[c.weather_code]?weatherIcon(wk,c.is_day):'';
  const temperature=document.getElementById('miniTemperature');
  temperature.classList.add('hbig');temperature.classList.toggle('hot',c.temperature_2m>=25);temperature.classList.toggle('cold',c.temperature_2m<=0);
- put('miniCondition',t('wx_'+wk));
+ put('miniCondition',WC[c.weather_code]?t('wx_'+wk):'—');
  put('miniTemperature',dispT(c.temperature_2m)+(state.unit==='k'?'K':'°'+state.unit.toUpperCase()));
  put('miniFeels',Number.isFinite(c.apparent_temperature)?dispT(c.apparent_temperature)+deg():'—');
  put('miniWind',Number.isFinite(c.wind_speed_10m)?windNum(c.wind_speed_10m)+' '+windUnitLabel():'—');

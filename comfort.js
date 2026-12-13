@@ -42,19 +42,22 @@ document.addEventListener('DOMContentLoaded',()=>{
 function renderComfort(data){
  const c=data.current||{},d=data.daily||{},h=data.hourly||{};
  const put=(id,s)=>document.getElementById(id).textContent=s;
+ if(state.cached&&(c.time.slice(0,10)!==cityHourKey(data.timezone).slice(0,10)||Date.now()-c.epoch>3600000)){
+  for(const id of ['clothingAdvice','roadAdvice','pressureAdvice'])put(id,comfortText('unavailable'));return;
+ }
  const finite=Number.isFinite, temp=c.apparent_temperature;
  let clothing=finite(temp)?comfortText(temp<0?'cold':temp<12?'warm':temp<22?'mild':'light'):comfortText('unavailable');
  const wet=finite(c.precipitation)&&c.precipitation>0;
  if(wet)clothing+=' · '+comfortText('umbrella')+' ('+precipText(c.precipitation)+')';
  put('clothingAdvice',clothing);
- const idx=(h.time||[]).findIndex(tt=>tt===String(c.time).slice(0,13)+':00');
+ const idx=hourIndex(h,c.epoch);
  const soil=h.soil_temperature_0cm?.[idx], snow=h.snow_depth?.[idx];
  const freezing=(finite(soil)&&soil<=0)||(finite(c.temperature_2m)&&c.temperature_2m<=2);
  const road=freezing&&(wet||(finite(snow)&&snow>0))?'ice':wet?'wet':finite(c.temperature_2m)&&finite(c.precipitation)?'noIce':'unavailable';
  put('roadAdvice',comfortText(road));
  const today=String(c.time||'').slice(0,10);
  const samples=(h.time||[]).map((tt,i)=>tt.slice(0,10)===today?h.pressure_msl?.[i]:null).filter(finite);
- const low=samples.length>=20?Math.min(...samples):null,high=samples.length>=20?Math.max(...samples):null;
+ const low=dailyMean(h,'pressure_msl',today,data.timezone)!=null?Math.min(...samples):null,high=dailyMean(h,'pressure_msl',today,data.timezone)!=null?Math.max(...samples):null;
  const range=finite(low)&&finite(high)&&high>=low?high-low:null;
- put('pressureAdvice',range===null?comfortText('unavailable'):comfortText(range>=8?'change':'stable')+' · Δ '+range.toFixed(1)+' '+t('hpa'));
+ put('pressureAdvice',range===null?comfortText('unavailable'):comfortText(range>=8?'change':'stable')+' · Δ '+fmt1(range)+' '+t('hpa'));
 }

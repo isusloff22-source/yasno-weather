@@ -381,12 +381,12 @@ function getSunTimes(date, lat, lon){
     const dec = sunDeclination(ds);
     const Jnoon = solarTransitJ(ds, M, L);
     const result = {};
-    for (const [name, angle] of [['dawn', -6], ['sunrise', -0.833]]){
+    for (const [name, angle] of [['dawn', -6], ['sunrise', -0.833], ['goldStart', -4], ['goldEnd', 6]]){
         const Jset = getSetJ(rad * angle, lw, phi, dec, n, M, L);
         const Jrise = Jnoon - (Jset - Jnoon);
         const riseD = fromJulian(Jrise), setD = fromJulian(Jset);
         result[name] = isFinite(riseD.getTime()) ? riseD : undefined;
-        result[name === 'dawn' ? 'dusk' : 'sunset'] = isFinite(setD.getTime()) ? setD : undefined;
+        result[{dawn:'dusk',sunrise:'sunset',goldStart:'eveningEnd',goldEnd:'eveningStart'}[name]] = isFinite(setD.getTime()) ? setD : undefined;
     }
     return result;
 }

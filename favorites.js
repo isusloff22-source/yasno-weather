@@ -129,7 +129,9 @@ function renderFavorites(){
   const sub=document.createElement('span');sub.textContent=(LANG==='en'?[shown.adminEn||shown.admin,shown.countryEn||shown.country]:[shown.admin,shown.country]).filter(Boolean).join(' · ');
   open.append(name,sub);if(active){const mark=document.createElement('small');mark.textContent=labels[6];open.append(mark);}
   open.onclick=async()=>{
-   const intent=++locationIntent;
+   cancelCitySearch();const intent=++locationIntent;
+   pendingFavorite=intent;
+   try{
    const lang=LANG;
    if(state.ctrl) state.ctrl.abort();
    hidePickBar();goBtn.disabled=false;goBtn.textContent=t('find');
@@ -141,6 +143,7 @@ function renderFavorites(){
     await loadWeather({...localized},intent);
     if(intent===locationIntent&&localized.labelLang!==LANG)refreshCityNameForLanguage();
    }
+   }finally{if(pendingFavorite===intent)pendingFavorite=null;}
   };
   const remove=document.createElement('button');remove.type='button';remove.className='favorite-remove';remove.textContent='×';
   remove.title=labels[2];remove.setAttribute('aria-label',labels[2]+': '+name.textContent);

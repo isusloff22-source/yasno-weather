@@ -582,6 +582,23 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 .srow2 b.polar-day{color:#ffd166}
 .srow2 b.polar-night{color:#9fdcff}
 @media(max-width:560px){.units-row{flex-direction:column;align-items:stretch}.units-label{min-width:0}.upills{flex-basis:auto}}
+#appUpdate{top:auto;margin:0 auto;width:min(520px,calc(100% - 32px));overflow-wrap:anywhere}
+#appUpdate::backdrop{background:transparent}
+#cacheNotice{font-size:.9rem;color:#ffd68a;overflow-wrap:anywhere}
+.forecast-hidden,#d5Toggle[hidden]{display:none!important}
+#aqBands{position:relative;margin:12px auto;height:5px;width:96%;border-radius:5px}
+#aqBands i{position:absolute;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 0 0 2px #152e47}
+.grid>.span4,.days5>.dcard,.dmetrics .row>*,.srow2>*{min-width:0;overflow-wrap:anywhere}
+.grid .gauge{max-width:100%;height:auto;aspect-ratio:130/72}
+.dcard .dtemps,.dcard .dmetrics .row,.suncard .srow2{flex-wrap:wrap;gap:4px}
+.dcard .dmetrics .row b,.suncard .srow2 b,.dcard .dtemps>*{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html.mini-mode #miniScreen{overflow:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#miniScreen .mini-card{box-sizing:border-box;overflow:auto;min-height:0;min-width:0;overflow-wrap:anywhere;justify-content:safe center;align-content:safe center}
+html.senior-mode #miniScreen .mini-card :is(p,button){font-size:18px;line-height:1.4}
+html.senior-mode #miniScreen #miniTemperature{font-size:clamp(40px,14vw,76px)}
+@media(max-width:600px){#days5{grid-template-columns:repeat(2,minmax(0,1fr))}#dayDetailsModal #daySummary .day-summary-pressure{grid-column:1/-1}}
+@media(max-width:380px){.grid>.span4{grid-column:1/-1}}
+@media(max-width:359px){#days5{grid-template-columns:minmax(0,1fr)}}
 </style>
 <base target="_blank">
 <base target="_blank">
@@ -846,6 +863,7 @@ worldwide</small></div>
         <div class="city-heading"><h1 class="hcity" id="cityName">—</h1><button id="favoriteToggle" class="icoBtn" type="button" hidden aria-label="Add to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg></button></div>
         <div class="hsub" id="citySub"></div>
         <p class="hdesc" id="condText">—</p>
+        <p id="cacheNotice" hidden><span></span> · <time></time></p>
         <div class="hrow">
           <span class="hbig" id="tempBig"><span id="tempNow">--</span></span>
           <span class="hu" id="unitLab">°C</span>
@@ -984,7 +1002,7 @@ worldwide</small></div>
       </div>
 
       <div class="card span4 reveal" style="--d:.44s">
-        <div class="ctitle"><span class="ci" style="--chip:rgba(96,165,250,.14);--cic:#93c5fd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 2.2V3"/></svg></span><span data-i18n="prec">Precipitation (24 h)</span></div>
+        <div class="ctitle"><span class="ci" style="--chip:rgba(96,165,250,.14);--cic:#93c5fd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 2.2V3"/></svg></span><span data-i18n="prec">Precipitation · Today</span></div>
         <div class="c-big" id="precipVal">--<i>mm</i></div>
         <div class="c-sub" id="precipProb"></div>
         <div class="c-sub" id="snowWrap" style="display:none">❄ <span data-i18n="snow">Snow</span>: <b id="snowVal" style="color:var(--ink)"></b></div>
@@ -1002,6 +1020,7 @@ worldwide</small></div>
         <div class="ctitle"><span class="ci" style="--chip:rgba(52,211,153,.14);--cic:#6ee7b7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c4 4.6 4 9.4 0 13-4-3.6-4-8.4 0-13z"/><path d="M12 16v5M8 21h8"/></svg></span><span data-i18n="aqi">Air quality</span></div>
         <div class="c-big" id="aqiVal">--<i>US AQI</i></div>
         <div class="c-sub" id="aqiLbl">—</div>
+        <div id="aqBands" hidden aria-hidden="true"><i></i></div>
         <div id="airComponents" class="air-grid"></div>
       </div>
     </section>
@@ -1022,7 +1041,7 @@ worldwide</small></div>
 
 <div id="toast" role="status"></div>
 <div id="appUpdateShade" hidden aria-hidden="true"></div>
-<section id="appUpdate" hidden aria-label="Application update" tabindex="-1">
+<dialog id="appUpdate" hidden aria-label="Application update" tabindex="-1">
   <h2 id="appUpdateTitle" style="font-size:18px;margin:0 0 12px"></h2>
   <p id="appUpdateText" role="status" aria-live="polite"></p>
   <p id="appUpdateDetails"></p>
@@ -1031,7 +1050,7 @@ worldwide</small></div>
     <button id="appUpdateCheck" type="button"></button>
     <button id="appUpdateLater" type="button"></button>
   </div>
-</section>
+</dialog>
 
 <script src="moon-times.js"></script>
 <script src="feedback.js"></script>
@@ -1045,7 +1064,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.13.5';
+const APP_VERSION='2026.12.13.6';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1084,19 +1103,19 @@ tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ı
 };
 // Embed the matching UPDATES.md entry for offline use and its translations.
 const openReleaseNotes={
- ru:'Добавлен выбор единиц осадков: мм, л/м² или дюймы. Для новых пользователей скорость ветра указана в км/ч. Исправлена солнечная дуга перед закатом.',
- en:'Choose mm, L/m² or inches for precipitation. Wind defaults to km/h for new users. Fixed the solar arc at sunset.',
- es:'Precipitación en mm, L/m² o pulgadas. Viento en km/h por defecto para nuevos usuarios. Corregido el arco solar al atardecer.',
- pt:'Precipitação em mm, L/m² ou polegadas. Vento em km/h por padrão para novos usuários. Corrigido o arco solar ao pôr do sol.',
- de:'Niederschlag in mm, L/m² oder Zoll. Wind für neue Nutzer in km/h. Sonnenbogen bei Sonnenuntergang korrigiert.',
- fr:'Précipitations en mm, L/m² ou pouces. Vent en km/h par défaut pour les nouveaux utilisateurs. Arc solaire corrigé au coucher du soleil.',
- it:'Precipitazioni in mm, L/m² o pollici. Vento in km/h per i nuovi utenti. Corretto l’arco solare al tramonto.',
- ja:'降水量の単位を選択できます。新規ユーザーの風速は km/h が標準です。日没時の太陽の軌道を修正しました。',
- ko:'강수량 단위를 선택할 수 있습니다. 신규 사용자의 기본 풍속 단위는 km/h입니다. 일몰 시 태양 궤적을 수정했습니다.',
- hi:'वर्षा की इकाई चुनें। नए उपयोगकर्ताओं के लिए हवा की गति किमी/घं में है। सूर्यास्त के समय सूर्य का चाप सुधारा गया।',
- id:'Pilih satuan curah hujan. Kecepatan angin awal untuk pengguna baru adalah km/jam. Busur matahari saat terbenam diperbaiki.',
- ar:'اختر وحدة الهطول. سرعة الرياح بالكيلومتر في الساعة للمستخدمين الجدد. تم تصحيح قوس الشمس عند الغروب.',
- tr:'Yağış birimi seçilebilir. Yeni kullanıcılar için rüzgâr hızı km/sa olarak gösterilir. Gün batımında güneş yayı düzeltildi.'
+  "en": "Forecast refresh, offline cache, solar calculations and small-screen fixes.",
+  "ru": "Исправлены обновление и офлайн-кэш, смена города, отображение неполных данных, расчёты Солнца и вёрстка на небольших экранах.",
+  "es": "Mejoras en la actualización, la caché sin conexión, los cálculos solares y las pantallas pequeñas.",
+  "pt": "Correções na atualização, no cache offline, nos cálculos solares e em telas pequenas.",
+  "de": "Aktualisierung, Offline-Cache, Sonnenberechnung und Anzeige auf kleinen Bildschirmen verbessert.",
+  "fr": "Corrections de l’actualisation, du cache hors ligne, des calculs solaires et de l’affichage sur petit écran.",
+  "it": "Correzioni per aggiornamenti, cache offline, calcoli solari e schermi piccoli.",
+  "ja": "更新、オフラインキャッシュ、太陽の計算、小画面での表示を改善しました。",
+  "ko": "업데이트, 오프라인 캐시, 태양 계산 및 작은 화면 표시를 개선했습니다.",
+  "hi": "अपडेट, ऑफ़लाइन कैश, सूर्य की गणना और छोटी स्क्रीन के लिए सुधार।",
+  "id": "Perbaikan pembaruan, cache offline, perhitungan matahari dan layar kecil.",
+  "ar": "تحسين التحديث والتخزين دون اتصال وحسابات الشمس والعرض على الشاشات الصغيرة.",
+  "tr": "Güncelleme, çevrimdışı önbellek, güneş hesaplamaları ve küçük ekran görünümü düzeltildi."
 };
 async function loadOpenReleaseNotes(){
  if(LANG!=='ru'||!navigator.onLine)return;
@@ -1109,6 +1128,12 @@ async function loadOpenReleaseNotes(){
  }catch(e){} // Keep the embedded entry when offline.
 }
 let appUpdateRegistration=null,appUpdateBusy=false,appUpdateReloaded=false;
+let activationRequested=null;
+function compareBuilds(a,b){
+ if(!/^\d+\.\d+\.\d+\.\d+$/.test(a))throw Error('Invalid version');
+ const parts=b.split('.').map(Number);
+ return a.split('.').map((n,i)=>Number(n)-parts[i]).find(n=>n!==0)||0;
+}
 let appUpdateTimer=null,appUpdateChecking=false,appUpdateStatus=14,appUpdateCheckedAt='',appUpdateWelcome=false,appUpdateControllerChanged=false;
 // Keep the open page distinct from a release found on the server.
 const APP_VERSION_LABELS={en:['Open web version','Available web version'],ru:['Открытая веб-версия','Доступная веб-версия'],es:['Versión web abierta','Versión web disponible'],pt:['Versão web aberta','Versão web disponível'],de:['Geöffnete Webversion','Verfügbare Webversion'],fr:['Version web ouverte','Version web disponible'],it:['Versione web aperta','Versione web disponibile'],ja:['表示中のウェブ版','利用可能なウェブ版'],ko:['열린 웹 버전','사용 가능한 웹 버전'],hi:['खुला वेब संस्करण','उपलब्ध वेब संस्करण'],id:['Versi web terbuka','Versi web tersedia'],ar:['إصدار الويب المفتوح','إصدار الويب المتاح'],tr:['Açık web sürümü','Kullanılabilir web sürümü']};
@@ -1116,13 +1141,13 @@ let appUpdateAvailableVersion='';
 const updateElement=id=>document.getElementById(id);
 function refreshAppUpdateText(){
  const l=APP_UPDATE_LABELS[LANG]||APP_UPDATE_LABELS.en;
- const ready=!!appUpdateRegistration?.waiting||appUpdateControllerChanged;
+ const ready=appUpdateControllerChanged||!!appUpdateRegistration?.waiting&&appUpdateStatus!==16;
  updateElement('appUpdatesLabel').textContent=l[0]+(ready?' •':'');
  updateElement('appUpdatesBtn').dataset.ready=String(ready);
  updateElement('appUpdatesBtn').setAttribute('aria-expanded',String(!updateElement('appUpdate').hidden));
  updateElement('appUpdate').setAttribute('aria-label',l[0]);
  updateElement('appUpdateTitle').textContent=l[appUpdateWelcome&&!ready?8:0];
- updateElement('appUpdateText').textContent=l[appUpdateBusy?11:appUpdateChecking?4:appUpdateStatus===12?12:ready?7:appUpdateStatus]+(appUpdateCheckedAt?' · '+appUpdateCheckedAt:'');
+ updateElement('appUpdateText').textContent=(appUpdateStatus===16&&!appUpdateBusy&&!appUpdateChecking&&!ready?APP_VERSION+' > '+appUpdateAvailableVersion:l[appUpdateBusy?11:appUpdateChecking?4:appUpdateStatus===12?12:ready?7:appUpdateStatus])+(appUpdateCheckedAt?' · '+appUpdateCheckedAt:'');
  const versions=APP_VERSION_LABELS[LANG]||APP_VERSION_LABELS.en;
  updateElement('appUpdateDetails').textContent=versions[0]+': '+APP_VERSION+
   (appUpdateAvailableVersion&&appUpdateAvailableVersion!==APP_VERSION?'\n'+versions[1]+': '+appUpdateAvailableVersion:'')+
@@ -1137,17 +1162,15 @@ function refreshAppUpdateText(){
 function showAppUpdate(){refreshAppUpdateText();}
 function openAppUpdates(){
  loadOpenReleaseNotes();
- YasnoMotion.show(updateElement('appUpdate'),()=>{updateElement('appUpdate').hidden=false;});
+ YasnoMotion.show(updateElement('appUpdate'),()=>{const panel=updateElement('appUpdate');panel.hidden=false;if(!panel.open)panel.showModal();});
  YasnoMotion.show(updateElement('appUpdateShade'),()=>{updateElement('appUpdateShade').hidden=false;});
  refreshAppUpdateText();
  updateElement('appUpdateLater').focus();
 }
 function closeAppUpdates(){
- YasnoMotion.finish(updateElement('appUpdate'),()=>{updateElement('appUpdate').hidden=true;refreshAppUpdateText();});
+ YasnoMotion.finish(updateElement('appUpdate'),()=>{const panel=updateElement('appUpdate');panel.close();panel.hidden=true;refreshAppUpdateText();const target=document.documentElement.classList.contains('mini-mode')?'miniFull':'settingsBtn';updateElement(target)?.focus();});
  YasnoMotion.finish(updateElement('appUpdateShade'),()=>{updateElement('appUpdateShade').hidden=true;});
  appUpdateWelcome=false;
- const updatesButton=updateElement('appUpdatesBtn');
- (updatesButton.closest('dialog')?.open?updatesButton:document.getElementById('settingsBtn')).focus();
 }
 async function checkAppUpdates(){
  if(appUpdateChecking||appUpdateBusy)return;
@@ -1155,14 +1178,19 @@ async function checkAppUpdates(){
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),15000);
  try{
-  // A failed or slow worker check must not block the version request.
-  if(appUpdateRegistration)appUpdateRegistration.update().catch(()=>{});
+  let deadline;
+  const workerCheck=appUpdateRegistration?Promise.race([
+    appUpdateRegistration.update().then(()=>true,()=>false),
+    new Promise(resolve=>{deadline=setTimeout(()=>resolve(false),12000);})
+  ]).finally(()=>clearTimeout(deadline)):Promise.resolve(!('serviceWorker' in navigator));
   const response=await fetch('./release.json?t='+Date.now(),{cache:'no-store',signal:controller.signal});
   if(!response.ok)throw Error('release unavailable');
   const release=await response.json();
   if(typeof release.version!=='string'||!/^\d{4}\.\d{2}\.\d{2}\.\d+$/.test(release.version))throw Error('invalid release');
   appUpdateAvailableVersion=release.version;
-  appUpdateStatus=release.version===APP_VERSION?6:13;
+  const order=compareBuilds(release.version,APP_VERSION);
+  const checked=await workerCheck;
+  appUpdateStatus=order<0?16:!checked?5:order===0?6:appUpdateRegistration?.installing?13:5;
   appUpdateCheckedAt=new Date().toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'});
  }catch(e){appUpdateAvailableVersion='';appUpdateStatus=5;}
  finally{clearTimeout(timeout);appUpdateChecking=false;refreshAppUpdateText();}
@@ -1170,7 +1198,13 @@ async function checkAppUpdates(){
 updateElement('appUpdatesBtn').addEventListener('click',openAppUpdates);
 updateElement('appUpdateLater').addEventListener('click',closeAppUpdates);
 updateElement('appUpdateCheck').addEventListener('click',checkAppUpdates);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!updateElement('appUpdate').hidden)closeAppUpdates();});
+const updatePanel=updateElement('appUpdate');
+updatePanel.addEventListener('cancel',e=>{e.preventDefault();closeAppUpdates();});
+updatePanel.addEventListener('click',e=>{
+ const b=updatePanel.getBoundingClientRect();
+ if(e.target===updatePanel&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))closeAppUpdates();
+});
+updateElement('appUpdateShade').addEventListener('click',closeAppUpdates);
 function reloadUpdatedPage(){
  if(appUpdateReloaded)return;
  appUpdateReloaded=true;
@@ -1178,10 +1212,10 @@ function reloadUpdatedPage(){
  window.location.reload();
 }
 updateElement('appUpdateApply').addEventListener('click',()=>{
- if(appUpdateBusy||appUpdateReloaded)return;
+ if(appUpdateBusy||appUpdateReloaded||appUpdateStatus===16&&!appUpdateControllerChanged)return;
  const waiting=appUpdateRegistration?.waiting;
  if(!waiting){if(appUpdateControllerChanged)reloadUpdatedPage();else refreshAppUpdateText();return;}
- appUpdateBusy=true;refreshAppUpdateText();
+ activationRequested=waiting;appUpdateBusy=true;refreshAppUpdateText();
  const previous=navigator.serviceWorker.controller;
  // controllerchange is the normal path. Also handle a missed event after activation.
  const checkActivation=()=>{
@@ -1192,7 +1226,7 @@ updateElement('appUpdateApply').addEventListener('click',()=>{
  };
  appUpdateTimer=setTimeout(checkActivation,20000);
  try{waiting.postMessage({type:'SKIP_WAITING'});}
- catch(e){clearTimeout(appUpdateTimer);checkActivation();}
+ catch(e){activationRequested=null;clearTimeout(appUpdateTimer);checkActivation();}
 });
 window.addEventListener('load',async()=>{
  try{
@@ -1205,7 +1239,7 @@ window.addEventListener('load',async()=>{
  let hadController=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(!navigator.serviceWorker.controller)return;
-  if(appUpdateBusy){reloadUpdatedPage();return;}
+  if(appUpdateBusy||activationRequested===navigator.serviceWorker.controller){reloadUpdatedPage();return;}
   if(!hadController){hadController=true;return;}
   appUpdateControllerChanged=true;refreshAppUpdateText();
  });
@@ -1214,7 +1248,7 @@ window.addEventListener('load',async()=>{
   appUpdateRegistration=reg;
   const watch=()=>{
    const worker=reg.installing;
-   if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'||worker.state==='redundant')setTimeout(refreshAppUpdateText,0);});
+   if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='redundant'){if(activationRequested===worker)activationRequested=null;appUpdateStatus=5;}if(worker.state==='installed'||worker.state==='redundant')setTimeout(refreshAppUpdateText,0);});
   };
   reg.addEventListener('updatefound',watch);watch();
   let lastCheck=Date.now();
@@ -3028,6 +3062,7 @@ function translateDict(code){
 }
 const WEATHER_ERROR_TITLES={en:'Weather data unavailable',ru:'Данные о погоде недоступны',es:'Datos meteorológicos no disponibles',pt:'Dados meteorológicos indisponíveis',de:'Wetterdaten nicht verfügbar',fr:'Données météo indisponibles',it:'Dati meteorologici non disponibili',ja:'気象データを取得できません',ko:'날씨 데이터를 불러올 수 없습니다',hi:'मौसम का डेटा उपलब्ध नहीं है',id:'Data cuaca tidak tersedia',ar:'بيانات الطقس غير متاحة',tr:'Hava durumu verileri kullanılamıyor'};
 function t(key){
+  if(key==='prec')return t('precS')+' · '+t('today');
   if(key==='geoDeniedDesc') return settingsText('geoManualIntro')+' '+settingsText(installedYasno()?'geoApp':'geoBrowser');
   return key==='weatherErrorTitle' ? (WEATHER_ERROR_TITLES[LANG]||WEATHER_ERROR_TITLES.en) : (STR[key] || STR_EN[key] || key);
 }
@@ -3283,10 +3318,70 @@ function readSavedPlace(){
     return place;
   }catch(e){ return null; }
 }
+const weatherKeys=[["temperature_2m", "apparent_temperature", "is_day", "precipitation", "rain", "snowfall", "weather_code", "relative_humidity_2m", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "pressure_msl", "surface_pressure", "cloud_cover", "visibility", "wet_bulb_temperature_2m", "shortwave_radiation"], ["temperature_2m", "apparent_temperature", "precipitation_probability", "precipitation", "rain", "snowfall", "weather_code", "is_day", "visibility", "uv_index", "dew_point_2m", "wet_bulb_temperature_2m", "shortwave_radiation", "wind_speed_10m", "wind_gusts_10m", "sunshine_duration", "relative_humidity_2m", "pressure_msl", "soil_temperature_0cm", "snow_depth"], ["weather_code", "temperature_2m_max", "temperature_2m_min", "apparent_temperature_max", "apparent_temperature_min", "sunrise", "sunset", "daylight_duration", "sunshine_duration", "uv_index_max", "precipitation_sum", "rain_sum", "precipitation_probability_max", "wind_speed_10m_max", "snowfall_sum"]];
+function localStamp(tz){
+ const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ return ms=>{const p=Object.fromEntries(formatter.formatToParts(ms).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;};
+}
+const validStamp=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d$/.test(s)&&Number.isFinite(Date.parse(s+'Z'));
+function normalizeHours(h,tz,stamp,keys){
+ if(!Array.isArray(h?.time)||!h.time.length||h.time.length>300)return false;
+ if(h.time.every(Number.isFinite)){
+  h.epoch=h.time.map(s=>s*1000);h.time=h.epoch.map(stamp);
+ }else if(!h.time.every(validStamp))return false;
+ else if(!Array.isArray(h.epoch))h.epoch=h.time.map(s=>cityWallTimeMs(s,tz));
+ if(h.epoch.length!==h.time.length||!h.epoch.every((ms,i)=>Number.isFinite(ms)&&(!i||ms>h.epoch[i-1])&&stamp(ms)===h.time[i]))return false;
+ for(const k of keys){const a=h[k];h[k]=h.time.map((_,i)=>Array.isArray(a)&&Number.isFinite(a[i])?a[i]:null);}
+ return true;
+}
 function validWeather(data){
-  return !!data && !!data.current && Number.isFinite(data.current.temperature_2m)
-    && Array.isArray(data.hourly?.time) && data.hourly.time.length>0
-    && Array.isArray(data.daily?.time) && data.daily.time.length>0;
+ try{
+  const tz=data.timezone,c=data.current,d=data.daily;
+  if(typeof tz!=='string'||!tz||!Number.isFinite(c?.temperature_2m)||!Array.isArray(d?.time)||!d.time.length||d.time.length>10)return false;
+  const stamp=localStamp(tz);
+  if(!normalizeHours(data.hourly,tz,stamp,weatherKeys[1]))return false;
+  if(Number.isFinite(c.time)){c.epoch=c.time*1000;c.time=stamp(c.epoch);}
+  if(!validStamp(c.time))return false;
+  if(!Number.isFinite(c.epoch))c.epoch=cityWallTimeMs(c.time,tz);
+  if(stamp(c.epoch)!==c.time)return false;
+  for(const k of weatherKeys[0])if(!Number.isFinite(c[k]))c[k]=null;
+  // The middle of the provider's daily bucket stays on the same date across DST.
+  d.time=d.time.map(x=>Number.isFinite(x)?stamp(x*1000+43200000).slice(0,10):x);
+  if(!d.time.every((x,i)=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&new Date(x).toISOString().startsWith(x)&&(!i||Date.parse(x)-Date.parse(d.time[i-1])===86400000)))return false;
+  for(const k of weatherKeys[2]){
+   const a=d[k];d[k]=d.time.map((day,i)=>{
+    const v=Array.isArray(a)?a[i]:null;
+    if(k!=='sunrise'&&k!=='sunset')return Number.isFinite(v)?v:null;
+    const iso=Number.isFinite(v)?stamp(v*1000):v;
+    return validStamp(iso)&&iso.startsWith(day)?iso:null;
+   });
+  }
+  if(data.yasnoAqiHourly&&!normalizeHours(data.yasnoAqiHourly,tz,stamp,airFields.split(',')))data.yasnoAqiHourly=null;
+  return true;
+ }catch{return false;}
+}
+function hourIndex(h,ms=Date.now()){return h.epoch.findIndex(t=>t<=ms&&ms<t+3600000);}
+function clockKey(data){return cityHourKey(data.timezone)+'/'+hourIndex(data.hourly);}
+function completeHours(h,day,tz){
+ if(!h?.epoch||!day)return [];
+ const ids=[];h.time.forEach((s,i)=>{if(s.startsWith(day))ids.push(i);});
+ const next=new Date(Date.parse(day)+86400000).toISOString().slice(0,10);
+ const start=cityWallTimeMs(day+'T00:00',tz),end=cityWallTimeMs(next+'T00:00',tz);
+ return ids.length*3600000===end-start&&ids.every((i,n)=>h.epoch[i]===start+n*3600000)?ids:[];
+}
+function dailyMean(h,key,day,tz){
+ const a=completeHours(h,day,tz).map(i=>h[key]?.[i]);
+ return a.length&&a.every(Number.isFinite)?a.reduce((x,y)=>x+y,0)/a.length:null;
+}
+function trimForecast(data,n){
+ data.previousDaylight=data.daily.daylight_duration[n-1];
+ for(const [key,a] of Object.entries(data.daily))if(Array.isArray(a))data.daily[key]=a.slice(n);
+}
+function prepareForecast(data){
+ if(!validWeather(data))return false;
+ const i=data.daily.time.indexOf(cityHourKey(data.timezone).slice(0,10));
+ if(i<0||hourIndex(data.hourly)<0||Math.abs(Date.now()-data.current.epoch)>3600000)return false;
+ if(i)trimForecast(data,i);return true;
 }
 function saveWeatherCache(){
   try{ localStorage.setItem(WEATHER_CACHE_KEY,JSON.stringify({version:1,place:state.place,data:state.data,astro:state.astro,aqi:state.aqi,savedAt:state.lastWeatherAt})); }catch(e){}
@@ -3297,11 +3392,11 @@ function cachedForecastLabel(){
 function restoreWeatherCache(place){
   let cache;
   try{ cache=JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY)); }catch(e){ return false; }
-  if(!cache || cache.version!==1 || !validPlace(cache.place) || !validWeather(cache.data)
+  if(!cache || cache.savedAt>Date.now()+60000 || cache.version!==1 || !validPlace(cache.place) || !validWeather(cache.data)
     || !Number.isFinite(cache.savedAt) || cache.savedAt<=0) return false;
   if(place && (Math.abs(place.lat-cache.place.lat)>0.000001 || Math.abs(place.lon-cache.place.lon)>0.000001)) return false;
   state.place=cache.place; state.lastPlace=cache.place; state.data=cache.data;
-  state.astro=cache.astro; state.aqi=cache.aqi||null; state.lastWeatherAt=cache.savedAt; state.cached=true;
+  state.astro=null;safe(()=>{state.astro=moonTimesForPlace(state.data,state.place);}); state.aqi=cache.aqi||null; state.lastWeatherAt=cache.savedAt; state.cached=true;
   hideErr(); hidePickBar(); hideOfflineScreen(); hideWeatherErrorScreen();
   renderAll(state.data,state.place);
   scheduleWeatherRefresh();
@@ -3309,12 +3404,14 @@ function restoreWeatherCache(place){
   return true;
 }
 let nominatimQueue=Promise.resolve(), nominatimLastRequest=0;
-function nominatimFetch(url){
+function nominatimFetch(url,signal){
   const run=async()=>{
     const delay=1100-(Date.now()-nominatimLastRequest);
+    if(signal?.aborted)throw signal.reason;
     if(delay>0) await new Promise(resolve=>setTimeout(resolve,delay));
+    if(signal?.aborted)throw signal.reason;
     nominatimLastRequest=Date.now();
-    return fetchRetry(url,1);
+    return fetchRetry(url,1,signal,true).then(body=>({json:async()=>body}));
   };
   const result=nominatimQueue.then(run);
   nominatimQueue=result.then(()=>{},()=>{});
@@ -3322,16 +3419,25 @@ function nominatimFetch(url){
 }
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let RM=motionPreference.matches;
-motionPreference.addEventListener('change',event=>{RM=event.matches;});
+motionPreference.addEventListener('change',event=>{
+ RM=event.matches;setStorm(false);
+ if(setScene.kind){const kind=setScene.kind;setScene.kind=null;setScene(kind,setScene.day);}
+});
 
-const fmt = n => Math.round(n).toString().replace('-','−');
-const fmt1 = n => n.toFixed(1).replace('.',',').replace('-','−');
-const fmt2 = n => n.toFixed(2).replace('.',',').replace('-','−');
+const numericFormats=new Map();
+function localNumber(n,digits=0){
+ if(!Number.isFinite(n))return '—';
+ const key=LANG+digits;
+ if(!numericFormats.has(key))numericFormats.set(key,new Intl.NumberFormat(LANG,{useGrouping:false,minimumFractionDigits:digits,maximumFractionDigits:digits}));
+ return numericFormats.get(key).format(digits?n:Math.round(n)).replace('-','−');
+}
+const fmt=n=>localNumber(n),fmt1=n=>localNumber(n,1),fmt2=n=>localNumber(n,2);
 const deg = () => state.unit==='k' ? '\u00a0K' : '°';
-const dispT = tval => state.unit==='c' ? fmt(tval) : state.unit==='f' ? fmt(tval*9/5+32) : fmt(tval+273.15);
+const dispT = tval => !Number.isFinite(tval)?'—': state.unit==='c' ? fmt(tval) : state.unit==='f' ? fmt(tval*9/5+32) : fmt(tval+273.15);
+const temperatureText=v=>Number.isFinite(v)?dispT(v)+deg():'—';
 const BFT_KMH=[1,6,12,20,29,39,50,62,75,89,103,118];
 function beaufort(kmh){ for(let i=0;i<BFT_KMH.length;i++){ if(kmh<BFT_KMH[i]) return i; } return 12; }
-function windNum(kmh){ const u=state.windUnit; if(u==='bft') return String(beaufort(kmh)); if(u==='ms') return fmt1(kmh/3.6); if(u==='mph') return fmt(kmh/1.609344); if(u==='kn') return fmt(kmh/1.852); return fmt(kmh); }
+function windNum(kmh){ if(!Number.isFinite(kmh)||kmh<0)return '—'; const u=state.windUnit; if(u==='bft') return String(beaufort(kmh)); if(u==='ms') return fmt1(kmh/3.6); if(u==='mph') return fmt(kmh/1.609344); if(u==='kn') return fmt(kmh/1.852); return fmt(kmh); }
 // Keep Open-Meteo and the offline cache in mm. Convert only for display.
 function precipUnitLabel(value){
  if(state.precipUnit!=='in')return t(state.precipUnit);
@@ -3341,13 +3447,15 @@ function precipUnitLabel(value){
 function precipNum(mm){
  if(!Number.isFinite(mm))return '—';
  const inches=state.precipUnit==='in',digits=inches?2:1;
- return (inches?mm*0.03937:mm).toLocaleString(LANG,{useGrouping:false,minimumFractionDigits:digits,maximumFractionDigits:digits});
+ const value=inches?mm*0.03937:mm;
+ if(mm<0)return '—';
+ return value>0&&value<0.5*10**(-digits)?'< '+localNumber(10**(-digits),digits):localNumber(value,digits);
 }
 function precipText(mm){return Number.isFinite(mm)?precipNum(mm)+' '+precipUnitLabel(mm):'—';}
 function windUnitLabel(){ return state.windUnit==='bft'?t('bft'):t(state.windUnit); }
-function pressNum(hPa){ const u=state.pressureUnit; if(u==='kpa') return fmt1(hPa/10); if(u==='inhg') return fmt2(hPa*0.02953); return fmt(u==='mmhg'?hPa*0.750062:hPa); }
+function pressNum(hPa){ if(!Number.isFinite(hPa))return '—';const u=state.pressureUnit; if(u==='kpa') return fmt1(hPa/10); if(u==='inhg') return fmt2(hPa*0.02953); return fmt(u==='mmhg'?hPa*0.750062:hPa); }
 function pressUnitLabel(){ return state.pressureUnit==='inhg'?'inHg':t(state.pressureUnit); }
-function pressDiffNum(dHp){ const u=state.pressureUnit, mag=u==='kpa'?fmt2(Math.abs(dHp)/10):u==='inhg'?fmt2(Math.abs(dHp)*0.02953):u==='mmhg'?fmt(Math.abs(dHp)*0.750062):fmt1(Math.abs(dHp)); return mag==='0'||mag==='0,0'||mag==='0,00'?mag:(dHp>0?'+':'−')+mag; }
+function pressDiffNum(dHp){ const u=state.pressureUnit, mag=u==='kpa'?fmt2(Math.abs(dHp)/10):u==='inhg'?fmt2(Math.abs(dHp)*0.02953):u==='mmhg'?fmt(Math.abs(dHp)*0.750062):fmt1(Math.abs(dHp)); return [fmt(0),fmt1(0),fmt2(0)].includes(mag)?mag:(dHp>0?'+':'−')+mag; }
 // Visual concentration bands in μg/m³, not individual AQI scores.
 const airComponents=[
   ['pm2_5','PM2.5',10,25], ['pm10','PM10',20,50], ['ozone','O₃',60,120],
@@ -3364,7 +3472,7 @@ function renderAirComponents(grid,values){
     cell.textContent=label;
     number.textContent='—';
     if(Number.isFinite(value)){
-      number.textContent=value>=1000?String(Math.round(value)):fmt1(value);
+      number.textContent=value>=1000?fmt(value):fmt1(value);
       cell.style.setProperty('--level',value<=low?'#39d353':value<=high?'#ffd166':'#f87171');
     }
     cell.append(number,unit);
@@ -3372,7 +3480,7 @@ function renderAirComponents(grid,values){
   }
 }
 function aqiScaleLabel(){ return state.aqiScale==='eu'?'EU AQI':'US AQI'; }
-function maxGust24h(hourly,jNow){ const arr=hourly&&hourly.wind_gusts_10m; if(!Array.isArray(arr)||jNow==null||jNow<0) return null; let max=null; for(let i=jNow;i<Math.min(jNow+24,arr.length);i++){ const g=arr[i]; if(Number.isFinite(g)&&(max===null||g>max)) max=g; } return max; }
+function maxGust24h(hourly,jNow){ const arr=hourly&&hourly.wind_gusts_10m; if(!Array.isArray(arr)||jNow==null||jNow<0) return null; if(arr.length<jNow+24||hourly.epoch[jNow+23]-hourly.epoch[jNow]!==23*3600000||!arr.slice(jNow,jNow+24).every(Number.isFinite))return null;let max=null; for(let i=jNow;i<Math.min(jNow+24,arr.length);i++){ const g=arr[i]; if(Number.isFinite(g)&&(max===null||g>max)) max=g; } return max; }
 function refreshUnitsUI(){
  if(!state.data)$('#precipVal i').textContent=precipUnitLabel();
  $('#unit').querySelectorAll('button').forEach(b=>{const on=b.dataset.u===state.unit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
@@ -3381,8 +3489,17 @@ function refreshUnitsUI(){
  });
  $('#unitsCurrent').textContent=windUnitLabel()+' · '+precipUnitLabel()+' · '+pressUnitLabel()+' · '+aqiScaleLabel();
 }
-function applyUnits(){
- try{ localStorage.setItem('yasno-unit',state.unit); localStorage.setItem('yasno-wind-unit',state.windUnit); localStorage.setItem('yasno-precip-unit',state.precipUnit); localStorage.setItem('yasno-pressure-unit',state.pressureUnit); localStorage.setItem('yasno-aqi-scale',state.aqiScale); }catch(e){}
+const unitSettings={unit:['yasno-unit','c','f','k'],windUnit:['yasno-wind-unit','kmh','ms','mph','kn','bft'],precipUnit:['yasno-precip-unit','mm','lm2','in'],pressureUnit:['yasno-pressure-unit','mmhg','hpa','mbar','kpa','inhg'],aqiScale:['yasno-aqi-scale','us','eu']};
+window.addEventListener('storage',event=>{
+ for(const [name,[key,...choices]] of Object.entries(unitSettings)){
+  if(event.key!==null&&event.key!==key)continue;
+  state[name]=choices.includes(event.newValue)?event.newValue:choices[0];
+  if(event.key!==null)break;
+ }
+ if(event.key===null||Object.values(unitSettings).some(a=>a[0]===event.key))applyUnits();
+});
+function applyUnits(name){
+ if(name)try{localStorage.setItem(unitSettings[name][0],state[name]);}catch(e){}
  refreshUnitsUI();
  if(state.data) renderAll(state.data,state.place);
 }
@@ -3444,13 +3561,26 @@ function setScene(k,isDay){
   if(metaTheme) metaTheme.setAttribute('content', getComputedStyle(document.body).getPropertyValue('--sky1').trim() || '#041e30');
   document.querySelectorAll('.amb').forEach(a=>a.classList.toggle('on',!!k.amb));
   setPrecip(k.rain||0,k.snow||0);
-  setStorm(!!k.storm);
+  setStorm(!RM&&!!k.storm);
 }
 
+function hourAnchor(){
+ const strip=$('#hourStrip');if(!strip.scrollLeft)return null;
+ const box=strip.getBoundingClientRect(),rtl=getComputedStyle(strip).direction==='rtl';
+ for(const el of strip.querySelectorAll('.hitem:not(.sun-event)')){
+  const r=el.getBoundingClientRect();if(r.right>box.left&&r.left<box.right)return [el.dataset.ms,rtl?r.right-box.right:r.left-box.left,rtl];
+ }
+}
+function restoreAnchor(anchor){
+ if(!anchor)return;
+ const [ms,x,rtl]=anchor,strip=$('#hourStrip'),item=strip.querySelector(`[data-ms="${ms}"]:not(.sun-event)`);
+ if(!item){strip.scrollLeft=0;return;}
+ const box=strip.getBoundingClientRect(),r=item.getBoundingClientRect();strip.scrollLeft+=(rtl?r.right-box.right:r.left-box.left)-x;
+}
 function cityClock(){
   if(!state.place) return;
   for(const card of document.querySelectorAll('#hourStrip .sun-event')){
-    if(Number(card.dataset.ms)<=Date.now())card.remove();
+    if(Number(card.dataset.ms)<=Date.now()){const anchor=hourAnchor();card.remove();restoreAnchor(anchor);}
   }
   const tz=(state.data&&state.data.timezone)||state.place.tz;
   try{
@@ -3481,16 +3611,16 @@ function syncWeatherClock(){
   scheduleWeatherRefresh();
   if(state.data)safe(()=>{
     cityClock();
-    const hour=cityHourKey(state.data.timezone||state.place.tz);
+    const hour=clockKey(state.data);
     // Rebuild only on a change of hour or a solar boundary.
     if(hour!==displayedHour||daylightNow(state.data)!==displayedDaylight)
       renderAll(state.data,state.place);
-    else updateSunArc(state.data);
+    else {updateSunArc(state.data);if(state.cached){updateCacheAge();renderComfort(state.data);}}
   });
   refreshCurrentWeatherIfStale();
 }
 async function refreshCurrentWeatherIfStale(){
-  if(!state.place||_autoRefreshBusy||state.weatherLoading||document.hidden||!navigator.onLine)return;
+  if(!state.place||_autoRefreshBusy||changingLocation()||document.hidden||!navigator.onLine)return;
   const now=Date.now(),age=now-state.lastWeatherAt;
   if(now<retryAfter&&retryAfter-now<=60000)return;
   if(!state.cached&&age>=0&&age<autoRefreshMinutes*60000)return retryAirQuality();
@@ -3503,7 +3633,7 @@ document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(we
 window.addEventListener('pageshow',syncWeatherClock);
 window.addEventListener('online',()=>{
   retryAfter=0;
-  if(!state.place&&$('#offlineModal').classList.contains('show')){
+  if($('#offlineModal').classList.contains('show')){
     $('#offlineRetry').click();return;
   }
   syncWeatherClock();
@@ -3521,7 +3651,7 @@ window.addEventListener('offline',()=>{
     if(e.touches[0].clientY-startY>90){
       busyPull=true; startY=null; setTimeout(()=>busyPull=false,3000);
       if(!navigator.onLine){ toast(t('offlineTitle')); return; }
-      if(state.place){ toast(t('refreshing')); loadWeather(state.place); }
+      if(!changingLocation()&&state.place){ toast(t('refreshing')); loadWeather(state.place); }
     }
   },{passive:true});
   window.addEventListener('touchend',()=>{ startY=null; },{passive:true});
@@ -3537,7 +3667,7 @@ q.addEventListener('keydown',e=>{
 goBtn.addEventListener('click',submitSearch);
 async function refreshWeatherData(){
   const buttons=[$('#refreshPageBtn'),$('#miniRefresh')];
-  if(buttons.some(btn=>btn.disabled)) return;
+  if(changingLocation()||buttons.some(btn=>btn.disabled)) return;
   buttons.forEach(btn=>{btn.disabled=true;btn.setAttribute('aria-busy','true');});
   try{
     if(state.place){ toast(t('refreshing')); await loadWeather(state.place); }
@@ -3547,13 +3677,20 @@ async function refreshWeatherData(){
 }
 $('#refreshPageBtn').addEventListener('click',refreshWeatherData);
 $('#miniHeaderBtn').addEventListener('click',()=>setMiniMode(true));
-clearBtn.addEventListener('click',()=>{ q.value=''; clearBtn.classList.remove('show'); hidePickBar(); q.focus(); });
-q.addEventListener('input',()=>clearBtn.classList.toggle('show',!!q.value));
+let searchController=null;
+function cancelCitySearch(){
+ searchController?.abort();searchController=null;
+ goBtn.disabled=false;goBtn.textContent=t('find');hidePickBar();
+}
+let pendingFavorite=null;
+function changingLocation(){return pendingFavorite===locationIntent||state.weatherLoading||!!searchController||$('#geo').classList.contains('spin');}
+clearBtn.addEventListener('click',()=>{ cancelCitySearch();q.value=''; clearBtn.classList.remove('show'); hidePickBar(); q.focus(); });
+q.addEventListener('input',()=>{cancelCitySearch();clearBtn.classList.toggle('show',!!q.value);});
 
 function popLabel(p){
   if(!p.popReal||!p.pop) return '';
   const pop=p.pop;
-  if(pop>=1000000) return ' · '+(pop/1000000).toFixed(1).replace('.',',')+' '+t('mln');
+  if(pop>=1000000) return ' · '+fmt1(pop/1000000)+' '+t('mln');
   if(pop>=1000) return ' · '+fmt(pop/1000)+' '+t('thous');
   return ' · '+pop;
 }
@@ -3591,42 +3728,45 @@ function showPickBar(items,name){
     b.textContent=label;
     b.addEventListener('click',async()=>{
       const intent=++locationIntent;
-      if(state.ctrl) state.ctrl.abort();
-      hidePickBar(); hideErr();
-      await enrichPlaceNames(p);
-      if(intent===locationIntent) loadWeather(p,intent);
+      cancelCitySearch();const pending=new AbortController();searchController=pending;
+      hideErr();
+      try{
+        await enrichPlaceNames(p,pending.signal);
+        if(!pending.signal.aborted&&intent===locationIntent)await loadWeather(p,intent);
+      }finally{if(searchController===pending)searchController=null;}
     });
     box.appendChild(b);
   });
   $('#pickBar').classList.add('show');
 }
 
-async function omSearch(variant,langCode){
+function validGeoResult(p){return !!p&&typeof p.name==='string'&&Number.isFinite(p.latitude)&&Number.isFinite(p.longitude);}
+async function omSearch(variant,langCode,signal){
   try{
-    const r=await fetchRetry(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(variant)}&count=100&language=${langCode}&format=json`,2);
-    const j=await r.json(); return j.results||[];
+    const j=await fetchRetry(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(variant)}&count=100&language=${langCode}&format=json`,2,signal,true);
+     return Array.isArray(j?.results)?j.results.filter(validGeoResult):[];
   }catch(e){ return null; }
 }
-async function nmSearch(qq){
+async function nmSearch(qq,signal){
   try{
-    const r=await nominatimFetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&namedetails=1&limit=40&accept-language=${LANG}&q=${encodeURIComponent(qq)}`);
-    const j=await r.json(); return (j&&j.length)?j:[];
+    const r=await nominatimFetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&namedetails=1&limit=40&accept-language=${LANG}&q=${encodeURIComponent(qq)}`,signal);
+    const j=await r.json(); return Array.isArray(j)?j.filter(p=>p&&typeof p==='object'):[];
   }catch(e){ return null; }
 }
-async function localizeByOmId(omId, langCode){
+async function localizeByOmId(omId, langCode,signal){
   if(omId==null) return null;
   try{
-    const r=await fetchRetry(`https://geocoding-api.open-meteo.com/v1/get?id=${omId}&language=${langCode}&format=json`,2);
-    const j=await r.json();
+    const j=await fetchRetry(`https://geocoding-api.open-meteo.com/v1/get?id=${omId}&language=${langCode}&format=json`,2,signal,true);
+    
     return j && j.id!=null ? j : null;
   }catch(e){ return null; }
 }
 
 
-async function enrichPlaceNames(place){
+async function enrichPlaceNames(place,signal){
   if(!place || place.omId==null) return place;
-  const en = await localizeByOmId(place.omId,'en');
-  const loc = (LANG==='en') ? en : await localizeByOmId(place.omId, LANG);
+  const en = await localizeByOmId(place.omId,'en',signal);
+  const loc = (LANG==='en') ? en : await localizeByOmId(place.omId, LANG,signal);
   if(en && en.name) place.nameEn = en.name;
   if(loc && loc.name){
     place.name = loc.name;
@@ -3648,7 +3788,7 @@ function sameSearchPlace(a,b){
   if(normStr(a.admin)!==normStr(b.admin)) return false;
   return Math.abs(a.lat-b.lat)<0.002 && Math.abs(a.lon-b.lon)<0.002;
 }
-async function geocode(name){
+async function geocode(name,signal){
   if(isCountryName(name)) return {country:true};
   const nq=normStr(name), qualified=/[,，]/.test(name);
   const variants=[name.replace(/，/g,',')];
@@ -3657,8 +3797,8 @@ async function geocode(name){
   const forms=[...new Set(variants.map(x=>normStr(x.split(',')[0])))];
   const scriptLang=/[\u0400-\u04FF]/.test(name)?'ru':/[\uAC00-\uD7AF]/.test(name)?'ko':/[\u3000-\u9FFF]/.test(name)?'ja':/[\u0600-\u06FF]/.test(name)?'ar':/[\u0900-\u097F]/.test(name)?'hi':null;
   const languages=[...new Set(['en',LANG,scriptLang].filter(Boolean))];
-  const batches=await Promise.all(languages.map(async lang=>({lang,rows:await omSearch(variants[0],lang)})));
-  if(variants[1]) batches.push({lang:'en',rows:await omSearch(variants[1],'en')});
+  const batches=await Promise.all(languages.map(async lang=>({lang,rows:await omSearch(variants[0],lang,signal)})));
+  if(variants[1]) batches.push({lang:'en',rows:await omSearch(variants[1],'en',signal)});
   // Resolve the best native match to its international name, rather than
   // assuming transliteration translates exonyms (e.g. Лондон -> London).
   // Never drop a country/region qualifier while expanding the search.
@@ -3667,11 +3807,11 @@ async function geocode(name){
   // Expand only a verified exact name, never a popular prefix match.
   const seed=exact.slice().sort((a,b)=>(b.population||0)-(a.population||0))[0];
   if(!qualified && seed){
-    const en=await localizeByOmId(seed.id,'en');
+    const en=await localizeByOmId(seed.id,'en',signal);
     if(en && en.name){
       forms.push(normStr(en.name));
       if(normStr(en.name)!==nq){
-        const extra=await Promise.all([...new Set(['en',LANG])].map(async lang=>({lang,rows:await omSearch(en.name,lang)})));
+        const extra=await Promise.all([...new Set(['en',LANG])].map(async lang=>({lang,rows:await omSearch(en.name,lang,signal)})));
         batches.push(...extra);
       }
     }
@@ -3691,7 +3831,7 @@ async function geocode(name){
       name_en:e.name,admin_en:e.admin1||p.admin1,country_en:e.country||p.country};
   });
   // Explicit search only, never autocomplete or exhaustive API paging.
-  const nmRaw=await nmSearch(variants[0]);
+  const nmRaw=await nmSearch(variants[0],signal);
   const omItems=filterPlaces(mergedOM,forms);
   const nmItems=(nmRaw||[])
     .filter(p=>p.addresstype!=='country'&&p.category!=='historic')
@@ -3710,13 +3850,14 @@ async function geocode(name){
 async function submitSearch(){
   const name=q.value.trim();
   if(!name){ q.focus(); return; }
+  cancelCitySearch();const pending=new AbortController();searchController=pending;
+  try{
   const intent=++locationIntent;
-  if(state.ctrl) state.ctrl.abort();
   hideErr(); hidePickBar();
   goBtn.disabled=true; goBtn.textContent=t('searching');
   let res=null;
-  try{ res=await geocode(name); }catch(e){}
-  if(intent!==locationIntent) return;
+  try{ res=await geocode(name,pending.signal); }catch(e){}
+  if(pending.signal.aborted||intent!==locationIntent) return;
   goBtn.disabled=false; goBtn.textContent=t('find');
 
   if(res&&res.country){ showCountryNotice(); return; }
@@ -3724,8 +3865,8 @@ async function submitSearch(){
     hideErr();
     const items=res.items;
     if(items.length>1){ showPickBar(items,name); return; }
-    await enrichPlaceNames(items[0]);
-    if(intent===locationIntent) loadWeather(items[0],intent);
+    await enrichPlaceNames(items[0],pending.signal);
+    if(!pending.signal.aborted&&intent===locationIntent) loadWeather(items[0],intent);
     return;
   }
   if(res&&res.netfail){
@@ -3734,9 +3875,11 @@ async function submitSearch(){
     return;
   }
   toast(t('notFound').replace('__X__',name));
+  }finally{if(searchController===pending){searchController=null;goBtn.disabled=false;goBtn.textContent=t('find');}}
 }
 
 async function requestGeo(silent=false){
+  if(!silent)cancelCitySearch();
   const intent=silent?locationIntent:++locationIntent;
   const requestId=++geoRequestId, btn=$('#geo'), saved=readSavedPlace();
   if(!silent){
@@ -3829,13 +3972,13 @@ $('#privAccept').addEventListener('click',()=>{
 $('#unit').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b||b.classList.contains('on')) return;
   state.unit=b.dataset.u;
-  applyUnits();
+  applyUnits('unit');
 });
 for(const group of [['windUnit','windUnit'],['precipUnit','precipUnit'],['pressureUnit','pressureUnit'],['aqiScale','aqiScale']]){
   $('#'+group[0]).addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b||b.classList.contains('on')) return;
     state[group[1]]=b.dataset.v;
-    applyUnits();
+    applyUnits(group[1]);
   });
 }
 $('#d5Toggle').addEventListener('click',()=>{
@@ -3954,25 +4097,34 @@ let airRetryAt=0;
 async function fetchAirQuality(place,signal){
   let aqiData=null;
   try{
-    aqiData=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=${airFields}&hourly=${airFields}&forecast_days=7&timezone=auto`,2,signal,true);
+    aqiData=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=${airFields}&hourly=${airFields}&forecast_days=7&timeformat=unixtime&timezone=auto`,2,signal,true);
   }catch(e){ aqiData=null; }
   return aqiData;
 }
-function storeAirQuality(data,aqiData){
-  // Store hourly AQI with this forecast, never reuse another location's air data.
-  data.yasnoAqiHourly=Array.isArray(aqiData?.hourly?.time)?aqiData.hourly:null;
-  state.aqi=aqiData?.current??null;
-  airRetryAt=aqiData?0:Date.now()+5*60000;
-}
-async function retryAirQuality(){
-  const {data,place,ctrl}=state;
-  if(!airRetryAt||Date.now()<airRetryAt||!data||!ctrl)return;
-  airRetryAt=Date.now()+5*60000;
-  const air=await fetchAirQuality(place,ctrl.signal);
-  if(!air||ctrl.signal.aborted||ctrl!==state.ctrl||data!==state.data||state.cached)return;
-  storeAirQuality(data,air);
-  saveWeatherCache();
-  safe(()=>renderAll(data,state.place));
+async function retryAirQuality(force=false){
+ const {data,place,ctrl}=state;
+ if(!ctrl||!data||state.cached||(!force&&(!airRetryAt||Date.now()<airRetryAt)))return;
+ airRetryAt=Date.now()+300000;
+ const air=await fetchAirQuality(place,ctrl.signal);
+ if(ctrl.signal.aborted||ctrl!==state.ctrl||data!==state.data||state.cached)return;
+ const keys=airFields.split(','),c=air?.current,h=air?.hourly;
+ const valid=v=>Number.isFinite(v)&&v>=0;
+ let current=false,hours=false;
+ if(Number.isFinite(c?.time)&&Math.abs(c.time*1000-Date.now())<3600000&&keys.some(k=>valid(c[k]))){
+  state.aqi=Object.fromEntries(keys.map(k=>[k,valid(c[k])?c[k]:null]));state.aqi.time=c.time;
+  current=keys.every(k=>valid(c[k]));
+ }
+ try{
+  if(normalizeHours(h,data.timezone,localStamp(data.timezone),keys)&&hourIndex(h)>=0&&keys.some(k=>h[k].some(valid))){
+   for(const k of keys)h[k]=h[k].map(v=>valid(v)?v:null);
+   data.yasnoAqiHourly=h;hours=keys.every(k=>valid(h[k][hourIndex(h)]));
+  }
+ }catch{}
+ if(current&&hours)airRetryAt=0;
+ saveWeatherCache();safe(renderAQ);
+ safe(()=>{const dlg=$('#dayDetailsModal'),strip=$('#dayHours');if(!dlg?.open)return;
+  const top=dlg.scrollTop,left=strip.scrollLeft;renderSelectedForecastDay();dlg.scrollTop=top;strip.scrollLeft=left;
+ });
 }
 async function loadWeather(place,intent=locationIntent,automatic=false){
   if(intent!==locationIntent || !validPlace(place)) return;
@@ -3987,8 +4139,8 @@ async function loadWeather(place,intent=locationIntent,automatic=false){
     +`?latitude=${place.lat}&longitude=${place.lon}`
     +'&current=temperature_2m,apparent_temperature,is_day,precipitation,rain,snowfall,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,surface_pressure,cloud_cover,visibility,wet_bulb_temperature_2m,shortwave_radiation'
     +'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,rain,snowfall,weather_code,is_day,visibility,uv_index,dew_point_2m,wet_bulb_temperature_2m,shortwave_radiation,wind_speed_10m,wind_gusts_10m,sunshine_duration,relative_humidity_2m,pressure_msl,soil_temperature_0cm,snow_depth'
-    +'&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,daylight_duration,sunshine_duration,uv_index_max,precipitation_sum,rain_sum,precipitation_probability_max,wind_speed_10m_max,snowfall_sum,pressure_msl_max,pressure_msl_min'
-    +'&timezone=auto&forecast_days=7';
+    +'&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,daylight_duration,sunshine_duration,uv_index_max,precipitation_sum,rain_sum,precipitation_probability_max,wind_speed_10m_max,snowfall_sum'
+    +'&past_days=1&timeformat=unixtime&timezone=auto&forecast_days=7';
 
   let data;
   try{
@@ -3997,23 +4149,24 @@ async function loadWeather(place,intent=locationIntent,automatic=false){
     if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
     if(automatic)return;
     if(restoreWeatherCache(place)){ showErr(t('netErr'),true); return; }
-    const online=await hasInternetConnection();
+    const online=navigator.onLine;
     if(intent!==locationIntent || state.ctrl!==ctrl) return;
     if(!online){ if(!restoreWeatherCache(place)) showOfflineScreen(); }
     else showWeatherErrorScreen();
     return;
   }
   if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
-  if(!validWeather(data)){
+  if(!prepareForecast(data)){
     if(automatic)return;
     if(restoreWeatherCache(place)) showErr(t('netErr'),true);
     else showWeatherErrorScreen();
     return;
   }
 
-  const aqiData=await fetchAirQuality(place,ctrl.signal);
-  if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
-  storeAirQuality(data,aqiData);
+  const sameCity=place.lat===state.place?.lat&&place.lon===state.place?.lon;
+  if(!sameCity||Math.abs(Date.now()-state.aqi?.time*1000)>=3600000||!Number.isFinite(state.aqi?.time))state.aqi=null;
+  if(sameCity&&state.aqi)data.yasnoAqiHourly=state.data?.yasnoAqiHourly;
+  airRetryAt=0;
 
   if(!automatic){hideErr();hidePickBar();hideOfflineScreen();hideWeatherErrorScreen();}
   else if($('#errBar').classList.contains('warn'))hideErr();
@@ -4031,6 +4184,7 @@ async function loadWeather(place,intent=locationIntent,automatic=false){
   saveWeatherCache();
   try{ renderAll(data,place); }catch(err){ console.warn(err); }
   document.getElementById('splash-screen').classList.add('hidden');
+  void retryAirQuality(true);
   }finally{
     if(state.ctrl===ctrl){
       state.weatherLoading=false;
@@ -4047,12 +4201,13 @@ async function loadWeather(place,intent=locationIntent,automatic=false){
 
 function safe(fn){ try{ fn(); }catch(e){ console.warn(e); } }
 function animNum(el,to,fmtFn){
+  cancelAnimationFrame(el._numberFrame);
   fmtFn=fmtFn||fmt;
   if(RM||parseFloat(el.dataset.v)===to){ el.textContent=fmtFn(to); el.dataset.v=to; return; }
   const from=parseFloat(el.dataset.v); const start=isFinite(from)?from:to;
   el.dataset.v=to; const t0=performance.now(), D=650;
   (function step(tt){ const p=RM?1:Math.min(1,(tt-t0)/D), e=1-Math.pow(1-p,3);
-    el.textContent=fmtFn(start+(to-start)*e); if(p<1) requestAnimationFrame(step); })(t0);
+    el.textContent=fmtFn(start+(to-start)*e); if(p<1) el._numberFrame=requestAnimationFrame(step); })(t0);
 }
 
 function cityWallTimeMs(iso,tz){
@@ -4082,21 +4237,24 @@ function moonTimesForPlace(data,place){
     }
   }
   try{
-    const sEvents=YasnoMoonTimes.getSunTimes(new Date(midnight),place.lat,place.lon);
     const toLocalIso=dt=>{
       if(!dt||!isFinite(dt.getTime())) return null;
       const p={}; formatter.formatToParts(dt).forEach(x=>{if(x.type!=='literal')p[x.type]=x.value;});
       return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;
     };
-    result.dawn=toLocalIso(sEvents.dawn);
-    result.dusk=toLocalIso(sEvents.dusk);
+    for(const n of [-1,0,1,2]){
+      const events=YasnoMoonTimes.getSunTimes(new Date(midnight+n*86400000),place.lat,place.lon);
+      for(const name of ['dawn','dusk','goldStart','goldEnd','eveningStart','eveningEnd']){
+        const iso=toLocalIso(events[name]);if(iso?.startsWith(day+'T'))result[name]=iso;
+      }
+    }
   }catch(e){ result.dawn=null; result.dusk=null; }
   return result;
 }
 
 function cityTimeStr(iso){
   const hm = String(iso).slice(11,16);
-  if(!hm || hm.length<5) return hm||'';
+  if(!hm || hm.length<5) return '—';
   try{
     const probe = new Intl.DateTimeFormat(LANG,{hour:'2-digit',minute:'2-digit'}).format(new Date(2026,0,1,13,0));
     if(probe.includes('PM')||probe.includes('pm')||probe.includes('م')||probe.includes('ص')){
@@ -4148,38 +4306,55 @@ function solarWindow(data){
 function daylightNow(data){
   const times=solarWindow(data),now=Date.now();
   if(times&&times[1]>times[0])return now>=times[0]&&now<times[1];
-  const idx=data.hourly.time.indexOf(cityHourKey(data.timezone));
+  const idx=hourIndex(data.hourly);
   return !!(data.hourly.is_day?.[idx]??data.current.is_day);
 }
 function updateSunArc(data){
   const [riseT,setT]=solarWindow(data)||[0,0],now=Date.now();
     let frac=(setT-riseT)>0?Math.max(0,Math.min(1,(now-riseT)/(setT-riseT))):0;
     const arc=$('#sunArc');
+    for(const id of ['sunDot','sunCore'])$('#'+id).style.visibility=setT>riseT?'visible':'hidden';
     arc.style.strokeDashoffset=String(1-frac);
     const {x:px,y:py}=arc.getPointAtLength(frac*arc.getTotalLength());
     ['sunDot','sunCore'].forEach(id=>{ const e=document.getElementById(id);
       if(e){ e.setAttribute('cx',px.toFixed(1)); e.setAttribute('cy',py.toFixed(1)); } });
     $('#sunArc').style.opacity=(now<riseT||now>setT)? .35 : 1;
 }
+function updateCacheAge(){
+ const age=Math.max(0,Math.floor((Date.now()-state.lastWeatherAt)/60000));
+ $('#cacheNotice time').textContent=fmt(age)+' '+t('minShort');
+}
 function renderAll(data,place){
-  displayedHour=cityHourKey(data.timezone||place.tz);
+  displayedHour=clockKey(data);
   const today=displayedHour.slice(0,10),offset=data.daily.time.indexOf(today);
   // Keep the original observation and timestamp until a fresh request succeeds.
-  if(today&&data.daily.time[0]!==today){
+  if(data.daily.time.length&&today&&data.daily.time[0]!==today){
     state.cached=true;
     if(offset>0){
-      const daily=Object.fromEntries(Object.entries(data.daily).map(([k,v])=>[k,Array.isArray(v)?v.slice(offset):v]));
-      state.data=data={...data,daily};
+      trimForecast(data,offset);
       state.astro=null;
       safe(()=>{state.astro=moonTimesForPlace(data,place);});
-    }
+    }else{trimForecast(data,data.daily.time.length);state.astro=null;}
   }
   displayedDaylight=!!data.current.is_day;
   safe(()=>{displayedDaylight=daylightNow(data);});
+  const anchor=hourAnchor();
   const scroll=['hourStrip','chartBox','moonStrip','dayHours','dayDetailsModal'].map(id=>document.getElementById(id)).filter(Boolean)
     .map(el=>[el,el.scrollLeft,el.scrollTop]);
   const samePlace=renderAll.location===`${place.lat},${place.lon}`;
   renderAll.location=`${place.lat},${place.lon}`;
+  if(!samePlace){
+    for(const id of ['hourStrip','days5','chartBox','moonStrip','airComponents']){
+     const box=document.getElementById(id);box.replaceChildren();box._hours=box._cards=null;
+    }
+    delete $('#tempNow').dataset.v;
+    if($('#dayDetailsModal')?.open)$('#dayDetailsModal').close();
+  }
+  const expired=offset<0;
+  for(const id of ['hourStrip','days5','chartBox'])document.getElementById(id).parentElement.classList.toggle('forecast-hidden',expired);
+  $('#sunrise').parentElement.parentElement.parentElement.classList.toggle('forecast-hidden',expired);
+  $('#adviceCard').classList.toggle('forecast-hidden',expired);
+  $('#d5Toggle').hidden=data.daily.time.length<=5;
   const focusedDay=document.activeElement?.dataset?.forecastDay;
   renderFavorites();
   const c=data.current, d=data.daily, h=data.hourly;
@@ -4203,15 +4378,15 @@ function renderAll(data,place){
     if(place.geo) subHtml+=`<span title="GPS">📍 ${(+place.lat).toFixed(2)}°, ${(+place.lon).toFixed(2)}°</span>`;
     $('#citySub').innerHTML=subHtml;
 
-    $('#condText').textContent=t('wx_'+wk);
+    $('#condText').textContent=WC[c.weather_code]?t('wx_'+wk):'—';
     $('#unitLab').textContent=state.unit==='k'?'K':'°'+state.unit.toUpperCase();
     animNum($('#tempNow'),c.temperature_2m,dispT);
     tempColor(c.temperature_2m);
-    const icon=weatherIcon(wk,isDay);
+    const icon=WC[c.weather_code]?weatherIcon(wk,isDay):'';
     if($('#heroIco')._icon!==icon){$('#heroIco').innerHTML=icon;$('#heroIco')._icon=icon;}
-    $('#feels').textContent=dispT(c.apparent_temperature)+deg();
-    $('#fWind').textContent=windNum(c.wind_speed_10m)+' '+windUnitLabel();
-    $('#fHum').textContent=c.relative_humidity_2m+'%';
+    $('#feels').textContent=temperatureText(c.apparent_temperature);
+    $('#fWind').textContent=c.wind_speed_10m==null?'—':windNum(c.wind_speed_10m)+' '+windUnitLabel();
+    $('#fHum').textContent=c.relative_humidity_2m==null?'—':fmt(c.relative_humidity_2m)+'%';
     if(c.precipitation>0){ $('#fPrecipWrap').style.display=''; $('#fPrecip').textContent=precipText(c.precipitation); }
     else $('#fPrecipWrap').style.display='none';
   });
@@ -4219,13 +4394,13 @@ function renderAll(data,place){
   safe(()=>{
     $('#sunrise').textContent=cityTimeStr(d.sunrise[0]);
     $('#sunset').textContent=cityTimeStr(d.sunset[0]);
-    const dl=d.daylight_duration[0]||0, hh=Math.floor(dl/3600), mm=Math.round(dl%3600/60);
-    $('#dayLen').textContent=`${hh} ${t('hShort')} ${pad(mm)} ${t('minShort')}`;
+    const dl=d.daylight_duration[0],minutes=Math.round(dl/60),hh=Math.floor(minutes/60),mm=minutes%60;
+    $('#dayLen').textContent=dl==null?'—':`${hh} ${t('hShort')} ${pad(mm)} ${t('minShort')}`;
     updateSunArc(data);
-    const day0=d.daylight_duration[0]||0, day1=d.daylight_duration[1];
+    const day0=dl,day1=data.previousDaylight;
     const dd=$('#dayDelta');
     if(dd){
-      if(day1!=null&&day1>0){
+      if(Number.isFinite(day0)&&Number.isFinite(day1)){
         const diff=Math.round((day0-day1)/60);
         if(diff>0) dd.textContent='↗ '+t('dayLonger').replace('__N__',Math.abs(diff));
         else if(diff<0) dd.textContent='↘ '+t('dayShorter').replace('__N__',Math.abs(diff));
@@ -4234,29 +4409,35 @@ function renderAll(data,place){
     }
     const ast=state.astro||{};
     const dawnS=ast.dawn?cityTimeStr(ast.dawn):'--:--', duskS=ast.dusk?cityTimeStr(ast.dusk):'--:--';
-    const polarDay=dl>=86340, polarNight=dl<=60;
+    const polarDay=dl>=86340, polarNight=dl!=null&&dl<=60;
     const twEl=$('#twilight');
     if(twEl){ twEl.textContent=polarDay?t('polarDay'):polarNight?t('polarNight'):(dawnS+' – '+duskS); twEl.classList.toggle('polar-day',polarDay); twEl.classList.toggle('polar-night',polarNight); }
     const goEl=$('#golden');
-    if(goEl){ goEl.textContent=polarDay?t('polarDay'):polarNight?t('polarNight'):(dawnS+'–'+$('#sunrise').textContent+' · '+$('#sunset').textContent+'–'+duskS); goEl.classList.toggle('polar-day',polarDay); goEl.classList.toggle('polar-night',polarNight); }
+    if(goEl){
+      const ranges=[[ast.goldStart,ast.goldEnd],[ast.eveningStart,ast.eveningEnd]];
+      goEl.textContent=ranges.filter(([a,b])=>a&&b&&a<b).map(pair=>pair.map(cityTimeStr).join('–')).join(' · ')||'—';
+    }
   });
 
-  safe(()=>renderHours(data));
+  if(!expired)safe(()=>renderHours(data));
   safe(()=>renderDays5(data));
   safe(()=>renderChart(data));
   safe(()=>renderMoon());
   safe(()=>renderDetails(data));
   safe(()=>renderComfort(data));
   safe(()=>{
-    const received=new Date(state.lastWeatherAt||Date.now());
-    const stamp=state.cached?received.toLocaleString(LANG,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):received.toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'});
+    const received=new Date(state.cached?c.epoch:state.lastWeatherAt);
+    const stamp=state.cached?received.toLocaleString(LANG,{timeZone:data.timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):received.toLocaleTimeString(LANG,{timeZone:data.timezone,hour:'2-digit',minute:'2-digit'});
     $('#updAt').textContent=t('updated')+' '+stamp+(state.cached?' · '+cachedForecastLabel():'');
+    const notice=$('#cacheNotice');notice.hidden=!state.cached;
+    notice.firstElementChild.textContent=state.cached?'⚠ '+cachedForecastLabel()+' · '+received.toLocaleString(LANG,{timeZone:data.timezone,dateStyle:'short',timeStyle:'short'}):'';if(state.cached)updateCacheAge();
   });
 
   safe(()=>renderMini({...data,current:{...c,is_day:isDay}},place));
   if(typeof renderSelectedForecastDay==='function')safe(()=>renderSelectedForecastDay());
   if(samePlace){
     for(const [el,left,top] of scroll){el.scrollLeft=left;el.scrollTop=top;}
+    restoreAnchor(anchor);
     if(focusedDay)Array.from($('#days5').children).find(el=>el.dataset.forecastDay===focusedDay)?.focus({preventScroll:true});
   }else $('#hourStrip').scrollLeft=0;
   if(renderAll._seen){
@@ -4313,32 +4494,25 @@ function renderSunEvent(event,animationIndex=0){
 function renderHours(data){
   const h=data.hourly, box=$('#hourStrip');
   const tz=data.timezone||state.place?.tz||'UTC';
-  const currentHourStr=cityHourKey(tz);
-  let idx=currentHourStr ? h.time.indexOf(currentHourStr) : -1;
-  if(idx<0){
-    const currentIso=data.current&&data.current.time;
-    idx=currentIso ? h.time.findIndex(tt=>tt>=currentIso) : -1;
-    if(idx<0) idx=0;
-    else if(currentIso && h.time[idx]>currentIso) idx=Math.max(0,idx-1);
-  }
-  const firstMs=cityWallTimeMs(h.time[idx],tz), lastIndex=Math.min(idx+24,h.time.length)-1;
-  const lastMs=cityWallTimeMs(h.time[lastIndex],tz);
+  const idx=hourIndex(h);if(idx<0){box.replaceChildren();box._hours=null;return;}
+  const firstMs=h.epoch[idx], lastIndex=Math.min(idx+24,h.time.length)-1;
+  const lastMs=Math.min(h.epoch[lastIndex],firstMs+23*3600000);
   const events=[];
   for(let di=0;di<(data.daily?.time?.length||0);di++)events.push(...sunEventsForDay(data,di));
   const timeline=[];
-  for(let i=idx;i<=lastIndex;i++)timeline.push({ms:cityWallTimeMs(h.time[i],tz),i});
+  for(let i=idx;i<=lastIndex&&h.epoch[i]<=lastMs;i++)timeline.push({ms:h.epoch[i],i});
   for(const event of events)if(event.ms>=firstMs&&event.ms<=lastMs&&event.ms>Date.now())timeline.push(event);
   timeline.sort((a,b)=>a.ms-b.ms);
   let html='';let animationIndex=0;
   for(const item of timeline){
     if(item.type){html+=renderSunEvent(item,animationIndex++);continue;}
     const i=item.i,prob=h.precipitation_probability[i],hk=kindForHour(h,i);
-    html+=`<div class="hitem${i===idx?' now':''}" style="animation:popS .5s ${((animationIndex++)*.028).toFixed(2)}s both" title="${t('wx_'+hk).replace(/"/g,'&quot;')}">
+    html+=`<div data-ms="${item.ms}" class="hitem${i===idx?' now':''}" style="animation:popS .5s ${((animationIndex++)*.028).toFixed(2)}s both" title="${!WC[h.weather_code[i]]?'—':t('wx_'+hk).replace(/"/g,'&quot;')}">
       <span class="ht">${i===idx&&!state.cached?t('now'):cityTimeStr(h.time[i])}</span>
-      ${weatherIcon(hk,h.is_day?.[i])}
-      <span class="htv">${dispT(h.temperature_2m[i])}${deg()}</span>
+      ${!WC[h.weather_code[i]]?'—':weatherIcon(hk,h.is_day?.[i])}
+      <span class="htv">${temperatureText(h.temperature_2m[i])}</span>
       <span class="hp hour-amount">${precipText(h.precipitation?.[i])}</span>
-      <span class="hp">${prob>=15?prob+'%':''}</span>
+      <span class="hp">${prob>=15?fmt(prob)+'%':''}</span>
     </div>`;
   }
   if(box._hours!==html){
@@ -4355,25 +4529,23 @@ const MI = {
 };
 function renderDays5(data){
   const d=data.daily, h=data.hourly;
-  const byDay={};
-  h.time.forEach((tt,i)=>{ const day=tt.slice(0,10); (byDay[day]=byDay[day]||[]).push(i); });
   let html='';
   for(let i=0;i<Math.min(state.d5n||5,d.time.length);i++){
     const wk=kindForDay(d,i);
     const kk=KIND[wk];
-    const hums=(byDay[d.time[i]]||[]).map(j=>h.relative_humidity_2m[j]).filter(v=>v!=null);
-    const hum=hums.length?Math.round(hums.reduce((a,b)=>a+b,0)/hums.length):null;
-    const pmm=pressNum((d.pressure_msl_min[i]+d.pressure_msl_max[i])/2)+(state.pressureUnit==='mmhg'?'':' '+pressUnitLabel());
+    const hum=dailyMean(h,'relative_humidity_2m',d.time[i],data.timezone);
+    const p=dailyMean(h,'pressure_msl',d.time[i],data.timezone);
+    const pmm=p==null?'—':pressNum(p)+' '+pressUnitLabel();
     const prob=d.precipitation_probability_max[i];
-    html+=`<button type="button" data-forecast-day="${d.time[i]}" aria-haspopup="dialog" aria-controls="dayDetailsModal" class="dcard${i===0&&d.time[i]===cityDateStr(0)?' today':''}" style="--tint:${kk.tint||'#ffd166'};--d:${(i*0.07).toFixed(2)}s" title="${t('wx_'+wk).replace(/"/g,'&quot;')}">
+    html+=`<button type="button" data-forecast-day="${d.time[i]}" aria-haspopup="dialog" aria-controls="dayDetailsModal" class="dcard${i===0&&d.time[i]===cityDateStr(0)?' today':''}" style="--tint:${kk.tint||'#ffd166'};--d:${(i*0.07).toFixed(2)}s" title="${!WC[d.weather_code[i]]?'—':t('wx_'+wk).replace(/"/g,'&quot;')}">
       <div class="dhead"><b>${dayName(d.time[i],i)}</b><span>${dateShort(d.time[i])}</span></div>
-      <div class="dico">${ICON[kk.icon]||ICON.cloud}</div>
-      <div class="dtemps"><b>${dispT(d.temperature_2m_max[i])}${deg()}</b><span>${comfortText('minimum')} ${dispT(d.temperature_2m_min[i])}${deg()}</span></div>
-      <div class="dfeels">${comfortText('feelsMaximum')} <b>${dispT(d.apparent_temperature_max[i])}${deg()}</b></div>
+      <div class="dico">${!WC[d.weather_code[i]]?'—':ICON[kk.icon]||ICON.cloud}</div>
+      <div class="dtemps"><b>${temperatureText(d.temperature_2m_max[i])}</b><span>${comfortText('minimum')} ${temperatureText(d.temperature_2m_min[i])}</span></div>
+      <div class="dfeels">${comfortText('feelsMaximum')} <b>${temperatureText(d.apparent_temperature_max[i])}</b></div>
       <div class="dmetrics">
-        <span class="row"><span class="lbl c-hum">${MI.drop}${t('hum')}</span><b class="v-hum">${hum!=null?hum+'%':'—'}</b></span>
+        <span class="row"><span class="lbl c-hum">${MI.drop}${t('hum')}</span><b class="v-hum">${hum!=null?fmt(hum)+'%':'—'}</b></span>
         <span class="row"><span class="lbl c-press">${MI.gauge}${t('press')}</span><b class="v-press">${pmm}</b></span>
-        <span class="row precip-row"><span class="lbl c-prob">${MI.umb}${t('precS')}</span><b class="v-prob">${precipText(d.precipitation_sum?.[i])}<br>${prob!=null?prob+'%':'—'}</b></span>
+        <span class="row precip-row"><span class="lbl c-prob">${MI.umb}${t('precS')}</span><b class="v-prob">${precipText(d.precipitation_sum?.[i])}<br>${prob!=null?fmt(prob)+'%':'—'}</b></span>
       </div>
       <span class="day-details-hint"><span class="day-details-hint-full">${dayDetailsText('hint')}</span><span class="day-details-hint-short">${dayDetailsText('short')}</span></span>
     </button>`;
@@ -4388,7 +4560,7 @@ function renderMoon(){
   const mi=moonInfo(now);
   $('#moonEmo').innerHTML=moonSVG(mi.ph,true,south);
   $('#moonName').textContent=t('moonN'+(mi.idx+1));
-  $('#moonSub').textContent=`${comfortText('illumNow')}: ${mi.illum}%${LANG==='ar'?'،':','} ${t('age')} ${mi.age.toFixed(1).replace('.',',')} ${t('days')}`;
+  $('#moonSub').textContent=`${comfortText('illumNow')}: ${mi.illum}%${LANG==='ar'?'،':','} ${t('age')} ${fmt1(mi.age)} ${t('days')}`;
   const note=$('#moonNote');
   if(note){ note.style.display=south?'':'none'; note.textContent=south?'🌗 '+t('moonSouthNote'):''; }
   const a=state.astro;
@@ -4464,18 +4636,19 @@ function renderChart(data){
 
 function renderDetails(data){
   const c=data.current, d=data.daily, h=data.hourly;
-  $('#windVal').innerHTML=windNum(c.wind_speed_10m)+`<i>${windUnitLabel()}</i>`;
-  $('#windDir').textContent=`${windDirName(c.wind_direction_10m)} · ${Math.round(c.wind_direction_10m)}°`;
-  $('#windGust').textContent=c.wind_gusts_10m>c.wind_speed_10m+2?`${t('gust')} ${windNum(c.wind_gusts_10m)} ${windUnitLabel()}`:'';
+  $('#windVal').innerHTML=c.wind_speed_10m==null?'—':windNum(c.wind_speed_10m)+`<i>${windUnitLabel()}</i>`;
+  $('#windDir').textContent=c.wind_direction_10m==null?'—':`${windDirName(c.wind_direction_10m)} · ${fmt(c.wind_direction_10m)}°`;
+  $('#windGust').textContent=c.wind_speed_10m!=null&&c.wind_gusts_10m>c.wind_speed_10m+2?`${t('gust')} ${windNum(c.wind_gusts_10m)} ${windUnitLabel()}`:'';
   $('#windNeedle').style.transform=`rotate(${c.wind_direction_10m}deg)`;
+  $('#windNeedle').style.visibility=c.wind_direction_10m==null?'hidden':'visible';
 
   const hum=c.relative_humidity_2m;
-  $('#humVal').innerHTML=fmt(hum)+'<i>%</i>';
+  $('#humVal').innerHTML=c.relative_humidity_2m==null?'—':fmt(hum)+'<i>%</i>';
   $('#humArc').style.strokeDashoffset=(132*(1-hum/100)).toFixed(0);
   $('#humNeedle').style.transform=`rotate(${hum*1.8-90}deg)`;
+  for(const id of ['humArc','humNeedle'])$('#'+id).style.visibility=hum==null?'hidden':'visible';
   const tz=data.timezone||state.place?.tz||'UTC';
-  const nowKey=cityHourKey(tz);
-  const jNow=nowKey?h.time.findIndex(tt=>tt===nowKey):-1;
+  const jNow=hourIndex(h);
   const dew=jNow>=0?h.dew_point_2m[jNow]:null;
   $('#dewVal').textContent=dew!=null?dispT(dew)+deg():'—';
   const wb=jNow>=0?(h.wet_bulb_temperature_2m||[])[jNow]:null;
@@ -4487,45 +4660,55 @@ function renderDetails(data){
     else { gmEl.style.display='none'; gmEl.textContent=''; }
   }
 
-  $('#pressVal').innerHTML=pressNum(c.pressure_msl)+`<i>${pressUnitLabel()}</i>`;
-  $('#pressHpa').textContent=state.pressureUnit==='mmhg'?fmt(c.pressure_msl)+' '+t('hpa'):fmt(c.pressure_msl*0.750062)+' '+t('mmhg');
-  $('#pressRange').textContent=`${pressNum(d.pressure_msl_min[0])}–${pressNum(d.pressure_msl_max[0])}`+(state.pressureUnit==='mmhg'?'':' '+pressUnitLabel());
-  const obs=h.time.indexOf(String(c.time).slice(0,13)+':00');
-  const p3=obs>=3&&Number.isFinite(c.pressure_msl)&&Number.isFinite(h.pressure_msl?.[obs-3])?c.pressure_msl-h.pressure_msl[obs-3]:null;
+  $('#pressVal').innerHTML=c.pressure_msl==null?'—':pressNum(c.pressure_msl)+`<i>${pressUnitLabel()}</i>`;
+  $('#pressHpa').textContent=c.pressure_msl==null?'—':state.pressureUnit==='mmhg'?fmt(c.pressure_msl)+' '+t('hpa'):fmt(c.pressure_msl*0.750062)+' '+t('mmhg');
+  const pressures=jNow>=0?h.pressure_msl.slice(jNow,jNow+24):[];
+  $('#pressRange').textContent=pressures.length===24&&pressures.every(Number.isFinite)&&h.epoch[jNow+23]-h.epoch[jNow]===23*3600000?
+    `${pressNum(Math.min(...pressures))}–${pressNum(Math.max(...pressures))} ${pressUnitLabel()}`:'—';
+  const obs=hourIndex(h,c.epoch);
+  const p3=obs>=3&&h.epoch[obs]-h.epoch[obs-3]===10800000&&Number.isFinite(c.pressure_msl)&&Number.isFinite(h.pressure_msl?.[obs-3])?c.pressure_msl-h.pressure_msl[obs-3]:null;
   $('#pressTend').textContent=p3!=null?pressDiffNum(p3)+' '+pressUnitLabel():'—';
 
   const uvNow=jNow>=0?h.uv_index?.[jNow]:null;
   $('#uvVal').textContent=uvNow==null?'—':fmt1(uvNow);
   $('#uvLbl').textContent=uvNow==null?'—':uvInfo(uvNow)+(d.uv_index_max[0]>uvNow+1?` · ${t('toNoon')} ${fmt1(d.uv_index_max[0])}`:'');
   $('#uvDot').style.left=Math.min(uvNow/11*100,100)+'%';
+  $('#uvDot').style.visibility=uvNow==null?'hidden':'visible';
   const rad=jNow>=0?(h.shortwave_radiation||[])[jNow]:null;
   $('#solarVal').textContent=rad!=null?fmt(rad)+' '+t('wm2'):'—';
 
-  $('#precipVal').innerHTML=precipNum(d.precipitation_sum?.[0])+`<i>${precipUnitLabel(d.precipitation_sum?.[0])}</i>`;
+  $('#precipVal').innerHTML=d.precipitation_sum[0]==null?'—':precipNum(d.precipitation_sum?.[0])+`<i>${precipUnitLabel(d.precipitation_sum?.[0])}</i>`;
   const prob=d.precipitation_probability_max[0];
-  $('#precipProb').textContent=prob!=null?`${t('prob')} ${prob}%`:' ';
+  $('#precipProb').textContent=prob!=null?`${t('prob')} ${fmt(prob)}%`:' ';
   if(d.snowfall_sum[0]>0){ $('#snowWrap').style.display=''; $('#snowVal').textContent=fmt1(d.snowfall_sum[0])+' '+t('cm'); }
   else $('#snowWrap').style.display='none';
 
   $('#visVal').textContent='—';$('#visLbl').textContent='—';
   const vis=c.visibility!=null?c.visibility:(jNow>=0?h.visibility?.[jNow]:null);
   if(vis!=null){
-    $('#visVal').textContent=vis>=1000?(vis/1000).toFixed(vis>=10000?0:1).replace('.',',')+' '+t('km'):fmt(vis)+' '+t('m');
+    $('#visVal').textContent=vis>=1000?localNumber(vis/1000,vis>=10000?0:1)+' '+t('km'):fmt(vis)+' '+t('m');
     $('#visLbl').textContent=vis>=10000?t('visL1'):vis>=4000?t('visL2'):vis>=1000?t('visL3'):t('visL4');
   }
   const sunPct=Number.isFinite(c.cloud_cover)?Math.max(0,Math.min(100,c.cloud_cover)):null;
   $('#sunPct').textContent=sunPct===null?'—':fmt(sunPct)+'%';
   $('#sunBar').style.width=(sunPct===null?0:sunPct)+'%';
 
+  renderAQ();
+}
+function renderAQ(){
   const aq=state.aqi, euAqi=state.aqiScale==='eu';
   renderAirComponents($('#airComponents'),aq);
   const raw=aq?(euAqi?aq.european_aqi:aq.us_aqi):null;
-  $('#aqiVal').innerHTML=(aq&&raw!=null?String(Math.round(raw)):'--')+`<i>${aqiScaleLabel()}</i>`;
-  if(aq&&raw!=null){
+  $('#aqiVal').innerHTML=(Number.isFinite(raw)?fmt(raw):'--')+`<i>${aqiScaleLabel()}</i>`;
+  const bar=$('#aqBands');bar.hidden=!Number.isFinite(raw);
+  if(!bar.hidden){
     const v=Math.round(raw);
-    let aqiTxt=euAqi?t('aqiEuL6'):t('aqiL6'), aqiCol=euAqi?'#800080':'#b91c1c';
-    const bands=euAqi?[[20,'aqiEuL1','#50f0e6'],[40,'aqiEuL2','#50ccaa'],[60,'aqiEuL3','#f0e641'],[80,'aqiEuL4','#ff5050'],[100,'aqiEuL5','#960032']]
-                      :[[50,'aqiL1','#39d353'],[100,'aqiL2','#ffd166'],[150,'aqiL3','#ff8c00'],[200,'aqiL4','#e5383b'],[300,'aqiL5','#9d4edd']];
+    let aqiTxt=euAqi?t('aqiEuL6'):t('aqiL6'), aqiCol=euAqi?'#dc99ff':'#ff9191';
+    const bands=euAqi?[[20,'aqiEuL1','#50f0e6'],[40,'aqiEuL2','#50ccaa'],[60,'aqiEuL3','#f0e641'],[80,'aqiEuL4','#ff8b87'],[100,'aqiEuL5','#ff97bc']]
+                      :[[50,'aqiL1','#39d353'],[100,'aqiL2','#ffd166'],[150,'aqiL3','#ff8c00'],[200,'aqiL4','#ff898c'],[300,'aqiL5','#d49aff']];
+    const colors=[...bands.map(b=>b[2]),aqiCol];
+    bar.style.background='linear-gradient(to right,'+colors.map((col,i)=>`${col} ${i*100/6}% ${(i+1)*100/6}%`).join(',')+')';
+    const band=bands.findIndex(b=>v<=b[0]);bar.firstElementChild.style.left=((band<0?5:band)+.5)*100/6+'%';
     for(const [th,key,col] of bands){
       if(v<=th){ aqiTxt=t(key); aqiCol=col; break; }
     }
@@ -4534,21 +4717,6 @@ function renderDetails(data){
   } else {
     $('#aqiLbl').textContent='—';
     $('#aqiLbl').style.color='';
-  }
-}
-async function hasInternetConnection(){
-  if(!navigator.onLine) return false;
-  const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),6000);
-  try{
-    // Check the internet itself, not the weather API. A successful no-cors
-    // response is enough to prove that the device can reach the web.
-    await fetch('https://www.gstatic.com/generate_204',{cache:'no-store',mode:'no-cors',signal:ctrl.signal});
-    return true;
-  }catch(e){
-    return false;
-  }finally{
-    clearTimeout(timer);
   }
 }
 
@@ -4580,14 +4748,14 @@ $('#offlineRetry').addEventListener('click',async()=>{
   if(btn.disabled) return;
   btn.disabled=true;
   try{
-    if(await hasInternetConnection()){
+    {
       hideOfflineScreen();
       const privacyAccepted = (()=>{ try{ return localStorage.getItem('privacy-accepted')==='true'; }catch(e){ return false; } })();
       if(!privacyAccepted){
         showPrivacyModal();
         return;
       }
-      continueInit();
+      if(state.lastPlace)await loadWeather(state.lastPlace);else await continueInit(true);
     }
   }finally{
     btn.disabled=false;
@@ -4642,16 +4810,20 @@ $('#weatherErrRetry').addEventListener('click',async()=>{
     continueInit();
 })();
 
-async function continueInit(){
+async function continueInit(retry=false){
   const saved=readSavedPlace();
-  if(!navigator.onLine){
+  if(!retry&&!navigator.onLine){
     if(!restoreWeatherCache(saved)) showOfflineScreen();
     return;
   }
 
-  // Startup never requests device coordinates or opens a location prompt.
-  // Even a saved GPS place is only a last selected point, not a live fix.
-  geoShortcutPending=false;
+  if(geoShortcutPending){
+    geoShortcutPending=false;
+    const url=new URL(location.href);url.searchParams.delete('action');history.replaceState(history.state,'',url);
+    if(document.documentElement.classList.contains('mini-mode'))setMiniMode(false);
+    if(saved&&!restoreWeatherCache(saved))void loadWeather(saved);
+    showGeoModal();return;
+  }
   if(saved) await loadWeather(saved);
   else { document.getElementById('splash-screen').classList.add('hidden'); }
 }
@@ -4680,14 +4852,14 @@ const PRIVACY_EN = {
   p4t: "4. Weather data",
   p4a: "Forecasts are requested from Open-Meteo. City search and reverse geocoding use OpenStreetMap Nominatim. Font files are requested from Google Fonts.",
   p4l1: "Weather API (Open-Meteo): coordinates to return the weather data — current conditions and hourly and daily series: temperature, feels-like and wet-bulb temperature, humidity and dew point, wind speed, direction and gusts, pressure, cloud cover, precipitation and snow, visibility, UV index and solar radiation, sunshine duration, soil temperature, day length and sun times.",
-  p4l2: "Air quality API (Open-Meteo): coordinates to return the US and European air quality indices and PM2.5 / PM10 concentrations.",
+  p4l2: "Air quality API (Open-Meteo): coordinates to return the US and European air quality indices and PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ concentrations.",
   p4l3: "Nominatim (OpenStreetMap): coordinates for reverse geocoding and the city names you type into search.",
   p4l4: "Google Fonts: requests for font files — no coordinates or weather queries are sent.",
   p4b: "These providers may also receive your IP address and standard connection data. Yasno has no own backend or analytics. Nothing else is transmitted: no identifiers, no location history, no usage statistics.",
   p5t: "5. Local storage",
   p5a: "Yasno stores these items locally on your device:",
   p5l1: "Selected language",
-  p5l2: "Selected units of measurement (temperature °C / °F / K, wind speed, pressure and air quality index scale)",
+  p5l2: "Selected units of measurement (precipitation, temperature °C / °F / K, wind speed, pressure and air quality index scale)",
   p5l3: "The last selected place, including its coordinates, and one last forecast with its original receive time, for reuse and offline viewing",
   p5l4: "Your consent to this policy and whether the location prompt has been shown",
   p5b: "These items are stored locally on your device. Requests described in section 4 go directly to the named providers. The service worker does not cache API responses. Offline, Yasno shows only the last forecast it received, with its original receive time in the Updated field. Clear app data to delete the local items.",
@@ -4728,14 +4900,14 @@ const PRIVACY_RU = {
   p4t: "4. Погодные данные",
   p4a: "Прогнозы запрашиваются у Open-Meteo. Поиск городов и обратное геокодирование выполняются через OpenStreetMap Nominatim. Файлы шрифтов запрашиваются у Google Fonts.",
   p4l1: "Погодный API (Open-Meteo): координаты для возврата данных о погоде — текущие условия и почасовые и дневные серии: температура, ощущаемая и смоченного термометра, влажность и точка росы, скорость, направление и порывы ветра, давление, облачность, осадки и снег, видимость, УФ-индекс и солнечная радиация, продолжительность солнечного сияния, температура почвы, длина светового дня и времена солнца.",
-  p4l2: "API качества воздуха (Open-Meteo): координаты для возврата американского и европейского индексов качества воздуха и концентраций PM2.5 / PM10.",
+  p4l2: "API качества воздуха (Open-Meteo): координаты для возврата американского и европейского индексов качества воздуха и концентраций PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
   p4l3: "Nominatim (OpenStreetMap): координаты для обратного геокодирования и названия городов, которые вы вводите в поиск.",
   p4l4: "Google Fonts: запросы файлов шрифтов — координаты и погодные запросы не передаются.",
   p4b: "Эти сервисы также могут получать ваш IP-адрес и стандартные данные соединения. У Yasno нет собственного сервера и аналитики. Ничего другого не передаётся: ни идентификаторов, ни истории местоположений, ни статистики использования.",
   p5t: "5. Локальное хранилище",
   p5a: "Yasno хранит на вашем устройстве локально следующие данные:",
   p5l1: "Выбранный язык",
-  p5l2: "Выбранные единицы измерения (температура °C / °F / K, скорость ветра, давление и шкала индекса качества воздуха)",
+  p5l2: "Выбранные единицы измерения (осадки, температура °C / °F / K, скорость ветра, давление и шкала индекса качества воздуха)",
   p5l3: "Последнее выбранное место, включая координаты, и один последний прогноз с исходным временем получения — для повторного открытия и просмотра без сети",
   p5l4: "Ваше согласие с этой Политикой конфиденциальности и отметку о том, что запрос разрешения геолокации уже показывался",
   p5b: "Эти данные хранятся локально на устройстве. Запросы из раздела 4 напрямую отправляются указанным сервисам. Service worker не кеширует ответы API. Без сети Yasno показывает только последний полученный прогноз, сохраняя исходное время получения в поле «Обновлено». Чтобы удалить локальные данные, очистите данные приложения.",
@@ -4777,14 +4949,14 @@ const PRIVACY_I18N = {
     "p4t": "4. Datos meteorológicos",
     "p4a": "Los pronósticos se solicitan a Open-Meteo. La búsqueda de ciudades y la geocodificación inversa usan OpenStreetMap Nominatim. Los archivos de fuentes se solicitan a Google Fonts.",
     "p4l1": "API meteorológica (Open-Meteo): coordenadas para devolver los datos del tiempo — condiciones actuales y series horarias y diarias: temperatura, sensación térmica y temperatura de bulbo húmedo, humedad y punto de rocío, velocidad, dirección y ráfagas del viento, presión, nubosidad, precipitación y nieve, visibilidad, índice UV y radiación solar, duración de la insolación, temperatura del suelo, duración del día y horas del sol.",
-    "p4l2": "API de calidad del aire (Open-Meteo): coordenadas para devolver los índices de calidad del aire de EE. UU. y europeo y las concentraciones de PM2.5 / PM10.",
+    "p4l2": "API de calidad del aire (Open-Meteo): coordenadas para devolver los índices de calidad del aire de EE. UU. y europeo y las concentraciones de PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): coordenadas para la geocodificación inversa y los nombres de las ciudades que escribes en la búsqueda.",
     "p4l4": "Google Fonts: solicitudes de archivos de fuentes; no se envían coordenadas ni consultas meteorológicas.",
     "p4b": "Estos servicios también pueden recibir tu dirección IP y datos de conexión estándar. Yasno no tiene backend ni analítica propios. No se transmite nada más: ni identificadores, ni historial de ubicaciones, ni estadísticas de uso.",
     "p5t": "5. Almacenamiento local",
     "p5a": "Yasno guarda estos elementos localmente en tu dispositivo:",
     "p5l1": "Idioma seleccionado",
-    "p5l2": "Unidades de medida seleccionadas (temperatura °C / °F / K, velocidad del viento, presión y escala del índice de calidad del aire)",
+    "p5l2": "Unidades de medida seleccionadas (precipitación, temperatura °C / °F / K, velocidad del viento, presión y escala del índice de calidad del aire)",
     "p5l3": "El último lugar elegido, incluidas sus coordenadas, y el último pronóstico con su hora original de recepción, para volver a abrirlo y consultarlo sin conexión",
     "p5l4": "Tu consentimiento a esta política y si ya se mostró la solicitud de permiso de ubicación",
     "p5b": "Estos elementos se guardan localmente en tu dispositivo. Las solicitudes descritas en la sección 4 se envían directamente a los servicios indicados. El service worker no almacena en caché respuestas de la API. Sin conexión, Yasno muestra solo el último pronóstico recibido y su hora original en el campo «Actualizado». Borra los datos de la aplicación para eliminar los elementos locales.",
@@ -4824,14 +4996,14 @@ const PRIVACY_I18N = {
     "p4t": "4. Dados meteorológicos",
     "p4a": "As previsões são solicitadas ao Open-Meteo. A busca de cidades e a geocodificação reversa usam o OpenStreetMap Nominatim. Os arquivos de fontes são solicitados ao Google Fonts.",
     "p4l1": "API de clima (Open-Meteo): coordenadas para retornar os dados do tempo — condições atuais e séries horárias e diárias: temperatura, sensação térmica e temperatura de bulbo úmido, umidade e ponto de orvalho, velocidade, direção e rajadas do vento, pressão, nebulosidade, precipitação e neve, visibilidade, índice UV e radiação solar, duração da insolação, temperatura do solo, duração do dia e horários do sol.",
-    "p4l2": "API de qualidade do ar (Open-Meteo): coordenadas para retornar os índices de qualidade do ar dos EUA e europeu e as concentrações de PM2.5 / PM10.",
+    "p4l2": "API de qualidade do ar (Open-Meteo): coordenadas para retornar os índices de qualidade do ar dos EUA e europeu e as concentrações de PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): coordenadas para a geocodificação reversa e os nomes das cidades que você digita na busca.",
     "p4l4": "Google Fonts: solicitações de arquivos de fontes; coordenadas e consultas meteorológicas não são enviadas.",
     "p4b": "Esses serviços também podem receber seu endereço IP e dados comuns de conexão. O Yasno não tem servidor próprio nem análise de uso. Nada mais é transmitido: nem identificadores, nem histórico de localização, nem estatísticas de uso.",
     "p5t": "5. Armazenamento local",
     "p5a": "O Yasno armazena estes itens localmente no seu dispositivo:",
     "p5l1": "Idioma selecionado",
-    "p5l2": "Unidades de medida selecionadas (temperatura °C / °F / K, velocidade do vento, pressão e escala do índice de qualidade do ar)",
+    "p5l2": "Unidades de medida selecionadas (precipitação, temperatura °C / °F / K, velocidade do vento, pressão e escala do índice de qualidade do ar)",
     "p5l3": "O último local selecionado, incluindo as coordenadas, e a última previsão com o horário original de recebimento, para reabrir e consultar sem conexão",
     "p5l4": "Seu consentimento com esta política e se a solicitação de permissão de localização já foi exibida",
     "p5b": "Estes itens ficam armazenados localmente no seu dispositivo. As solicitações descritas na seção 4 são enviadas diretamente aos serviços indicados. O service worker não armazena respostas da API em cache. Sem conexão, o Yasno mostra apenas a última previsão recebida, com o horário original no campo “Atualizado”. Apague os dados do aplicativo para remover os itens locais.",
@@ -4871,14 +5043,14 @@ const PRIVACY_I18N = {
     "p4t": "4. Wetterdaten",
     "p4a": "Vorhersagen werden bei Open-Meteo abgerufen. Stadtsuche und umgekehrte Geokodierung verwenden OpenStreetMap Nominatim. Schriftdateien werden bei Google Fonts angefragt.",
     "p4l1": "Wetter-API (Open-Meteo): Koordinaten, um die Wetterdaten zu liefern — aktuelle Werte sowie stündliche und tägliche Reihen: Temperatur, gefühlte und Feuchtkugeltemperatur, Luftfeuchte und Taupunkt, Windgeschwindigkeit, -richtung und -böen, Luftdruck, Bewölkung, Niederschlag und Schnee, Sichtweite, UV-Index und Sonnenstrahlung, Sonnenscheindauer, Bodentemperatur, Tageslänge und Sonnenzeiten.",
-    "p4l2": "Luftqualitäts-API (Open-Meteo): Koordinaten, um den US-amerikanischen und den europäischen Luftqualitätsindex sowie die PM2.5-/PM10-Konzentrationen zu liefern.",
+    "p4l2": "Luftqualitäts-API (Open-Meteo): Koordinaten, um den US-amerikanischen und den europäischen Luftqualitätsindex sowie die PM2.5-/PM10 / O₃ / NO₂ / CO / SO₂-Konzentrationen zu liefern.",
     "p4l3": "Nominatim (OpenStreetMap): Koordinaten für die umgekehrte Geokodierung und die Städtenamen, die du in die Suche eingibst.",
     "p4l4": "Google Fonts: Anfragen für Schriftdateien; Koordinaten und Wetteranfragen werden nicht übermittelt.",
     "p4b": "Diese Anbieter können auch deine IP-Adresse und übliche Verbindungsdaten erhalten. Yasno hat kein eigenes Backend und keine eigene Analyse. Nichts anderes wird übertragen: keine Kennungen, kein Standortverlauf, keine Nutzungsstatistiken.",
     "p5t": "5. Lokaler Speicher",
     "p5a": "Yasno speichert diese Daten lokal auf deinem Gerät:",
     "p5l1": "Ausgewählte Sprache",
-    "p5l2": "Gewählte Maßeinheiten (Temperatur °C / °F / K, Windgeschwindigkeit, Luftdruck und Skala des Luftqualitätsindex)",
+    "p5l2": "Gewählte Maßeinheiten (Niederschlag, Temperatur °C / °F / K, Windgeschwindigkeit, Luftdruck und Skala des Luftqualitätsindex)",
     "p5l3": "Den zuletzt ausgewählten Ort einschließlich Koordinaten und die letzte Vorhersage mit ihrem ursprünglichen Empfangszeitpunkt, zur erneuten Anzeige und Offline-Nutzung",
     "p5l4": "Deine Zustimmung zu dieser Erklärung und ob die Standortabfrage bereits angezeigt wurde",
     "p5b": "Diese Daten werden lokal auf deinem Gerät gespeichert. Die in Abschnitt 4 beschriebenen Anfragen gehen direkt an die genannten Anbieter. Der Service Worker speichert keine API-Antworten im Cache. Offline zeigt Yasno nur die zuletzt empfangene Vorhersage mit ihrem ursprünglichen Empfangszeitpunkt im Feld „Aktualisiert“. Lösche die App-Daten, um die lokalen Daten zu entfernen.",
@@ -4918,14 +5090,14 @@ const PRIVACY_I18N = {
     "p4t": "4. Données météo",
     "p4a": "Les prévisions sont demandées à Open-Meteo. La recherche de villes et le géocodage inverse utilisent OpenStreetMap Nominatim. Les fichiers de polices sont demandés à Google Fonts.",
     "p4l1": "API météo (Open-Meteo) : coordonnées pour renvoyer les données météo — conditions actuelles et séries horaires et quotidiennes : température, ressentie et température de thermomètre mouillé, humidité et point de rosée, vitesse, direction et rafales du vent, pression, nébulosité, précipitations et neige, visibilité, indice UV et rayonnement solaire, durée d’ensoleillement, température du sol, durée du jour et heures du soleil.",
-    "p4l2": "API qualité de l’air (Open-Meteo) : coordonnées pour renvoyer les indices de qualité de l’air américain et européen ainsi que les concentrations de PM2.5 / PM10.",
+    "p4l2": "API qualité de l’air (Open-Meteo) : coordonnées pour renvoyer les indices de qualité de l’air américain et européen ainsi que les concentrations de PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap) : coordonnées pour le géocodage inverse et noms des villes que vous saisissez dans la recherche.",
     "p4l4": "Google Fonts : requêtes de fichiers de polices ; aucune coordonnée ni requête météo n’est envoyée.",
     "p4b": "Ces services peuvent aussi recevoir votre adresse IP et des données de connexion standard. Yasno n’a ni serveur propre ni outil d’analyse. Rien d’autre n’est transmis : ni identifiants, ni historique de localisation, ni statistiques d’utilisation.",
     "p5t": "5. Stockage local",
     "p5a": "Yasno stocke localement sur votre appareil les éléments suivants :",
     "p5l1": "Langue sélectionnée",
-    "p5l2": "Unités de mesure choisies (température °C / °F / K, vitesse du vent, pression et échelle de l’indice de qualité de l’air)",
+    "p5l2": "Unités de mesure choisies (précipitations, température °C / °F / K, vitesse du vent, pression et échelle de l’indice de qualité de l’air)",
     "p5l3": "Le dernier lieu choisi, coordonnées comprises, et la dernière prévision avec son heure de réception d’origine, pour la rouvrir et la consulter hors connexion",
     "p5l4": "Votre consentement à cette politique et le fait que la demande d’autorisation de localisation ait été affichée",
     "p5b": "Ces éléments sont stockés localement sur votre appareil. Les requêtes décrites à la section 4 sont envoyées directement aux services indiqués. Le service worker ne met pas en cache les réponses de l’API. Hors connexion, Yasno affiche uniquement la dernière prévision reçue, avec son heure d’origine dans le champ « Mis à jour ». Effacez les données de l’application pour supprimer les éléments locaux.",
@@ -4965,14 +5137,14 @@ const PRIVACY_I18N = {
     "p4t": "4. Dati meteo",
     "p4a": "Le previsioni sono richieste a Open-Meteo. La ricerca delle città e la geocodifica inversa usano OpenStreetMap Nominatim. I file dei caratteri sono richiesti a Google Fonts.",
     "p4l1": "API meteo (Open-Meteo): coordinate per restituire i dati meteo — condizioni attuali e serie orarie e giornaliere: temperatura, percepita e di bulbo umido, umidità e punto di rugiada, velocità, direzione e raffiche del vento, pressione, copertura nuvolosa, precipitazioni e neve, visibilità, indice UV e radiazione solare, durata dell’insolazione, temperatura del suolo, durata del giorno e orari del sole.",
-    "p4l2": "API qualità dell’aria (Open-Meteo): coordinate per restituire gli indici di qualità dell’aria USA ed europeo e le concentrazioni di PM2.5 / PM10.",
+    "p4l2": "API qualità dell’aria (Open-Meteo): coordinate per restituire gli indici di qualità dell’aria USA ed europeo e le concentrazioni di PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): coordinate per la geocodifica inversa e nomi delle città che digiti nella ricerca.",
     "p4l4": "Google Fonts: richieste di file di caratteri; non vengono inviate coordinate né richieste meteo.",
     "p4b": "Questi servizi possono ricevere anche il tuo indirizzo IP e i normali dati di connessione. Yasno non ha un backend né analisi proprie. Non viene trasmesso nulla d’altro: né identificatori, né cronologia delle posizioni, né statistiche di utilizzo.",
     "p5t": "5. Archiviazione locale",
     "p5a": "Yasno salva localmente sul dispositivo questi elementi:",
     "p5l1": "Lingua selezionata",
-    "p5l2": "Unità di misura selezionate (temperatura °C / °F / K, velocità del vento, pressione e scala dell’indice di qualità dell’aria)",
+    "p5l2": "Unità di misura selezionate (precipitazioni, temperatura °C / °F / K, velocità del vento, pressione e scala dell’indice di qualità dell’aria)",
     "p5l3": "L’ultimo luogo selezionato, comprese le coordinate, e l’ultima previsione con l’ora originale di ricezione, per riaprirla e consultarla offline",
     "p5l4": "Il tuo consenso a questa informativa e l’indicazione che la richiesta di autorizzazione alla posizione è già stata mostrata",
     "p5b": "Questi elementi sono salvati localmente sul dispositivo. Le richieste descritte nella sezione 4 vanno direttamente ai servizi indicati. Il service worker non memorizza nella cache le risposte API. Offline, Yasno mostra solo l’ultima previsione ricevuta, con l’ora originale nel campo “Aggiornato”. Cancella i dati dell’app per rimuovere gli elementi locali.",
@@ -5012,14 +5184,14 @@ const PRIVACY_I18N = {
     "p4t": "4. 天気データ",
     "p4a": "予報はOpen-Meteoにリクエストします。都市検索と逆ジオコーディングにはOpenStreetMap Nominatimを使います。フォントファイルはGoogle Fontsから取得します。",
     "p4l1": "天気API（Open-Meteo）：天気データを返すための座標。現在の状況と時間別・日別の系列：気温、体感温度、湿球温度、湿度と露点、風速・風向・突風、気圧、雲量、降水と雪、視程、UV指数と日射量、日照時間、地中温度、昼の長さと太陽の時刻。",
-    "p4l2": "大気質API（Open-Meteo）：米国式と欧州式の大気質指数とPM2.5 / PM10の濃度を返すための座標。",
+    "p4l2": "大気質API（Open-Meteo）：米国式と欧州式の大気質指数とPM2.5 / PM10 / O₃ / NO₂ / CO / SO₂の濃度を返すための座標。",
     "p4l3": "Nominatim（OpenStreetMap）：逆ジオコーディング用の座標と、検索に入力した都市名。",
     "p4l4": "Google Fonts：フォントファイルのリクエスト。座標や天気の照会は送信されません。",
     "p4b": "これらのサービスはIPアドレスと一般的な接続情報も受け取る場合があります。Yasnoには独自のバックエンドや分析機能はありません。その他の情報（識別子、位置情報の履歴、利用統計）は一切送信されません。",
     "p5t": "5. ローカルストレージ",
     "p5a": "Yasnoは次の項目を端末内に保存します。",
     "p5l1": "選択した言語",
-    "p5l2": "選択した測定単位（温度 °C / °F / K、風速、気圧、大気質指数のスケール）",
+    "p5l2": "選択した測定単位（降水量、温度 °C / °F / K、風速、気圧、大気質指数のスケール）",
     "p5l3": "最後に選択した場所（座標を含む）と最新の予報1件（元の取得時刻付き）。再表示やオフライン閲覧に使います",
     "p5l4": "このポリシーへの同意と、位置情報の許可を求める画面が表示済みかどうか",
     "p5b": "これらの項目は端末内に保存されます。第4項のリクエストは記載したサービスへ直接送信されます。Service WorkerはAPI応答をキャッシュしません。オフラインでは最後に取得した予報だけを表示し、元の取得時刻を「更新」欄に表示します。ローカルデータはアプリデータを消去すると削除できます。",
@@ -5059,14 +5231,14 @@ const PRIVACY_I18N = {
     "p4t": "4. 날씨 데이터",
     "p4a": "예보는 Open-Meteo에 요청합니다. 도시 검색과 역지오코딩에는 OpenStreetMap Nominatim을 사용합니다. 글꼴 파일은 Google Fonts에 요청합니다.",
     "p4l1": "날씨 API(Open-Meteo): 날씨 데이터를 반환하기 위한 좌표. 현재 상태와 시간별·일별 데이터: 기온, 체감 온도와 습구 온도, 습도와 이슬점, 풍속·풍향·돌풍, 기압, 구름, 강수와 눈, 가시거리, UV 지수와 일사량, 일조 시간, 지표 온도, 낮의 길이와 태양 시각.",
-    "p4l2": "대기질 API(Open-Meteo): 미국식·유럽식 대기질 지수와 PM2.5 / PM10 농도를 반환하기 위한 좌표.",
+    "p4l2": "대기질 API(Open-Meteo): 미국식·유럽식 대기질 지수와 PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ 농도를 반환하기 위한 좌표.",
     "p4l3": "Nominatim(OpenStreetMap): 역지오코딩용 좌표와 검색에 입력한 도시 이름.",
     "p4l4": "Google Fonts: 글꼴 파일 요청. 좌표나 날씨 조회는 전송되지 않습니다.",
     "p4b": "이 서비스들은 IP 주소와 일반적인 연결 정보도 받을 수 있습니다. Yasno에는 자체 백엔드나 분석 기능이 없습니다. 그 외의 정보(식별자, 위치 기록, 사용 통계)는 전송되지 않습니다.",
     "p5t": "5. 로컬 저장소",
     "p5a": "Yasno는 다음 항목을 기기에 로컬로 저장합니다:",
     "p5l1": "선택한 언어",
-    "p5l2": "선택한 측정 단위(온도 °C / °F / K, 풍속, 기압, 대기질 지수 척도)",
+    "p5l2": "선택한 측정 단위(강수량, 온도 °C / °F / K, 풍속, 기압, 대기질 지수 척도)",
     "p5l3": "좌표를 포함한 마지막 선택 장소와 원래 수신 시각이 기록된 최신 예보 하나. 다시 열거나 오프라인에서 보는 데 사용됩니다",
     "p5l4": "이 정책에 대한 동의와 위치 권한 안내가 이미 표시되었는지 여부",
     "p5b": "위 항목은 기기에 로컬로 저장됩니다. 4절에 설명된 요청은 해당 서비스로 직접 전송됩니다. 서비스 워커는 API 응답을 캐시하지 않습니다. 오프라인에서는 마지막으로 받은 예보만 표시하며 원래 수신 시각을 “업데이트” 항목에 표시합니다. 앱 데이터를 지우면 로컬 항목이 삭제됩니다.",
@@ -5106,14 +5278,14 @@ const PRIVACY_I18N = {
     "p4t": "4. मौसम डेटा",
     "p4a": "पूर्वानुमान Open-Meteo से माँगे जाते हैं। शहर की खोज और रिवर्स जियोकोडिंग के लिए OpenStreetMap Nominatim का उपयोग होता है। फ़ॉन्ट फ़ाइलें Google Fonts से माँगी जाती हैं।",
     "p4l1": "मौसम API (Open-Meteo): मौसम डेटा लौटाने के लिए निर्देशांक — वर्तमान स्थिति और प्रति घंटा व प्रतिदिन श्रृंखलाएँ: तापमान, अनुभूत और गीले बल्ब का तापमान, आर्द्रता और ओसांक, हवा की गति, दिशा और झोंके, दबाव, बादल, वर्षा और बर्फ़, दृश्यता, UV सूचकांक और सौर विकिरण, धूप की अवधि, मिट्टी का तापमान, दिन की लंबाई और सूर्य के समय।",
-    "p4l2": "वायु गुणवत्ता API (Open-Meteo): अमेरिकी और यूरोपीय वायु गुणवत्ता सूचकांक तथा PM2.5 / PM10 सांद्रता लौटाने के लिए निर्देशांक।",
+    "p4l2": "वायु गुणवत्ता API (Open-Meteo): अमेरिकी और यूरोपीय वायु गुणवत्ता सूचकांक तथा PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ सांद्रता लौटाने के लिए निर्देशांक।",
     "p4l3": "Nominatim (OpenStreetMap): रिवर्स जियोकोडिंग के लिए निर्देशांक और खोज में लिखे गए शहरों के नाम।",
     "p4l4": "Google Fonts: फ़ॉन्ट फ़ाइलों के अनुरोध; निर्देशांक या मौसम संबंधी जानकारी नहीं भेजी जाती।",
     "p4b": "इन सेवाओं को आपका IP पता और सामान्य कनेक्शन डेटा भी मिल सकता है। Yasno का अपना बैकएंड या विश्लेषिकी नहीं है। इसके अलावा कुछ भी नहीं भेजा जाता: न पहचानकर्ता, न स्थान इतिहास, न उपयोग आँकड़े।",
     "p5t": "5. स्थानीय संग्रहण",
     "p5a": "Yasno निम्नलिखित चीज़ें आपके डिवाइस पर स्थानीय रूप से सहेजता है:",
     "p5l1": "चयनित भाषा",
-    "p5l2": "चयनित माप इकाइयाँ (तापमान °C / °F / K, हवा की गति, दबाव और वायु गुणवत्ता सूचकांक का पैमाना)",
+    "p5l2": "चयनित माप इकाइयाँ (वर्षा, तापमान °C / °F / K, हवा की गति, दबाव और वायु गुणवत्ता सूचकांक का पैमाना)",
     "p5l3": "आख़िरी चुना गया स्थान, निर्देशांकों सहित, और मूल प्राप्ति समय वाला एक नवीनतम पूर्वानुमान, ताकि उसे फिर खोल सकें और ऑफ़लाइन देख सकें",
     "p5l4": "इस नीति के लिए आपकी सहमति और क्या लोकेशन अनुमति का अनुरोध दिखाया जा चुका है",
     "p5b": "ये चीज़ें डिवाइस पर स्थानीय रूप से सहेजी जाती हैं। अनुभाग 4 में बताए अनुरोध सीधे संबंधित सेवाओं को भेजे जाते हैं। Service worker API जवाबों को कैश नहीं करता। ऑफ़लाइन होने पर Yasno केवल आख़िरी प्राप्त पूर्वानुमान दिखाता है और “अपडेट” में उसका मूल प्राप्ति समय दिखाता है। स्थानीय चीज़ें हटाने के लिए ऐप डेटा साफ़ करें।",
@@ -5153,14 +5325,14 @@ const PRIVACY_I18N = {
     "p4t": "4. Data cuaca",
     "p4a": "Prakiraan diminta dari Open-Meteo. Pencarian kota dan geocoding terbalik menggunakan OpenStreetMap Nominatim. Berkas font diminta dari Google Fonts.",
     "p4l1": "API cuaca (Open-Meteo): koordinat untuk mengembalikan data cuaca — kondisi saat ini serta rangkaian per jam dan harian: suhu, suhu terasa dan suhu bola basah, kelembapan dan titik embun, kecepatan, arah dan hembusan angin, tekanan, tutupan awan, presipitasi dan salju, jarak pandang, indeks UV dan radiasi matahari, durasi penyinaran, suhu tanah, panjang siang dan waktu matahari.",
-    "p4l2": "API kualitas udara (Open-Meteo): koordinat untuk mengembalikan indeks kualitas udara AS dan Eropa serta konsentrasi PM2.5 / PM10.",
+    "p4l2": "API kualitas udara (Open-Meteo): koordinat untuk mengembalikan indeks kualitas udara AS dan Eropa serta konsentrasi PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): koordinat untuk geocoding terbalik dan nama kota yang Anda ketik di pencarian.",
     "p4l4": "Google Fonts: permintaan berkas font; koordinat dan kueri cuaca tidak dikirim.",
     "p4b": "Layanan ini juga dapat menerima alamat IP dan data koneksi standar Anda. Yasno tidak memiliki backend atau analitik sendiri. Tidak ada data lain yang dikirim: tidak ada pengenal, riwayat lokasi, atau statistik penggunaan.",
     "p5t": "5. Penyimpanan lokal",
     "p5a": "Yasno menyimpan item berikut secara lokal di perangkat Anda:",
     "p5l1": "Bahasa yang dipilih",
-    "p5l2": "Satuan ukuran yang dipilih (suhu °C / °F / K, kecepatan angin, tekanan dan skala indeks kualitas udara)",
+    "p5l2": "Satuan ukuran yang dipilih (curah hujan, suhu °C / °F / K, kecepatan angin, tekanan dan skala indeks kualitas udara)",
     "p5l3": "Tempat terakhir yang dipilih, termasuk koordinatnya, dan satu prakiraan terbaru dengan waktu penerimaan aslinya untuk dibuka kembali dan dilihat saat offline",
     "p5l4": "Persetujuan Anda terhadap kebijakan ini dan apakah permintaan izin lokasi sudah pernah ditampilkan",
     "p5b": "Item ini disimpan secara lokal di perangkat. Permintaan yang dijelaskan di bagian 4 dikirim langsung ke layanan terkait. Service worker tidak menyimpan respons API dalam cache. Saat offline, Yasno hanya menampilkan prakiraan terakhir yang diterima beserta waktu penerimaan aslinya di kolom “Diperbarui”. Hapus data aplikasi untuk menghapus item lokal.",
@@ -5200,14 +5372,14 @@ const PRIVACY_I18N = {
     "p4t": "4. بيانات الطقس",
     "p4a": "تُطلب التوقعات من Open-Meteo. ويستخدم البحث عن المدن والترميز الجغرافي العكسي OpenStreetMap Nominatim. وتُطلب ملفات الخطوط من Google Fonts.",
     "p4l1": "واجهة الطقس (Open-Meteo): الإحداثيات لإرجاع بيانات الطقس — الظروف الحالية والسلاسل الساعية واليومية: درجة الحرارة والمحسوسة ودرجة حرارة البصلة الرطبة، الرطوبة ونقطة الندى، سرعة الرياح واتجاهها وهبّاتها، الضغط، الغيوم، الهطول والثلج، مدى الرؤية، مؤشر UV والإشعاع الشمسي، مدة السطوع، حرارة التربة، طول النهار وأوقات الشمس.",
-    "p4l2": "واجهة جودة الهواء (Open-Meteo): الإحداثيات لإرجاع مؤشري جودة الهواء الأمريكي والأوروبي وتركيزات PM2.5 / PM10.",
+    "p4l2": "واجهة جودة الهواء (Open-Meteo): الإحداثيات لإرجاع مؤشري جودة الهواء الأمريكي والأوروبي وتركيزات PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): الإحداثيات للترميز الجغرافي العكسي وأسماء المدن التي تكتبها في البحث.",
     "p4l4": "Google Fonts: طلبات ملفات الخطوط؛ لا تُرسل إحداثيات ولا استعلامات طقس.",
     "p4b": "قد تتلقى هذه الخدمات أيضًا عنوان IP وبيانات الاتصال المعتادة. لا يملك Yasno خادمًا خلفيًا أو تحليلات خاصة به. لا يُرسل أي شيء آخر: لا معرّفات، ولا سجل مواقع، ولا إحصاءات استخدام.",
     "p5t": "5. التخزين المحلي",
     "p5a": "يحفظ Yasno العناصر التالية محليًا على جهازك:",
     "p5l1": "اللغة المختارة",
-    "p5l2": "وحدات القياس المختارة (الحرارة °C / °F / K، سرعة الرياح، الضغط ومقياس مؤشر جودة الهواء)",
+    "p5l2": "وحدات القياس المختارة (الهطول، الحرارة °C / °F / K، سرعة الرياح، الضغط ومقياس مؤشر جودة الهواء)",
     "p5l3": "آخر مكان محدد، بما في ذلك إحداثياته، وتوقع واحد أخير مع وقت استلامه الأصلي، لإعادة فتحه ومشاهدته دون اتصال",
     "p5l4": "موافقتك على هذه السياسة وما إذا كان طلب إذن الموقع قد ظهر من قبل",
     "p5b": "تُحفظ هذه العناصر محليًا على جهازك. تُرسل الطلبات الموضحة في القسم 4 مباشرةً إلى الخدمات المذكورة. لا يخزن عامل الخدمة استجابات API مؤقتًا. دون اتصال، يعرض Yasno آخر توقع تلقاه فقط مع وقت استلامه الأصلي في خانة «تم التحديث». امسح بيانات التطبيق لحذف العناصر المحلية.",
@@ -5247,14 +5419,14 @@ const PRIVACY_I18N = {
     "p4t": "4. Hava durumu verileri",
     "p4a": "Tahminler Open-Meteo’dan istenir. Şehir arama ve ters geocoding için OpenStreetMap Nominatim kullanılır. Yazı tipi dosyaları Google Fonts’tan istenir.",
     "p4l1": "Hava durumu API’si (Open-Meteo): hava durumu verilerini döndürmek için koordinatlar — mevcut koşullar ile saatlik ve günlük seriler: sıcaklık, hissedilen ve ıslak termometre sıcaklığı, nem ve çiy noktası, rüzgâr hızı, yönü ve hamleleri, basınç, bulutluluk, yağış ve kar, görüş mesafesi, UV indeksi ve güneş radyasyonu, güneşlenme süresi, toprak sıcaklığı, gündüz uzunluğu ve güneş saatleri.",
-    "p4l2": "Hava kalitesi API’si (Open-Meteo): ABD ve Avrupa hava kalitesi indeksleri ile PM2.5 / PM10 konsantrasyonlarını döndürmek için koordinatlar.",
+    "p4l2": "Hava kalitesi API’si (Open-Meteo): ABD ve Avrupa hava kalitesi indeksleri ile PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ konsantrasyonlarını döndürmek için koordinatlar.",
     "p4l3": "Nominatim (OpenStreetMap): ters geocoding için koordinatlar ve aramaya yazdığınız şehir adları.",
     "p4l4": "Google Fonts: yazı tipi dosyası istekleri; koordinat veya hava durumu sorgusu gönderilmez.",
     "p4b": "Bu hizmetler IP adresinizi ve standart bağlantı bilgilerinizi de alabilir. Yasno’nun kendi arka ucu veya analiz sistemi yoktur. Başka hiçbir şey iletilmez: tanımlayıcı, konum geçmişi veya kullanım istatistiği gönderilmez.",
     "p5t": "5. Yerel depolama",
     "p5a": "Yasno aşağıdaki öğeleri cihazınızda yerel olarak saklar:",
     "p5l1": "Seçilen dil",
-    "p5l2": "Seçilen ölçü birimleri (sıcaklık °C / °F / K, rüzgâr hızı, basınç ve hava kalitesi indeksi ölçeği)",
+    "p5l2": "Seçilen ölçü birimleri (yağış, sıcaklık °C / °F / K, rüzgâr hızı, basınç ve hava kalitesi indeksi ölçeği)",
     "p5l3": "Koordinatlarıyla birlikte son seçilen yer ve yeniden açıp çevrimdışı görüntülemek için özgün alınma zamanı korunan en son tahmin",
     "p5l4": "Bu politikaya verdiğiniz onay ve konum izni isteğinin daha önce gösterilip gösterilmediği",
     "p5b": "Bu öğeler cihazınızda yerel olarak saklanır. 4. bölümde açıklanan istekler doğrudan belirtilen hizmetlere gönderilir. Service worker API yanıtlarını önbelleğe almaz. Çevrimdışıyken Yasno yalnızca aldığı son tahmini gösterir ve özgün alınma zamanını “Güncellendi” alanında korur. Yerel öğeleri silmek için uygulama verilerini temizleyin.",
