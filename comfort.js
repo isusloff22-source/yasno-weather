@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   YASNO · comfort.js — блок «Советы и рекомендации»
+   YASNO . comfort.js — блок «Советы и рекомендации»
    Колонки: «Одежда на сейчас», «Дорога и погода», «Метеофон».
    Опора: шкалы WMO (коды погоды), ВОЗ (УФ-индекс), NOAA
    (тепловая нагрузка), Бофорта (ветер).
@@ -22,7 +22,7 @@ de:['Seniorenmodus','Stadt oder Ort…','Bewölkung','Beleuchtung jetzt','Heute:
 fr:['Mode seniors','Ville ou lieu…','Couverture nuageuse','Illumination actuelle','Aujourd’hui : maintenant ; autres jours : midi local. Calcul approximatif.','Maximum','Minimum','Ressenti maximal','maximales quotidiennes','Conseils et recommandations','Vêtements actuels','Route et météo','Évolution de la pression','Vêtements très chauds','Vêtements chauds et veste','Veste légère','Vêtements légers','Prenez un parapluie ou un vêtement imperméable','Verglas possible : gel et humidité','Précipitations : surface potentiellement glissante','Pas de signal de gel dans les prévisions','Pression relativement stable','Variation marquée de pression','Données insuffisantes','Indications basées sur les échelles OMM, OMS et NOAA ; ni état routier observé ni avis médical. Pression : maximum moins minimum du jour ; marquée dès 8 hPa, brusque dès 12 hPa.','Position indisponible. Vérifiez autorisation et connexion ou cherchez une ville.'],
 it:['Modalità anziani','Città o luogo…','Nuvolosità','Illuminazione attuale','Oggi: adesso; altri giorni: mezzogiorno locale. Calcolo approssimativo.','Massima','Minima','Percepita massima','massime giornaliere','Consigli e raccomandazioni','Abbigliamento ora','Strada e meteo','Andamento pressione','Vestiti molto caldi','Vestiti caldi e giacca','Giacca leggera','Vestiti leggeri','Porta ombrello o indumenti impermeabili','Possibile ghiaccio: gelo e umidità','Precipitazioni: superficie potenzialmente scivolosa','Nessun segnale di ghiaccio nelle previsioni','Pressione relativamente stabile','Variazione marcata di pressione','Dati insufficienti','Indicazioni basate sulle scale OMM, OMS e NOAA; non condizioni stradali osservate né consigli medici. Pressione: massima meno minima di oggi; marcata da 8 hPa, brusca da 12 hPa.','Posizione non disponibile. Controlla permesso e connessione o cerca una città.'],
 ja:['シニアモード','都市・場所…','雲量','現在の照らされた割合','今日：現在、他の日：現地の正午。概算です。','最高','最低','体感最高','日ごとの最高値','ヒントとアドバイス','今の服装','道路と天気','気圧の見通し','十分に暖かい服装','暖かい服と上着','薄手の上着','軽装','傘や防水の上着を用意','凍結の可能性：氷点下と水分','降水：路面が滑りやすい可能性','予報に凍結の兆候なし','気圧は比較的安定','気圧の変動が大きい','データ不足','WMO・WHO・NOAAの基準に基づく予報の目安で、路面の実測や医療助言ではありません。気圧：今日の最高と最低の差。8 hPa以上で顕著、12 hPa以上で急変。','位置情報を取得できません。権限と接続を確認するか都市を検索してください。'],
-ko:['시니어 모드','도시 또는 장소…','구름량','현재 밝은 면의 비율','오늘: 현재, 다른 날: 현지 정오. 근사 계산입니다.','최고','최저','체감 최고','일별 최고값','도움말 및 권장 사항','현재 옷차림','도로와 날씨','기압 전망','매우 따뜻한 옷','따뜻한 옷과 외투','가벼운 외투','가벼운 옷','우산이나 방수 외투를 준비하세요','결빙 가능성: 영하와 수분','강수: 표면이 미끄러울 수 있음','예보에 결빙 징후 없음','기압이 비교적 안정적','뚜렷한 기압 변화','데이터 부족','WMO·WHO·NOAA 기준에 따른 예보 참고 정보이며 실제 도로 관측이나 의학적 조언이 아닙니다. 기압: 오늘 최고와 최저의 차이. 8 hPa 이상이면 뚜렷, 12 hPa 이상이면 급변.','위치를 확인할 수 없습니다. 권한과 연결을 확인하거나 도시를 검색하세요.'],
+ko:['시니어 모드','도시 또는 장소…','구름량','현재 밝은 면의 비율','오늘: 현재, 다른 날: 현지 정오. 근사 계산입니다.','최고','최저','체감 최고','일별 최고값','도움말 및 권장 사항','현재 옷차림','도로와 날씨','기압 전망','매우 따뜻한 옷','따뜻한 옷과 외투','가벼운 외투','가벼운 옷','우산이나 방수 외투를 준비하세요','결빙 가능성: 영하와 수분','강수: 표면이 미끄러울 수 있음','예보에 결빙 징후 없음','기압이 비교적 안정적','뚜렷한 기압 변화','데이터 부족','WMO.WHO.NOAA 기준에 따른 예보 참고 정보이며 실제 도로 관측이나 의학적 조언이 아닙니다. 기압: 오늘 최고와 최저의 차이. 8 hPa 이상이면 뚜렷, 12 hPa 이상이면 급변.','위치를 확인할 수 없습니다. 권한과 연결을 확인하거나 도시를 검색하세요.'],
 hi:['वरिष्ठ मोड','शहर या स्थान…','बादलों का आवरण','अभी प्रकाशित भाग','आज: अभी; अन्य दिन: स्थानीय दोपहर। अनुमानित गणना।','अधिकतम','न्यूनतम','महसूस होने वाला अधिकतम','दैनिक अधिकतम','सुझाव और सलाह','अभी के कपड़े','सड़क और मौसम','वायुदाब का अनुमान','बहुत गर्म कपड़े','गर्म कपड़े और जैकेट','हल्की जैकेट','हल्के कपड़े','छाता या जलरोधी कपड़े रखें','बर्फ जमने की संभावना: ठंड और नमी','वर्षा: सतह फिसलन भरी हो सकती है','पूर्वानुमान में बर्फ जमने का संकेत नहीं','वायुदाब अपेक्षाकृत स्थिर','वायुदाब में उल्लेखनीय बदलाव','पर्याप्त डेटा नहीं','WMO, WHO और NOAA मानकों पर आधारित पूर्वानुमान जानकारी; सड़क का निरीक्षण या चिकित्सा सलाह नहीं। वायुदाब: आज का अधिकतम घटा न्यूनतम; 8 hPa से उल्लेखनीय, 12 hPa से तेज़ बदलाव।','स्थान उपलब्ध नहीं। अनुमति और कनेक्शन जाँचें या शहर खोजें।'],
 id:['Mode lansia','Kota atau tempat…','Tutupan awan','Pencahayaan saat ini','Hari ini: sekarang; hari lain: tengah hari setempat. Perkiraan.','Maksimum','Minimum','Terasa maksimum','maksimum harian','Tips dan rekomendasi','Pakaian saat ini','Jalan dan cuaca','Prakiraan tekanan','Pakaian sangat hangat','Pakaian hangat dan jaket','Jaket ringan','Pakaian ringan','Bawa payung atau pakaian tahan air','Kemungkinan es: beku dan lembap','Hujan atau salju: permukaan mungkin licin','Tidak ada sinyal pembekuan dalam prakiraan','Tekanan relatif stabil','Perubahan tekanan nyata','Data tidak cukup','Panduan prakiraan berdasarkan skala WMO, WHO, dan NOAA; bukan pengamatan jalan atau saran medis. Tekanan: maksimum dikurangi minimum hari ini; nyata mulai 8 hPa, tajam mulai 12 hPa.','Lokasi tidak tersedia. Periksa izin dan koneksi atau cari kota.'],
 ar:['وضع كبار السن','مدينة أو مكان…','الغطاء السحابي','الإضاءة الآن','اليوم: الآن؛ الأيام الأخرى: الظهر المحلي. حساب تقريبي.','العظمى','الصغرى','المحسوسة العظمى','القيم العظمى اليومية','نصائح وتوصيات','الملابس الآن','الطريق والطقس','توقع الضغط','ملابس دافئة جدًا','ملابس دافئة وسترة','سترة خفيفة','ملابس خفيفة','خذ مظلة أو ملابس مقاومة للماء','احتمال جليد: تجمد ورطوبة','هطول: قد يكون السطح زلقًا','لا توجد إشارة تجمد في التوقع','الضغط مستقر نسبيًا','تغير ملحوظ في الضغط','بيانات غير كافية','إرشادات توقعات وفق مقاييس WMO وWHO وNOAA، وليست رصدًا للطريق أو نصيحة طبية. الضغط: العظمى ناقص الصغرى اليوم؛ ملحوظ من 8 hPa، حاد من 12 hPa.','الموقع غير متاح. تحقق من الإذن والاتصال أو ابحث عن مدينة.'],
@@ -141,7 +141,7 @@ else if(rainCode&&finite(temp)&&temp>2)gear=t('advGearUmbrella')+amount;
 else if(freezeCode||(snowNow&&finite(temp)&&temp>=-2&&temp<=3))gear=t('advGearWetSnow')+amount;
 else if(snowCode&&finite(temp)&&temp<-2)gear=t('advGearSnow')+amount;
 else if(!wetNow&&gustMs!==null&&gustMs>=11)gear=t('advGearWind');
-if(gear)clothing+=' · '+gear;
+if(gear)clothing+=' . '+gear;
 }
 put('clothingAdvice',clothing);
 
@@ -172,11 +172,11 @@ const complete=dailyMean(h,'pressure_msl',today,data.timezone)!=null&&samples.le
 const low=complete?Math.min(...samples):null;
 const high=complete?Math.max(...samples):null;
 const range=finite(low)&&finite(high)&&high>=low?high-low:null;
-let meta=range===null?comfortText('unavailable'):t(range>=12?'advPressJump':range>=8?'advPressShift':'advPressStable')+' · Δ '+fmt1(range)+' '+t('hpa');
+let meta=range===null?comfortText('unavailable'):t(range>=12?'advPressJump':range>=8?'advPressShift':'advPressStable')+' . Δ '+fmt1(range)+' '+t('hpa');
 const uv=at(h.uv_index);
-if(Number(c.is_day)===1&&uv!==null&&uv>=6)meta+=' · '+t(uv>=8?'advUvDanger':'advUvHigh').replace('__X__',fmt1(uv));
+if(Number(c.is_day)===1&&uv!==null&&uv>=6)meta+=' . '+t(uv>=8?'advUvDanger':'advUvHigh').replace('__X__',fmt1(uv));
 const aq=state.aqi;
-if(aq&&((finite(aq.us_aqi)&&aq.us_aqi>100)||(finite(aq.european_aqi)&&aq.european_aqi>60)))meta+=' · '+t('advAirPoor');
-if(finite(feels)&&feels>=33)meta+=' · '+t('advHeatStress');
+if(aq&&((finite(aq.us_aqi)&&aq.us_aqi>100)||(finite(aq.european_aqi)&&aq.european_aqi>60)))meta+=' . '+t('advAirPoor');
+if(finite(feels)&&feels>=33)meta+=' . '+t('advHeatStress');
 put('pressureAdvice',meta);
 }
