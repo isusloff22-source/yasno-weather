@@ -2987,23 +2987,22 @@ function kindForDay(d,i){
   if(d.rain_sum && d.rain_sum[i]>0 && d.snowfall_sum && d.snowfall_sum[i]>0) wk=pickHigher(wk,'ssn');
   return wk;
 }
-async function fetchRetry(url,tries=3,signal){
+async function fetchRetry(url,tries=3,signal,readJson=false){
   let lastErr;
   for(let i=0;i<tries;i++){
     if(signal&&signal.aborted) throw Object.assign(new Error('abort'),{name:'AbortError'});
     const c=new AbortController();
     const tm=setTimeout(()=>c.abort(),10000);
-    if(signal) signal.addEventListener('abort',()=>c.abort(),{once:true});
+    const abort=()=>c.abort();
+    if(signal)signal.addEventListener('abort',abort,{once:true});
     try{
       const r=await fetch(url,{cache:'no-store',signal:c.signal});
-      clearTimeout(tm);
-      if(r.ok) return r;
+      if(r.ok) return readJson?await r.json():r;
       lastErr=new Error('HTTP '+r.status);
     }catch(e){
-      clearTimeout(tm);
       if(signal&&signal.aborted) throw Object.assign(new Error('abort'),{name:'AbortError'});
       lastErr=(e&&e.name==='AbortError')?new Error('timeout'):e;
-    }
+    }finally{clearTimeout(tm);signal?.removeEventListener('abort',abort);}
     if(i<tries-1) await new Promise(s=>setTimeout(s,700*(i+1)));
   }
   throw lastErr;
@@ -3113,10 +3112,9 @@ function moonSVG(p,big,south){
 }
 function cityDateStr(offsetDays){
   const tz=state.data?.timezone||state.place?.tz||'UTC';
-  try{
-    return new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'})
-      .format(new Date(Date.now()+offsetDays*86400000));
-  }catch(e){ return new Date(Date.now()+offsetDays*86400000).toISOString().slice(0,10); }
+  // Add calendar days, not 24-hour intervals across a DST change.
+  const day=cityHourKey(tz).slice(0,10)||new Date().toISOString().slice(0,10);
+  return new Date(Date.parse(day+'T00:00:00Z')+offsetDays*86400000).toISOString().slice(0,10);
 }
 
 function showCountryNotice(){
@@ -3244,6 +3242,7 @@ function restoreWeatherCache(place){
   state.astro=cache.astro; state.aqi=cache.aqi||null; state.lastWeatherAt=cache.savedAt; state.cached=true;
   hideErr(); hidePickBar(); hideOfflineScreen(); hideWeatherErrorScreen();
   renderAll(state.data,state.place);
+  scheduleWeatherRefresh();
   document.getElementById('splash-screen').classList.add('hidden');
   return true;
 }
@@ -3361,6 +3360,8 @@ function setStorm(on){
   if(on){ flashTimer=setTimeout(loop,1200); } else el.classList.remove('flash');
 }
 function setScene(k,isDay){
+  if(setScene.kind===k&&setScene.day===isDay)return;
+  setScene.kind=k;setScene.day=isDay;
   document.body.classList.remove('wx-2','wx-3','wx-45','wx-48','wx-rain','wx-frz','wx-snow','wx-storm','night');
   if(!isDay) document.body.classList.add('night');
   if(k.cls) document.body.classList.add(k.cls);
@@ -3391,30 +3392,50 @@ let _autoRefreshBusy=false, weatherRefreshTimer=null;
 function normalRefreshMinutes(value){const n=Number(value);return n===90?120:[15,30,45,60,120,180,240,300].includes(n)?n:15;}
 let autoRefreshMinutes=15;
 try{autoRefreshMinutes=normalRefreshMinutes(localStorage.getItem('yasno-refresh-minutes'));}catch(e){}
+// Local clock changes are independent of the user's network interval.
+let retryAfter=0, displayedHour='', displayedDaylight=null;
 function scheduleWeatherRefresh(){
   clearTimeout(weatherRefreshTimer);
-  const remaining=autoRefreshMinutes*60000-(Date.now()-(state.lastWeatherAt||Date.now()));
-  weatherRefreshTimer=setTimeout(async()=>{
-    try{await refreshCurrentWeatherIfStale();}finally{scheduleWeatherRefresh();}
-  },Math.max(60000,remaining));
+  if(document.hidden||!state.place)return;
+  const now=Date.now(),minute=60000-now%60000;
+  const due=state.cached?retryAfter-now:state.lastWeatherAt+autoRefreshMinutes*60000-now;
+  weatherRefreshTimer=setTimeout(syncWeatherClock,due>0?Math.min(minute,due):minute);
 }
-scheduleWeatherRefresh();
-
+function syncWeatherClock(){
+  if(document.hidden)return;
+  scheduleWeatherRefresh();
+  if(state.data)safe(()=>{
+    cityClock();
+    const hour=cityHourKey(state.data.timezone||state.place.tz);
+    // Rebuild only on a change of hour or a solar boundary.
+    if(hour!==displayedHour||daylightNow(state.data)!==displayedDaylight)
+      renderAll(state.data,state.place);
+    else updateSunArc(state.data);
+  });
+  refreshCurrentWeatherIfStale();
+}
 async function refreshCurrentWeatherIfStale(){
-  if(!state.place || _autoRefreshBusy || state.weatherLoading || document.visibilityState==='hidden' || !navigator.onLine) return;
-  const age=Date.now()-(state.lastWeatherAt||0);
-  if(age<autoRefreshMinutes*60000) return;
+  if(!state.place||_autoRefreshBusy||state.weatherLoading||document.hidden||!navigator.onLine)return;
+  const now=Date.now(),age=now-state.lastWeatherAt;
+  if(now<retryAfter&&retryAfter-now<=60000)return;
+  if(!state.cached&&age>=0&&age<autoRefreshMinutes*60000)return retryAirQuality();
   _autoRefreshBusy=true;
-  try{
-    // Returning to the app updates weather, not device location.
-    await loadWeather(state.place);
-  }catch(e){}
-  finally{ _autoRefreshBusy=false; }
+  try{await loadWeather(state.place,locationIntent,true);}
+  catch(e){console.warn(e);}
+  finally{_autoRefreshBusy=false;}
 }
-document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible') refreshCurrentWeatherIfStale();
+document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(weatherRefreshTimer):syncWeatherClock());
+window.addEventListener('pageshow',syncWeatherClock);
+window.addEventListener('online',()=>{
+  retryAfter=0;
+  if(!state.place&&$('#offlineModal').classList.contains('show')){
+    $('#offlineRetry').click();return;
+  }
+  syncWeatherClock();
 });
-window.addEventListener('online',()=>refreshCurrentWeatherIfStale());
+window.addEventListener('offline',()=>{
+  if(state.data&&!state.cached){state.cached=true;safe(()=>renderAll(state.data,state.place));}
+});
 
 (function pullToRefresh(){
   let startY=null, busyPull=false;
@@ -3853,14 +3874,40 @@ function applyLang(){
   if(state.data&&state.place) renderAll(state.data,state.place);
 }
 
-async function loadWeather(place,intent=locationIntent){
+// An air service outage should not postpone the next attempt for up to five hours.
+let airRetryAt=0;
+async function fetchAirQuality(place,signal){
+  let aqiData=null;
+  try{
+    aqiData=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=${airFields}&hourly=${airFields}&forecast_days=7&timezone=auto`,2,signal,true);
+  }catch(e){ aqiData=null; }
+  return aqiData;
+}
+function storeAirQuality(data,aqiData){
+  // Store hourly AQI with this forecast, never reuse another location's air data.
+  data.yasnoAqiHourly=Array.isArray(aqiData?.hourly?.time)?aqiData.hourly:null;
+  state.aqi=aqiData?.current??null;
+  airRetryAt=aqiData?0:Date.now()+5*60000;
+}
+async function retryAirQuality(){
+  const {data,place,ctrl}=state;
+  if(!airRetryAt||Date.now()<airRetryAt||!data||!ctrl)return;
+  airRetryAt=Date.now()+5*60000;
+  const air=await fetchAirQuality(place,ctrl.signal);
+  if(!air||ctrl.signal.aborted||ctrl!==state.ctrl||data!==state.data||state.cached)return;
+  storeAirQuality(data,air);
+  saveWeatherCache();
+  safe(()=>renderAll(data,state.place));
+}
+async function loadWeather(place,intent=locationIntent,automatic=false){
   if(intent!==locationIntent || !validPlace(place)) return;
   if(state.ctrl) state.ctrl.abort();
   const ctrl=new AbortController();
   state.ctrl=ctrl;
   state.weatherLoading=true;
+  let received=false;
   try{
-  state.lastPlace=place;
+  if(!automatic)state.lastPlace=place;
   const url='https://api.open-meteo.com/v1/forecast'
     +`?latitude=${place.lat}&longitude=${place.lon}`
     +'&current=temperature_2m,apparent_temperature,is_day,precipitation,rain,snowfall,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,surface_pressure,cloud_cover,visibility,wet_bulb_temperature_2m,shortwave_radiation'
@@ -3868,11 +3915,12 @@ async function loadWeather(place,intent=locationIntent){
     +'&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,daylight_duration,sunshine_duration,uv_index_max,precipitation_sum,rain_sum,precipitation_probability_max,wind_speed_10m_max,snowfall_sum,pressure_msl_max,pressure_msl_min'
     +'&timezone=auto&forecast_days=7';
 
-  let r;
+  let data;
   try{
-    r=await fetchRetry(url,3,ctrl.signal);
+    data=await fetchRetry(url,3,ctrl.signal,true);
   }catch(e){
     if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
+    if(automatic)return;
     if(restoreWeatherCache(place)){ showErr(t('netErr'),true); return; }
     const online=await hasInternetConnection();
     if(intent!==locationIntent || state.ctrl!==ctrl) return;
@@ -3881,26 +3929,20 @@ async function loadWeather(place,intent=locationIntent){
     return;
   }
   if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
-  let data;
-  try{ data=await r.json(); }catch(e){ data=null; }
-  if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
   if(!validWeather(data)){
+    if(automatic)return;
     if(restoreWeatherCache(place)) showErr(t('netErr'),true);
     else showWeatherErrorScreen();
     return;
   }
 
-  let aqiData=null;
-  try{
-    const ra=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=${airFields}&hourly=${airFields}&forecast_days=7&timezone=auto`,2,ctrl.signal);
-    aqiData=await ra.json();
-  }catch(e){ aqiData=null; }
+  const aqiData=await fetchAirQuality(place,ctrl.signal);
   if(ctrl.signal.aborted || intent!==locationIntent || state.ctrl!==ctrl) return;
-  // Store hourly AQI with this forecast, never reuse another location's air data.
-  data.yasnoAqiHourly=Array.isArray(aqiData?.hourly?.time)?aqiData.hourly:null;
-  state.aqi=aqiData?.current??null;
+  storeAirQuality(data,aqiData);
 
-  hideErr(); hidePickBar(); hideOfflineScreen(); hideWeatherErrorScreen();
+  if(!automatic){hideErr();hidePickBar();hideOfflineScreen();hideWeatherErrorScreen();}
+  else if($('#errBar').classList.contains('warn'))hideErr();
+  received=true;
   state.data=data; state.place=place; state.cached=false;
   state.lastWeatherAt=Date.now();
   // Always take the timezone returned by the fresh weather response.
@@ -3915,14 +3957,23 @@ async function loadWeather(place,intent=locationIntent){
   try{ renderAll(data,place); }catch(err){ console.warn(err); }
   document.getElementById('splash-screen').classList.add('hidden');
   }finally{
-    if(state.ctrl===ctrl){state.weatherLoading=false;scheduleWeatherRefresh();}
+    if(state.ctrl===ctrl){
+      state.weatherLoading=false;
+      if(!ctrl.signal.aborted&&intent===locationIntent){
+        if(automatic&&!received&&!state.cached){
+          state.cached=true;safe(()=>renderAll(state.data,state.place));
+        }
+        retryAfter=state.cached?Date.now()+60000:0;
+      }
+      scheduleWeatherRefresh();
+    }
   }
 }
 
 function safe(fn){ try{ fn(); }catch(e){ console.warn(e); } }
 function animNum(el,to,fmtFn){
   fmtFn=fmtFn||fmt;
-  if(RM){ el.textContent=fmtFn(to); el.dataset.v=to; return; }
+  if(RM||parseFloat(el.dataset.v)===to){ el.textContent=fmtFn(to); el.dataset.v=to; return; }
   const from=parseFloat(el.dataset.v); const start=isFinite(from)?from:to;
   el.dataset.v=to; const t0=performance.now(), D=650;
   (function step(tt){ const p=RM?1:Math.min(1,(tt-t0)/D), e=1-Math.pow(1-p,3);
@@ -3983,7 +4034,7 @@ function cityTimeStr(iso){
   return hm;
 }
 function cap(s){ return s?s[0].toUpperCase()+s.slice(1):s; }
-function dayName(iso,i){ if(i===0) return t('today'); if(i===1) return t('tomorrow');
+function dayName(iso,i){ if(i===0&&iso===cityDateStr(0)) return t('today'); if(i===1&&iso===cityDateStr(1)) return t('tomorrow');
   try{ return new Date(String(iso).slice(0,10)+'T12:00:00Z').toLocaleDateString(LANG,{weekday:'short',timeZone:'UTC'}); }catch(e){ return iso; } }
 function dateShort(iso){ try{ return new Date(String(iso).slice(0,10)+'T12:00:00Z').toLocaleDateString(LANG,{day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ return iso; } }
 function windDirName(deg){ return dirsArr()[Math.round(deg/22.5)%16]; }
@@ -4014,13 +4065,52 @@ function weatherIcon(wk,isDay){
   const icon=isDay===0?(wk==='clear'?'moon':wk==='ptcl'?'ptclNight':KIND[wk].icon):KIND[wk].icon;
   return ICON[icon]||ICON.cloud;
 }
+function solarWindow(data){
+  const d=data.daily;
+  if(typeof d.sunrise?.[0]!=='string'||typeof d.sunset?.[0]!=='string'||d.time[0]!==cityDateStr(0))return null;
+  return [cityWallTimeMs(d.sunrise[0],data.timezone),cityWallTimeMs(d.sunset[0],data.timezone)];
+}
+function daylightNow(data){
+  const times=solarWindow(data),now=Date.now();
+  if(times&&times[1]>times[0])return now>=times[0]&&now<times[1];
+  const idx=data.hourly.time.indexOf(cityHourKey(data.timezone));
+  return !!(data.hourly.is_day?.[idx]??data.current.is_day);
+}
+function updateSunArc(data){
+  const [riseT,setT]=solarWindow(data)||[0,0],now=Date.now();
+    let frac=(setT-riseT)>0?Math.max(0,Math.min(1,(now-riseT)/(setT-riseT))):0;
+    $('#sunArc').style.strokeDashoffset=(264*(1-frac)).toFixed(1);
+    const a=Math.PI*(1-frac), px=110+92*Math.cos(a), py=110-92*Math.sin(a);
+    ['sunDot','sunCore'].forEach(id=>{ const e=document.getElementById(id);
+      if(e){ e.setAttribute('cx',px.toFixed(1)); e.setAttribute('cy',py.toFixed(1)); } });
+    $('#sunArc').style.opacity=(now<riseT||now>setT)? .35 : 1;
+}
 function renderAll(data,place){
+  displayedHour=cityHourKey(data.timezone||place.tz);
+  const today=displayedHour.slice(0,10),offset=data.daily.time.indexOf(today);
+  // Keep the original observation and timestamp until a fresh request succeeds.
+  if(today&&data.daily.time[0]!==today){
+    state.cached=true;
+    if(offset>0){
+      const daily=Object.fromEntries(Object.entries(data.daily).map(([k,v])=>[k,Array.isArray(v)?v.slice(offset):v]));
+      state.data=data={...data,daily};
+      state.astro=null;
+      safe(()=>{state.astro=moonTimesForPlace(data,place);});
+    }
+  }
+  displayedDaylight=!!data.current.is_day;
+  safe(()=>{displayedDaylight=daylightNow(data);});
+  const scroll=['hourStrip','chartBox','moonStrip','dayHours','dayDetailsModal'].map(id=>document.getElementById(id)).filter(Boolean)
+    .map(el=>[el,el.scrollLeft,el.scrollTop]);
+  const samePlace=renderAll.location===`${place.lat},${place.lon}`;
+  renderAll.location=`${place.lat},${place.lon}`;
+  const focusedDay=document.activeElement?.dataset?.forecastDay;
   renderFavorites();
   const c=data.current, d=data.daily, h=data.hourly;
   let wk=WC[c.weather_code]||'over';
   if(c.rain>0 && c.snowfall>0) wk=pickHigher(wk,'ssn');
   const k=KIND[wk];
-  const isDay=!!c.is_day;
+  const isDay=Number(displayedDaylight);
   safe(()=>setScene(k,isDay));
   cityClock();
 
@@ -4041,7 +4131,8 @@ function renderAll(data,place){
     $('#unitLab').textContent=state.unit==='k'?'K':'°'+state.unit.toUpperCase();
     animNum($('#tempNow'),c.temperature_2m,dispT);
     tempColor(c.temperature_2m);
-    $('#heroIco').innerHTML=weatherIcon(wk,c.is_day);
+    const icon=weatherIcon(wk,isDay);
+    if($('#heroIco')._icon!==icon){$('#heroIco').innerHTML=icon;$('#heroIco')._icon=icon;}
     $('#feels').textContent=dispT(c.apparent_temperature)+deg();
     $('#fWind').textContent=windNum(c.wind_speed_10m)+' '+windUnitLabel();
     $('#fHum').textContent=c.relative_humidity_2m+'%';
@@ -4050,17 +4141,11 @@ function renderAll(data,place){
   });
 
   safe(()=>{
-    const riseT=cityWallTimeMs(d.sunrise[0],data.timezone), setT=cityWallTimeMs(d.sunset[0],data.timezone), now=Date.now();
     $('#sunrise').textContent=cityTimeStr(d.sunrise[0]);
     $('#sunset').textContent=cityTimeStr(d.sunset[0]);
     const dl=d.daylight_duration[0]||0, hh=Math.floor(dl/3600), mm=Math.round(dl%3600/60);
     $('#dayLen').textContent=`${hh} ${t('hShort')} ${pad(mm)} ${t('minShort')}`;
-    let frac=(setT-riseT)>0?Math.max(0,Math.min(1,(now-riseT)/(setT-riseT))):0;
-    $('#sunArc').style.strokeDashoffset=(264*(1-frac)).toFixed(1);
-    const a=Math.PI*(1-frac), px=110+92*Math.cos(a), py=110-92*Math.sin(a);
-    ['sunDot','sunCore'].forEach(id=>{ const e=document.getElementById(id);
-      if(e){ e.setAttribute('cx',px.toFixed(1)); e.setAttribute('cy',py.toFixed(1)); } });
-    $('#sunArc').style.opacity=(now<riseT||now>setT)? .35 : 1;
+    updateSunArc(data);
     const day0=d.daylight_duration[0]||0, day1=d.daylight_duration[1];
     const dd=$('#dayDelta');
     if(dd){
@@ -4092,8 +4177,12 @@ function renderAll(data,place){
     $('#updAt').textContent=t('updated')+' '+stamp+(state.cached?' · '+cachedForecastLabel():'');
   });
 
-  safe(()=>renderMini(data,place));
+  safe(()=>renderMini({...data,current:{...c,is_day:isDay}},place));
   if(typeof renderSelectedForecastDay==='function')safe(()=>renderSelectedForecastDay());
+  if(samePlace){
+    for(const [el,left,top] of scroll){el.scrollLeft=left;el.scrollTop=top;}
+    if(focusedDay)Array.from($('#days5').children).find(el=>el.dataset.forecastDay===focusedDay)?.focus({preventScroll:true});
+  }else $('#hourStrip').scrollLeft=0;
   if(renderAll._seen){
     freezeReveals();
   } else {
@@ -4148,7 +4237,7 @@ function renderSunEvent(event,animationIndex=0){
 function renderHours(data){
   const h=data.hourly, box=$('#hourStrip');
   const tz=data.timezone||state.place?.tz||'UTC';
-  const currentHourStr=state.cached?data.current.time.slice(0,13)+':00':cityHourKey(tz);
+  const currentHourStr=cityHourKey(tz);
   let idx=currentHourStr ? h.time.indexOf(currentHourStr) : -1;
   if(idx<0){
     const currentIso=data.current&&data.current.time;
@@ -4175,7 +4264,10 @@ function renderHours(data){
       <span class="hp">${prob>=15?prob+'%':''}</span>
     </div>`;
   }
-  box.innerHTML=html; box.scrollTo({left:0});
+  if(box._hours!==html){
+    box.innerHTML=html;box._hours=html;
+    if(renderAll._seen)for(const item of box.children)item.style.animation='none';
+  }
 }
 function ICON_BY_WC(code){ const wk=WC[code]||'over'; return KIND[wk]?KIND[wk].icon:'cloud'; }
 
@@ -4196,7 +4288,7 @@ function renderDays5(data){
     const hum=hums.length?Math.round(hums.reduce((a,b)=>a+b,0)/hums.length):null;
     const pmm=pressNum((d.pressure_msl_min[i]+d.pressure_msl_max[i])/2)+(state.pressureUnit==='mmhg'?'':' '+pressUnitLabel());
     const prob=d.precipitation_probability_max[i];
-    html+=`<button type="button" data-forecast-day="${d.time[i]}" aria-haspopup="dialog" aria-controls="dayDetailsModal" class="dcard${i===0?' today':''}" style="--tint:${kk.tint||'#ffd166'};--d:${(i*0.07).toFixed(2)}s" title="${t('wx_'+wk).replace(/"/g,'&quot;')}">
+    html+=`<button type="button" data-forecast-day="${d.time[i]}" aria-haspopup="dialog" aria-controls="dayDetailsModal" class="dcard${i===0&&d.time[i]===cityDateStr(0)?' today':''}" style="--tint:${kk.tint||'#ffd166'};--d:${(i*0.07).toFixed(2)}s" title="${t('wx_'+wk).replace(/"/g,'&quot;')}">
       <div class="dhead"><b>${dayName(d.time[i],i)}</b><span>${dateShort(d.time[i])}</span></div>
       <div class="dico">${ICON[kk.icon]||ICON.cloud}</div>
       <div class="dtemps"><b>${dispT(d.temperature_2m_max[i])}${deg()}</b><span>${comfortText('minimum')} ${dispT(d.temperature_2m_min[i])}${deg()}</span></div>
@@ -4209,7 +4301,8 @@ function renderDays5(data){
       <span class="day-details-hint"><span class="day-details-hint-full">${dayDetailsText('hint')}</span><span class="day-details-hint-short">${dayDetailsText('short')}</span></span>
     </button>`;
   }
-  $('#days5').innerHTML=html;
+  const days=$('#days5');
+  if(days._cards!==html){days.innerHTML=html;days._cards=html;}
 }
 
 function renderMoon(){
@@ -4304,7 +4397,7 @@ function renderDetails(data){
   $('#humArc').style.strokeDashoffset=(132*(1-hum/100)).toFixed(0);
   $('#humNeedle').style.transform=`rotate(${hum*1.8-90}deg)`;
   const tz=data.timezone||state.place?.tz||'UTC';
-  const nowKey=state.cached?String(c.time).slice(0,13)+':00':cityHourKey(tz);
+  const nowKey=cityHourKey(tz);
   const jNow=nowKey?h.time.findIndex(tt=>tt===nowKey):-1;
   const dew=jNow>=0?h.dew_point_2m[jNow]:null;
   $('#dewVal').textContent=dew!=null?dispT(dew)+deg():'—';
@@ -4320,12 +4413,13 @@ function renderDetails(data){
   $('#pressVal').innerHTML=pressNum(c.pressure_msl)+`<i>${pressUnitLabel()}</i>`;
   $('#pressHpa').textContent=state.pressureUnit==='mmhg'?fmt(c.pressure_msl)+' '+t('hpa'):fmt(c.pressure_msl*0.750062)+' '+t('mmhg');
   $('#pressRange').textContent=`${pressNum(d.pressure_msl_min[0])}–${pressNum(d.pressure_msl_max[0])}`+(state.pressureUnit==='mmhg'?'':' '+pressUnitLabel());
-  const p3=(jNow>=3&&Number.isFinite(c.pressure_msl)&&Number.isFinite((h.pressure_msl||[])[jNow-3]))?c.pressure_msl-h.pressure_msl[jNow-3]:null;
+  const obs=h.time.indexOf(String(c.time).slice(0,13)+':00');
+  const p3=obs>=3&&Number.isFinite(c.pressure_msl)&&Number.isFinite(h.pressure_msl?.[obs-3])?c.pressure_msl-h.pressure_msl[obs-3]:null;
   $('#pressTend').textContent=p3!=null?pressDiffNum(p3)+' '+pressUnitLabel():'—';
 
-  const uvNow=jNow>=0?h.uv_index[jNow]:0;
-  $('#uvVal').textContent=fmt1(uvNow);
-  $('#uvLbl').textContent=uvInfo(uvNow)+(d.uv_index_max[0]>uvNow+1?` · ${t('toNoon')} ${fmt1(d.uv_index_max[0])}`:'');
+  const uvNow=jNow>=0?h.uv_index?.[jNow]:null;
+  $('#uvVal').textContent=uvNow==null?'—':fmt1(uvNow);
+  $('#uvLbl').textContent=uvNow==null?'—':uvInfo(uvNow)+(d.uv_index_max[0]>uvNow+1?` · ${t('toNoon')} ${fmt1(d.uv_index_max[0])}`:'');
   $('#uvDot').style.left=Math.min(uvNow/11*100,100)+'%';
   const rad=jNow>=0?(h.shortwave_radiation||[])[jNow]:null;
   $('#solarVal').textContent=rad!=null?fmt(rad)+' '+t('wm2'):'—';
@@ -4474,7 +4568,7 @@ $('#weatherErrRetry').addEventListener('click',async()=>{
 async function continueInit(){
   const saved=readSavedPlace();
   if(!navigator.onLine){
-    if(!restoreWeatherCache()) showOfflineScreen();
+    if(!restoreWeatherCache(saved)) showOfflineScreen();
     return;
   }
 
