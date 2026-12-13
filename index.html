@@ -1064,7 +1064,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.13.6';
+const APP_VERSION='2026.12.13.7';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -4706,7 +4706,7 @@ function renderAQ(){
     let aqiTxt=euAqi?t('aqiEuL6'):t('aqiL6'), aqiCol=euAqi?'#dc99ff':'#ff9191';
     const bands=euAqi?[[20,'aqiEuL1','#50f0e6'],[40,'aqiEuL2','#50ccaa'],[60,'aqiEuL3','#f0e641'],[80,'aqiEuL4','#ff8b87'],[100,'aqiEuL5','#ff97bc']]
                       :[[50,'aqiL1','#39d353'],[100,'aqiL2','#ffd166'],[150,'aqiL3','#ff8c00'],[200,'aqiL4','#ff898c'],[300,'aqiL5','#d49aff']];
-    const colors=[...bands.map(b=>b[2]),aqiCol];
+    const colors=[...bands.map(b=>b[2]),euAqi?aqiCol:'#9F1239'];
     bar.style.background='linear-gradient(to right,'+colors.map((col,i)=>`${col} ${i*100/6}% ${(i+1)*100/6}%`).join(',')+')';
     const band=bands.findIndex(b=>v<=b[0]);bar.firstElementChild.style.left=((band<0?5:band)+.5)*100/6+'%';
     for(const [th,key,col] of bands){
