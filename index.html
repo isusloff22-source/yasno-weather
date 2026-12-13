@@ -1034,7 +1034,8 @@ worldwide</small></div>
 <script>
 'use strict';
 // APP_UPDATE_START
-const APP_VERSION='2026.12.12.5';
+// Build stamp: embedded with this HTML, never replaced by the server version.
+const APP_VERSION='2026.12.13.4';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1071,7 +1072,32 @@ id:'• Metrik baru pada kartu: hembusan kencang maksimum dalam 24 jam, suhu bol
 ar:'• مؤشرات جديدة في البطاقات: أقصى هبّات رياح خلال 24 ساعة، درجة حرارة البصلة الرطبة، الإشعاع الشمسي، تغير الضغط خلال آخر 3 ساعات، وتسميات النهار القطبي / الليل القطبي.\n• وحدات مرنة: كلفن، سرعة الرياح (m/s، km/h، mph، عقدة، بيوفورت)، الضغط (mmHg، hPa، mbar، kPa، inHg) ومؤشر جودة الهواء الأمريكي أو الأوروبي. يُحفظ الاختيار على الجهاز.\n• أزرار الرأس لها تسميات واضحة وإبراز عند الضغط؛ وأُضيف زر «مشاركة التطبيق» في الأسفل.',
 tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ıslak termometre sıcaklığı, güneş radyasyonu, son 3 saatteki basınç değişimi ve kutup günü / kutup gecesi etiketleri.\n• Esnek ölçü birimleri: Kelvin, rüzgâr hızı (m/s, km/h, mph, kn, Beaufort), basınç (mmHg, hPa, mbar, kPa, inHg) ve US veya EU hava kalitesi indeksi. Seçim cihazda saklanır.\n• Üstteki düğmelerde anlaşılır etiketler ve basma vurgusu var; alta «Uygulamayı paylaş» düğmesi eklendi.'
 };
-for(const lang of Object.keys(APP_UPDATE_LABELS)) APP_UPDATE_LABELS[lang][15]=DAY_DETAILS_COPY[lang].title.replace('{date}','5 / 7')+' · '+DAY_DETAILS_COPY[lang].hours+' · '+DAY_DETAILS_COPY[lang].summary;
+// Embed the matching UPDATES.md entry for offline use and its translations.
+const openReleaseNotes={
+ ru:'Исправлены версия открытой страницы и список изменений. Обновления проверяются без кеша, а после активации новой сборки страница перезагружается.',
+ en:'Fixed the open page version and release notes. Update checks bypass the cache and the page reloads after activation.',
+ es:'Se corrigieron la versión abierta y las novedades. La comprobación omite la caché y la página se recarga tras la activación.',
+ pt:'Corrigimos a versão aberta e as novidades. A verificação ignora o cache e a página recarrega após a ativação.',
+ de:'Versionsanzeige und Änderungen korrigiert. Die Prüfung umgeht den Cache. Nach der Aktivierung lädt die Seite neu.',
+ fr:'Version ouverte et notes corrigées. La vérification ignore le cache et la page se recharge après activation.',
+ it:'Corretti la versione aperta e il riepilogo delle novità. La verifica ignora la cache e la pagina si ricarica dopo l’attivazione.',
+ ja:'表示中のバージョンと更新内容を修正しました。キャッシュを使わずに更新を確認し、適用後に再読み込みします。',
+ ko:'현재 버전 및 변경 내역을 수정했습니다. 캐시 없이 업데이트를 확인하고 활성화 후 페이지를 새로 고칩니다.',
+ hi:'खुले पेज का संस्करण और बदलावों की सूची सुधारी गई। अपडेट बिना कैश के जाँचे जाते हैं और सक्रिय होने पर पेज दोबारा लोड होता है।',
+ id:'Versi halaman dan catatan rilis diperbaiki. Pemeriksaan melewati cache dan halaman dimuat ulang setelah aktivasi.',
+ ar:'تم تصحيح إصدار الصفحة وسجل التغييرات. يجري التحقق دون ذاكرة التخزين المؤقت وتُعاد تحميل الصفحة بعد التفعيل.',
+ tr:'Açık sayfa sürümü ve değişiklikler düzeltildi. Güncellemeler önbelleksiz denetlenir ve etkinleştirme sonrası sayfa yenilenir.'
+};
+async function loadOpenReleaseNotes(){
+ if(LANG!=='ru'||!navigator.onLine)return;
+ try{
+  const response=await fetch('./UPDATES.md',{cache:'no-store'});
+  if(!response.ok)return;
+  const section=(await response.text()).split(/^##[ \t]+/m).find(s=>s.split(/\s/,1)[0]===APP_VERSION);
+  const text=section?.split(/\r?\n/).slice(1).join('\n').trim().replace(/^- /gm,'');
+  if(text){openReleaseNotes.ru=text;refreshAppUpdateText();}
+ }catch(e){} // Keep the embedded entry when offline.
+}
 let appUpdateRegistration=null,appUpdateBusy=false,appUpdateReloaded=false;
 let appUpdateTimer=null,appUpdateChecking=false,appUpdateStatus=14,appUpdateCheckedAt='',appUpdateWelcome=false,appUpdateControllerChanged=false;
 // Keep the open page distinct from a release found on the server.
@@ -1086,11 +1112,11 @@ function refreshAppUpdateText(){
  updateElement('appUpdatesBtn').setAttribute('aria-expanded',String(!updateElement('appUpdate').hidden));
  updateElement('appUpdate').setAttribute('aria-label',l[0]);
  updateElement('appUpdateTitle').textContent=l[appUpdateWelcome&&!ready?8:0];
- updateElement('appUpdateText').textContent=l[appUpdateBusy?11:appUpdateChecking?4:ready?7:appUpdateStatus]+(appUpdateCheckedAt?' · '+appUpdateCheckedAt:'');
+ updateElement('appUpdateText').textContent=l[appUpdateBusy?11:appUpdateChecking?4:appUpdateStatus===12?12:ready?7:appUpdateStatus]+(appUpdateCheckedAt?' · '+appUpdateCheckedAt:'');
  const versions=APP_VERSION_LABELS[LANG]||APP_VERSION_LABELS.en;
  updateElement('appUpdateDetails').textContent=versions[0]+': '+APP_VERSION+
   (appUpdateAvailableVersion&&appUpdateAvailableVersion!==APP_VERSION?'\n'+versions[1]+': '+appUpdateAvailableVersion:'')+
-  '\n\n'+l[10]+' — '+APP_VERSION+'\n'+l[15];
+  '\n\n'+l[10]+' — '+APP_VERSION+'\n'+(openReleaseNotes[LANG]||openReleaseNotes.en);
  updateElement('appUpdateApply').textContent=l[2];
  updateElement('appUpdateApply').hidden=!ready;
  updateElement('appUpdateApply').disabled=appUpdateBusy;
@@ -1100,6 +1126,7 @@ function refreshAppUpdateText(){
 }
 function showAppUpdate(){refreshAppUpdateText();}
 function openAppUpdates(){
+ loadOpenReleaseNotes();
  YasnoMotion.show(updateElement('appUpdate'),()=>{updateElement('appUpdate').hidden=false;});
  YasnoMotion.show(updateElement('appUpdateShade'),()=>{updateElement('appUpdateShade').hidden=false;});
  refreshAppUpdateText();
@@ -1113,33 +1140,49 @@ function closeAppUpdates(){
  (updatesButton.closest('dialog')?.open?updatesButton:document.getElementById('settingsBtn')).focus();
 }
 async function checkAppUpdates(){
- if(appUpdateChecking)return;
+ if(appUpdateChecking||appUpdateBusy)return;
  appUpdateChecking=true;appUpdateCheckedAt='';refreshAppUpdateText();
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
  try{
-  if(!navigator.onLine||!appUpdateRegistration)throw Error('unavailable');
-  await appUpdateRegistration.update();
-  const response=await fetch('./release.json',{cache:'no-store'});
+  // A failed or slow worker check must not block the version request.
+  if(appUpdateRegistration)appUpdateRegistration.update().catch(()=>{});
+  const response=await fetch('./release.json?t='+Date.now(),{cache:'no-store',signal:controller.signal});
   if(!response.ok)throw Error('release unavailable');
   const release=await response.json();
   if(typeof release.version!=='string'||!/^\d{4}\.\d{2}\.\d{2}\.\d+$/.test(release.version))throw Error('invalid release');
   appUpdateAvailableVersion=release.version;
   appUpdateStatus=release.version===APP_VERSION?6:13;
   appUpdateCheckedAt=new Date().toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'});
- }catch(e){appUpdateStatus=5;}
- finally{appUpdateChecking=false;refreshAppUpdateText();}
+ }catch(e){appUpdateAvailableVersion='';appUpdateStatus=5;}
+ finally{clearTimeout(timeout);appUpdateChecking=false;refreshAppUpdateText();}
 }
 updateElement('appUpdatesBtn').addEventListener('click',openAppUpdates);
 updateElement('appUpdateLater').addEventListener('click',closeAppUpdates);
 updateElement('appUpdateCheck').addEventListener('click',checkAppUpdates);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!updateElement('appUpdate').hidden)closeAppUpdates();});
+function reloadUpdatedPage(){
+ if(appUpdateReloaded)return;
+ appUpdateReloaded=true;
+ clearTimeout(appUpdateTimer);
+ window.location.reload();
+}
 updateElement('appUpdateApply').addEventListener('click',()=>{
- if(appUpdateBusy)return;
+ if(appUpdateBusy||appUpdateReloaded)return;
  const waiting=appUpdateRegistration?.waiting;
- if(!waiting){if(appUpdateControllerChanged)window.location.reload();return;}
+ if(!waiting){if(appUpdateControllerChanged)reloadUpdatedPage();else refreshAppUpdateText();return;}
  appUpdateBusy=true;refreshAppUpdateText();
- const failed=()=>{appUpdateBusy=false;appUpdateStatus=12;refreshAppUpdateText();updateElement('appUpdateText').textContent=(APP_UPDATE_LABELS[LANG]||APP_UPDATE_LABELS.en)[12];};
- appUpdateTimer=setTimeout(failed,20000);
- try{waiting.postMessage({type:'SKIP_WAITING'});}catch(e){clearTimeout(appUpdateTimer);failed();}
+ const previous=navigator.serviceWorker.controller;
+ // controllerchange is the normal path. Also handle a missed event after activation.
+ const checkActivation=()=>{
+  if(appUpdateReloaded)return;
+  const current=navigator.serviceWorker.controller;
+  if((current&&current!==previous)||waiting.state==='activated')return reloadUpdatedPage();
+  appUpdateBusy=false;appUpdateStatus=12;refreshAppUpdateText();
+ };
+ appUpdateTimer=setTimeout(checkActivation,20000);
+ try{waiting.postMessage({type:'SKIP_WAITING'});}
+ catch(e){clearTimeout(appUpdateTimer);checkActivation();}
 });
 window.addEventListener('load',async()=>{
  try{
@@ -1148,19 +1191,20 @@ window.addEventListener('load',async()=>{
   // Existing users see this release once; new installations only establish a baseline.
   if(seen!==APP_VERSION&&(seen||navigator.serviceWorker?.controller)){appUpdateWelcome=true;openAppUpdates();}
  }catch(e){} // Updates still work when storage is unavailable.
- if(!('serviceWorker' in navigator)){appUpdateStatus=5;refreshAppUpdateText();return;}
+ if(!('serviceWorker' in navigator)){await checkAppUpdates();return;}
  let hadController=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!navigator.serviceWorker.controller)return;
+  if(appUpdateBusy){reloadUpdatedPage();return;}
   if(!hadController){hadController=true;return;}
-  if(appUpdateBusy&&!appUpdateReloaded){appUpdateReloaded=true;clearTimeout(appUpdateTimer);window.location.reload();}
-  else if(navigator.serviceWorker.controller){appUpdateControllerChanged=true;refreshAppUpdateText();}
+  appUpdateControllerChanged=true;refreshAppUpdateText();
  });
  try{
   const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
   appUpdateRegistration=reg;
   const watch=()=>{
    const worker=reg.installing;
-   if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'||worker.state==='redundant')refreshAppUpdateText();});
+   if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'||worker.state==='redundant')setTimeout(refreshAppUpdateText,0);});
   };
   reg.addEventListener('updatefound',watch);watch();
   let lastCheck=Date.now();

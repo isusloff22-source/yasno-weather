@@ -1,5 +1,5 @@
 // Bump this version whenever publishing changed application files.
-const CACHE = 'yasno-v41';
+const CACHE = 'yasno-v42';
 const SCOPE = new URL(self.registration.scope);
 const STATIC_FILES = [
   'index.html',
@@ -76,7 +76,7 @@ function cachedStaticResponse(request) {
 
 async function networkFirstHtml(request) {
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: 'no-cache' });
     if (response.ok) {
       const cache = await caches.open(CACHE);
       await cache.put(canonicalStaticUrl(request), response.clone());
@@ -107,7 +107,7 @@ async function cacheFirstAsset(request) {
 
 async function navigationWithOfflineFallback(request) {
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: 'no-cache' });
     if ([502, 503, 504].includes(response.status)) {
       const cached = await cachedStaticResponse(new URL('index.html', SCOPE).href);
       if (cached) return cached;
