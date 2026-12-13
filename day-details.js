@@ -51,6 +51,8 @@ function renderSelectedForecastDay(){
   if(v!=null){metric(text(key),dispT(v)+deg());hasTemperature=true;}
  }
  put('dayTemperatureNote',hasTemperature?text('dayNightHint'):'');
+ const total=d.precipitation_sum?.[di];
+ if(Number.isFinite(total))metric(t('prec'),precipText(total));
  const wind=d.wind_speed_10m_max?.[di];
  if(Number.isFinite(wind))metric(t('wind'),windNum(wind)+' '+windUnitLabel(),text('maximum'));
  const humidity=average('relative_humidity_2m');
@@ -102,7 +104,7 @@ function renderSelectedForecastDay(){
   const temperature=h.temperature_2m?.[i],feels=h.apparent_temperature?.[i],precip=h.precipitation?.[i],speed=h.wind_speed_10m?.[i];
   row(settingsText('temperature'),Number.isFinite(temperature)?dispT(temperature)+deg():null);
   row(t('feels'),Number.isFinite(feels)?dispT(feels)+deg():null);
-  row(t('precS'),Number.isFinite(precip)?fmt1(precip)+' '+t('mm'):null);
+  row(t('precS'),Number.isFinite(precip)?precipText(precip):null);
   row(t('wind'),Number.isFinite(speed)?windNum(speed)+' '+windUnitLabel():null);
   item.append(values);strip.append(item);
  }

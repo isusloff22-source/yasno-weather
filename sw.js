@@ -1,5 +1,5 @@
 // Bump this version whenever publishing changed application files.
-const CACHE = 'yasno-v42';
+const CACHE = 'yasno-v43';
 const SCOPE = new URL(self.registration.scope);
 const STATIC_FILES = [
   'index.html',

@@ -186,7 +186,7 @@ body.night #stars{opacity:1}
   text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .shead b{font:700 13px var(--mono);color:#ffd166;letter-spacing:0}
 #sunSvg{width:100%;display:block}
-#sunArc{stroke-dasharray:264;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.8,.3,1)}
+#sunArc{stroke-dasharray:1 1}
 .sunrow{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mut)}
 .sunrows2{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:13px;color:var(--mut)}
 .srow2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -247,6 +247,11 @@ body.night #stars{opacity:1}
 .dmetrics{margin-top:13px;display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.08);
   padding-top:12px;font-size:12.5px;color:var(--mut)}
 .dmetrics .row{display:flex;justify-content:space-between;align-items:center}
+.dmetrics .precip-row{flex-wrap:wrap;gap:4px}
+.dmetrics .precip-row b{margin-inline-start:auto;text-align:end}
+#hourStrip .hour-amount{max-width:100%;text-align:center;line-height:1.25}
+#hourStrip .hitem{min-width:92px}
+.senior-mode #hourStrip .hitem{min-width:132px}
 .dmetrics .lbl{display:flex;align-items:center;gap:6px}
 .dmetrics svg{width:13px;height:13px;flex:none}
 .dmetrics b{font:600 13px var(--mono);color:var(--ink)}
@@ -797,15 +802,20 @@ worldwide</small></div>
       <summary id="unitsSummary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 13 4 4-4 4"/><path d="M20 17H4"/></svg>
         <b data-i18n="units">Units of measurement</b>
-        <small id="unitsCurrent">m/s · mmHg · US AQI</small>
+        <small id="unitsCurrent">km/h · mm · mmHg · US AQI</small>
       </summary>
       <div class="units-body">
         <div class="units-row"><span class="units-label" data-i18n="windSpeed">Wind speed</span><div class="upills" id="windUnit">
-          <button type="button" class="upill" data-v="ms" data-i18n="ms">m/s</button>
           <button type="button" class="upill" data-v="kmh" data-i18n="kmh">km/h</button>
+          <button type="button" class="upill" data-v="ms" data-i18n="ms">m/s</button>
           <button type="button" class="upill" data-v="mph" data-i18n="mph">mph</button>
           <button type="button" class="upill" data-v="kn" data-i18n="kn">kn</button>
           <button type="button" class="upill" data-v="bft" data-i18n="bftName">Beaufort</button>
+        </div></div>
+        <div class="units-row"><span class="units-label" data-i18n="precS">Precipitation</span><div class="upills" id="precipUnit">
+          <button type="button" class="upill" data-v="mm" data-i18n="mm">mm</button>
+          <button type="button" class="upill" data-v="lm2" data-i18n="lm2">L/m²</button>
+          <button type="button" class="upill" data-v="in" data-i18n="inches">in</button>
         </div></div>
         <div class="units-row"><span class="units-label" data-i18n="press">Pressure</span><div class="upills" id="pressureUnit">
           <button type="button" class="upill" data-v="mmhg" data-i18n="mmhg">mmHg</button>
@@ -858,7 +868,7 @@ worldwide</small></div>
           </defs>
           <line x1="4" y1="110" x2="216" y2="110" stroke="rgba(160,215,255,.18)" stroke-width="1"/>
           <path d="M18,110 A92,92 0 0,1 202,110" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="3" stroke-linecap="round"/>
-          <path id="sunArc" d="M18,110 A92,92 0 0,1 202,110" fill="none" stroke="url(#arcG)" stroke-width="3.5" stroke-linecap="round" stroke-dashoffset="264"/>
+          <path id="sunArc" d="M18,110 A92,92 0 0,1 202,110" fill="none" stroke="url(#arcG)" stroke-width="3.5" stroke-linecap="round" pathLength="1" stroke-dashoffset="1"/>
           <circle id="sunDot" r="9" fill="url(#sunGlow)" cx="18" cy="110"/>
           <circle id="sunCore" r="3.6" fill="#ffe29a" cx="18" cy="110"/>
         </svg>
@@ -975,7 +985,7 @@ worldwide</small></div>
 
       <div class="card span4 reveal" style="--d:.44s">
         <div class="ctitle"><span class="ci" style="--chip:rgba(96,165,250,.14);--cic:#93c5fd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 2.2V3"/></svg></span><span data-i18n="prec">Precipitation (24 h)</span></div>
-        <div class="c-big" id="precipVal">--<i data-i18n="mm">mm</i></div>
+        <div class="c-big" id="precipVal">--<i>mm</i></div>
         <div class="c-sub" id="precipProb"></div>
         <div class="c-sub" id="snowWrap" style="display:none">❄ <span data-i18n="snow">Snow</span>: <b id="snowVal" style="color:var(--ink)"></b></div>
       </div>
@@ -1035,7 +1045,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.13.4';
+const APP_VERSION='2026.12.13.5';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1074,19 +1084,19 @@ tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ı
 };
 // Embed the matching UPDATES.md entry for offline use and its translations.
 const openReleaseNotes={
- ru:'Исправлены версия открытой страницы и список изменений. Обновления проверяются без кеша, а после активации новой сборки страница перезагружается.',
- en:'Fixed the open page version and release notes. Update checks bypass the cache and the page reloads after activation.',
- es:'Se corrigieron la versión abierta y las novedades. La comprobación omite la caché y la página se recarga tras la activación.',
- pt:'Corrigimos a versão aberta e as novidades. A verificação ignora o cache e a página recarrega após a ativação.',
- de:'Versionsanzeige und Änderungen korrigiert. Die Prüfung umgeht den Cache. Nach der Aktivierung lädt die Seite neu.',
- fr:'Version ouverte et notes corrigées. La vérification ignore le cache et la page se recharge après activation.',
- it:'Corretti la versione aperta e il riepilogo delle novità. La verifica ignora la cache e la pagina si ricarica dopo l’attivazione.',
- ja:'表示中のバージョンと更新内容を修正しました。キャッシュを使わずに更新を確認し、適用後に再読み込みします。',
- ko:'현재 버전 및 변경 내역을 수정했습니다. 캐시 없이 업데이트를 확인하고 활성화 후 페이지를 새로 고칩니다.',
- hi:'खुले पेज का संस्करण और बदलावों की सूची सुधारी गई। अपडेट बिना कैश के जाँचे जाते हैं और सक्रिय होने पर पेज दोबारा लोड होता है।',
- id:'Versi halaman dan catatan rilis diperbaiki. Pemeriksaan melewati cache dan halaman dimuat ulang setelah aktivasi.',
- ar:'تم تصحيح إصدار الصفحة وسجل التغييرات. يجري التحقق دون ذاكرة التخزين المؤقت وتُعاد تحميل الصفحة بعد التفعيل.',
- tr:'Açık sayfa sürümü ve değişiklikler düzeltildi. Güncellemeler önbelleksiz denetlenir ve etkinleştirme sonrası sayfa yenilenir.'
+ ru:'Добавлен выбор единиц осадков: мм, л/м² или дюймы. Для новых пользователей скорость ветра указана в км/ч. Исправлена солнечная дуга перед закатом.',
+ en:'Choose mm, L/m² or inches for precipitation. Wind defaults to km/h for new users. Fixed the solar arc at sunset.',
+ es:'Precipitación en mm, L/m² o pulgadas. Viento en km/h por defecto para nuevos usuarios. Corregido el arco solar al atardecer.',
+ pt:'Precipitação em mm, L/m² ou polegadas. Vento em km/h por padrão para novos usuários. Corrigido o arco solar ao pôr do sol.',
+ de:'Niederschlag in mm, L/m² oder Zoll. Wind für neue Nutzer in km/h. Sonnenbogen bei Sonnenuntergang korrigiert.',
+ fr:'Précipitations en mm, L/m² ou pouces. Vent en km/h par défaut pour les nouveaux utilisateurs. Arc solaire corrigé au coucher du soleil.',
+ it:'Precipitazioni in mm, L/m² o pollici. Vento in km/h per i nuovi utenti. Corretto l’arco solare al tramonto.',
+ ja:'降水量の単位を選択できます。新規ユーザーの風速は km/h が標準です。日没時の太陽の軌道を修正しました。',
+ ko:'강수량 단위를 선택할 수 있습니다. 신규 사용자의 기본 풍속 단위는 km/h입니다. 일몰 시 태양 궤적을 수정했습니다.',
+ hi:'वर्षा की इकाई चुनें। नए उपयोगकर्ताओं के लिए हवा की गति किमी/घं में है। सूर्यास्त के समय सूर्य का चाप सुधारा गया।',
+ id:'Pilih satuan curah hujan. Kecepatan angin awal untuk pengguna baru adalah km/jam. Busur matahari saat terbenam diperbaiki.',
+ ar:'اختر وحدة الهطول. سرعة الرياح بالكيلومتر في الساعة للمستخدمين الجدد. تم تصحيح قوس الشمس عند الغروب.',
+ tr:'Yağış birimi seçilebilir. Yeni kullanıcılar için rüzgâr hızı km/sa olarak gösterilir. Gün batımında güneş yayı düzeltildi.'
 };
 async function loadOpenReleaseNotes(){
  if(LANG!=='ru'||!navigator.onLine)return;
@@ -2999,8 +3009,14 @@ id:['Lokasi saya','Satuan ukuran','Kecepatan angin','Hembusan kencang maks. 24 j
 ar:['موقعي','وحدات القياس','سرعة الرياح','أقصى هبّات خلال 24 ساعة','درجة حرارة البصلة الرطبة','الإشعاع الشمسي','واط/م²','آخر 3 ساعات','نهار قطبي','ليل قطبي','mph','kn','Bft','بيوفورت','mbar','kPa','جيدة','مقبولة','متوسطة','سيئة','سيئة جدًا','سيئة للغاية'],
 tr:['Konumum','Ölçü birimleri','Rüzgâr hızı','24 saatlik maks. hamle','Islak termometre sıcaklığı','Güneş radyasyonu','W/m²','Son 3 saat','Kutup günü','Kutup gecesi','mph','kn','Bft','Beaufort','mbar','kPa','İyi','Makul','Orta','Kötü','Çok kötü','Aşırı kötü']
 };
+const precipLabels={
+ en:['L/m²','in'],ru:['л/м²','дюймы'],es:['L/m²','pulg'],pt:['L/m²','pol'],
+ de:['L/m²','Zoll'],fr:['L/m²','po'],it:['L/m²','in'],ja:['L/m²','インチ'],
+ ko:['L/m²','인치'],hi:['ली/मी²','इंच'],id:['L/m²','inci'],ar:['ل/م²','بوصة'],tr:['L/m²','inç']
+};
 for(const [lang,row] of Object.entries(EXT_COPY)){
- const dict={};EXT_KEYS.forEach((key,i)=>{dict[key]=row[i];});
+ const [lm2,inches]=precipLabels[lang];
+ const dict={lm2,inches};EXT_KEYS.forEach((key,i)=>{dict[key]=row[i];});
  if(lang==='en')Object.assign(STR_EN,dict);else if(I18N[lang])Object.assign(I18N[lang],dict);
 }
 
@@ -3241,11 +3257,13 @@ let savedUnit='c';
 try{ const u=localStorage.getItem('yasno-unit'); if(u==='f'||u==='k') savedUnit=u; }catch(e){}
 let savedDays=5;
 try{ if(localStorage.getItem('yasno-forecast-days')==='7') savedDays=7; }catch(e){}
-let savedWindUnit='ms', savedPressureUnit='mmhg', savedAqiScale='us';
+let savedPrecipUnit='mm';
+try{const u=localStorage.getItem('yasno-precip-unit');if(['mm','lm2','in'].includes(u))savedPrecipUnit=u;}catch(e){}
+let savedWindUnit='kmh', savedPressureUnit='mmhg', savedAqiScale='us';
 try{ const w=localStorage.getItem('yasno-wind-unit'); if(['ms','kmh','mph','kn','bft'].includes(w)) savedWindUnit=w; }catch(e){}
 try{ const pr=localStorage.getItem('yasno-pressure-unit'); if(['mmhg','hpa','mbar','kpa','inhg'].includes(pr)) savedPressureUnit=pr; }catch(e){}
 try{ if(localStorage.getItem('yasno-aqi-scale')==='eu') savedAqiScale='eu'; }catch(e){}
-const state = { unit:savedUnit, windUnit:savedWindUnit, pressureUnit:savedPressureUnit, aqiScale:savedAqiScale, data:null, place:null, ctrl:null, lastPlace:null, astro:null, lastWeatherAt:0, cached:false, aqi:null, d5n:savedDays };
+const state = { unit:savedUnit, windUnit:savedWindUnit, precipUnit:savedPrecipUnit, pressureUnit:savedPressureUnit, aqiScale:savedAqiScale, data:null, place:null, ctrl:null, lastPlace:null, astro:null, lastWeatherAt:0, cached:false, aqi:null, d5n:savedDays };
 let locationIntent=0, geoRequestId=0;
 let geoShortcutPending=new URLSearchParams(location.search).get('action')==='geo';
 const WEATHER_CACHE_KEY='yasno-last-weather';
@@ -3314,6 +3332,18 @@ const dispT = tval => state.unit==='c' ? fmt(tval) : state.unit==='f' ? fmt(tval
 const BFT_KMH=[1,6,12,20,29,39,50,62,75,89,103,118];
 function beaufort(kmh){ for(let i=0;i<BFT_KMH.length;i++){ if(kmh<BFT_KMH[i]) return i; } return 12; }
 function windNum(kmh){ const u=state.windUnit; if(u==='bft') return String(beaufort(kmh)); if(u==='ms') return fmt1(kmh/3.6); if(u==='mph') return fmt(kmh/1.609344); if(u==='kn') return fmt(kmh/1.852); return fmt(kmh); }
+// Keep Open-Meteo and the offline cache in mm. Convert only for display.
+function precipUnitLabel(value){
+ if(state.precipUnit!=='in')return t(state.precipUnit);
+ if(LANG==='ru'&&Number.isFinite(value))return 'дюйма'; // two fractional digits
+ return t('inches');
+}
+function precipNum(mm){
+ if(!Number.isFinite(mm))return '—';
+ const inches=state.precipUnit==='in',digits=inches?2:1;
+ return (inches?mm*0.03937:mm).toLocaleString(LANG,{useGrouping:false,minimumFractionDigits:digits,maximumFractionDigits:digits});
+}
+function precipText(mm){return Number.isFinite(mm)?precipNum(mm)+' '+precipUnitLabel(mm):'—';}
 function windUnitLabel(){ return state.windUnit==='bft'?t('bft'):t(state.windUnit); }
 function pressNum(hPa){ const u=state.pressureUnit; if(u==='kpa') return fmt1(hPa/10); if(u==='inhg') return fmt2(hPa*0.02953); return fmt(u==='mmhg'?hPa*0.750062:hPa); }
 function pressUnitLabel(){ return state.pressureUnit==='inhg'?'inHg':t(state.pressureUnit); }
@@ -3344,14 +3374,15 @@ function renderAirComponents(grid,values){
 function aqiScaleLabel(){ return state.aqiScale==='eu'?'EU AQI':'US AQI'; }
 function maxGust24h(hourly,jNow){ const arr=hourly&&hourly.wind_gusts_10m; if(!Array.isArray(arr)||jNow==null||jNow<0) return null; let max=null; for(let i=jNow;i<Math.min(jNow+24,arr.length);i++){ const g=arr[i]; if(Number.isFinite(g)&&(max===null||g>max)) max=g; } return max; }
 function refreshUnitsUI(){
+ if(!state.data)$('#precipVal i').textContent=precipUnitLabel();
  $('#unit').querySelectorAll('button').forEach(b=>{const on=b.dataset.u===state.unit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
- [['windUnit','windUnit'],['pressureUnit','pressureUnit'],['aqiScale','aqiScale']].forEach(pair=>{
+ [['windUnit','windUnit'],['precipUnit','precipUnit'],['pressureUnit','pressureUnit'],['aqiScale','aqiScale']].forEach(pair=>{
   $('#'+pair[0]).querySelectorAll('button').forEach(b=>{const on=b.dataset.v===state[pair[1]];b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
  });
- $('#unitsCurrent').textContent=windUnitLabel()+' · '+pressUnitLabel()+' · '+aqiScaleLabel();
+ $('#unitsCurrent').textContent=windUnitLabel()+' · '+precipUnitLabel()+' · '+pressUnitLabel()+' · '+aqiScaleLabel();
 }
 function applyUnits(){
- try{ localStorage.setItem('yasno-unit',state.unit); localStorage.setItem('yasno-wind-unit',state.windUnit); localStorage.setItem('yasno-pressure-unit',state.pressureUnit); localStorage.setItem('yasno-aqi-scale',state.aqiScale); }catch(e){}
+ try{ localStorage.setItem('yasno-unit',state.unit); localStorage.setItem('yasno-wind-unit',state.windUnit); localStorage.setItem('yasno-precip-unit',state.precipUnit); localStorage.setItem('yasno-pressure-unit',state.pressureUnit); localStorage.setItem('yasno-aqi-scale',state.aqiScale); }catch(e){}
  refreshUnitsUI();
  if(state.data) renderAll(state.data,state.place);
 }
@@ -3800,7 +3831,7 @@ $('#unit').addEventListener('click',e=>{
   state.unit=b.dataset.u;
   applyUnits();
 });
-for(const group of [['windUnit','windUnit'],['pressureUnit','pressureUnit'],['aqiScale','aqiScale']]){
+for(const group of [['windUnit','windUnit'],['precipUnit','precipUnit'],['pressureUnit','pressureUnit'],['aqiScale','aqiScale']]){
   $('#'+group[0]).addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b||b.classList.contains('on')) return;
     state[group[1]]=b.dataset.v;
@@ -4123,8 +4154,9 @@ function daylightNow(data){
 function updateSunArc(data){
   const [riseT,setT]=solarWindow(data)||[0,0],now=Date.now();
     let frac=(setT-riseT)>0?Math.max(0,Math.min(1,(now-riseT)/(setT-riseT))):0;
-    $('#sunArc').style.strokeDashoffset=(264*(1-frac)).toFixed(1);
-    const a=Math.PI*(1-frac), px=110+92*Math.cos(a), py=110-92*Math.sin(a);
+    const arc=$('#sunArc');
+    arc.style.strokeDashoffset=String(1-frac);
+    const {x:px,y:py}=arc.getPointAtLength(frac*arc.getTotalLength());
     ['sunDot','sunCore'].forEach(id=>{ const e=document.getElementById(id);
       if(e){ e.setAttribute('cx',px.toFixed(1)); e.setAttribute('cy',py.toFixed(1)); } });
     $('#sunArc').style.opacity=(now<riseT||now>setT)? .35 : 1;
@@ -4180,7 +4212,7 @@ function renderAll(data,place){
     $('#feels').textContent=dispT(c.apparent_temperature)+deg();
     $('#fWind').textContent=windNum(c.wind_speed_10m)+' '+windUnitLabel();
     $('#fHum').textContent=c.relative_humidity_2m+'%';
-    if(c.precipitation>0){ $('#fPrecipWrap').style.display=''; $('#fPrecip').textContent=fmt1(c.precipitation)+' '+t('mm'); }
+    if(c.precipitation>0){ $('#fPrecipWrap').style.display=''; $('#fPrecip').textContent=precipText(c.precipitation); }
     else $('#fPrecipWrap').style.display='none';
   });
 
@@ -4305,6 +4337,7 @@ function renderHours(data){
       <span class="ht">${i===idx&&!state.cached?t('now'):cityTimeStr(h.time[i])}</span>
       ${weatherIcon(hk,h.is_day?.[i])}
       <span class="htv">${dispT(h.temperature_2m[i])}${deg()}</span>
+      <span class="hp hour-amount">${precipText(h.precipitation?.[i])}</span>
       <span class="hp">${prob>=15?prob+'%':''}</span>
     </div>`;
   }
@@ -4340,7 +4373,7 @@ function renderDays5(data){
       <div class="dmetrics">
         <span class="row"><span class="lbl c-hum">${MI.drop}${t('hum')}</span><b class="v-hum">${hum!=null?hum+'%':'—'}</b></span>
         <span class="row"><span class="lbl c-press">${MI.gauge}${t('press')}</span><b class="v-press">${pmm}</b></span>
-        <span class="row"><span class="lbl c-prob">${MI.umb}${t('precS')}</span><b class="v-prob">${prob!=null?prob+'%':'—'}</b></span>
+        <span class="row precip-row"><span class="lbl c-prob">${MI.umb}${t('precS')}</span><b class="v-prob">${precipText(d.precipitation_sum?.[i])}<br>${prob!=null?prob+'%':'—'}</b></span>
       </div>
       <span class="day-details-hint"><span class="day-details-hint-full">${dayDetailsText('hint')}</span><span class="day-details-hint-short">${dayDetailsText('short')}</span></span>
     </button>`;
@@ -4381,7 +4414,7 @@ function renderChart(data){
   const escapeText=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const names=days.map((_,i)=>dayName(d.time[i],i));
   // Keep readable day columns on phones instead of squeezing seven labels together.
-  const minSlot=Math.max(seniorEnabled?160:96,...names.map(name=>Array.from(name).length*(seniorEnabled?13:9)+24));
+  const minSlot=Math.max(seniorEnabled?160:96,...days.map((_,i)=>precipText(d.precipitation_sum?.[i]).length*(seniorEnabled?11:8)+16),...names.map(name=>Array.from(name).length*(seniorEnabled?13:9)+24));
   const W=Math.max(box.clientWidth||320,n*minSlot+24), H=324, pL=12, slot=(W-24)/n;
   const plotTop=104, plotBottom=232, rainTop=264, rainBottom=298;
   const x=i=>pL+slot*(i+.5);
@@ -4415,7 +4448,7 @@ function renderChart(data){
     }
     const pv=rain[i], bh=pv===null?0:pv/maxRain*(rainBottom-rainTop);
     if(bh>0) bars+=`<rect x="${(x(i)-14).toFixed(1)}" y="${(rainBottom-bh).toFixed(1)}" width="28" height="${bh.toFixed(1)}" rx="3" fill="rgba(143,216,255,.55)"/>`;
-    bars+=`<text x="${cx}" y="316" text-anchor="middle" class="rain">${pv===null?'—':escapeText(fmt1(pv)+' '+t('mm'))}</text>`;
+    bars+=`<text x="${cx}" y="316" text-anchor="middle" class="rain">${pv===null?'—':escapeText(precipText(pv))}</text>`;
   }
   // Precipitation has its own bounded band and scale; it cannot enter the temperature plot.
   box.innerHTML=`<svg id="chart" viewBox="0 0 ${W} ${H}" style="width:${W}px" role="img" aria-label="${escapeText(t('week')+' · '+comfortText('maximum')+' · '+comfortText('feelsMaximum')+' · '+t('legPrec'))}">
@@ -4468,7 +4501,7 @@ function renderDetails(data){
   const rad=jNow>=0?(h.shortwave_radiation||[])[jNow]:null;
   $('#solarVal').textContent=rad!=null?fmt(rad)+' '+t('wm2'):'—';
 
-  $('#precipVal').innerHTML=fmt1(d.precipitation_sum[0])+`<i>${t('mm')}</i>`;
+  $('#precipVal').innerHTML=precipNum(d.precipitation_sum?.[0])+`<i>${precipUnitLabel(d.precipitation_sum?.[0])}</i>`;
   const prob=d.precipitation_probability_max[0];
   $('#precipProb').textContent=prob!=null?`${t('prob')} ${prob}%`:' ';
   if(d.snowfall_sum[0]>0){ $('#snowWrap').style.display=''; $('#snowVal').textContent=fmt1(d.snowfall_sum[0])+' '+t('cm'); }

@@ -45,7 +45,7 @@ function renderComfort(data){
  const finite=Number.isFinite, temp=c.apparent_temperature;
  let clothing=finite(temp)?comfortText(temp<0?'cold':temp<12?'warm':temp<22?'mild':'light'):comfortText('unavailable');
  const wet=finite(c.precipitation)&&c.precipitation>0;
- if(wet)clothing+=' · '+comfortText('umbrella');
+ if(wet)clothing+=' · '+comfortText('umbrella')+' ('+precipText(c.precipitation)+')';
  put('clothingAdvice',clothing);
  const idx=(h.time||[]).findIndex(tt=>tt===String(c.time).slice(0,13)+':00');
  const soil=h.soil_temperature_0cm?.[idx], snow=h.snow_depth?.[idx];
