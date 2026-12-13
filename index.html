@@ -1002,7 +1002,7 @@ worldwide</small></div>
       </div>
 
       <div class="card span4 reveal" style="--d:.44s">
-        <div class="ctitle"><span class="ci" style="--chip:rgba(96,165,250,.14);--cic:#93c5fd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 2.2V3"/></svg></span><span data-i18n="prec">Precipitation · Today</span></div>
+        <div class="ctitle"><span class="ci" style="--chip:rgba(96,165,250,.14);--cic:#93c5fd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 2.2V3"/></svg></span><span data-i18n="prec">Precipitation (Today)</span></div>
         <div class="c-big" id="precipVal">--<i>mm</i></div>
         <div class="c-sub" id="precipProb"></div>
         <div class="c-sub" id="snowWrap" style="display:none">❄ <span data-i18n="snow">Snow</span>: <b id="snowVal" style="color:var(--ink)"></b></div>
@@ -1276,7 +1276,7 @@ const STR_EN={
  d5:'5-day forecast', d5sub:'feels like, humidity, pressure, precipitation',
  week:'WEEKLY TEMPERATURE CHART', weeksub:'daily maxima',
  legDay:'daily', legFeel:'feels like',
- wind:'Wind', hum:'Humidity', press:'Pressure', uv:'UV index', prec:'Precipitation (24 h)', vis:'Visibility',
+ wind:'Wind', hum:'Humidity', press:'Pressure', uv:'UV index', prec:'Precipitation (Today)', vis:'Visibility',
  feels:'Feels like', precS:'Precip', night:'at night',
  sun:'Sun', sunrise:'Sunrise', sunset:'Sunset',
  dew:'Dew point', range:'24 h range', clear:'Clear sky',
@@ -1381,7 +1381,7 @@ const I18N = {
     "hum": "Влажность",
     "press": "Давление",
     "uv": "УФ-индекс",
-    "prec": "Осадки (24 ч)",
+    "prec": "Осадки (сегодня)",
     "vis": "Видимость",
     "feels": "Ощущается как",
     "precS": "Осадки",
@@ -1555,7 +1555,7 @@ const I18N = {
     "hum": "Humedad",
     "press": "Presión",
     "uv": "Índice UV",
-    "prec": "Precipitación (24 h)",
+    "prec": "Precipitación (hoy)",
     "vis": "Visibilidad",
     "feels": "Sensación térmica",
     "precS": "Precip.",
@@ -1729,7 +1729,7 @@ const I18N = {
     "hum": "Umidade",
     "press": "Pressão",
     "uv": "Índice UV",
-    "prec": "Precipitação (24 h)",
+    "prec": "Precipitação (hoje)",
     "vis": "Visibilidade",
     "feels": "Sensação térmica",
     "precS": "Precip.",
@@ -1903,7 +1903,7 @@ const I18N = {
     "hum": "Luftfeuchtigkeit",
     "press": "Luftdruck",
     "uv": "UV-Index",
-    "prec": "Niederschlag (24 h)",
+    "prec": "Niederschlag (heute)",
     "vis": "Sichtweite",
     "feels": "Gefühlt",
     "precS": "Niederschl.",
@@ -2077,7 +2077,7 @@ const I18N = {
     "hum": "Humidité",
     "press": "Pression",
     "uv": "Indice UV",
-    "prec": "Précipitations (24 h)",
+    "prec": "Précipitations (aujourd’hui)",
     "vis": "Visibilité",
     "feels": "Ressenti",
     "precS": "Précip.",
@@ -2251,7 +2251,7 @@ const I18N = {
     "hum": "Umidità",
     "press": "Pressione",
     "uv": "Indice UV",
-    "prec": "Precipitazioni (24 h)",
+    "prec": "Precipitazioni (oggi)",
     "vis": "Visibilità",
     "feels": "Percepita",
     "precS": "Precip.",
@@ -2425,7 +2425,7 @@ const I18N = {
     "hum": "湿度",
     "press": "気圧",
     "uv": "UV指数",
-    "prec": "降水量（24時間）",
+    "prec": "降水量（今日）",
     "vis": "視程",
     "feels": "体感温度",
     "precS": "降水",
@@ -2599,7 +2599,7 @@ const I18N = {
     "hum": "습도",
     "press": "기압",
     "uv": "자외선 지수",
-    "prec": "강수량 (24시간)",
+    "prec": "강수량 (오늘)",
     "vis": "가시거리",
     "feels": "체감",
     "precS": "강수",
@@ -2773,7 +2773,7 @@ const I18N = {
     "hum": "नमी",
     "press": "दबाव",
     "uv": "UV सूचकांक",
-    "prec": "वर्षा (24 घंटे)",
+    "prec": "वर्षा (आज)",
     "vis": "दृश्यता",
     "feels": "महसूस तापमान",
     "precS": "वर्षा",
@@ -2947,7 +2947,7 @@ const I18N = {
     "hum": "Kelembapan",
     "press": "Tekanan",
     "uv": "Indeks UV",
-    "prec": "Curah hujan (24 jam)",
+    "prec": "Curah hujan (hari ini)",
     "vis": "Jarak pandang",
     "feels": "Terasa",
     "precS": "Hujan",
@@ -3121,7 +3121,7 @@ const I18N = {
     "hum": "الرطوبة",
     "press": "الضغط",
     "uv": "مؤشر الأشعة فوق البنفسجية",
-    "prec": "الهطول (24 ساعة)",
+    "prec": "الهطول (اليوم)",
     "vis": "مدى الرؤية",
     "feels": "المحسوس",
     "precS": "هطول",
@@ -3295,7 +3295,7 @@ const I18N = {
     "hum": "Nem",
     "press": "Basınç",
     "uv": "UV indeksi",
-    "prec": "Yağış (24 saat)",
+    "prec": "Yağış (bugün)",
     "vis": "Görüş mesafesi",
     "feels": "Hissedilen",
     "precS": "Yağış",
@@ -3491,7 +3491,7 @@ function translateDict(code){
 }
 const WEATHER_ERROR_TITLES={en:'Weather data unavailable',ru:'Данные о погоде недоступны',es:'Datos meteorológicos no disponibles',pt:'Dados meteorológicos indisponíveis',de:'Wetterdaten nicht verfügbar',fr:'Données météo indisponibles',it:'Dati meteorologici non disponibili',ja:'気象データを取得できません',ko:'날씨 데이터를 불러올 수 없습니다',hi:'मौसम का डेटा उपलब्ध नहीं है',id:'Data cuaca tidak tersedia',ar:'بيانات الطقس غير متاحة',tr:'Hava durumu verileri kullanılamıyor'};
 function t(key){
-  if(key==='prec')return t('precS')+' · '+t('today');
+  if(key==='geoDeniedDesc') return settingsText('geoManualIntro')+' '+settingsText(installedYasno()?'geoApp':'geoBrowser');
   if(key==='geoDeniedDesc') return settingsText('geoManualIntro')+' '+settingsText(installedYasno()?'geoApp':'geoBrowser');
   return key==='weatherErrorTitle' ? (WEATHER_ERROR_TITLES[LANG]||WEATHER_ERROR_TITLES.en) : (STR[key] || STR_EN[key] || key);
 }

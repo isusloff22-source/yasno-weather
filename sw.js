@@ -1,5 +1,5 @@
 // 2026.12.13.6. Regenerate SHA-256 (LF for text) and bump CACHE on release.
-const CACHE='yasno-v47';
+const CACHE='yasno-v48';
 const SCOPE=new URL(self.registration.scope);
 const DIGESTS={
   "index.html": "YuTLzX0BvYlgB7OLm47JSQpTPb8d8WGH2nRLrQx5+DY=",
