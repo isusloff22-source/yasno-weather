@@ -11,9 +11,13 @@
  modal.innerHTML=`<div class="settings-head"><h2 id="settingsTitle" data-settings="settings"></h2><button id="settingsClose" type="button">✕</button></div>
  <div class="settings-body">
  <section id="settingsUnits"><h3 data-i18n="units">Units of measurement</h3><div class="settings-field"><span data-settings="temperature"></span><div id="temperatureSlot"></div></div></section>
+ <section id="settingsTime"><h3 data-settings="timeFormat"></h3><div class="seg" id="timeFormat" role="group"><button type="button" data-time-format="24" data-settings="time24" aria-pressed="false"></button><button type="button" data-time-format="12" data-settings="time12" aria-pressed="false"></button></div></section>
  <section><h3 data-settings="automation"></h3><label class="settings-field"><span data-settings="interval"></span><select id="refreshInterval" aria-describedby="intervalHint"></select></label><p id="intervalHint" data-settings="intervalHint"></p><button type="button" id="geoPermissionBtn"><span data-settings="permission"></span><b id="geoPermissionStatus" aria-live="polite"></b></button></section>
  <section id="settingsLinks"><h3 data-settings="links"></h3><div id="settingsResources"></div></section></div>`;
  document.body.append(modal);
+ modal.querySelectorAll('#timeFormat [data-time-format]').forEach(timeButton=>timeButton.addEventListener('click',()=>{
+  if(typeof setTimeFormat==='function')setTimeFormat(timeButton.dataset.timeFormat);
+ }));
  byId('temperatureSlot').append(byId('unit'));
  const languageButton=document.createElement('button');languageButton.id='languageBtn';languageButton.type='button';languageButton.className='icoBtn';
  languageButton.setAttribute('aria-controls','languageModal');languageButton.setAttribute('aria-expanded','false');
@@ -72,11 +76,12 @@
 })();
 let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=null;
 function installedYasno(){
- // Used only to choose location guidance, never to change the review button.
+ // Used to choose location guidance and to hide the Google Play link in the installed app.
  let androidApp=false;
  try{const ref=new URL(document.referrer);androidApp=ref.protocol==='android-app:'&&ref.hostname==='com.github.isusloff22_source.yasno_weather';}catch(e){}
  return androidApp||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 }
+try{window.matchMedia('(display-mode: standalone)').addEventListener('change',()=>{const play=document.getElementById('installBtn');if(play)play.hidden=installedYasno();});}catch(e){}
 function showSettingsHelp(titleKey,textKey,opener){
  const help=document.getElementById('settingsHelp');settingsHelpOpener=opener;
  document.getElementById('settingsHelpTitle').textContent=settingsText(titleKey);
@@ -87,9 +92,20 @@ window.addEventListener('storage',e=>{
  if(e.key==='yasno-refresh-minutes'){
   autoRefreshMinutes=normalRefreshMinutes(e.newValue);scheduleWeatherRefresh();refreshSettingsUI();
  }
+ if(e.key==='yasno-time-format'&&typeof setTimeFormat==='function')setTimeFormat(e.newValue==='12'?'12':'24');
 });
 function refreshSettingsUI(){
  document.querySelectorAll('[data-settings]').forEach(e=>e.textContent=settingsText(e.dataset.settings));
+ const timeGroup=document.getElementById('timeFormat');
+ if(timeGroup){
+  timeGroup.setAttribute('aria-label',settingsText('timeFormat'));
+  timeGroup.querySelectorAll('[data-time-format]').forEach(timeButton=>{
+   const active=timeButton.dataset.timeFormat===savedTimeFormat;
+   timeButton.classList.toggle('on',active);timeButton.setAttribute('aria-pressed',String(active));
+  });
+ }
+ const playButton=document.getElementById('installBtn');
+ if(playButton)playButton.hidden=installedYasno();
  const closeLabel=(APP_UPDATE_LABELS[LANG]||APP_UPDATE_LABELS.en)[3];
  document.getElementById('settingsClose').setAttribute('aria-label',closeLabel);
  document.getElementById('languageClose').setAttribute('aria-label',closeLabel);

@@ -56,6 +56,10 @@ body:has(#settingsModal[open]){overflow:hidden}
 #settingsModal :is(#appUpdatesBtn,#geoPermissionBtn,#weatherLegendBtn,#legalBtn,#installBtn,#shareBtn,.feedback-link){display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:48px;height:auto;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#102c42;color:var(--ink);font:500 14px/1.4 var(--body);text-align:start;transform:none;box-shadow:none;transition:border-color .2s}
 #settingsModal :is(#appUpdatesBtn,#weatherLegendBtn,#legalBtn,#installBtn,#shareBtn,.feedback-link):is(:hover,:focus-visible){background:#102c42;color:var(--ink);border-color:var(--acc2);transform:none;box-shadow:none}
 #settingsModal :is(#appUpdatesBtn,#weatherLegendBtn,#legalBtn,#shareBtn) svg,.settings-icon{width:20px;height:20px;flex:none;color:var(--acc2)}
+#settingsModal #installBtn{text-decoration:none;background:linear-gradient(180deg,#123b57,#0e2c43)}
+#settingsModal #installBtn svg{width:20px;height:20px;flex:none;color:var(--acc2)}
+#settingsModal #installBtn[hidden]{display:none}
+#settingsModal #timeFormat{width:max-content;max-width:100%}
 #settingsModal #geoPermissionBtn{font-size:13px;gap:8px;flex-wrap:nowrap}
 #geoPermissionBtn [data-settings]{min-width:0;flex:1;word-break:normal;overflow-wrap:normal;hyphens:none;text-wrap:balance}
 .senior-mode #settingsModal #geoPermissionBtn{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:8px;row-gap:4px}

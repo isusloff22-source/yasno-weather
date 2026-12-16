@@ -796,9 +796,10 @@ worldwide</small></div>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M8 12h8M8 16h8"/></svg>
       <span class="icoLbl" data-i18n="privacyTitle">Privacy Policy</span>
     </button>
-    <button class="icoBtn" id="installBtn" style="display:none" title="Install app">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
-    </button>
+    <a class="icoBtn playBtn" id="installBtn" href="https://play.google.com/store/apps/details?id=com.github.isusloff22_source.yasno_weather" target="_blank" rel="noopener noreferrer" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3 13.7 12 3.6 21.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm11.3 10.9 2.9 2.7-9.7 5.5 6.8-8.2Zm2.9-4.1-2.9 2.7-6.8-8.2 9.7 5.5Zm2 1.4 2.8 1.6c.7.4.7 1.4 0 1.8l-2.8 1.6-3.2-2.5 3.2-2.5Z"/></svg>
+      <span data-i18n="playStore">Google Play</span>
+    </a>
     </div>
     <div class="langTools">
       <select id="langSel" title="Language"></select>
@@ -1064,7 +1065,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.13.8';
+const APP_VERSION='2026.12.16.1';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1103,19 +1104,19 @@ tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ı
 };
 // Embed the matching UPDATES.md entry for offline use and its translations.
 const openReleaseNotes={
-"en": "Smarter advice: nine feels-like clothing tiers with WMO-based rain, snow and wind gear; road hazards in strict priority order; Meteo background adds WHO UV warnings, air quality and heat-stress alerts.",
-"ru": "Умные советы: девять ступеней одежды по ощущаемой температуре и экипировка по кодам WMO; дорожные опасности по строгому приоритету; «Метеофон» дополнен УФ-предупреждениями ВОЗ, качеством воздуха и тепловой нагрузкой.",
-"es": "Consejos más inteligentes: nueve niveles de ropa por sensación térmica con equipo según la OMM; riesgos viales por prioridad estricta; el fondo meteorológico añade avisos UV de la OMS, calidad del aire y estrés térmico.",
-"pt": "Dicas mais inteligentes: nove níveis de roupa por sensação térmica com equipamento segundo a OMM; riscos na estrada por prioridade estrita; o fundo meteorológico adiciona avisos UV da OMS, qualidade do ar e estresse térmico.",
-"de": "Intelligentere Tipps: neun gefühlte Kleidungsstufen mit WMO-basierter Regen-, Schnee- und Windausrüstung; Straßenrisiken in strenger Priorität; der Wetterhintergrund ergänzt WHO-UV-Warnungen, Luftqualität und Hitzestress.",
-"fr": "Conseils plus intelligents : neuf niveaux de vêtements selon le ressenti avec équipement selon l’OMM ; risques routiers par priorité stricte ; le fond météo ajoute les alertes UV de l’OMS, la qualité de l’air et le stress thermique.",
-"it": "Consigli più intelligenti: nove livelli di abbigliamento per temperatura percepita con equipaggiamento secondo l’OMM; rischi stradali in ordine di priorità; il quadro meteo aggiunge avvisi UV dell’OMS, qualità dell’aria e stress da calore.",
-"ja": "アドバイスを強化：体感温度による9段階の服装とWMO基準の雨・雪・風の装備。道路の危険を厳密な優先順で表示し、気象背景にWHOのUV警告・大気質・熱ストレスを追加。",
-"ko": "더 똑똑한 조언: 체감 온도 9단계 옷차림과 WMO 기준 비·눈·바람 장비. 도로 위험을 엄격한 우선순위로 표시하고, 기상 배경에 WHO 자외선 경고·대기질·열 스트레스를 추가했습니다.",
-"hi": "स्मार्ट सलाह: महसूस तापमान के नौ कपड़ा स्तर और WMO आधारित बारिश·बर्फ·हवा की तैयारी; सड़क जोखिम सख्त प्राथमिकता में; मौसम पृष्ठभूमि में WHO UV चेतावनी, वायु गुणवत्ता और गर्मी तनाव जोड़ा गया।",
-"id": "Saran lebih cerdas: sembilan tingkat pakaian berdasarkan suhu terasa dengan perlengkapan menurut WMO; risiko jalan dalam prioritas ketat; latar meteo menambah peringatan UV WHO, kualitas udara, dan stres panas.",
-"ar": "نصائح أذكى: تسع درجات للملابس حسب الحرارة المحسوسة مع تجهيزات وفق WMO؛ مخاطر الطريق بأولوية صارمة؛ وتضيف الخلفية الجوية تحذيرات UV من WHO وجودة الهواء والإجهاد الحراري.",
-"tr": "Daha akıllı öneriler: hissedilen sıcaklığa göre dokuz giysi kademesi ve WMO temelli yağmur·kar·rüzgar donanımı; yol riskleri sıkı öncelik sırasıyla; meteo arka planına WHO UV uyarıları, hava kalitesi ve ısı stresi eklendi."
+ "en": "Fixed −0° in current weather, hourly forecast, 5–7-day forecast, detailed day forecast and comfort tips. Added a compact time-format switch in Settings: 24-hour by default or 12-hour with AM/PM; the choice is saved on the device and applies to the city clock, hourly strip, sunrise and sunset, golden hour, moon rise and set, detailed day forecast, last update time and mini mode. The PWA install button under Privacy Policy has been replaced by a Google Play download button, which is hidden in the installed Android app.",
+ "ru": "Исправлено отображение −0° в текущей погоде, почасовом прогнозе, прогнозе на 5–7 дней, подробном прогнозе на день и советах. В настройках появился компактный переключатель формата времени: по умолчанию 24 часа или 12 часов с AM/PM; выбор сохраняется на устройстве и применяется к часам города, почасовой ленте, восходу и закату, золотому часу, восходу и заходу Луны, подробному прогнозу на день, времени последнего обновления и мини-режиму. Кнопка установки PWA под политикой конфиденциальности заменена на кнопку скачивания в Google Play; в установленном Android-приложении она скрыта.",
+ "es": "Corregido el −0° en el tiempo actual, el pronóstico por horas, el pronóstico de 5–7 días, el pronóstico detallado del día y los consejos. Añadido un selector compacto de formato de hora en Ajustes: 24 horas por defecto o 12 horas con AM/PM; la elección se guarda en el dispositivo y se aplica al reloj de la ciudad, la franja horaria, el amanecer y el atardecer, la hora dorada, la salida y puesta de la Luna, el pronóstico detallado del día, la hora de la última actualización y el modo mini. El botón de instalación de la PWA bajo la Política de Privacidad se ha sustituido por un botón de descarga en Google Play, oculto en la aplicación Android instalada.",
+ "pt": "Corrigido o −0° no tempo atual, na previsão por hora, na previsão de 5–7 dias, na previsão detalhada do dia e nas dicas. Adicionada uma chave compacta de formato de hora em Configurações: 24 horas por padrão ou 12 horas com AM/PM; a escolha fica salva no dispositivo e vale para o relógio da cidade, a faixa horária, o nascer e o pôr do sol, a hora dourada, o nascer e o pôr da Lua, a previsão detalhada do dia, a hora da última atualização e o modo mini. O botão de instalação do PWA abaixo da Política de Privacidade foi substituído por um botão de download no Google Play, oculto no aplicativo Android instalado.",
+ "de": "−0° in aktuellem Wetter, Stundenprognose, 5–7-Tage-Prognose, Tagesdetailprognose und Empfehlungen korrigiert. In den Einstellungen gibt es einen kompakten Umschalter für das Zeitformat: standardmäßig 24 Stunden oder 12 Stunden mit AM/PM; die Auswahl wird auf dem Gerät gespeichert und gilt für Stadtuhr, Stundenleiste, Sonnenauf- und -untergang, goldene Stunde, Mondauf- und -untergang, Tagesdetailprognose, letzte Aktualisierung und Mini-Modus. Die PWA-Installationsschaltfläche unter der Datenschutzerklärung wurde durch eine Google-Play-Download-Schaltfläche ersetzt, die in der installierten Android-App ausgeblendet ist.",
+ "fr": "Corrigé le −0° dans la météo actuelle, les prévisions horaires, les prévisions à 5–7 jours, le détail du jour et les conseils. Ajout d’un sélecteur compact de format d’heure dans les paramètres : 24 heures par défaut ou 12 heures avec AM/PM ; le choix est enregistré sur l’appareil et s’applique à l’horloge de la ville, la bande horaire, le lever et le coucher du soleil, l’heure dorée, le lever et le coucher de la Lune, le détail du jour, l’heure de dernière mise à jour et le mode mini. Le bouton d’installation de la PWA sous la politique de confidentialité est remplacé par un bouton de téléchargement Google Play, masqué dans l’application Android installée.",
+ "it": "Corretto il −0° nel meteo attuale, nelle previsioni orarie, nelle previsioni a 5–7 giorni, nel dettaglio del giorno e nei consigli. Aggiunto un interruttore compatto per il formato dell’ora nelle Impostazioni: 24 ore per impostazione predefinita o 12 ore con AM/PM; la scelta viene salvata sul dispositivo e si applica all’orologio della città, alla fascia oraria, all’alba e al tramonto, all’ora d’oro, al sorgere e al tramonto della Luna, al dettaglio del giorno, all’ora dell’ultimo aggiornamento e alla modalità mini. Il pulsante di installazione della PWA sotto l’informativa sulla privacy è stato sostituito con un pulsante di download da Google Play, nascosto nell’app Android installata.",
+ "ja": "現在の天気、時間別予報、5～7日間予報、日の詳細予報、アドバイスで−0°と表示される問題を修正しました。設定にコンパクトな時刻表示形式の切り替えを追加しました。既定は24時間表示、12時間表示ではAM/PMを表示します。選択は端末に保存され、都市時計、時間別予報、日の出・日の入り、ゴールデンアワー、月の出・月の入り、日の詳細予報、最終更新時刻、ミニモードに反映されます。プライバシーポリシー下のPWAインストールボタンをGoogle Playのダウンロードボタンに置き換え、インストール済みのAndroidアプリでは非表示にしました。",
+ "ko": "현재 날씨, 시간별 예보, 5–7일 예보, 일일 상세 예보 및 조언에서 −0°가 표시되는 문제를 수정했습니다. 설정에 간결한 시간 형식 전환을 추가했습니다. 기본값은 24시간제이며 12시간제에서는 AM/PM을 표시합니다. 선택은 기기에 저장되고 도시 시계, 시간별 예보, 일출·일몰, 골든 아워, 달 출몰, 일일 상세 예보, 마지막 업데이트 시간, 미니 모드에 적용됩니다. 개인정보 처리방침 아래의 PWA 설치 버튼을 Google Play 다운로드 버튼으로 교체했으며, 설치된 Android 앱에서는 숨겨집니다.",
+ "hi": "वर्तमान मौसम, प्रति घंटे पूर्वानुमान, 5–7 दिन पूर्वानुमान, दिन के विस्तृत पूर्वानुमान और सुझावों में −0° की समस्या ठीक की गई। सेटिंग में समय प्रारूप का छोटा स्विच जोड़ा गया: डिफ़ॉल्ट 24 घंटे या AM/PM के साथ 12 घंटे; चयन डिवाइस पर सहेजा जाता है और शहर की घड़ी, प्रति घंटे पट्टी, सूर्योदय व सूर्यास्त, स्वर्ण समय, चंद्रोदय व चंद्रास्त, दिन का विस्तृत पूर्वानुमान, अंतिम अपडेट समय और मिनी मोड पर लागू होता है। गोपनीयता नीति के नीचे का PWA इंस्टॉल बटन Google Play डाउनलोड बटन से बदला गया है, जो इंस्टॉल किए गए Android ऐप में छिपा रहता है।",
+ "id": "Memperbaiki −0° pada cuaca saat ini, prakiraan per jam, prakiraan 5–7 hari, prakiraan detail harian, dan saran. Menambahkan sakelar format waktu ringkas di Pengaturan: default 24 jam atau 12 jam dengan AM/PM; pilihan disimpan di perangkat dan berlaku untuk jam kota, strip per jam, matahari terbit dan terbenam, jam emas, terbit dan terbenam bulan, prakiraan detail harian, waktu pembaruan terakhir, dan mode mini. Tombol pemasangan PWA di bawah Kebijakan Privasi diganti dengan tombol unduh Google Play yang disembunyikan di aplikasi Android terpasang.",
+ "ar": "إصلاح عرض −0° في الطقس الحالي والتوقعات بالساعة وتوقعات 5–7 أيام وتفاصيل اليوم والنصائح. إضافة مفتاح مضغوط لتنسيق الوقت في الإعدادات: 24 ساعة افتراضيًا أو 12 ساعة مع AM/PM؛ يُحفظ الاختيار على الجهاز ويُطبَّق على ساعة المدينة وشريط الساعات والشروق والغروب والساعة الذهبية وشروق القمر وغروبه وتفاصيل اليوم ووقت آخر تحديث والوضع المصغر. استُبدل زر تثبيت PWA أسفل سياسة الخصوصية بزر تنزيل من Google Play، ويُخفى داخل تطبيق Android المثبت.",
+ "tr": "Geçerli hava durumu, saatlik tahmin, 5–7 günlük tahmin, günün ayrıntılı tahmini ve önerilerdeki −0° gösterimi düzeltildi. Ayarlar’a kompakt bir saat biçimi anahtarı eklendi: varsayılan 24 saat veya AM/PM ile 12 saat; seçim cihazda saklanır ve şehir saati, saatlik şerit, gün doğumu ve gün batımı, altın saat, ayın doğuşu ve batışı, günün ayrıntılı tahmini, son güncelleme zamanı ile mini moda uygulanır. Gizlilik Politikası altındaki PWA yükleme düğmesi, yüklü Android uygulamasında gizlenen bir Google Play indirme düğmesiyle değiştirildi."
 };
 async function loadOpenReleaseNotes(){
  if(LANG!=='ru'||!navigator.onLine)return;
@@ -1134,7 +1135,7 @@ function compareBuilds(a,b){
  const parts=b.split('.').map(Number);
  return a.split('.').map((n,i)=>Number(n)-parts[i]).find(n=>n!==0)||0;
 }
-let appUpdateTimer=null,appUpdateChecking=false,appUpdateStatus=14,appUpdateCheckedAt='',appUpdateWelcome=false,appUpdateControllerChanged=false;
+let appUpdateTimer=null,appUpdateChecking=false,appUpdateStatus=14,appUpdateCheckedDate=null,appUpdateCheckedAt='',appUpdateWelcome=false,appUpdateControllerChanged=false;
 // Keep the open page distinct from a release found on the server.
 const APP_VERSION_LABELS={en:['Open web version','Available web version'],ru:['Открытая веб-версия','Доступная веб-версия'],es:['Versión web abierta','Versión web disponible'],pt:['Versão web aberta','Versão web disponível'],de:['Geöffnete Webversion','Verfügbare Webversion'],fr:['Version web ouverte','Version web disponible'],it:['Versione web aperta','Versione web disponibile'],ja:['表示中のウェブ版','利用可能なウェブ版'],ko:['열린 웹 버전','사용 가능한 웹 버전'],hi:['खुला वेब संस्करण','उपलब्ध वेब संस्करण'],id:['Versi web terbuka','Versi web tersedia'],ar:['إصدار الويب المفتوح','إصدار الويب المتاح'],tr:['Açık web sürümü','Kullanılabilir web sürümü']};
 let appUpdateAvailableVersion='';
@@ -1147,6 +1148,9 @@ function refreshAppUpdateText(){
  updateElement('appUpdatesBtn').setAttribute('aria-expanded',String(!updateElement('appUpdate').hidden));
  updateElement('appUpdate').setAttribute('aria-label',l[0]);
  updateElement('appUpdateTitle').textContent=l[appUpdateWelcome&&!ready?8:0];
+ if(appUpdateCheckedDate){
+  try{appUpdateCheckedAt=typeof formatClockTime==='function'?formatClockTime(appUpdateCheckedDate):appUpdateCheckedDate.toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'});}catch(e){appUpdateCheckedAt='';}
+ }
  updateElement('appUpdateText').textContent=(appUpdateStatus===16&&!appUpdateBusy&&!appUpdateChecking&&!ready?APP_VERSION+' > '+appUpdateAvailableVersion:l[appUpdateBusy?11:appUpdateChecking?4:appUpdateStatus===12?12:ready?7:appUpdateStatus])+(appUpdateCheckedAt?' · '+appUpdateCheckedAt:'');
  const versions=APP_VERSION_LABELS[LANG]||APP_VERSION_LABELS.en;
  updateElement('appUpdateDetails').textContent=versions[0]+': '+APP_VERSION+
@@ -1174,7 +1178,7 @@ function closeAppUpdates(){
 }
 async function checkAppUpdates(){
  if(appUpdateChecking||appUpdateBusy)return;
- appUpdateChecking=true;appUpdateCheckedAt='';refreshAppUpdateText();
+ appUpdateChecking=true;appUpdateCheckedAt='';appUpdateCheckedDate=null;refreshAppUpdateText();
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),15000);
  try{
@@ -1191,7 +1195,7 @@ async function checkAppUpdates(){
   const order=compareBuilds(release.version,APP_VERSION);
   const checked=await workerCheck;
   appUpdateStatus=order<0?16:!checked?5:order===0?6:appUpdateRegistration?.installing?13:5;
-  appUpdateCheckedAt=new Date().toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'});
+  appUpdateCheckedDate=new Date();
  }catch(e){appUpdateAvailableVersion='';appUpdateStatus=5;}
  finally{clearTimeout(timeout);appUpdateChecking=false;refreshAppUpdateText();}
 }
@@ -3489,10 +3493,12 @@ function translateDict(code){
   if(I18N[code]) return {...I18N[code]};
   return {...STR_EN, __fallback:1};
 }
+const PLAY_STORE_LABELS={en:'Download on Google Play',ru:'Скачать в Google Play',es:'Descargar en Google Play',pt:'Baixar no Google Play',de:'Bei Google Play herunterladen',fr:'Télécharger sur Google Play',it:'Scarica su Google Play',ja:'Google Play でダウンロード',ko:'Google Play에서 다운로드',hi:'Google Play से डाउनलोड करें',id:'Unduh di Google Play',ar:'التنزيل من Google Play',tr:'Google Play\'den indirin'};
 const WEATHER_ERROR_TITLES={en:'Weather data unavailable',ru:'Данные о погоде недоступны',es:'Datos meteorológicos no disponibles',pt:'Dados meteorológicos indisponíveis',de:'Wetterdaten nicht verfügbar',fr:'Données météo indisponibles',it:'Dati meteorologici non disponibili',ja:'気象データを取得できません',ko:'날씨 데이터를 불러올 수 없습니다',hi:'मौसम का डेटा उपलब्ध नहीं है',id:'Data cuaca tidak tersedia',ar:'بيانات الطقس غير متاحة',tr:'Hava durumu verileri kullanılamıyor'};
 function t(key){
   if(key==='geoDeniedDesc') return settingsText('geoManualIntro')+' '+settingsText(installedYasno()?'geoApp':'geoBrowser');
   if(key==='geoDeniedDesc') return settingsText('geoManualIntro')+' '+settingsText(installedYasno()?'geoApp':'geoBrowser');
+  if(key==='playStore') return PLAY_STORE_LABELS[LANG]||PLAY_STORE_LABELS.en;
   return key==='weatherErrorTitle' ? (WEATHER_ERROR_TITLES[LANG]||WEATHER_ERROR_TITLES.en) : (STR[key] || STR_EN[key] || key);
 }
 function dirsArr(){ return (STR.dirs || STR_EN.dirs || 'N,NNE,NE,ENE,E,ESE,SE,SSE,S,SSW,SW,WSW,W,WNW,NW,NNW').split(','); }
@@ -3724,6 +3730,8 @@ try{ if(localStorage.getItem('yasno-forecast-days')==='7') savedDays=7; }catch(e
 let savedPrecipUnit='mm';
 try{const u=localStorage.getItem('yasno-precip-unit');if(['mm','lm2','in'].includes(u))savedPrecipUnit=u;}catch(e){}
 let savedWindUnit='kmh', savedPressureUnit='mmhg', savedAqiScale='us';
+let savedTimeFormat='24';
+try{const tf=localStorage.getItem('yasno-time-format');if(tf==='12'||tf==='24')savedTimeFormat=tf;}catch(e){}
 try{ const w=localStorage.getItem('yasno-wind-unit'); if(['ms','kmh','mph','kn','bft'].includes(w)) savedWindUnit=w; }catch(e){}
 try{ const pr=localStorage.getItem('yasno-pressure-unit'); if(['mmhg','hpa','mbar','kpa','inhg'].includes(pr)) savedPressureUnit=pr; }catch(e){}
 try{ if(localStorage.getItem('yasno-aqi-scale')==='eu') savedAqiScale='eu'; }catch(e){}
@@ -3858,7 +3866,8 @@ function localNumber(n,digits=0){
  if(!Number.isFinite(n))return '—';
  const key=LANG+digits;
  if(!numericFormats.has(key))numericFormats.set(key,new Intl.NumberFormat(LANG,{useGrouping:false,minimumFractionDigits:digits,maximumFractionDigits:digits}));
- return numericFormats.get(key).format(digits?n:Math.round(n)).replace('-','−');
+ const scale=10**digits, rounded=digits?Math.round(n*scale)/scale:Math.round(n);
+ return numericFormats.get(key).format(rounded===0?0:rounded).replace('-','−');
 }
 const fmt=n=>localNumber(n),fmt1=n=>localNumber(n,1),fmt2=n=>localNumber(n,2);
 const deg = () => state.unit==='k' ? '\u00a0K' : '°';
@@ -3948,16 +3957,6 @@ $('#errRetry').addEventListener('click',()=>{
   if(state.lastPlace) loadWeather(state.lastPlace); else submitSearch();
 });
 
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault(); deferredPrompt=e;
-  $('#installBtn').style.display='';
-});
-window.addEventListener('appinstalled',()=>{
-  $('#installBtn').style.display='none';
-  toast('✅ '+t('installed'));
-});
-
 (function stars(){ const box=$('#stars'); if(RM) return; let h='';
   for(let i=0;i<90;i++){ const s=(Math.random()*1.8+1).toFixed(1);
     h+=`<span class="star" style="left:${Math.random()*100}%;top:${Math.random()*72}%;width:${s}px;height:${s}px;--d:${(Math.random()*3+2).toFixed(1)}s;--dl:${(Math.random()*4).toFixed(1)}s"></span>`; }
@@ -4015,7 +4014,7 @@ function cityClock(){
   try{
     if(tz && tz!=='auto'){
       const now=new Date();
-      $('#cityTime').textContent=now.toLocaleTimeString(LANG,{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      $('#cityTime').textContent=formatClockTime(now,tz,true);
       const dateEl=$('#cityDate');
       if(dateEl) dateEl.textContent=now.toLocaleDateString(LANG,{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'});
     }
@@ -4502,7 +4501,8 @@ function applyLang(){
     $('#geoAllow').textContent=t('geoRetry'); $('#geoDecline').textContent=t('geoLater');
   }
   refreshUnitsUI();
-  $('#installBtn').title=t('install');
+  const installBtn=$('#installBtn');
+  if(installBtn){installBtn.title=t('playStore');installBtn.setAttribute('aria-label',t('playStore'));installBtn.hidden=installedYasno();}
   $('[data-i18n="d5"]').textContent=t('d5').replace('5',String(state.d5n));
   const d5t=$('#d5Toggle'); if(d5t) d5t.textContent=(state.d5n===5?t('d5more'):t('d5less'));
   const refreshLabel={en:'Refresh data',ru:'Обновить данные',es:'Actualizar datos',pt:'Atualizar dados',de:'Daten aktualisieren',fr:'Actualiser les données',it:'Aggiorna dati',ja:'データを更新',ko:'데이터 새로고침',hi:'डेटा अपडेट करें',id:'Perbarui data',ar:'تحديث البيانات',tr:'Verileri yenile'}[LANG]||'Refresh data';
@@ -4681,19 +4681,47 @@ function moonTimesForPlace(data,place){
   return result;
 }
 
-function cityTimeStr(iso){
-  const hm = String(iso).slice(11,16);
-  if(!hm || hm.length<5) return '—';
+function formatTimeHM(h,m,s){
+  h=Number(h);m=Number(m);s=s==null?null:Number(s);
+  if(!Number.isFinite(h)||!Number.isFinite(m)) return '—';
+  const seconds=s!=null&&Number.isFinite(s)?':'+String(s).padStart(2,'0'):'';
+  if(savedTimeFormat==='12'){
+    const period=h>=12?'PM':'AM';
+    let hour=h%12;if(hour===0)hour=12;
+    return hour+':'+String(m).padStart(2,'0')+seconds+' '+period;
+  }
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+seconds;
+}
+function formatClockTime(date,tz,withSeconds=false){
   try{
-    const probe = new Intl.DateTimeFormat(LANG,{hour:'2-digit',minute:'2-digit'}).format(new Date(2026,0,1,13,0));
-    if(probe.includes('PM')||probe.includes('pm')||probe.includes('م')||probe.includes('ص')){
-      let [hh,mm]=hm.split(':').map(Number);
-      const ampm=hh>=12?'PM':'AM';
-      hh=hh%12||12;
-      return String(hh)+':'+String(mm).padStart(2,'0')+' '+ampm;
-    }
-  }catch(e){}
-  return hm;
+    const opts={hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'};
+    if(tz)opts.timeZone=tz;
+    const parts=new Intl.DateTimeFormat('en-US',opts).formatToParts(date),p={};
+    parts.forEach(x=>{if(x.type!=='literal')p[x.type]=x.value;});
+    return formatTimeHM(p.hour,p.minute,withSeconds?p.second:null);
+  }catch(e){
+    return formatTimeHM(date.getHours(),date.getMinutes(),withSeconds?date.getSeconds():null);
+  }
+}
+function formatCityDateTime(date,tz){
+  try{
+    const day=new Intl.DateTimeFormat(LANG,{timeZone:tz||'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
+    return day+' '+formatClockTime(date,tz,false);
+  }catch(e){return date.toLocaleString();}
+}
+function cityTimeStr(iso){
+  const hm=String(iso).slice(11,16);
+  if(!hm || hm.length<5) return '—';
+  const [h,m]=hm.split(':');
+  return formatTimeHM(h,m);
+}
+function setTimeFormat(format){
+  savedTimeFormat=format==='12'?'12':'24';
+  try{localStorage.setItem('yasno-time-format',savedTimeFormat);}catch(e){}
+  if(typeof refreshSettingsUI==='function')refreshSettingsUI();
+  if(typeof refreshAppUpdateText==='function')refreshAppUpdateText();
+  if(state.place)cityClock();
+  if(state.data&&state.place)renderAll(state.data,state.place);
 }
 function cap(s){ return s?s[0].toUpperCase()+s.slice(1):s; }
 function dayName(iso,i){ if(i===0&&iso===cityDateStr(0)) return t('today'); if(i===1&&iso===cityDateStr(1)) return t('tomorrow');
@@ -4856,10 +4884,10 @@ function renderAll(data,place){
   safe(()=>renderComfort(data));
   safe(()=>{
     const received=new Date(state.cached?c.epoch:state.lastWeatherAt);
-    const stamp=state.cached?received.toLocaleString(LANG,{timeZone:data.timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):received.toLocaleTimeString(LANG,{timeZone:data.timezone,hour:'2-digit',minute:'2-digit'});
+    const stamp=state.cached?formatCityDateTime(received,data.timezone):formatClockTime(received,data.timezone,false);
     $('#updAt').textContent=t('updated')+' '+stamp+(state.cached?' · '+cachedForecastLabel():'');
     const notice=$('#cacheNotice');notice.hidden=!state.cached;
-    notice.firstElementChild.textContent=state.cached?'⚠ '+cachedForecastLabel()+' · '+received.toLocaleString(LANG,{timeZone:data.timezone,dateStyle:'short',timeStyle:'short'}):'';if(state.cached)updateCacheAge();
+    notice.firstElementChild.textContent=state.cached?'⚠ '+cachedForecastLabel()+' · '+formatCityDateTime(received,data.timezone):'';if(state.cached)updateCacheAge();
   });
 
   safe(()=>renderMini({...data,current:{...c,is_day:isDay}},place));
@@ -4918,7 +4946,7 @@ function sunEventsForDay(data,di){
 }
 function renderSunEvent(event,animationIndex=0){
   const label=t(event.type);
-  return `<div class="hitem sun-event" data-ms="${event.ms}" style="animation:popS .5s ${(animationIndex*.028).toFixed(2)}s both" title="${label.replace(/"/g,'&quot;')}"><span class="ht">${event.iso.slice(11,16)}</span><span class="sun-event-icon">${sunEventIcon(event.type)}</span><span class="sun-event-label">${label}</span></div>`;
+  return `<div class="hitem sun-event" data-ms="${event.ms}" style="animation:popS .5s ${(animationIndex*.028).toFixed(2)}s both" title="${label.replace(/"/g,'&quot;')}"><span class="ht">${cityTimeStr(event.iso)}</span><span class="sun-event-icon">${sunEventIcon(event.type)}</span><span class="sun-event-label">${label}</span></div>`;
 }
 function renderHours(data){
   const h=data.hourly, box=$('#hourStrip');
@@ -5208,17 +5236,6 @@ $('#weatherErrRetry').addEventListener('click',async()=>{
 (async function init(){
     buildLangSelect();
     
-    $('#installBtn').addEventListener('click',async()=>{
-        if(deferredPrompt){
-            deferredPrompt.prompt();
-            const ch=await deferredPrompt.userChoice;
-            if(ch.outcome==='accepted') $('#installBtn').style.display='none';
-            deferredPrompt=null;
-        }else{
-            toast(t('iosHint'));
-        }
-    });
-
     if(LANG!=='en'){
         try {
             STR = await translateDict(LANG);

@@ -88,4 +88,23 @@ const GEO_MANUAL_INTRO={
  tr:'Sistemin konum izni penceresi görünmüyorsa ayarları elle açın:'
 };
 for(const [lang,intro] of Object.entries(GEO_MANUAL_INTRO)) SETTINGS_COPY[lang].geoManualIntro=intro;
+const TIME_FORMAT_COPY={
+ en:['Time format','24 h','12 h'],
+ ru:['Формат времени','24 ч','12 ч'],
+ es:['Formato de hora','24 h','12 h'],
+ pt:['Formato da hora','24 h','12 h'],
+ de:['Zeitformat','24 Std.','12 Std.'],
+ fr:['Format de l’heure','24 h','12 h'],
+ it:['Formato ora','24 h','12 h'],
+ ja:['時刻の表示形式','24時間','12時間'],
+ ko:['시간 형식','24시간','12시간'],
+ hi:['समय प्रारूप','24 घंटे','12 घंटे'],
+ id:['Format waktu','24 jam','12 jam'],
+ ar:['تنسيق الوقت','24 ساعة','12 ساعة'],
+ tr:['Saat biçimi','24 saat','12 saat']
+};
+for(const [lang,row] of Object.entries(TIME_FORMAT_COPY)){
+ if(!SETTINGS_COPY[lang])continue;
+ SETTINGS_COPY[lang].timeFormat=row[0];SETTINGS_COPY[lang].time24=row[1];SETTINGS_COPY[lang].time12=row[2];
+}
 function settingsText(key){return (SETTINGS_COPY[LANG]||SETTINGS_COPY.en)[key];}

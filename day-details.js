@@ -90,7 +90,7 @@ function renderSelectedForecastDay(){
   if(entry.type){strip.insertAdjacentHTML('beforeend',renderSunEvent(entry,timeline.indexOf(entry)));continue;}
   const i=entry.i;
   const item=document.createElement('article');item.className='hitem day-hour';
-  const time=document.createElement('time');time.dateTime=new Date(entry.ms).toISOString();time.textContent=h.time[i].slice(11,16);time.className='ht';
+  const time=document.createElement('time');time.dateTime=new Date(entry.ms).toISOString();time.textContent=cityTimeStr(h.time[i]);time.className='ht';
   item.append(time);
   if(Number.isFinite(h.weather_code?.[i])){
    const kind=kindForHour(h,i);
