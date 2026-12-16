@@ -21,6 +21,8 @@
 #app .headerControls :is(#languageBtn,#geo,#settingsBtn,#seniorToggle,#refreshPageBtn,#miniHeaderBtn):enabled:active,#settingsModal :is(button:enabled,a.feedback-link):active,.days5>button.dcard:enabled:active{transform:scale(.98);box-shadow:none}
 /* Match the stronger resource-button rules without changing their hover style. */
 #settingsModal :is(#appUpdatesBtn,#geoPermissionBtn,#weatherLegendBtn,#legalBtn,#installBtn,#shareBtn):enabled:active{transform:scale(.98)}
+/* Numeric counters keep constant digit widths so live updates never shift neighbours. */
+:is(#tempNow,#feels,#fWind,#fHum,#fPrecip,#windVal,#humVal,#pressVal,#pressHpa,#pressTend,#pressRange,#uvVal,#solarVal,#precipVal,#precipProb,#snowVal,#visVal,#sunPct,#aqiVal,#dewVal,#wetBulbVal,#miniTemperature,#miniFeels,#miniWind,.air-cell b,.dtemps b,.dfeels b,.hitem .htv){font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
 @media(prefers-reduced-motion:reduce){
  :is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal,#appUpdate,#appUpdateShade,#app,#miniScreen),:is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal)::backdrop,#miniScreen .mini-card,:is(#geoModal,#privacyModal,#privacyFullModal,#weatherLegendModal)>*{animation:none!important}
  #app .headerControls button,#settingsModal :is(button,a.feedback-link),.days5>button.dcard{transition:none!important;transform:none!important}

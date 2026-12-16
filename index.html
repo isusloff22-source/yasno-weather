@@ -88,7 +88,7 @@ body.night #stars{opacity:1}
 #app{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:22px clamp(14px,4vw,36px) 40px}
 .reveal{opacity:0;transform:translateY(22px);animation:pop .7s cubic-bezier(.22,.9,.3,1) var(--d,0s) forwards}
 @keyframes pop{to{opacity:1;transform:none}}
-@keyframes popS{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes popS{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
 
 .top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-bottom:14px}
 .logo{display:flex;align-items:center;gap:11px;user-select:none;width:200px;flex:0 0 200px;min-width:0}
@@ -587,7 +587,7 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 #cacheNotice{font-size:.9rem;color:#ffd68a;overflow-wrap:anywhere}
 .forecast-hidden,#d5Toggle[hidden]{display:none!important}
 #aqBands{position:relative;margin:12px auto;height:5px;width:96%;border-radius:5px}
-#aqBands i{position:absolute;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 0 0 2px #152e47}
+#aqBands i{position:absolute;top:50%;left:0;transform:translate(calc(-50% + var(--x,0%)),-50%);width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 0 0 2px #152e47;transition:transform .45s var(--ui-ease)}
 .grid>.span4,.days5>.dcard,.dmetrics .row>*,.srow2>*{min-width:0;overflow-wrap:anywhere}
 .grid .gauge{max-width:100%;height:auto;aspect-ratio:130/72}
 .dcard .dtemps,.dcard .dmetrics .row,.suncard .srow2{flex-wrap:wrap;gap:4px}
@@ -1065,7 +1065,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.16.1';
+const APP_VERSION='2026.12.16.2';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1104,19 +1104,19 @@ tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ı
 };
 // Embed the matching UPDATES.md entry for offline use and its translations.
 const openReleaseNotes={
- "en": "Fixed −0° in current weather, hourly forecast, 5–7-day forecast, detailed day forecast and comfort tips. Added a compact time-format switch in Settings: 24-hour by default or 12-hour with AM/PM; the choice is saved on the device and applies to the city clock, hourly strip, sunrise and sunset, golden hour, moon rise and set, detailed day forecast, last update time and mini mode. The PWA install button under Privacy Policy has been replaced by a Google Play download button, which is hidden in the installed Android app.",
- "ru": "Исправлено отображение −0° в текущей погоде, почасовом прогнозе, прогнозе на 5–7 дней, подробном прогнозе на день и советах. В настройках появился компактный переключатель формата времени: по умолчанию 24 часа или 12 часов с AM/PM; выбор сохраняется на устройстве и применяется к часам города, почасовой ленте, восходу и закату, золотому часу, восходу и заходу Луны, подробному прогнозу на день, времени последнего обновления и мини-режиму. Кнопка установки PWA под политикой конфиденциальности заменена на кнопку скачивания в Google Play; в установленном Android-приложении она скрыта.",
- "es": "Corregido el −0° en el tiempo actual, el pronóstico por horas, el pronóstico de 5–7 días, el pronóstico detallado del día y los consejos. Añadido un selector compacto de formato de hora en Ajustes: 24 horas por defecto o 12 horas con AM/PM; la elección se guarda en el dispositivo y se aplica al reloj de la ciudad, la franja horaria, el amanecer y el atardecer, la hora dorada, la salida y puesta de la Luna, el pronóstico detallado del día, la hora de la última actualización y el modo mini. El botón de instalación de la PWA bajo la Política de Privacidad se ha sustituido por un botón de descarga en Google Play, oculto en la aplicación Android instalada.",
- "pt": "Corrigido o −0° no tempo atual, na previsão por hora, na previsão de 5–7 dias, na previsão detalhada do dia e nas dicas. Adicionada uma chave compacta de formato de hora em Configurações: 24 horas por padrão ou 12 horas com AM/PM; a escolha fica salva no dispositivo e vale para o relógio da cidade, a faixa horária, o nascer e o pôr do sol, a hora dourada, o nascer e o pôr da Lua, a previsão detalhada do dia, a hora da última atualização e o modo mini. O botão de instalação do PWA abaixo da Política de Privacidade foi substituído por um botão de download no Google Play, oculto no aplicativo Android instalado.",
- "de": "−0° in aktuellem Wetter, Stundenprognose, 5–7-Tage-Prognose, Tagesdetailprognose und Empfehlungen korrigiert. In den Einstellungen gibt es einen kompakten Umschalter für das Zeitformat: standardmäßig 24 Stunden oder 12 Stunden mit AM/PM; die Auswahl wird auf dem Gerät gespeichert und gilt für Stadtuhr, Stundenleiste, Sonnenauf- und -untergang, goldene Stunde, Mondauf- und -untergang, Tagesdetailprognose, letzte Aktualisierung und Mini-Modus. Die PWA-Installationsschaltfläche unter der Datenschutzerklärung wurde durch eine Google-Play-Download-Schaltfläche ersetzt, die in der installierten Android-App ausgeblendet ist.",
- "fr": "Corrigé le −0° dans la météo actuelle, les prévisions horaires, les prévisions à 5–7 jours, le détail du jour et les conseils. Ajout d’un sélecteur compact de format d’heure dans les paramètres : 24 heures par défaut ou 12 heures avec AM/PM ; le choix est enregistré sur l’appareil et s’applique à l’horloge de la ville, la bande horaire, le lever et le coucher du soleil, l’heure dorée, le lever et le coucher de la Lune, le détail du jour, l’heure de dernière mise à jour et le mode mini. Le bouton d’installation de la PWA sous la politique de confidentialité est remplacé par un bouton de téléchargement Google Play, masqué dans l’application Android installée.",
- "it": "Corretto il −0° nel meteo attuale, nelle previsioni orarie, nelle previsioni a 5–7 giorni, nel dettaglio del giorno e nei consigli. Aggiunto un interruttore compatto per il formato dell’ora nelle Impostazioni: 24 ore per impostazione predefinita o 12 ore con AM/PM; la scelta viene salvata sul dispositivo e si applica all’orologio della città, alla fascia oraria, all’alba e al tramonto, all’ora d’oro, al sorgere e al tramonto della Luna, al dettaglio del giorno, all’ora dell’ultimo aggiornamento e alla modalità mini. Il pulsante di installazione della PWA sotto l’informativa sulla privacy è stato sostituito con un pulsante di download da Google Play, nascosto nell’app Android installata.",
- "ja": "現在の天気、時間別予報、5～7日間予報、日の詳細予報、アドバイスで−0°と表示される問題を修正しました。設定にコンパクトな時刻表示形式の切り替えを追加しました。既定は24時間表示、12時間表示ではAM/PMを表示します。選択は端末に保存され、都市時計、時間別予報、日の出・日の入り、ゴールデンアワー、月の出・月の入り、日の詳細予報、最終更新時刻、ミニモードに反映されます。プライバシーポリシー下のPWAインストールボタンをGoogle Playのダウンロードボタンに置き換え、インストール済みのAndroidアプリでは非表示にしました。",
- "ko": "현재 날씨, 시간별 예보, 5–7일 예보, 일일 상세 예보 및 조언에서 −0°가 표시되는 문제를 수정했습니다. 설정에 간결한 시간 형식 전환을 추가했습니다. 기본값은 24시간제이며 12시간제에서는 AM/PM을 표시합니다. 선택은 기기에 저장되고 도시 시계, 시간별 예보, 일출·일몰, 골든 아워, 달 출몰, 일일 상세 예보, 마지막 업데이트 시간, 미니 모드에 적용됩니다. 개인정보 처리방침 아래의 PWA 설치 버튼을 Google Play 다운로드 버튼으로 교체했으며, 설치된 Android 앱에서는 숨겨집니다.",
- "hi": "वर्तमान मौसम, प्रति घंटे पूर्वानुमान, 5–7 दिन पूर्वानुमान, दिन के विस्तृत पूर्वानुमान और सुझावों में −0° की समस्या ठीक की गई। सेटिंग में समय प्रारूप का छोटा स्विच जोड़ा गया: डिफ़ॉल्ट 24 घंटे या AM/PM के साथ 12 घंटे; चयन डिवाइस पर सहेजा जाता है और शहर की घड़ी, प्रति घंटे पट्टी, सूर्योदय व सूर्यास्त, स्वर्ण समय, चंद्रोदय व चंद्रास्त, दिन का विस्तृत पूर्वानुमान, अंतिम अपडेट समय और मिनी मोड पर लागू होता है। गोपनीयता नीति के नीचे का PWA इंस्टॉल बटन Google Play डाउनलोड बटन से बदला गया है, जो इंस्टॉल किए गए Android ऐप में छिपा रहता है।",
- "id": "Memperbaiki −0° pada cuaca saat ini, prakiraan per jam, prakiraan 5–7 hari, prakiraan detail harian, dan saran. Menambahkan sakelar format waktu ringkas di Pengaturan: default 24 jam atau 12 jam dengan AM/PM; pilihan disimpan di perangkat dan berlaku untuk jam kota, strip per jam, matahari terbit dan terbenam, jam emas, terbit dan terbenam bulan, prakiraan detail harian, waktu pembaruan terakhir, dan mode mini. Tombol pemasangan PWA di bawah Kebijakan Privasi diganti dengan tombol unduh Google Play yang disembunyikan di aplikasi Android terpasang.",
- "ar": "إصلاح عرض −0° في الطقس الحالي والتوقعات بالساعة وتوقعات 5–7 أيام وتفاصيل اليوم والنصائح. إضافة مفتاح مضغوط لتنسيق الوقت في الإعدادات: 24 ساعة افتراضيًا أو 12 ساعة مع AM/PM؛ يُحفظ الاختيار على الجهاز ويُطبَّق على ساعة المدينة وشريط الساعات والشروق والغروب والساعة الذهبية وشروق القمر وغروبه وتفاصيل اليوم ووقت آخر تحديث والوضع المصغر. استُبدل زر تثبيت PWA أسفل سياسة الخصوصية بزر تنزيل من Google Play، ويُخفى داخل تطبيق Android المثبت.",
- "tr": "Geçerli hava durumu, saatlik tahmin, 5–7 günlük tahmin, günün ayrıntılı tahmini ve önerilerdeki −0° gösterimi düzeltildi. Ayarlar’a kompakt bir saat biçimi anahtarı eklendi: varsayılan 24 saat veya AM/PM ile 12 saat; seçim cihazda saklanır ve şehir saati, saatlik şerit, gün doğumu ve gün batımı, altın saat, ayın doğuşu ve batışı, günün ayrıntılı tahmini, son güncelleme zamanı ile mini moda uygulanır. Gizlilik Politikası altındaki PWA yükleme düğmesi, yüklü Android uygulamasında gizlenen bir Google Play indirme düğmesiyle değiştirildi."
+ "en": "Restored smooth count-up animation for numeric weather values — current temperature, feels-like, wind, pressure, humidity, UV, precipitation, visibility, air quality and mini mode — on app launch, refresh and city change. Tabular digits keep values from shifting, and modal, control and card transitions are smoother while respecting reduced motion.",
+ "ru": "Возвращена плавная анимация счётчика числовых значений погоды — текущей температуры, ощущаемой температуры, ветра, давления, влажности, УФ-индекса, осадков, видимости, качества воздуха и мини-режима — при запуске приложения, обновлении и смене города. Цифры одинаковой ширины не дают значениям сдвигаться, а переходы окон, карточек и кнопок стали плавнее и учитывают уменьшение движения.",
+ "es": "Restaurada la animación de conteo suave para los valores numéricos del tiempo —temperatura actual, sensación térmica, viento, presión, humedad, UV, precipitación, visibilidad, calidad del aire y modo mini— al iniciar la aplicación, actualizar y cambiar de ciudad. Las cifras tabulares evitan que los valores se desplacen y las transiciones de ventanas, controles y tarjetas son más suaves y respetan la reducción de movimiento.",
+ "pt": "Restaurada a animação de contagem suave para os valores numéricos do tempo —temperatura atual, sensação térmica, vento, pressão, umidade, UV, precipitação, visibilidade, qualidade do ar e modo mini— ao abrir o aplicativo, atualizar e trocar de cidade. Números tabulares evitam deslocamentos e as transições de janelas, controles e cartões são mais suaves e respeitam a redução de movimento.",
+ "de": "Die weiche Hochzählanimation für numerische Wetterwerte — aktuelle Temperatur, gefühlte Temperatur, Wind, Luftdruck, Luftfeuchtigkeit, UV, Niederschlag, Sichtweite, Luftqualität und Mini-Modus — wurde bei App-Start, Aktualisierung und Stadtwechsel wiederhergestellt. Tabellenziffern verhindern Verschiebungen; Übergänge von Fenstern, Bedienelementen und Karten laufen weicher und beachten reduzierte Bewegung.",
+ "fr": "Animation de comptage fluide restaurée pour les valeurs météo numériques — température actuelle, ressenti, vent, pression, humidité, UV, précipitations, visibilité, qualité de l’air et mode mini — au lancement, à l’actualisation et au changement de ville. Des chiffres tabulaires évitent les décalages ; les transitions des fenêtres, commandes et cartes sont plus douces et respectent la réduction des animations.",
+ "it": "Ripristinata l’animazione di conteggio fluida per i valori meteo numerici — temperatura attuale, percepita, vento, pressione, umidità, UV, precipitazioni, visibilità, qualità dell’aria e modalità mini — all’avvio, all’aggiornamento e al cambio città. Cifre tabellari evitano spostamenti; le transizioni di finestre, controlli e schede sono più fluide e rispettano la riduzione del movimento.",
+ "ja": "アプリ起動時、更新時、都市変更時に、現在の気温・体感温度・風・気圧・湿度・UV・降水量・視程・大気質・ミニモードの数値を滑らかにカウントアップするアニメーションを復元しました。等幅数字で値のずれを防ぎ、ウィンドウ・操作部・カードのトランジションを滑らかにし、動きを減らす設定にも対応しました。",
+ "ko": "앱 실행, 새로고침, 도시 변경 시 현재 기온, 체감 온도, 바람, 기압, 습도, UV, 강수량, 가시거리, 대기질, 미니 모드의 숫자 값을 부드럽게 카운트업하는 애니메이션을 복원했습니다. 고정폭 숫자로 값이 흔들리지 않게 하고 창, 컨트롤, 카드 전환을 부드럽게 다듬었으며 동작 줄이기 설정을 존중합니다.",
+ "hi": "ऐप खुलने, ताज़ा करने और शहर बदलने पर मौसम के संख्यात्मक मानों — वर्तमान तापमान, महसूस तापमान, हवा, दबाव, नमी, UV, वर्षा, दृश्यता, वायु गुणवत्ता और मिनी मोड — के लिए सहज काउंट-अप एनिमेशन बहाल किया गया। टैब्युलर अंक मानों को खिसकने से रोकते हैं और विंडो, कंट्रोल व कार्ड के ट्रांज़िशन अधिक सहज हैं तथा गति कम करने की सेटिंग का सम्मान करते हैं।",
+ "id": "Animasi hitung naik halus untuk nilai cuaca numerik — suhu saat ini, terasa seperti, angin, tekanan, kelembapan, UV, curah hujan, jarak pandang, kualitas udara, dan mode mini — dipulihkan saat aplikasi dibuka, diperbarui, dan saat ganti kota. Angka tabular mencegah nilai bergeser, serta transisi jendela, kontrol, dan kartu lebih halus dan menghormati pengurangan gerakan.",
+ "ar": "تمت استعادة حركة العد التصاعدي السلسة للقيم الرقمية للطقس — درجة الحرارة الحالية، والمحسوسة، والرياح، والضغط، والرطوبة، والأشعة فوق البنفسجية، والهطول، والمدى البصري، وجودة الهواء، والوضع المصغر — عند فتح التطبيق وتحديث البيانات وتغيير المدينة. تمنع الأرقام المتساوية العرض القيم من الانزياح، وأصبحت انتقالات النوافذ وعناصر التحكم والبطاقات أكثر سلاسة مع احترام تقليل الحركة.",
+ "tr": "Uygulama açılışında, yenilemede ve şehir değişiminde sayısal hava değerleri — güncel sıcaklık, hissedilen sıcaklık, rüzgâr, basınç, nem, UV, yağış, görüş mesafesi, hava kalitesi ve mini mod — için akıcı sayma animasyonu geri getirildi. Sabit genişlikli rakamlar değerlerin kaymasını önler; pencere, kontrol ve kart geçişleri daha akıcıdır ve hareketi azaltma ayarına uyar."
 };
 async function loadOpenReleaseNotes(){
  if(LANG!=='ru'||!navigator.onLine)return;
@@ -3910,7 +3910,7 @@ function renderAirComponents(grid,values){
     cell.textContent=label;
     number.textContent='—';
     if(Number.isFinite(value)){
-      number.textContent=value>=1000?fmt(value):fmt1(value);
+      animNum(number,value,value>=1000?fmt:fmt1);
       cell.style.setProperty('--level',value<=low?'#39d353':value<=high?'#ffd166':'#f87171');
     }
     cell.append(number,unit);
@@ -4629,14 +4629,26 @@ async function loadWeather(place,intent=locationIntent,automatic=false){
 }
 
 function safe(fn){ try{ fn(); }catch(e){ console.warn(e); } }
+function setUnitText(el,text){
+  const unit=el&&typeof el.querySelector==='function'?el.querySelector('i'):null;
+  if(!unit)return;
+  unit.textContent=text;
+  unit.style.display=text?'':'none';
+}
+const NUMBER_SELECTOR='#tempNow,#feels,#fWind,#fHum,#fPrecip,#windVal,#windGust,#windGustMax,#humVal,#dewVal,#wetBulbVal,#pressVal,#pressHpa,#pressTend,#uvVal,#solarVal,#precipVal,#precipProb,#snowVal,#visVal,#sunPct,#aqiVal,#miniTemperature,#miniFeels,#miniWind';
+function resetNumberAnimations(){
+  if(typeof YasnoMotion==='undefined'||typeof YasnoMotion.resetNumber!=='function')return;
+  document.querySelectorAll(NUMBER_SELECTOR).forEach(el=>YasnoMotion.resetNumber(el));
+}
 function animNum(el,to,fmtFn){
-  cancelAnimationFrame(el._numberFrame);
+  if(!el)return;
   fmtFn=fmtFn||fmt;
-  if(RM||parseFloat(el.dataset.v)===to){ el.textContent=fmtFn(to); el.dataset.v=to; return; }
-  const from=parseFloat(el.dataset.v); const start=isFinite(from)?from:to;
-  el.dataset.v=to; const t0=performance.now(), D=650;
-  (function step(tt){ const p=RM?1:Math.min(1,(tt-t0)/D), e=1-Math.pow(1-p,3);
-    el.textContent=fmtFn(start+(to-start)*e); if(p<1) el._numberFrame=requestAnimationFrame(step); })(t0);
+  if(typeof YasnoMotion!=='undefined'&&typeof YasnoMotion.animateNumber==='function'){
+    return YasnoMotion.animateNumber(el,to,fmtFn);
+  }
+  if(!Number.isFinite(to)){ if(el.dataset)delete el.dataset.v; el.textContent=fmtFn(to); return; }
+  if(el.dataset)el.dataset.v=to;
+  el.textContent=fmtFn(to);
 }
 
 function cityWallTimeMs(iso,tz){
@@ -4801,10 +4813,10 @@ function renderAll(data,place){
   const samePlace=renderAll.location===`${place.lat},${place.lon}`;
   renderAll.location=`${place.lat},${place.lon}`;
   if(!samePlace){
+    resetNumberAnimations();
     for(const id of ['hourStrip','days5','chartBox','moonStrip','airComponents']){
      const box=document.getElementById(id);box.replaceChildren();box._hours=box._cards=null;
     }
-    delete $('#tempNow').dataset.v;
     if($('#dayDetailsModal')?.open)$('#dayDetailsModal').close();
   }
   const expired=offset<0;
@@ -4841,10 +4853,10 @@ function renderAll(data,place){
     tempColor(c.temperature_2m);
     const icon=WC[c.weather_code]?weatherIcon(wk,isDay):'';
     if($('#heroIco')._icon!==icon){$('#heroIco').innerHTML=icon;$('#heroIco')._icon=icon;}
-    $('#feels').textContent=temperatureText(c.apparent_temperature);
-    $('#fWind').textContent=c.wind_speed_10m==null?'—':windNum(c.wind_speed_10m)+' '+windUnitLabel();
-    $('#fHum').textContent=c.relative_humidity_2m==null?'—':fmt(c.relative_humidity_2m)+'%';
-    if(c.precipitation>0){ $('#fPrecipWrap').style.display=''; $('#fPrecip').textContent=precipText(c.precipitation); }
+    animNum($('#feels'),c.apparent_temperature,temperatureText);
+    animNum($('#fWind'),c.wind_speed_10m,v=>Number.isFinite(v)?windNum(v)+' '+windUnitLabel():'—');
+    animNum($('#fHum'),c.relative_humidity_2m,v=>Number.isFinite(v)?fmt(v)+'%':'—');
+    if(c.precipitation>0){ $('#fPrecipWrap').style.display=''; animNum($('#fPrecip'),c.precipitation,precipText); }
     else $('#fPrecipWrap').style.display='none';
   });
 
@@ -5093,61 +5105,74 @@ function renderChart(data){
 
 function renderDetails(data){
   const c=data.current, d=data.daily, h=data.hourly;
-  $('#windVal').innerHTML=c.wind_speed_10m==null?'—':windNum(c.wind_speed_10m)+`<i>${windUnitLabel()}</i>`;
+  const windEl=$('#windVal');
+  setUnitText(windEl,Number.isFinite(c.wind_speed_10m)?windUnitLabel():'');animNum(windEl,c.wind_speed_10m,windNum);
   $('#windDir').textContent=c.wind_direction_10m==null?'—':`${windDirName(c.wind_direction_10m)} · ${fmt(c.wind_direction_10m)}°`;
-  $('#windGust').textContent=c.wind_speed_10m!=null&&c.wind_gusts_10m>c.wind_speed_10m+2?`${t('gust')} ${windNum(c.wind_gusts_10m)} ${windUnitLabel()}`:'';
+  const gust=c.wind_speed_10m!=null&&c.wind_gusts_10m>c.wind_speed_10m+2?c.wind_gusts_10m:null;
+  animNum($('#windGust'),gust,v=>Number.isFinite(v)?`${t('gust')} ${windNum(v)} ${windUnitLabel()}`:'');
   $('#windNeedle').style.transform=`rotate(${c.wind_direction_10m}deg)`;
   $('#windNeedle').style.visibility=c.wind_direction_10m==null?'hidden':'visible';
 
   const hum=c.relative_humidity_2m;
-  $('#humVal').innerHTML=c.relative_humidity_2m==null?'—':fmt(hum)+'<i>%</i>';
+  const humValEl=$('#humVal');
+  setUnitText(humValEl,Number.isFinite(hum)?'%':'');animNum(humValEl,hum,fmt);
   $('#humArc').style.strokeDashoffset=(132*(1-hum/100)).toFixed(0);
   $('#humNeedle').style.transform=`rotate(${hum*1.8-90}deg)`;
   for(const id of ['humArc','humNeedle'])$('#'+id).style.visibility=hum==null?'hidden':'visible';
   const tz=data.timezone||state.place?.tz||'UTC';
   const jNow=hourIndex(h);
   const dew=jNow>=0?h.dew_point_2m[jNow]:null;
-  $('#dewVal').textContent=dew!=null?dispT(dew)+deg():'—';
+  animNum($('#dewVal'),dew,temperatureText);
   const wb=jNow>=0?(h.wet_bulb_temperature_2m||[])[jNow]:null;
-  $('#wetBulbVal').textContent=wb!=null?dispT(wb)+deg():'—';
+  animNum($('#wetBulbVal'),wb,temperatureText);
   const gMax=maxGust24h(h,jNow);
   const gmEl=$('#windGustMax');
   if(gmEl){
-    if(gMax!=null){ gmEl.style.display=''; gmEl.textContent=t('gustMax')+': '+windNum(gMax)+' '+windUnitLabel(); }
-    else { gmEl.style.display='none'; gmEl.textContent=''; }
+    if(gMax!=null){ gmEl.style.display=''; animNum(gmEl,gMax,v=>`${t('gustMax')}: ${windNum(v)} ${windUnitLabel()}`); }
+    else { gmEl.style.display='none'; animNum(gmEl,NaN,()=>''); }
   }
 
-  $('#pressVal').innerHTML=c.pressure_msl==null?'—':pressNum(c.pressure_msl)+`<i>${pressUnitLabel()}</i>`;
-  $('#pressHpa').textContent=c.pressure_msl==null?'—':state.pressureUnit==='mmhg'?fmt(c.pressure_msl)+' '+t('hpa'):fmt(c.pressure_msl*0.750062)+' '+t('mmhg');
+  const pressEl=$('#pressVal');
+  setUnitText(pressEl,Number.isFinite(c.pressure_msl)?pressUnitLabel():'');animNum(pressEl,c.pressure_msl,pressNum);
+  animNum($('#pressHpa'),c.pressure_msl,v=>{
+    if(!Number.isFinite(v))return '—';
+    return state.pressureUnit==='mmhg'?fmt(v)+' '+t('hpa'):fmt(v*0.750062)+' '+t('mmhg');
+  });
   const pressures=jNow>=0?h.pressure_msl.slice(jNow,jNow+24):[];
   $('#pressRange').textContent=pressures.length===24&&pressures.every(Number.isFinite)&&h.epoch[jNow+23]-h.epoch[jNow]===23*3600000?
     `${pressNum(Math.min(...pressures))}–${pressNum(Math.max(...pressures))} ${pressUnitLabel()}`:'—';
   const obs=hourIndex(h,c.epoch);
   const p3=obs>=3&&h.epoch[obs]-h.epoch[obs-3]===10800000&&Number.isFinite(c.pressure_msl)&&Number.isFinite(h.pressure_msl?.[obs-3])?c.pressure_msl-h.pressure_msl[obs-3]:null;
-  $('#pressTend').textContent=p3!=null?pressDiffNum(p3)+' '+pressUnitLabel():'—';
+  animNum($('#pressTend'),p3,v=>Number.isFinite(v)?pressDiffNum(v)+' '+pressUnitLabel():'—');
 
   const uvNow=jNow>=0?h.uv_index?.[jNow]:null;
-  $('#uvVal').textContent=uvNow==null?'—':fmt1(uvNow);
+  animNum($('#uvVal'),uvNow,fmt1);
   $('#uvLbl').textContent=uvNow==null?'—':uvInfo(uvNow)+(d.uv_index_max[0]>uvNow+1?` · ${t('toNoon')} ${fmt1(d.uv_index_max[0])}`:'');
   $('#uvDot').style.left=Math.min(uvNow/11*100,100)+'%';
   $('#uvDot').style.visibility=uvNow==null?'hidden':'visible';
   const rad=jNow>=0?(h.shortwave_radiation||[])[jNow]:null;
-  $('#solarVal').textContent=rad!=null?fmt(rad)+' '+t('wm2'):'—';
+  animNum($('#solarVal'),rad,v=>Number.isFinite(v)?fmt(v)+' '+t('wm2'):'—');
 
-  $('#precipVal').innerHTML=d.precipitation_sum[0]==null?'—':precipNum(d.precipitation_sum?.[0])+`<i>${precipUnitLabel(d.precipitation_sum?.[0])}</i>`;
+  const precipEl=$('#precipVal'),precipSum=d.precipitation_sum?.[0];
+  setUnitText(precipEl,Number.isFinite(precipSum)?precipUnitLabel(precipSum):'');animNum(precipEl,precipSum,precipNum);
   const prob=d.precipitation_probability_max[0];
-  $('#precipProb').textContent=prob!=null?`${t('prob')} ${fmt(prob)}%`:' ';
-  if(d.snowfall_sum[0]>0){ $('#snowWrap').style.display=''; $('#snowVal').textContent=fmt1(d.snowfall_sum[0])+' '+t('cm'); }
-  else $('#snowWrap').style.display='none';
+  animNum($('#precipProb'),prob,v=>Number.isFinite(v)?`${t('prob')} ${fmt(v)}%`:' ');
+  if(d.snowfall_sum[0]>0){
+    $('#snowWrap').style.display='';
+    animNum($('#snowVal'),d.snowfall_sum[0],v=>Number.isFinite(v)?fmt1(v)+' '+t('cm'):'—');
+  } else $('#snowWrap').style.display='none';
 
-  $('#visVal').textContent='—';$('#visLbl').textContent='—';
+  $('#visLbl').textContent='—';
   const vis=c.visibility!=null?c.visibility:(jNow>=0?h.visibility?.[jNow]:null);
+  animNum($('#visVal'),vis,v=>{
+    if(!Number.isFinite(v))return '—';
+    return v>=1000?localNumber(v/1000,v>=10000?0:1)+' '+t('km'):fmt(v)+' '+t('m');
+  });
   if(vis!=null){
-    $('#visVal').textContent=vis>=1000?localNumber(vis/1000,vis>=10000?0:1)+' '+t('km'):fmt(vis)+' '+t('m');
     $('#visLbl').textContent=vis>=10000?t('visL1'):vis>=4000?t('visL2'):vis>=1000?t('visL3'):t('visL4');
   }
   const sunPct=Number.isFinite(c.cloud_cover)?Math.max(0,Math.min(100,c.cloud_cover)):null;
-  $('#sunPct').textContent=sunPct===null?'—':fmt(sunPct)+'%';
+  animNum($('#sunPct'),sunPct,v=>Number.isFinite(v)?fmt(v)+'%':'—');
   $('#sunBar').style.width=(sunPct===null?0:sunPct)+'%';
 
   renderAQ();
@@ -5156,7 +5181,8 @@ function renderAQ(){
   const aq=state.aqi, euAqi=state.aqiScale==='eu';
   renderAirComponents($('#airComponents'),aq);
   const raw=aq?(euAqi?aq.european_aqi:aq.us_aqi):null;
-  $('#aqiVal').innerHTML=(Number.isFinite(raw)?fmt(raw):'--')+`<i>${aqiScaleLabel()}</i>`;
+  const aqiEl=$('#aqiVal');
+  setUnitText(aqiEl,aqiScaleLabel());animNum(aqiEl,raw,v=>Number.isFinite(v)?fmt(v):'--');
   const bar=$('#aqBands');bar.hidden=!Number.isFinite(raw);
   if(!bar.hidden){
     const v=Math.round(raw);
@@ -5165,7 +5191,7 @@ function renderAQ(){
                       :[[50,'aqiL1','#39d353'],[100,'aqiL2','#ffd166'],[150,'aqiL3','#ff8c00'],[200,'aqiL4','#ff898c'],[300,'aqiL5','#d49aff']];
     const colors=[...bands.map(b=>b[2]),euAqi?aqiCol:'#9F1239'];
     bar.style.background='linear-gradient(to right,'+colors.map((col,i)=>`${col} ${i*100/6}% ${(i+1)*100/6}%`).join(',')+')';
-    const band=bands.findIndex(b=>v<=b[0]);bar.firstElementChild.style.left=((band<0?5:band)+.5)*100/6+'%';
+    const band=bands.findIndex(b=>v<=b[0]);bar.firstElementChild.style.setProperty('--x',(((band<0?5:band)+.5)*100/6)+'%');
     for(const [th,key,col] of bands){
       if(v<=th){ aqiTxt=t(key); aqiCol=col; break; }
     }

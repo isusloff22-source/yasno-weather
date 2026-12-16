@@ -158,6 +158,11 @@ function setMiniMode(on){
 }
 function renderMini(data,place){
  const put=(id,text)=>document.getElementById(id).textContent=text;
+ const animate=(id,value,format)=>{
+  const el=document.getElementById(id);if(!el)return;
+  if(typeof animNum==='function')animNum(el,value,format);
+  else el.textContent=format(value);
+ };
  const c=data.current;let wk=WC[c.weather_code]||'over';
  if(c.rain>0&&c.snowfall>0)wk=pickHigher(wk,'ssn');
  put('miniCity',placeTitle(place));
@@ -165,8 +170,8 @@ function renderMini(data,place){
  const temperature=document.getElementById('miniTemperature');
  temperature.classList.add('hbig');temperature.classList.toggle('hot',c.temperature_2m>=25);temperature.classList.toggle('cold',c.temperature_2m<=0);
  put('miniCondition',WC[c.weather_code]?t('wx_'+wk):'—');
- put('miniTemperature',dispT(c.temperature_2m)+(state.unit==='k'?'K':'°'+state.unit.toUpperCase()));
- put('miniFeels',Number.isFinite(c.apparent_temperature)?dispT(c.apparent_temperature)+deg():'—');
- put('miniWind',Number.isFinite(c.wind_speed_10m)?windNum(c.wind_speed_10m)+' '+windUnitLabel():'—');
+ animate('miniTemperature',c.temperature_2m,v=>Number.isFinite(v)?dispT(v)+(state.unit==='k'?'K':'°'+state.unit.toUpperCase()):'—');
+ animate('miniFeels',c.apparent_temperature,v=>Number.isFinite(v)?dispT(v)+deg():'—');
+ animate('miniWind',c.wind_speed_10m,v=>Number.isFinite(v)?windNum(v)+' '+windUnitLabel():'—');
  put('miniUpdated',document.getElementById('updAt').textContent);
 }
