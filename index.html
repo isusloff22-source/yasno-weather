@@ -1068,7 +1068,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.17.2';
+const APP_VERSION='2026.12.17.3';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1107,19 +1107,19 @@ tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ı
 };
 // Embed the matching UPDATES.md entry for offline use and its translations.
 const openReleaseNotes={
- "en": "Dangerous-weather alerts and background pushes have been removed. The home-screen widget now mirrors the Mini mode: a translucent glass card over a soft sky tint that follows the time of day and weather, a two-line place title, a 68dp icon, condition, large colour-coded temperature, feels-like, wind and updated lines, and two 42dp buttons — “Open full app” and “↻ Refresh data”. The Weather and Humidity cards got small layout fixes, and the offline notice no longer splits the condition and temperature.",
- "ru": "Полностью убраны оповещения об опасной погоде и фоновые пуши. Виджет рабочего стола теперь повторяет «Мини-режим»: полупрозрачная стеклянная карточка поверх мягкого оттенка неба по времени суток и погоде, название места в две строки, иконка 68dp, состояние, крупная температура с цветом по градусам, ощущаемая температура, ветер, время обновления и две кнопки 42dp — «Открыть полностью» и «↻ Обновить данные». В карточках «Ветер» и «Влажность» поправлена вёрстка, а офлайн-плашка больше не разрывает статус погоды и градусы.",
- "es": "Se eliminaron las alertas de tiempo peligroso y las notificaciones push en segundo plano. El widget de la pantalla de inicio ahora imita el modo Mini: una tarjeta de cristal translúcida sobre un suave tono de cielo según la hora y el tiempo, título del lugar en dos líneas, icono de 68dp, estado, temperatura grande con color según los grados, sensación térmica, viento, hora de actualización y dos botones de 42dp: «Abrir completo» y «↻ Actualizar datos». Se corrigió la maquetación de las tarjetas Viento y Humedad, y el aviso sin conexión ya no separa el estado del tiempo de la temperatura.",
- "pt": "Os alertas de tempo perigoso e as notificações push em segundo plano foram removidos. O widget da tela inicial agora imita o modo Mini: um cartão de vidro translúcido sobre um tom suave de céu conforme a hora e o tempo, título do local em duas linhas, ícone de 68dp, condição, temperatura grande com cor pelos graus, sensação térmica, vento, hora de atualização e dois botões de 42dp — «Abrir completo» e «↻ Atualizar dados». A diagramação dos cartões Vento e Umidade foi corrigida, e o aviso offline não separa mais a condição da temperatura.",
- "de": "Warnungen vor gefährlichem Wetter und Hintergrund-Pushs wurden entfernt. Das Startbildschirm-Widget imitiert jetzt den Mini-Modus: eine durchscheinende Glaskarte über einem sanften Himmelston je nach Tageszeit und Wetter, zweizeiliger Ortsname, 68-dp-Symbol, Wetterzustand, große farbcodierte Temperatur, gefühlte Temperatur, Wind, Aktualisierungszeit und zwei 42-dp-Schaltflächen — „Vollständig öffnen“ und „↻ Daten aktualisieren“. Die Karten Wind und Luftfeuchtigkeit wurden im Layout korrigiert; der Offline-Hinweis trennt Wetterzustand und Temperatur nicht mehr.",
- "fr": "Les alertes de météo dangereuse et les notifications push en arrière-plan ont été supprimées. Le widget de l’écran d’accueil reproduit désormais le mode Mini : une carte de verre translucide sur une douce teinte de ciel selon l’heure et la météo, nom du lieu sur deux lignes, icône de 68dp, état, grande température colorée selon les degrés, ressenti, vent, heure de mise à jour et deux boutons de 42dp — « Ouvrir en entier » et « ↻ Actualiser les données ». La mise en page des cartes Vent et Humidité a été corrigée, et le bandeau hors ligne ne coupe plus l’état du temps et la température.",
- "it": "Avvisi di meteo pericoloso e notifiche push in background rimossi. Il widget della schermata Home ora imita la modalità Mini: una scheda di vetro traslucido su una soffice tinta del cielo in base a ora e meteo, nome del luogo su due righe, icona da 68dp, stato, temperatura grande colorata in base ai gradi, percepita, vento, ora di aggiornamento e due pulsanti da 42dp — «Apri completo» e «↻ Aggiorna dati». Corretto l’impaginato delle schede Vento e Umidità; l’avviso offline non separa più stato del tempo e temperatura.",
- "ja": "危険な天気の警告とバックグラウンドのプッシュ通知を廃止しました。ホーム画面のウィジェットは「ミニモード」を再現し、時間帯と天気に応じたやわらかな空色の上に半透明のガラスカード、2行の地名、68dpのアイコン、天気状態、気温に応じて色が変わる大きな温度、体感温度、風、更新時刻、42dpのボタン2つ（「すべて開く」「↻ データを更新」）を表示します。風と湿度カードのレイアウトを修正し、オフライン通知が天気状態と温度を分断しないようにしました。",
- "ko": "위험한 날씨 알림과 백그라운드 푸시가 제거되었습니다. 홈 화면 위젯이 미니 모드를 그대로 따라 합니다. 시간대와 날씨에 따른 부드러운 하늘빛 위의 반투명 유리 카드, 두 줄 지명, 68dp 아이콘, 날씨 상태, 기온에 따라 색이 바뀌는 큰 온도, 체감 온도, 바람, 업데이트 시각, 그리고 42dp 버튼 두 개(«전체 열기», «↻ 데이터 새로고침»)를 표시합니다. 바람·습도 카드의 레이아웃을 다듬었고 오프라인 안내가 날씨 상태와 기온을 끊지 않도록 했습니다.",
- "hi": "खतरनाक मौसम की चेतावनियाँ और बैकग्राउंड पुश हटा दिए गए हैं। होम स्क्रीन विजेट अब मिनी मोड जैसा दिखता है: समय और मौसम के अनुसार हल्की आकाशीय छटा पर पारदर्शी काँच का कार्ड, दो पंक्तियों में स्थान का नाम, 68dp आइकन, मौसम की स्थिति, तापमान के अनुसार रंग बदलने वाला बड़ा तापमान, महसूस तापमान, हवा, अपडेट समय और 42dp के दो बटन — «पूरा खोलें» और «↻ डेटा अपडेट करें»। हवा और आर्द्रता कार्ड की बनावट ठीक की गई, और ऑफ़लाइन सूचना अब मौसम की स्थिति और तापमान को नहीं तोड़ती।",
- "id": "Peringatan cuaca berbahaya dan push latar belakang telah dihapus. Widget layar utama kini meniru mode Mini: kartu kaca tembus pandang di atas rona langit lembut sesuai waktu dan cuaca, nama tempat dua baris, ikon 68dp, kondisi, suhu besar berwarna sesuai derajat, suhu terasa, angin, waktu pembaruan, dan dua tombol 42dp — «Buka penuh» dan «↻ Perbarui data». Tata letak kartu Angin dan Kelembapan diperbaiki, dan pemberitahuan offline tidak lagi memisahkan kondisi cuaca dari suhu.",
- "ar": "أُزيلت تنبيهات الطقس الخطير والإشعارات الفورية في الخلفية. تعكس ودجة الشاشة الرئيسية الآن «الوضع المصغّر»: بطاقة زجاجية شفافة فوق لون سماء ناعم حسب الوقت والطقس، واسم المكان في سطرين، وأيقونة 68dp، والحالة، ودرجة حرارة كبيرة يتغير لونها حسب الدرجات، والمحسوسة، والرياح، ووقت التحديث، وزرّين بحجم 42dp — «فتح بالكامل» و«↻ تحديث البيانات». أُصلح تخطيط بطاقتَي الرياح والرطوبة، ولم تعد رسالة عدم الاتصال تفصل حالة الطقس عن درجة الحرارة.",
- "tr": "Tehlikeli hava uyarıları ve arka plan bildirimleri kaldırıldı. Ana ekran widget’ı artık Mini modu taklit ediyor: saate ve havaya göre yumuşak gökyüzü tonu üzerinde yarı saydam cam kart, iki satırlık yer adı, 68dp simge, hava durumu, dereceye göre renklenen büyük sıcaklık, hissedilen, rüzgâr, güncelleme saati ve 42dp’lik iki düğme — «Tam aç» ve «↻ Verileri yenile». Rüzgâr ve Nem kartlarının yerleşimi düzeltildi; çevrimdışı bildirimi artık hava durumu ile sıcaklığı ayırmıyor."
+ "en": "Fixed the “My location” hang: if geolocation takes longer than 3 seconds or fails, the app instantly uses the phone’s last known location or detects the city over the network, and a fresh cached fix answers in 1–2 seconds. The main screen now keeps rendering correctly even if the location cannot be determined.",
+ "ru": "Исправлено зависание кнопки «Моё местоположение»: если геолокация думает дольше 3 секунд или завершается ошибкой, приложение мгновенно берёт последнюю известную локацию телефона или определяет город по сети. Свежая сохранённая локация срабатывает за 1–2 секунды. Главный экран больше не ломается, если местоположение определить не удалось.",
+ "es": "Corregido el bloqueo de «Mi ubicación»: si la geolocalización tarda más de 3 segundos o falla, la app usa al instante la última ubicación conocida del teléfono o detecta la ciudad por la red; una ubicación reciente guardada responde en 1–2 segundos. La pantalla principal sigue dibujándose correctamente aunque no se pueda determinar la ubicación.",
+ "pt": "Corrigido o travamento de «Minha localização»: se a geolocalização demorar mais de 3 segundos ou falhar, o app usa na hora a última localização conhecida do aparelho ou detecta a cidade pela rede; uma localização recente salva responde em 1–2 segundos. A tela principal continua renderizando corretamente mesmo sem determinar a localização.",
+ "de": "Das Hängen von „Mein Standort“ wurde behoben: Dauert die Ortung länger als 3 Sekunden oder schlägt fehl, nutzt die App sofort den letzten bekannten Standort des Telefons oder ermittelt die Stadt über das Netz; ein frischer gespeicherter Standort antwortet in 1–2 Sekunden. Der Hauptbildschirm wird auch ohne Standort korrekt angezeigt.",
+ "fr": "Le blocage de « Ma position » est corrigé : si la géolocalisation dépasse 3 secondes ou échoue, l’appli utilise aussitôt la dernière position connue du téléphone ou détecte la ville par le réseau ; une position récente enregistrée répond en 1–2 secondes. L’écran principal s’affiche correctement même si la position est introuvable.",
+ "it": "Risolto il blocco di «La mia posizione»: se la geolocalizzazione impiega più di 3 secondi o fallisce, l’app usa subito l’ultima posizione nota del telefono o rileva la città dalla rete; una posizione recente salvata risponde in 1–2 secondi. La schermata principale continua a visualizzarsi correttamente anche se la posizione non è disponibile.",
+ "ja": "「現在地」のフリーズを修正しました。位置情報の取得に3秒以上かかるか失敗した場合は、端末の最後に知られた位置を即座に使うか、ネットワークから都市を判定します。新しい保存済み位置は1〜2秒で反映されます。位置を特定できなくてもホーム画面は正しく表示されます。",
+ "ko": "«내 위치» 멈춤 현상을 수정했습니다. 위치 확인이 3초 이상 걸리거나 실패하면 기기의 마지막으로 알려진 위치를 즉시 사용하거나 네트워크로 도시를 판별하며, 최신 캐시 위치는 1~2초 만에 응답합니다. 위치를 확인하지 못해도 메인 화면이 올바르게 표시됩니다.",
+ "hi": "«मेरा स्थान» के हैंग को ठीक किया गया: यदि जियोलोकेशन 3 सेकंड से अधिक समय ले या विफल हो, तो ऐप तुरंत फ़ोन का अंतिम ज्ञात स्थान लेता है या नेटवर्क से शहर पहचानता है; नया सहेजा गया स्थान 1–2 सेकंड में जवाब देता है। स्थान न मिलने पर भी मुख्य स्क्रीन सही ढंग से दिखती है।",
+ "id": "Diperbaiki macetnya «Lokasi saya»: jika geolokasi lebih dari 3 detik atau gagal, aplikasi langsung memakai lokasi terakhir yang diketahui ponsel atau mendeteksi kota lewat jaringan; lokasi tersimpan yang segar merespons dalam 1–2 detik. Layar utama tetap tampil benar meski lokasi tidak dapat ditentukan.",
+ "ar": "أُصلح تجمّد «موقعي»: إذا استغرق تحديد الموقع أكثر من 3 ثوانٍ أو فشل، يستخدم التطبيق فورًا آخر موقع معروف للهاتف أو يحدّد المدينة عبر الشبكة، ويستجيب الموقع المحفوظ الحديث خلال 1–2 ثانية. تبقى الشاشة الرئيسية تُعرض بشكل صحيح حتى إن تعذّر تحديد الموقع.",
+ "tr": "«Konumum» takılması düzeltildi: konum 3 saniyeden uzun sürer veya başarısız olursa uygulama hemen telefonun bilinen son konumunu kullanır ya da şehri ağ üzerinden belirler; taze kayıtlı konum 1–2 saniyede yanıt verir. Konum bulunamasa bile ana ekran doğru çizilmeye devam eder."
 };
 async function loadOpenReleaseNotes(){
  if(LANG!=='ru'||!navigator.onLine)return;
@@ -4309,6 +4309,42 @@ async function submitSearch(){
   }finally{if(searchController===pending){searchController=null;goBtn.disabled=false;goBtn.textContent=t('find');}}
 }
 
+const GEO_SOFT_TIMEOUT=3000;
+function nativeLastKnownLocation(){
+  try{
+    if(!window.YasnoNative||typeof YasnoNative.getLastKnownLocation!=='function')return null;
+    const raw=YasnoNative.getLastKnownLocation();
+    if(!raw)return null;
+    const o=typeof raw==='string'?JSON.parse(raw):raw;
+    const la=Number(o&&o.lat),lo=Number(o&&o.lon);
+    if(!Number.isFinite(la)||!Number.isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180)return null;
+    const ts=Number(o.time);
+    return {la,lo,acc:Number(o.acc)||0,time:Number.isFinite(ts)?ts:0,provider:String((o&&o.provider)||'')};
+  }catch(e){return null;}
+}
+function nativeGeoGranted(){
+  try{return !!(window.YasnoNative&&typeof YasnoNative.locationState==='function'&&YasnoNative.locationState()==='granted');}catch(e){return false;}
+}
+function fetchGeoJson(url,ms){
+  const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  const timer=setTimeout(()=>{try{ctrl&&ctrl.abort();}catch(e){}},ms);
+  return fetch(url,{signal:ctrl?ctrl.signal:undefined,cache:'no-store'}).then(r=>r.ok?r.json():null).finally(()=>clearTimeout(timer));
+}
+async function networkCityPlace(){
+  const parsers=[
+    j=>j&&j.success!==false?{la:Number(j.latitude),lo:Number(j.longitude),geoCity:j.city||'',admin:j.region||'',country:j.country||'',cc:String(j.country_code||'').toUpperCase(),tz:(j.timezone&&j.timezone.id)||'auto'}:null,
+    j=>j&&!j.error?{la:Number(j.latitude),lo:Number(j.longitude),geoCity:j.city||'',admin:j.region||'',country:j.country_name||'',cc:String(j.country_code||'').toUpperCase(),tz:j.timezone||'auto'}:null
+  ];
+  const urls=['https://ipwho.is/','https://ipapi.co/json/'];
+  for(let i=0;i<urls.length;i++){
+    try{
+      const j=await fetchGeoJson(urls[i],2500);
+      const p=j&&parsers[i](j);
+      if(p&&Number.isFinite(p.la)&&Number.isFinite(p.lo)&&Math.abs(p.la)<=90&&Math.abs(p.lo)<=180)return p;
+    }catch(e){}
+  }
+  return null;
+}
 async function requestGeo(silent=false){
   if(!silent)cancelCitySearch();
   const intent=silent?locationIntent:++locationIntent;
@@ -4319,42 +4355,107 @@ async function requestGeo(silent=false){
   }
   const finish=()=>{ if(requestId===geoRequestId) btn.classList.remove('spin'); };
   const unavailable=async(error)=>{
-    if(error && error.code===1){ try{ localStorage.setItem('yasno-geo-denied','1'); }catch(e){} }
+    if(error && error.code===1 && !nativeGeoGranted()){ try{ localStorage.setItem('yasno-geo-denied','1'); }catch(e){} }
     if(intent!==locationIntent){ finish(); return; }
     finish();
     document.getElementById('splash-screen').classList.add('hidden');
+    const denied=error && error.code===1 && !nativeGeoGranted();
     if(silent && saved){ await loadWeather(saved,intent); }
-    else if(!silent && error && error.code===1){ showGeoModal(true); }
-    else { if(!silent) toast(comfortText('geoError')); q.focus(); }
+    else if(!silent && denied){ showGeoModal(true); }
+    else {
+      if(state.data && state.place) safe(()=>renderAll(state.data,state.place));
+      else if(saved) await loadWeather(saved,intent);
+      if(!silent) toast(comfortText('geoError'));
+      try{q.focus();}catch(e){}
+    }
   };
-  if(!navigator.geolocation){ await unavailable(); return; }
+  const buildPlace=async(la,lo,hint)=>{
+    const place={name:'loc',nameEn:'Your location',geo:true,geoCity:(hint&&hint.geoCity)||'',admin:(hint&&hint.admin)||'',country:(hint&&hint.country)||'',cc:(hint&&hint.cc)||'',lat:la,lon:lo,tz:(hint&&hint.tz)||'auto'};
+    if(!validPlace(place)) return null;
+    if(saved?.geo && saved.admin && saved.country && Math.abs(saved.lat-la)<0.02 && Math.abs(saved.lon-lo)<0.02){
+      Object.assign(place,saved,{lat:la,lon:lo});
+      if(hint&&hint.geoCity)place.geoCity=hint.geoCity;
+      return place;
+    }
+    if(hint&&hint.geoCity) return place;
+    try{
+      const r=await nominatimFetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${la}&lon=${lo}&zoom=10&addressdetails=1&accept-language=${LANG}`);
+      const j=await r.json(), a=j.address;
+      if(a && !j.error){
+        place.geoCity=a.city||a.town||a.village||a.municipality||j.name||'';
+        place.admin=a.state||a.region||a.county||'';
+        place.country=a.country||''; place.cc=(a.country_code||'').toUpperCase();
+      }
+    }catch(e){ /* The weather still works when no city name is available. */ }
+    return place;
+  };
+  const applyCoords=async(la,lo,hint)=>{
+    if(intent!==locationIntent) return true;
+    const place=await buildPlace(la,lo,hint);
+    if(!place) return false;
+    try{ localStorage.removeItem('yasno-geo-denied'); }catch(e){}
+    await loadWeather(place,intent);
+    return true;
+  };
+  // Android: a fresh system-cached fix answers almost instantly instead of
+  // waiting 15-20 s for a WebView GPS fix indoors.
+  const fastNative=nativeLastKnownLocation();
+  if(fastNative && fastNative.time>0 && Date.now()-fastNative.time<=10*60000){
+    btn.classList.add('spin');
+    const ok=await applyCoords(fastNative.la,fastNative.lo,null);
+    finish();
+    if(ok) return;
+  }
   btn.classList.add('spin');
   await new Promise(resolve=>{
-    const fail=error=>{ unavailable(error).then(resolve,resolve); };
-    const success=async pos=>{
-      try{
-        if(intent!==locationIntent) return;
-        try{ localStorage.removeItem('yasno-geo-denied'); }catch(e){}
-        const {latitude:la,longitude:lo}=pos.coords;
-        const place={name:'loc',nameEn:'Your location',geo:true,geoCity:'',admin:'',country:'',cc:'',lat:la,lon:lo,tz:'auto'};
-        if(!validPlace(place)){ await unavailable(); return; }
-        if(silent && saved?.geo && saved.admin && saved.country && Math.abs(saved.lat-la)<0.02 && Math.abs(saved.lon-lo)<0.02){
-          Object.assign(place,saved,{lat:la,lon:lo});
-        } else {
-          try{
-            const r=await nominatimFetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${la}&lon=${lo}&zoom=10&addressdetails=1&accept-language=${LANG}`);
-            const j=await r.json(), a=j.address;
-            if(a && !j.error){
-              place.geoCity=a.city||a.town||a.village||a.municipality||j.name||'';
-              place.admin=a.state||a.region||a.county||'';
-              place.country=a.country||''; place.cc=(a.country_code||'').toUpperCase();
-            }
-          }catch(e){ /* The weather still works when no city name is available. */ }
+    let settled=false, fallbackStarted=false;
+    const done=()=>{ if(settled)return; settled=true; clearTimeout(timer); finish(); resolve(); };
+    const fallback=async(error)=>{
+      if(settled||fallbackStarted)return;
+      fallbackStarted=true; clearTimeout(timer);
+      const last=nativeLastKnownLocation();
+      if(last && (!last.time || Date.now()-last.time<=24*3600*1000)){
+        const ok=await applyCoords(last.la,last.lon,null);
+        if(ok){ done(); return; }
+      }
+      if(!settled){
+        const net=await networkCityPlace();
+        if(net){
+          const ok=await applyCoords(net.la,net.lon,net);
+          if(ok){ done(); return; }
         }
-        if(intent===locationIntent) await loadWeather(place,intent);
-      } finally { finish(); resolve(); }
+      }
+      await unavailable(error);
+      done();
     };
-    try{ navigator.geolocation.getCurrentPosition(success,fail,{timeout:9000}); }catch(e){ fail(e); }
+    const timer=setTimeout(()=>{ fallback({code:3}); },GEO_SOFT_TIMEOUT);
+    const success=async pos=>{
+      if(settled||fallbackStarted)return;
+      fallbackStarted=true;
+      try{
+        if(intent!==locationIntent){ done(); return; }
+        const la=pos.coords.latitude, lo=pos.coords.longitude;
+        const ok=await applyCoords(la,lo,null);
+        if(ok){ done(); return; }
+        fallbackStarted=false;
+        await fallback({code:2});
+      }catch(e){
+        fallbackStarted=false;
+        await fallback({code:2});
+      }
+    };
+    const fail=error=>{
+      if(settled||fallbackStarted)return;
+      if(error && error.code===1 && !nativeGeoGranted()){
+        fallbackStarted=true; clearTimeout(timer);
+        unavailable(error).then(done,done);
+        return;
+      }
+      fallback(error||{code:3});
+    };
+    if(navigator.geolocation){
+      try{ navigator.geolocation.getCurrentPosition(success,fail,{timeout:9000,maximumAge:60000,enableHighAccuracy:false}); }catch(e){ fail(e); }
+    } else fallback({code:2});
   });
 }
 $('#geo').addEventListener('click',()=>requestGeo(false));
