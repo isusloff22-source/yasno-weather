@@ -4,7 +4,7 @@
 .day-details-hint-short{display:none}
 @container(max-width:240px){.day-details-hint-full{display:none}.day-details-hint-short{display:inline}}
 #dayDetailsModal{margin:auto;width:min(980px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:22px;background:#0b2133;color:var(--ink);font-family:var(--body);overscroll-behavior:contain}
-#dayDetailsModal::backdrop{background:rgba(0,8,18,.75);backdrop-filter:blur(5px)}
+#dayDetailsModal::backdrop{background:rgba(0,8,18,.82)}
 .day-details-open{overflow:hidden}
 .day-details-head{padding:20px 24px 16px;border-bottom:1px solid var(--line)}
 #dayDetailsBack{min-height:44px;padding:8px 12px;margin:-4px 0 12px -12px;border:1px solid transparent;border-radius:12px;color:var(--acc2);text-align:start;font-size:14px;transition:border-color .2s}

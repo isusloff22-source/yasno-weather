@@ -112,7 +112,10 @@ function refreshSettingsUI(){
  document.getElementById('langSel').title=settingsText('language');
  document.getElementById('settingsHelpClose').setAttribute('aria-label',closeLabel);
  const select=document.getElementById('refreshInterval');
- select.replaceChildren(...[15,30,45,60,120,180,240,300].map((n,i)=>{const o=document.createElement('option');o.value=n;o.textContent=settingsText('intervals')[i];return o;}));
+ if(select.dataset.lang!==LANG){
+  select.replaceChildren(...[15,30,45,60,120,180,240,300].map((n,i)=>{const o=document.createElement('option');o.value=n;o.textContent=settingsText('intervals')[i];return o;}));
+  select.dataset.lang=LANG;
+ }
  select.value=String(autoRefreshMinutes);
  document.getElementById('langSel').setAttribute('aria-label',settingsText('language'));
  document.getElementById('geoPermissionStatus').textContent=settingsText(geoPermissionState);

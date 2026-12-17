@@ -113,17 +113,17 @@ body.night #stars{opacity:1}
 #goBtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,183,3,.42)}
 #goBtn:disabled{opacity:.65;transform:none;cursor:wait}
 #errBar{display:none;align-items:center;gap:14px;margin:8px 0 14px;padding:13px 16px;border-radius:14px;
-  background:rgba(80,20,30,.6);border:1px solid rgba(255,120,120,.4);color:#ffd7d7;font-size:14px;
-  backdrop-filter:blur(10px);animation:popS .4s both}
+  background:rgba(80,20,30,.9);border:1px solid rgba(255,120,120,.4);color:#ffd7d7;font-size:14px;
+  animation:popS .4s both}
 #errBar.show{display:flex}
-#errBar.warn{background:rgba(74,54,10,.65);border-color:rgba(255,205,90,.45);color:#ffe9bd}
+#errBar.warn{background:rgba(74,54,10,.92);border-color:rgba(255,205,90,.45);color:#ffe9bd}
 #errMsg{flex:1;line-height:1.45}
 #errRetry{flex:none;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:600;transition:.2s;color:inherit}
 #errRetry:hover{background:rgba(255,255,255,.28)}
 
 #pickBar{display:none;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0 14px;padding:13px 16px;border-radius:14px;
-  background:rgba(10,40,60,.68);border:1px solid rgba(143,216,255,.4);color:#d7ecfb;font-size:14px;
-  backdrop-filter:blur(10px);animation:popS .4s both}
+  background:rgba(10,40,60,.92);border:1px solid rgba(143,216,255,.4);color:#d7ecfb;font-size:14px;
+  animation:popS .4s both}
 #pickBar.show{display:flex}
 #pickBtns{display:flex;gap:8px;flex-direction:column;width:100%;max-height:360px;max-height:min(50dvh,480px);overflow-y:auto;overscroll-behavior:contain}
 #pickBtns .pbtn{text-align:start;border-radius:14px;white-space:normal;overflow-wrap:anywhere;flex-shrink:0;min-height:44px}
@@ -180,8 +180,8 @@ body.night #stars{opacity:1}
 .hfact span{display:flex;gap:7px;align-items:center}
 .hfact span::before{content:'';width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,#ffd166,#ff8f3f)}
 .hfact span:first-child::before{display:none}
-.suncard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 24px;
-  backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.suncard{background:rgba(9,24,38,.86);border:1px solid var(--line);border-radius:22px;padding:22px 24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.28)}
 .shead{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.16em;
   text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .shead b{font:700 13px var(--mono);color:#ffd166;letter-spacing:0}
@@ -227,13 +227,13 @@ body.night #stars{opacity:1}
 .hp{font:500 11px var(--mono);color:var(--acc2);min-height:13px}
 
 .days5{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}
-.dcard{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:20px;
-  padding:16px 16px 14px;backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.22);
+.dcard{position:relative;overflow:hidden;background:rgba(9,24,38,.86);border:1px solid var(--line);border-radius:20px;
+  padding:16px 16px 14px;box-shadow:0 14px 36px rgba(0,0,0,.22);
   transition:transform .3s,border-color .3s,box-shadow .3s;animation:popS .6s var(--d,0s) both}
 .dcard::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;
   background:linear-gradient(90deg,transparent,var(--tint,#ffd166),transparent);opacity:.95}
 .dcard:hover{transform:translateY(-5px);border-color:rgba(255,215,130,.4);box-shadow:0 20px 44px rgba(0,0,0,.35)}
-.dcard.today{background:linear-gradient(180deg,rgba(255,183,3,.14),rgba(255,183,3,.03)),var(--panel);
+.dcard.today{background:linear-gradient(180deg,rgba(255,183,3,.14),rgba(255,183,3,.03)),rgba(9,24,38,.86);
   border-color:rgba(255,183,3,.4)}
 .dhead{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mut)}
 .dhead b{color:var(--ink);font-size:14px;text-transform:capitalize}
@@ -260,8 +260,8 @@ body.night #stars{opacity:1}
 .c-prob svg{color:#ffd28f}.v-prob{color:#ffd9a0!important}
 
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:6px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;
-  backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.22);
+.card{background:rgba(9,24,38,.86);border:1px solid var(--line);border-radius:20px;padding:20px;
+  box-shadow:0 14px 40px rgba(0,0,0,.22);
   transition:transform .3s,border-color .3s,box-shadow .3s}
 .card:hover{transform:translateY(-4px);border-color:rgba(160,215,255,.32);box-shadow:0 22px 50px rgba(0,0,0,.32)}
 .c-big{font:700 clamp(28px,4vw,44px)/1.1 var(--disp);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
@@ -380,7 +380,7 @@ body.night #stars{opacity:1}
 }
 
 #geoModal{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px}
-#geoModal .geo-back{position:absolute;inset:0;background:rgba(3,11,23,.82);backdrop-filter:blur(8px)}
+#geoModal .geo-back{position:absolute;inset:0;background:rgba(3,11,23,.86)}
 #geoModal .geo-box{position:relative;z-index:1;max-width:460px;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:24px;padding:28px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .geo-icon{font-size:52px;margin-bottom:10px}
 .geo-box h2{font:700 20px/1.3 var(--disp);margin-bottom:10px;color:var(--ink)}
@@ -444,7 +444,7 @@ body.night #stars{opacity:1}
 #weatherErrModal .offline-back{position:absolute;inset:0;background:#041e30;}
 #weatherErrModal .offline-box{position:relative;z-index:1;max-width:480px;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:24px;padding:30px 26px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);}
 #privacyModal{position:fixed;inset:0;z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px}
-#privacyModal .priv-back{position:absolute;inset:0;background:rgba(3,11,23,.82);backdrop-filter:blur(10px)}
+#privacyModal .priv-back{position:absolute;inset:0;background:rgba(3,11,23,.88)}
 #privacyModal .priv-box{position:relative;z-index:1;max-width:480px;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:24px;padding:28px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .priv-icon{font-size:48px;margin-bottom:10px}
 .priv-box h2{font:700 20px/1.3 var(--disp);margin-bottom:10px;color:var(--ink)}
@@ -472,7 +472,7 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 /* ===== ПОЛНАЯ ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ (встроена в приложение) ===== */
 #privacyFullModal{position:fixed;inset:0;z-index:100002;display:none;align-items:center;justify-content:center;padding:16px}
 #privacyFullModal.show{display:flex}
-.privf-back{position:absolute;inset:0;background:rgba(3,11,23,.88);backdrop-filter:blur(10px)}
+.privf-back{position:absolute;inset:0;background:rgba(3,11,23,.93)}
 .privf-box{position:relative;z-index:1;max-width:640px;width:100%;max-height:88vh;display:flex;flex-direction:column;
   background:var(--panel2);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .privf-head{display:grid;grid-template-columns:auto minmax(0,1fr) 36px;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
@@ -530,7 +530,7 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 
 #weatherLegendModal{position:fixed;inset:0;z-index:100004;display:none;align-items:center;justify-content:center;padding:16px}
 #weatherLegendModal.show{display:flex}
-.weather-legend-back{position:absolute;inset:0;background:rgba(3,11,23,.84);backdrop-filter:blur(10px)}
+.weather-legend-back{position:absolute;inset:0;background:rgba(3,11,23,.9)}
 .weather-legend-box{position:relative;z-index:1;max-width:680px;width:100%;max-height:88vh;display:flex;flex-direction:column;background:var(--panel2);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .weather-legend-head{display:flex;align-items:flex-start;gap:14px;padding:20px 22px;border-bottom:1px solid var(--line)}
 .weather-legend-head h2{font:700 18px/1.3 var(--disp);color:var(--ink)}
@@ -1068,7 +1068,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.17.3';
+const APP_VERSION='2026.12.17.4';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1107,19 +1107,19 @@ tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ı
 };
 // Embed the matching UPDATES.md entry for offline use and its translations.
 const openReleaseNotes={
- "en": "Fixed the “My location” hang: if geolocation takes longer than 3 seconds or fails, the app instantly uses the phone’s last known location or detects the city over the network, and a fresh cached fix answers in 1–2 seconds. The main screen now keeps rendering correctly even if the location cannot be determined.",
- "ru": "Исправлено зависание кнопки «Моё местоположение»: если геолокация думает дольше 3 секунд или завершается ошибкой, приложение мгновенно берёт последнюю известную локацию телефона или определяет город по сети. Свежая сохранённая локация срабатывает за 1–2 секунды. Главный экран больше не ломается, если местоположение определить не удалось.",
- "es": "Corregido el bloqueo de «Mi ubicación»: si la geolocalización tarda más de 3 segundos o falla, la app usa al instante la última ubicación conocida del teléfono o detecta la ciudad por la red; una ubicación reciente guardada responde en 1–2 segundos. La pantalla principal sigue dibujándose correctamente aunque no se pueda determinar la ubicación.",
- "pt": "Corrigido o travamento de «Minha localização»: se a geolocalização demorar mais de 3 segundos ou falhar, o app usa na hora a última localização conhecida do aparelho ou detecta a cidade pela rede; uma localização recente salva responde em 1–2 segundos. A tela principal continua renderizando corretamente mesmo sem determinar a localização.",
- "de": "Das Hängen von „Mein Standort“ wurde behoben: Dauert die Ortung länger als 3 Sekunden oder schlägt fehl, nutzt die App sofort den letzten bekannten Standort des Telefons oder ermittelt die Stadt über das Netz; ein frischer gespeicherter Standort antwortet in 1–2 Sekunden. Der Hauptbildschirm wird auch ohne Standort korrekt angezeigt.",
- "fr": "Le blocage de « Ma position » est corrigé : si la géolocalisation dépasse 3 secondes ou échoue, l’appli utilise aussitôt la dernière position connue du téléphone ou détecte la ville par le réseau ; une position récente enregistrée répond en 1–2 secondes. L’écran principal s’affiche correctement même si la position est introuvable.",
- "it": "Risolto il blocco di «La mia posizione»: se la geolocalizzazione impiega più di 3 secondi o fallisce, l’app usa subito l’ultima posizione nota del telefono o rileva la città dalla rete; una posizione recente salvata risponde in 1–2 secondi. La schermata principale continua a visualizzarsi correttamente anche se la posizione non è disponibile.",
- "ja": "「現在地」のフリーズを修正しました。位置情報の取得に3秒以上かかるか失敗した場合は、端末の最後に知られた位置を即座に使うか、ネットワークから都市を判定します。新しい保存済み位置は1〜2秒で反映されます。位置を特定できなくてもホーム画面は正しく表示されます。",
- "ko": "«내 위치» 멈춤 현상을 수정했습니다. 위치 확인이 3초 이상 걸리거나 실패하면 기기의 마지막으로 알려진 위치를 즉시 사용하거나 네트워크로 도시를 판별하며, 최신 캐시 위치는 1~2초 만에 응답합니다. 위치를 확인하지 못해도 메인 화면이 올바르게 표시됩니다.",
- "hi": "«मेरा स्थान» के हैंग को ठीक किया गया: यदि जियोलोकेशन 3 सेकंड से अधिक समय ले या विफल हो, तो ऐप तुरंत फ़ोन का अंतिम ज्ञात स्थान लेता है या नेटवर्क से शहर पहचानता है; नया सहेजा गया स्थान 1–2 सेकंड में जवाब देता है। स्थान न मिलने पर भी मुख्य स्क्रीन सही ढंग से दिखती है।",
- "id": "Diperbaiki macetnya «Lokasi saya»: jika geolokasi lebih dari 3 detik atau gagal, aplikasi langsung memakai lokasi terakhir yang diketahui ponsel atau mendeteksi kota lewat jaringan; lokasi tersimpan yang segar merespons dalam 1–2 detik. Layar utama tetap tampil benar meski lokasi tidak dapat ditentukan.",
- "ar": "أُصلح تجمّد «موقعي»: إذا استغرق تحديد الموقع أكثر من 3 ثوانٍ أو فشل، يستخدم التطبيق فورًا آخر موقع معروف للهاتف أو يحدّد المدينة عبر الشبكة، ويستجيب الموقع المحفوظ الحديث خلال 1–2 ثانية. تبقى الشاشة الرئيسية تُعرض بشكل صحيح حتى إن تعذّر تحديد الموقع.",
- "tr": "«Konumum» takılması düzeltildi: konum 3 saniyeden uzun sürer veya başarısız olursa uygulama hemen telefonun bilinen son konumunu kullanır ya da şehri ağ üzerinden belirler; taze kayıtlı konum 1–2 saniyede yanıt verir. Konum bulunamasa bile ana ekran doğru çizilmeye devam eder."
+ "en": "Fixed the “My location” tap when location is blocked: a notice appears instantly and the app’s system settings open — no spinner, no frozen buttons. Removed heavy blur effects for smoother scrolling and dialogs, enabled WebView hardware acceleration and pre-loaded settings content so buttons respond instantly.",
+ "ru": "Исправлена кнопка «Моё местоположение» при запрещённой геолокации: сразу появляется уведомление и открываются системные настройки приложения — без спиннера и зависших кнопок. Убраны тяжёлые эффекты размытия для плавной прокрутки и диалогов, включено аппаратное ускорение WebView и предварительная загрузка настроек, чтобы кнопки отвечали мгновенно.",
+ "es": "Corregido el toque en «Mi ubicación» cuando la ubicación está bloqueada: aparece un aviso al instante y se abren los ajustes del sistema de la app, sin rueda de carga ni botones congelados. Eliminados los efectos pesados de desenfoque para un desplazamiento y diálogos más fluidos, activada la aceleración por hardware de WebView y precargados los ajustes para una respuesta inmediata.",
+ "pt": "Corrigido o toque em «Minha localização» quando a localização está bloqueada: um aviso aparece na hora e as configurações do sistema do app abrem — sem carregamento nem botões travados. Removidos os efeitos pesados de desfoque para rolagem e diálogos mais fluidos, ativada a aceleração por hardware do WebView e pré-carregadas as configurações para respostas instantâneas.",
+ "de": "„Mein Standort“ bei blockiertem Standort reagiert jetzt sofort: Hinweis und Öffnen der Systemeinstellungen der App — ohne Ladekreis oder eingefrorene Schaltflächen. Schwere Unschärfeeffekte entfernt für flüssigeres Scrollen und Dialoge, Hardwarebeschleunigung für WebView aktiviert und Einstellungen vorgeladen für sofortige Reaktion.",
+ "fr": "« Ma position » réagit instantanément lorsque la localisation est bloquée : un avis s’affiche et les réglages système de l’appli s’ouvrent — sans roue de chargement ni boutons figés. Effets de flou lourds supprimés pour un défilement et des fenêtres plus fluides, accélération matérielle de WebView activée et réglages préchargés pour une réponse immédiate.",
+ "it": "«La mia posizione» con localizzazione bloccata ora risponde subito: avviso immediato e apertura delle impostazioni di sistema dell’app, senza rotellina né pulsanti bloccati. Rimossi gli effetti di sfocatura pesanti per scorrimento e finestre più fluidi, attivata l’accelerazione hardware di WebView e precaricate le impostazioni per una risposta istantanea.",
+ "ja": "位置情報がブロックされているときの「現在地」タップを修正しました。通知を即座に表示し、アプリのシステム設定を開きます。読み込み表示やボタンの固まりはありません。重いぼかし効果を廃止してスクロールとダイアログを滑らかにし、WebViewのハードウェアアクセラレーションを有効化、設定内容を先読みしてボタンの反応を瞬時にしました。",
+ "ko": "위치가 차단된 상태에서 «내 위치»를 누르면 이제 즉시 안내가 표시되고 앱의 시스템 설정이 열립니다. 로딩 표시나 멈춘 버튼이 없습니다. 무거운 흐림 효과를 제거해 스크롤과 대화상자를 부드럽게 하고, WebView 하드웨어 가속을 켜고 설정 내용을 미리 불러와 버튼이 즉시 반응하도록 했습니다.",
+ "hi": "स्थान अवरुद्ध होने पर «मेरा स्थान» टैप को ठीक किया गया: तुरंत सूचना दिखती है और ऐप की सिस्टम सेटिंग खुलती है — न स्पिनर, न अटके बटन। सुगम स्क्रॉल और डायलॉग के लिए भारी धुंधले प्रभाव हटाए गए, WebView हार्डवेयर एक्सेलेरेशन सक्षम किया और तुरंत प्रतिक्रिया के लिए सेटिंग्स पहले से लोड की गईं।",
+ "id": "Ketukan «Lokasi saya» saat lokasi diblokir kini langsung menampilkan pemberitahuan dan membuka setelan sistem aplikasi — tanpa spinner atau tombol macet. Efek blur berat dihapus agar gulir dan dialog lebih mulus, akselerasi perangkat keras WebView diaktifkan, dan setelan dimuat lebih awal agar tombol langsung merespons.",
+ "ar": "أُصلح الضغط على «موقعي» عند حظر الموقع: تظهر ملاحظة فورًا وتُفتح إعدادات النظام الخاصة بالتطبيق — دون مؤشر تحميل أو تجمّد للأزرار. أُزيلت تأثيرات التمويه الثقيلة لتمرير ونوافذ أكثر سلاسة، وفُعّل التسريع العتادي في WebView، وحُمّلت الإعدادات مسبقًا لاستجابة فورية.",
+ "tr": "Konum engelliyken «Konumum» düğmesi artık anında bildirim gösterir ve uygulamanın sistem ayarlarını açar — dönen simge veya donan düğme yok. Daha akıcı kaydırma ve pencereler için ağır bulanıklık efektleri kaldırıldı, WebView donanım hızlandırması açıldı ve ayarlar önceden yüklendi."
 };
 async function loadOpenReleaseNotes(){
  if(LANG!=='ru'||!navigator.onLine)return;
@@ -3498,9 +3498,24 @@ function translateDict(code){
 }
 const PLAY_STORE_LABELS={en:'Download on Google Play',ru:'Скачать в Google Play',es:'Descargar en Google Play',pt:'Baixar no Google Play',de:'Bei Google Play herunterladen',fr:'Télécharger sur Google Play',it:'Scarica su Google Play',ja:'Google Play でダウンロード',ko:'Google Play에서 다운로드',hi:'Google Play से डाउनलोड करें',id:'Unduh di Google Play',ar:'التنزيل من Google Play',tr:'Google Play\'den indirin'};
 const WEATHER_ERROR_TITLES={en:'Weather data unavailable',ru:'Данные о погоде недоступны',es:'Datos meteorológicos no disponibles',pt:'Dados meteorológicos indisponíveis',de:'Wetterdaten nicht verfügbar',fr:'Données météo indisponibles',it:'Dati meteorologici non disponibili',ja:'気象データを取得できません',ko:'날씨 데이터를 불러올 수 없습니다',hi:'मौसम का डेटा उपलब्ध नहीं है',id:'Data cuaca tidak tersedia',ar:'بيانات الطقس غير متاحة',tr:'Hava durumu verileri kullanılamıyor'};
+const GEO_DISABLED_TEXT={
+ en:'Location access is blocked. Allow it in App info → Permissions → Location.',
+ ru:'Доступ к геолокации запрещён. Разрешите его в «О приложении» → Разрешения → Геолокация.',
+ es:'Acceso a la ubicación bloqueado. Permítelo en Información de la app → Permisos → Ubicación.',
+ pt:'Acesso à localização bloqueado. Permita em Informações do app → Permissões → Localização.',
+ de:'Standortzugriff blockiert. Erlaube ihn in App-Info → Berechtigungen → Standort.',
+ fr:'Accès à la position bloqué. Autorisez-le dans Infos sur l’appli → Autorisations → Position.',
+ it:'Accesso alla posizione bloccato. Consentilo in Informazioni app → Autorizzazioni → Posizione.',
+ ja:'位置情報へのアクセスがブロックされています。アプリ情報 → 権限 → 位置情報 で許可してください。',
+ ko:'위치 접근이 차단되었습니다. 앱 정보 → 권한 → 위치에서 허용하세요.',
+ hi:'स्थान तक पहुँच अवरुद्ध है। ऐप जानकारी → अनुमतियाँ → स्थान में इसकी अनुमति दें।',
+ id:'Akses lokasi diblokir. Izinkan di Info aplikasi → Izin → Lokasi.',
+ ar:'تم حظر الوصول إلى الموقع. اسمح به من معلومات التطبيق ← الأذونات ← الموقع.',
+ tr:'Konum erişimi engellendi. Uygulama bilgileri → İzinler → Konum bölümünden izin verin.'
+};
 function t(key){
   if(key==='geoDeniedDesc') return settingsText('geoManualIntro')+' '+settingsText(installedYasno()?'geoApp':'geoBrowser');
-  if(key==='geoDeniedDesc') return settingsText('geoManualIntro')+' '+settingsText(installedYasno()?'geoApp':'geoBrowser');
+  if(key==='geoBlocked') return GEO_DISABLED_TEXT[LANG]||GEO_DISABLED_TEXT.en;
   if(key==='playStore') return PLAY_STORE_LABELS[LANG]||PLAY_STORE_LABELS.en;
   return key==='weatherErrorTitle' ? (WEATHER_ERROR_TITLES[LANG]||WEATHER_ERROR_TITLES.en) : (STR[key] || STR_EN[key] || key);
 }
@@ -4322,8 +4337,12 @@ function nativeLastKnownLocation(){
     return {la,lo,acc:Number(o.acc)||0,time:Number.isFinite(ts)?ts:0,provider:String((o&&o.provider)||'')};
   }catch(e){return null;}
 }
-function nativeGeoGranted(){
-  try{return !!(window.YasnoNative&&typeof YasnoNative.locationState==='function'&&YasnoNative.locationState()==='granted');}catch(e){return false;}
+function nativeGeoStatus(){
+  try{return (window.YasnoNative&&typeof YasnoNative.locationState==='function')?String(YasnoNative.locationState()||''):'';}catch(e){return '';}
+}
+function nativeGeoGranted(){ return nativeGeoStatus()==='granted'; }
+function openNativeAppSettings(){
+  try{if(window.YasnoNative&&typeof YasnoNative.openAppSettings==='function')YasnoNative.openAppSettings();}catch(e){}
 }
 function fetchGeoJson(url,ms){
   const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
@@ -4346,6 +4365,15 @@ async function networkCityPlace(){
   return null;
 }
 async function requestGeo(silent=false){
+  // Android: when the permission is permanently blocked the system dialog
+  // will not appear again. Do not call navigator.geolocation (that freezes
+  // the WebView UI): show the localized toast and open App info instantly.
+  const nativeState=nativeGeoStatus();
+  if(nativeState==='denied'&&!silent){
+    toast(t('geoBlocked'));
+    openNativeAppSettings();
+    return;
+  }
   if(!silent)cancelCitySearch();
   const intent=silent?locationIntent:++locationIntent;
   const requestId=++geoRequestId, btn=$('#geo'), saved=readSavedPlace();
@@ -4453,9 +4481,9 @@ async function requestGeo(silent=false){
       }
       fallback(error||{code:3});
     };
-    if(navigator.geolocation){
+    if(navigator.geolocation&&nativeState!=='denied'){
       try{ navigator.geolocation.getCurrentPosition(success,fail,{timeout:9000,maximumAge:60000,enableHighAccuracy:false}); }catch(e){ fail(e); }
-    } else fallback({code:2});
+    } else fallback({code:3});
   });
 }
 $('#geo').addEventListener('click',()=>requestGeo(false));
@@ -5385,6 +5413,15 @@ $('#weatherErrRetry').addEventListener('click',async()=>{
   }
 });
 
+function prewarmUI(){
+  try{ refreshSettingsUI(); }catch(e){}
+  try{ readGeoPermission(); }catch(e){}
+  try{ renderWeatherLegend(); }catch(e){}
+  try{ refreshComfortUI(); }catch(e){}
+  try{ refreshAppUpdateText(); }catch(e){}
+}
+window.YasnoPrewarm=prewarmUI;
+
 (async function init(){
     buildLangSelect();
     
@@ -5397,6 +5434,8 @@ $('#weatherErrRetry').addEventListener('click',async()=>{
     }
     // Language is fully loaded before any startup modal is shown.
     applyLang();
+    // Pre-build settings/translated content off the first-open click path.
+    try{ (window.requestAnimationFrame||setTimeout)(()=>setTimeout(prewarmUI,0)); }catch(e){}
 
     const privacyAccepted = (()=>{ try{ return localStorage.getItem('privacy-accepted')==='true'; }catch(e){ return false; } })();
     if(!privacyAccepted){

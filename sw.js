@@ -1,9 +1,9 @@
-// 2026.12.17.3. Regenerate SHA-256 (LF for text) and bump CACHE on release.
-const CACHE='yasno-v56';
+// 2026.12.17.4. Regenerate SHA-256 (LF for text) and bump CACHE on release.
+const CACHE='yasno-v57';
 const SCOPE=new URL(self.registration.scope);
 const DIGESTS={
-  "index.html": "mxNycG7L5+xvL6itHvuzSIZ+BWVjNQXQZ7ybeF4S8dA=",
-  "privacy.html": "EmkRCDEYrof/FM/dkQ096HiHTdQRyNNDWaJQXyPS//8=",
+  "index.html": "/KJi/c6p4fTHdwSWrehVgFSIlJbljJeDN/EaB8TbK38=",
+  "privacy.html": "cEmXp48HKXOijgO8BSsShzbERVQSyrNvbmBtz+2iAN4=",
   "manifest.json": "7s7iGyT1VJkqf9OK0n3G+cTm59pLiGz/9C/MKvnZYX4=",
   "moon-times.js": "ml3p7H94jS3BPmoevhIjztz5EqG+XKfhXeWDMhOpvSg=",
   "feedback.js": "CeoXI/tV7dF5cxy1CCEo7z1lQg22vlfLFxXjMDeGs3A=",
@@ -12,11 +12,11 @@ const DIGESTS={
   "comfort.js": "UfuHI8tbk36mQ2KXo0TMXKNztVXyqGd+ob4Jnn4iRuI=",
   "comfort.css": "4S+uutBV4V78qFDlHnp0NQdP8GjKCd39QMbrEUL8GjA=",
   "settings-copy.js": "InQwgmfiC2e95OwCVZY5qND7PMsIx3pJtvFOfm9UPIs=",
-  "settings.js": "uITTJZ2iPSiqoWR/jl38xcRNk2KRfcXs9EbuO/YfbNQ=",
-  "settings.css": "hx5l0yaHM0C/5alQa+VZJpldBS9/YSOQpShbIHOoRWY=",
+  "settings.js": "LqBG1wYPPhkn/kMNjmYBu8qmN9il//G+JpDssp8utro=",
+  "settings.css": "nPTJ9rhT1y2mJuwatUlpvHw246VyZ8crgLLDDyPOyQQ=",
   "day-details-copy.js": "M8V+f1hrR4RQ7Iu0sYSEsZRjaOIPsBXjX378Ih0hHHE=",
   "day-details.js": "IvXhnYJwzauUjJQFJtEnOIkcR4snoKTlZeHvo3DIRoE=",
-  "day-details.css": "l/CbFCw439cT8czCSctmBKO/sgyPOCm4zsy1rqtE5w8=",
+  "day-details.css": "STVdmG+fMvrnbwA6uC+4c6Ja8MiqHl5PCHpEb9d2c6g=",
   "ui-motion.js": "Ss1fu8Mb5whnixG7dXurgejVrqvDeizCns2S5li8kys=",
   "ui-motion.css": "VosfDw78MUCT9lutgyWqIOIF8yhV+wL78gp6SOCM+kM=",
   "icon-192.png": "tmaxjx2tATbhz2pnFADdJ0xehbWKu6l0fxQcTQpoMF4=",
