@@ -412,6 +412,19 @@ recompute();
 
 /* Мост для Android-сборки (android-bridge.js читает уровень опасности). */
 window.YasnoAlerts={
-  get:function(){ return {level:cache.level,count:cache.count,has:cache.has}; }
+  get:function(){ return {level:cache.level,count:cache.count,has:cache.has}; },
+  /* Открывает окно «Оповещения об опасной погоде» (кнопка в шторке Android). */
+  open:function(){
+    try{
+      var modal=document.getElementById('alertsModal');
+      if(!modal)return false;
+      renderModal();
+      if(!modal.open){
+        if(typeof modal.showModal==='function'){ try{ modal.showModal(); }catch(e){ modal.setAttribute('open',''); } }
+        else modal.setAttribute('open','');
+      }
+      return true;
+    }catch(e){ return false; }
+  }
 };
 })();
