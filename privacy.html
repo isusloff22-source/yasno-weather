@@ -157,7 +157,7 @@ body{
 
   <div class="privf-body">
 
-    <div class="privf-updated">Last updated: 16 December 2026</div>
+    <div class="privf-updated">Last updated: 17 December 2026</div>
 
     <div class="privf-tldr"><b>TL;DR</b> — Yasno has no own backend or analytics. Preferences, consent, favourite cities, one last selected place and one last forecast are stored locally. Coordinates and city searches go directly to external services.</div>
 
@@ -241,14 +241,14 @@ body{
     </div>
 
     <div class="privf-section">
-      <h3>10. Android app: notifications, background checks and widgets</h3>
-      <p>The Android version can notify you about dangerous weather and show widgets. All of this works locally on your device:</p>
+      <h3>10. Android app: widgets</h3>
+      <p>The Android version can show widgets: a widget on the home screen and a widget in the notification panel. All of this works locally on your device:</p>
       <ul>
-        <li>Severe-weather notifications are created locally by the app. The system permission (POST_NOTIFICATIONS on Android 13 and newer) can be granted or revoked at any time in the device settings.</li>
-        <li>A scheduled background check (Android WorkManager) runs about once every 90 minutes: it requests the Open-Meteo forecast for the saved coordinates of the last selected city — the same public providers as in section 4 — to detect dangerous phenomena for the next 12 hours and to refresh the widgets. No data is sent to the developer's servers; nothing is collected or uploaded.</li>
-        <li>Widget data (city name, coordinates, current temperature, feels-like temperature, weather icon, time format and danger status) is stored locally in the app. The notification-shade card is a regular ongoing notification managed by Android itself.</li>
+        <li>The notification-panel widget is a regular ongoing notification created locally by the app. It requires the system notification permission (POST_NOTIFICATIONS on Android 13 and newer), which can be granted or revoked at any time in the device settings.</li>
+        <li>A scheduled background update (Android WorkManager) runs about once every 90 minutes only while a widget is enabled: it requests the current weather from Open-Meteo for the saved coordinates of the last selected city — the same public provider as in section 4 — to refresh the widgets. No data is sent to the developer's servers; nothing is collected or uploaded.</li>
+        <li>Widget data (city name, coordinates, current temperature, feels-like temperature, weather icon, wind, humidity and time format) is stored locally in the app.</li>
       </ul>
-      <p>You can disable notifications or the shade card in the app Settings, or remove the home-screen widget at any time. Clear app data to delete all locally stored items.</p>
+      <p>You can disable the notification-panel widget in the app Settings or remove the home-screen widget at any time. Clear app data to delete all locally stored items.</p>
     </div>
 
     <div class="privf-section">
