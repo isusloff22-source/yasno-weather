@@ -823,7 +823,7 @@ worldwide</small></div>
       <summary id="unitsSummary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 13 4 4-4 4"/><path d="M20 17H4"/></svg>
         <b data-i18n="units">Units of measurement</b>
-        <small id="unitsCurrent">km/h · mm · mmHg · US AQI</small>
+        <small id="unitsCurrent">km/h · mm · mmHg · km · US AQI</small>
       </summary>
       <div class="units-body">
         <div class="units-row"><span class="units-label" data-i18n="windSpeed">Wind speed</span><div class="upills" id="windUnit">
@@ -844,6 +844,10 @@ worldwide</small></div>
           <button type="button" class="upill" data-v="mbar" data-i18n="mbar">mbar</button>
           <button type="button" class="upill" data-v="kpa" data-i18n="kpa">kPa</button>
           <button type="button" class="upill" data-v="inhg">inHg</button>
+        </div></div>
+        <div class="units-row"><span class="units-label" data-i18n="vis">Visibility</span><div class="upills" id="visibilityUnit">
+          <button type="button" class="upill" data-v="km" data-i18n="km">km</button>
+          <button type="button" class="upill" data-v="mi" data-i18n="mi">mi</button>
         </div></div>
         <div class="units-row"><span class="units-label" data-i18n="aqi">Air quality</span><div class="upills" id="aqiScale">
           <button type="button" class="upill" data-v="us">US AQI</button>
@@ -1068,24 +1072,24 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.17.4';
+const APP_VERSION='2026.12.18.1';
 const APP_UPDATE_LABELS={
- en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest web version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
- ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя веб-версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
- es:['Actualizaciones','Buscar actualizaciones','Aplicar ahora','Cerrar','Buscando…','No se pudo comprobar. Conéctate e inténtalo de nuevo.','Tienes la última versión web','Actualización lista. Cierra todas las ventanas o aplícala ahora.','YASNO actualizado','Versión','Novedades','Actualizando…','No se pudo aplicar. Reinténtalo.','Descargando. Comprueba de nuevo en breve.','Sin comprobar','Botón de actualizaciones, comprobación en segundo plano y novedades. Sin reinicios inesperados.'],
- pt:['Atualizações','Verificar atualizações','Aplicar agora','Fechar','Verificando…','Não foi possível verificar. Conecte-se e tente novamente.','Você tem a versão web mais recente','Atualização pronta. Feche todas as janelas ou aplique agora.','YASNO atualizado','Versão','Novidades','Atualizando…','Não foi possível aplicar. Tente novamente.','Baixando. Verifique novamente em breve.','Ainda não verificado','Botão de atualizações, verificação em segundo plano e novidades. Sem reinícios inesperados.'],
- de:['Updates','Nach Updates suchen','Jetzt anwenden','Schließen','Prüfung…','Prüfung fehlgeschlagen. Internetverbindung prüfen.','Neueste Webversion installiert','Update bereit. Alle App-Fenster schließen oder jetzt anwenden.','YASNO aktualisiert','Version','Was ist neu','Aktualisierung…','Anwendung fehlgeschlagen. Erneut versuchen.','Download läuft. Bald erneut prüfen.','Noch nicht geprüft','Update-Schaltfläche, Hintergrundprüfung und Versionshinweise. Kein unerwarteter Neustart.'],
- fr:['Mises à jour','Vérifier les mises à jour','Appliquer','Fermer','Vérification…','Vérification impossible. Connectez-vous et réessayez.','Dernière version web installée','Mise à jour prête. Fermez toutes les fenêtres ou appliquez-la maintenant.','YASNO mis à jour','Version','Nouveautés','Mise à jour…','Échec. Réessayez.','Téléchargement en cours. Réessayez bientôt.','Pas encore vérifié','Bouton de mises à jour, vérification en arrière-plan et nouveautés. Aucun redémarrage inattendu.'],
- it:['Aggiornamenti','Controlla aggiornamenti','Applica ora','Chiudi','Controllo…','Controllo non riuscito. Connettiti e riprova.','Ultima versione web installata','Aggiornamento pronto. Chiudi tutte le finestre o applicalo ora.','YASNO aggiornato','Versione','Novità','Aggiornamento…','Applicazione non riuscita. Riprova.','Download in corso. Ricontrolla a breve.','Non ancora controllato','Pulsante aggiornamenti, controlli in background e novità. Nessun riavvio improvviso.'],
- ja:['更新','更新を確認','今すぐ適用','閉じる','確認中…','確認できません。接続して再試行してください。','最新のウェブ版です','更新の準備ができました。すべてのウィンドウを閉じるか、今すぐ適用してください。','YASNOを更新しました','バージョン','更新内容','更新中…','適用できません。再試行してください。','ダウンロード中です。後でもう一度確認してください。','未確認','更新ボタン、バックグラウンド確認、更新内容を追加。突然の再起動はありません。'],
- ko:['업데이트','업데이트 확인','지금 적용','닫기','확인 중…','확인할 수 없습니다. 인터넷 연결 후 다시 시도하세요.','최신 웹 버전입니다','업데이트 준비 완료. 모든 창을 닫거나 지금 적용하세요.','YASNO 업데이트됨','버전','새로운 기능','업데이트 중…','적용 실패. 다시 시도하세요.','다운로드 중. 잠시 후 확인하세요.','아직 확인하지 않음','업데이트 버튼, 백그라운드 확인 및 변경 내역. 갑작스러운 재시작 없음.'],
- hi:['अपडेट','अपडेट जाँचें','अभी लागू करें','बंद करें','जाँच जारी…','जाँच नहीं हो सकी। इंटरनेट से जुड़कर फिर कोशिश करें।','नवीनतम वेब संस्करण है','अपडेट तैयार है। सभी विंडो बंद करें या अभी लागू करें।','YASNO अपडेट हुआ','संस्करण','नया क्या है','अपडेट जारी…','लागू नहीं हो सका। फिर कोशिश करें।','डाउनलोड जारी है। थोड़ी देर बाद जाँचें।','अभी जाँच नहीं हुई','अपडेट बटन, पृष्ठभूमि जाँच और बदलावों की सूची। अचानक पुनः आरंभ नहीं।'],
- id:['Pembaruan','Periksa pembaruan','Terapkan sekarang','Tutup','Memeriksa…','Tidak dapat memeriksa. Hubungkan internet dan coba lagi.','Versi web terbaru terpasang','Pembaruan siap. Tutup semua jendela atau terapkan sekarang.','YASNO diperbarui','Versi','Yang baru','Memperbarui…','Gagal menerapkan. Coba lagi.','Mengunduh. Periksa lagi sebentar.','Belum diperiksa','Tombol pembaruan, pemeriksaan latar belakang dan catatan rilis. Tanpa mulai ulang mendadak.'],
- ar:['التحديثات','التحقق من التحديثات','تطبيق الآن','إغلاق','جارٍ التحقق…','تعذر التحقق. اتصل بالإنترنت وحاول مجددًا.','لديك أحدث إصدار ويب','التحديث جاهز. أغلق جميع النوافذ أو طبّقه الآن.','تم تحديث YASNO','الإصدار','ما الجديد','جارٍ التحديث…','تعذر التطبيق. حاول مجددًا.','جارٍ التنزيل. تحقق بعد قليل.','لم يتم التحقق بعد','زر للتحديثات وفحص في الخلفية وسجل التغييرات. دون إعادة تشغيل مفاجئة.'],
- tr:['Güncellemeler','Güncellemeleri denetle','Şimdi uygula','Kapat','Denetleniyor…','Denetlenemedi. İnternete bağlanıp tekrar deneyin.','En son web sürümü yüklü','Güncelleme hazır. Tüm pencereleri kapatın veya şimdi uygulayın.','YASNO güncellendi','Sürüm','Yenilikler','Güncelleniyor…','Uygulanamadı. Tekrar deneyin.','İndiriliyor. Biraz sonra denetleyin.','Henüz denetlenmedi','Güncelleme düğmesi, arka plan denetimi ve sürüm notları. Beklenmedik yeniden başlatma yok.']
+ en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
+ ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
+ es:['Actualizaciones','Buscar actualizaciones','Aplicar ahora','Cerrar','Buscando…','No se pudo comprobar. Conéctate e inténtalo de nuevo.','Tienes la última versión','Actualización lista. Cierra todas las ventanas o aplícala ahora.','YASNO actualizado','Versión','Novedades','Actualizando…','No se pudo aplicar. Reinténtalo.','Descargando. Comprueba de nuevo en breve.','Sin comprobar','Botón de actualizaciones, comprobación en segundo plano y novedades. Sin reinicios inesperados.'],
+ pt:['Atualizações','Verificar atualizações','Aplicar agora','Fechar','Verificando…','Não foi possível verificar. Conecte-se e tente novamente.','Você tem a versão mais recente','Atualização pronta. Feche todas as janelas ou aplique agora.','YASNO atualizado','Versão','Novidades','Atualizando…','Não foi possível aplicar. Tente novamente.','Baixando. Verifique novamente em breve.','Ainda não verificado','Botão de atualizações, verificação em segundo plano e novidades. Sem reinícios inesperados.'],
+ de:['Updates','Nach Updates suchen','Jetzt anwenden','Schließen','Prüfung…','Prüfung fehlgeschlagen. Internetverbindung prüfen.','Neueste Version installiert','Update bereit. Alle App-Fenster schließen oder jetzt anwenden.','YASNO aktualisiert','Version','Was ist neu','Aktualisierung…','Anwendung fehlgeschlagen. Erneut versuchen.','Download läuft. Bald erneut prüfen.','Noch nicht geprüft','Update-Schaltfläche, Hintergrundprüfung und Versionshinweise. Kein unerwarteter Neustart.'],
+ fr:['Mises à jour','Vérifier les mises à jour','Appliquer','Fermer','Vérification…','Vérification impossible. Connectez-vous et réessayez.','Dernière version installée','Mise à jour prête. Fermez toutes les fenêtres ou appliquez-la maintenant.','YASNO mis à jour','Version','Nouveautés','Mise à jour…','Échec. Réessayez.','Téléchargement en cours. Réessayez bientôt.','Pas encore vérifié','Bouton de mises à jour, vérification en arrière-plan et nouveautés. Aucun redémarrage inattendu.'],
+ it:['Aggiornamenti','Controlla aggiornamenti','Applica ora','Chiudi','Controllo…','Controllo non riuscito. Connettiti e riprova.','Ultima versione installata','Aggiornamento pronto. Chiudi tutte le finestre o applicalo ora.','YASNO aggiornato','Versione','Novità','Aggiornamento…','Applicazione non riuscita. Riprova.','Download in corso. Ricontrolla a breve.','Non ancora controllato','Pulsante aggiornamenti, controlli in background e novità. Nessun riavvio improvviso.'],
+ ja:['更新','更新を確認','今すぐ適用','閉じる','確認中…','確認できません。接続して再試行してください。','最新バージョンです','更新の準備ができました。すべてのウィンドウを閉じるか、今すぐ適用してください。','YASNOを更新しました','バージョン','更新内容','更新中…','適用できません。再試行してください。','ダウンロード中です。後でもう一度確認してください。','未確認','更新ボタン、バックグラウンド確認、更新内容を追加。突然の再起動はありません。'],
+ ko:['업데이트','업데이트 확인','지금 적용','닫기','확인 중…','확인할 수 없습니다. 인터넷 연결 후 다시 시도하세요.','최신 버전입니다','업데이트 준비 완료. 모든 창을 닫거나 지금 적용하세요.','YASNO 업데이트됨','버전','새로운 기능','업데이트 중…','적용 실패. 다시 시도하세요.','다운로드 중. 잠시 후 확인하세요.','아직 확인하지 않음','업데이트 버튼, 백그라운드 확인 및 변경 내역. 갑작스러운 재시작 없음.'],
+ hi:['अपडेट','अपडेट जाँचें','अभी लागू करें','बंद करें','जाँच जारी…','जाँच नहीं हो सकी। इंटरनेट से जुड़कर फिर कोशिश करें।','नवीनतम संस्करण है','अपडेट तैयार है। सभी विंडो बंद करें या अभी लागू करें।','YASNO अपडेट हुआ','संस्करण','नया क्या है','अपडेट जारी…','लागू नहीं हो सका। फिर कोशिश करें।','डाउनलोड जारी है। थोड़ी देर बाद जाँचें।','अभी जाँच नहीं हुई','अपडेट बटन, पृष्ठभूमि जाँच और बदलावों की सूची। अचानक पुनः आरंभ नहीं।'],
+ id:['Pembaruan','Periksa pembaruan','Terapkan sekarang','Tutup','Memeriksa…','Tidak dapat memeriksa. Hubungkan internet dan coba lagi.','Versi terbaru terpasang','Pembaruan siap. Tutup semua jendela atau terapkan sekarang.','YASNO diperbarui','Versi','Yang baru','Memperbarui…','Gagal menerapkan. Coba lagi.','Mengunduh. Periksa lagi sebentar.','Belum diperiksa','Tombol pembaruan, pemeriksaan latar belakang dan catatan rilis. Tanpa mulai ulang mendadak.'],
+ ar:['التحديثات','التحقق من التحديثات','تطبيق الآن','إغلاق','جارٍ التحقق…','تعذر التحقق. اتصل بالإنترنت وحاول مجددًا.','لديك أحدث إصدار','التحديث جاهز. أغلق جميع النوافذ أو طبّقه الآن.','تم تحديث YASNO','الإصدار','ما الجديد','جارٍ التحديث…','تعذر التطبيق. حاول مجددًا.','جارٍ التنزيل. تحقق بعد قليل.','لم يتم التحقق بعد','زر للتحديثات وفحص في الخلفية وسجل التغييرات. دون إعادة تشغيل مفاجئة.'],
+ tr:['Güncellemeler','Güncellemeleri denetle','Şimdi uygula','Kapat','Denetleniyor…','Denetlenemedi. İnternete bağlanıp tekrar deneyin.','En son sürüm yüklü','Güncelleme hazır. Tüm pencereleri kapatın veya şimdi uygulayın.','YASNO güncellendi','Sürüm','Yenilikler','Güncelleniyor…','Uygulanamadı. Tekrar deneyin.','İndiriliyor. Biraz sonra denetleyin.','Henüz denetlenmedi','Güncelleme düğmesi, arka plan denetimi ve sürüm notları. Beklenmedik yeniden başlatma yok.']
 };
-const FEEDBACK_RELEASE_NOTES={en:'Simplified problem reports: clearer questions, answer spaces and separate website and Google Play versions. Emails are never sent automatically.',ru:'Сообщить о проблеме стало проще: понятные вопросы, место для ответов и отдельные версии сайта и приложения из Google Play. Автоматической отправки нет.',es:'Informes más sencillos: preguntas claras, espacio para respuestas y versiones web y de Google Play separadas. Sin envío automático.',pt:'Relatos mais simples: perguntas claras, espaço para respostas e versões do site e do Google Play separadas. Sem envio automático.',de:'Einfachere Problemmeldungen mit klaren Fragen, Platz für Antworten und getrennten Web- und Google-Play-Versionen. Kein automatischer Versand.',fr:'Signalement simplifié : questions claires, espace pour les réponses et versions web et Google Play distinctes. Aucun envoi automatique.',it:'Segnalazioni più semplici: domande chiare, spazio per risposte e versioni web e Google Play separate. Nessun invio automatico.',ja:'問題報告を改善：分かりやすい質問、回答欄、ウェブ版とGoogle Play版の区別。自動送信はありません。',ko:'문제 신고 개선: 쉬운 질문, 답변 공간, 웹 및 Google Play 버전 구분. 자동 전송 없음.',hi:'समस्या बताना आसान: स्पष्ट सवाल, जवाब की जगह और अलग वेबसाइट तथा Google Play संस्करण। अपने आप ईमेल नहीं भेजा जाता।',id:'Laporan masalah lebih mudah: pertanyaan jelas, ruang jawaban, serta versi situs dan Google Play terpisah. Tidak ada pengiriman otomatis.',ar:'تسهيل الإبلاغ: أسئلة واضحة ومساحة للإجابات وإصدارات منفصلة للموقع وتطبيق Google Play. دون إرسال تلقائي.',tr:'Sorun bildirimi kolaylaştırıldı: açık sorular, yanıt alanları ve ayrı web ve Google Play sürümleri. Otomatik gönderim yok.'};
-const UPDATE_DISPLAY_NOTES={en:'Update details now distinguish the open web version from the available version. Release notes are labelled with their version.',ru:'В обновлениях отдельно указаны открытая и доступная веб-версии. У списка изменений указан номер версии; сообщение об успешном обновлении не совмещается с предложением применить обновление.',es:'Las versiones web abierta y disponible se muestran por separado, con notas identificadas por versión.',pt:'As versões web aberta e disponível aparecem separadamente, com notas identificadas por versão.',de:'Geöffnete und verfügbare Webversion werden getrennt angezeigt. Versionshinweise sind gekennzeichnet.',fr:'Les versions web ouverte et disponible sont distinctes. Les nouveautés indiquent leur version.',it:'Le versioni web aperta e disponibile sono separate. Le novità indicano la versione.',ja:'表示中と利用可能なウェブ版を区別し、更新内容にバージョンを表示します。',ko:'열린 웹 버전과 사용 가능한 버전을 구분하고 변경 내역에 버전을 표시합니다.',hi:'खुले और उपलब्ध वेब संस्करण अलग दिखते हैं। बदलावों के साथ संस्करण दिखता है।',id:'Versi web terbuka dan tersedia dibedakan. Catatan perubahan diberi versi.',ar:'تمييز إصدار الويب المفتوح عن المتاح مع تحديد إصدار سجل التغييرات.',tr:'Açık ve kullanılabilir web sürümleri ayrıldı. Sürüm notları sürüm numarasıyla gösterilir.'};
+const FEEDBACK_RELEASE_NOTES={"en":"Simplified problem reports: clearer questions, answer areas and separate version fields. Emails are never sent automatically.","ru":"Сообщить о проблеме стало проще: понятные вопросы, место для ответов и отдельные поля версий. Автоматической отправки нет.","es":"Informes más sencillos: preguntas claras, espacio para respuestas y campos de versión separados. Sin envío automático.","pt":"Relatos mais simples: perguntas claras, espaço para respostas e campos de versão separados. Sem envio automático.","de":"Einfachere Problemmeldungen mit klaren Fragen, Platz für Antworten und getrennten Versionsfeldern. Kein automatischer Versand.","fr":"Signalement simplifié : questions claires, espace pour les réponses et champs de version distincts. Aucun envoi automatique.","it":"Segnalazioni più semplici: domande chiare, spazio per risposte e campi versione separati. Nessun invio automatico.","ja":"問題報告を改善：分かりやすい質問、回答欄、バージョン欄を分けて表示。自動送信はありません。","ko":"문제 신고 개선: 쉬운 질문, 답변 공간, 버전 필드를 분리했습니다. 자동 전송 없음.","hi":"समस्या बताना आसान: स्पष्ट सवाल, जवाब की जगह और अलग संस्करण फ़ील्ड। अपने आप ईमेल नहीं भेजा जाता।","id":"Laporan masalah lebih mudah: pertanyaan jelas, ruang jawaban, serta bidang versi terpisah. Tidak ada pengiriman otomatis.","ar":"تسهيل الإبلاغ: أسئلة واضحة ومساحة للإجابات وحقول إصدار منفصلة. دون إرسال تلقائي.","tr":"Sorun bildirimi kolaylaştırıldı: açık sorular, yanıt alanları ve ayrı sürüm alanları. Otomatik gönderim yok."};
+const UPDATE_DISPLAY_NOTES={"en":"Update details show the current version and the available version. Release notes are labelled with their version.","ru":"В обновлениях показаны текущая и доступная версии. У списка изменений указан номер версии.","es":"Los detalles muestran la versión actual y la disponible. Las novedades indican su versión.","pt":"Os detalhes mostram a versão atual e a disponível. As novidades indicam a versão.","de":"Die Details zeigen die aktuelle und die verfügbare Version. Versionshinweise sind gekennzeichnet.","fr":"Les détails indiquent la version actuelle et la version disponible. Les nouveautés précisent leur version.","it":"I dettagli mostrano la versione attuale e quella disponibile. Le novità indicano la versione.","ja":"現在のバージョンと利用可能なバージョンを表示し、更新内容にバージョンを記載します。","ko":"현재 버전과 사용 가능한 버전을 표시하고 변경 내역에 버전을 표시합니다.","hi":"वर्तमान और उपलब्ध संस्करण दिखते हैं। बदलावों के साथ संस्करण दिखता है।","id":"Detail menampilkan versi saat ini dan versi tersedia. Catatan perubahan diberi versi.","ar":"تعرض التفاصيل الإصدار الحالي والمتاح، مع تحديد إصدار سجل التغييرات.","tr":"Ayrıntılar geçerli ve kullanılabilir sürümü gösterir. Sürüm notları sürüm numarasıyla belirtilir."};
 const REVIEW_REMOVAL_NOTES={en:'The review button has been removed. Report a problem is still available.',ru:'Кнопка отзыва убрана. «Сообщить о проблеме» остаётся доступной.',es:'Se ha retirado el botón de reseñas. Informar de un problema sigue disponible.',pt:'O botão de avaliação foi removido. Relatar um problema continua disponível.',de:'Die Bewertungsschaltfläche wurde entfernt. Problem melden bleibt verfügbar.',fr:'Le bouton d’avis a été retiré. Signaler un problème reste disponible.',it:'Il pulsante delle recensioni è stato rimosso. Segnala un problema resta disponibile.',ja:'レビューのボタンを削除しました。問題の報告は引き続き利用できます。',ko:'리뷰 버튼을 삭제했습니다. 문제 신고는 계속 사용할 수 있습니다.',hi:'समीक्षा बटन हटा दिया गया है। समस्या बताने का विकल्प उपलब्ध है।',id:'Tombol ulasan dihapus. Laporkan masalah tetap tersedia.',ar:'تمت إزالة زر التقييم. يظل الإبلاغ عن مشكلة متاحًا.',tr:'Yorum düğmesi kaldırıldı. Sorun bildir kullanılabilir durumda.'};
 const WEEK_CHART_NOTES={en:'Weekly chart: readable days, aligned temperatures and separate precipitation. Swipe horizontally on small screens.',ru:'Недельный график: свободные подписи дней, ровные строки температур и отдельная полоса осадков. На небольшом экране можно листать по горизонтали.',es:'Gráfico semanal: días legibles, temperaturas alineadas y precipitaciones separadas. Desliza horizontalmente en pantallas pequeñas.',pt:'Gráfico semanal: dias legíveis, temperaturas alinhadas e precipitação separada. Deslize na horizontal em telas pequenas.',de:'Wochenkurve mit lesbaren Tagen, ausgerichteten Temperaturen und separatem Niederschlag. Auf kleinen Bildschirmen seitlich wischen.',fr:'Graphique hebdomadaire : jours lisibles, températures alignées et précipitations séparées. Défilement horizontal sur petit écran.',it:'Grafico settimanale: giorni leggibili, temperature allineate e precipitazioni separate. Scorri in orizzontale sugli schermi piccoli.',ja:'週間グラフ：読みやすい日付、整列した気温、独立した降水量表示。小さな画面では横にスクロールできます。',ko:'주간 그래프: 읽기 쉬운 날짜, 정렬된 기온과 별도 강수량 영역. 작은 화면에서는 가로로 스크롤하세요.',hi:'साप्ताहिक चार्ट: स्पष्ट दिन, व्यवस्थित तापमान और अलग वर्षा क्षेत्र। छोटी स्क्रीन पर क्षैतिज स्क्रॉल करें।',id:'Grafik mingguan: hari mudah dibaca, suhu sejajar dan curah hujan terpisah. Geser mendatar di layar kecil.',ar:'الرسم الأسبوعي: أيام واضحة ودرجات حرارة مرتبة ومساحة منفصلة للهطول. مرّر أفقيًا على الشاشات الصغيرة.',tr:'Haftalık grafik: okunaklı günler, hizalı sıcaklıklar ve ayrı yağış alanı. Küçük ekranlarda yatay kaydırın.'};
 const SEARCH_RELEASE_NOTES={en:'Improved place search: more results, international names, small villages and a scrollable list with place names and regions. Country or region after a comma remains optional.',ru:'Улучшен поиск мест: больше результатов, международные названия, небольшие деревни и прокручиваемый список с названиями и регионами. Страну или область через запятую указывать необязательно.',es:'Búsqueda mejorada: más resultados, nombres internacionales, pueblos pequeños y lista desplazable con nombres y regiones. País o región tras una coma opcionales.',pt:'Busca melhorada: mais resultados, nomes internacionais, pequenas localidades e lista rolável com nomes e regiões. País ou região após vírgula são opcionais.',de:'Verbesserte Ortssuche: mehr Treffer, internationale Namen, kleine Dörfer und eine scrollbare Liste mit Namen und Regionen. Land oder Region nach einem Komma bleiben optional.',fr:'Recherche améliorée : plus de résultats, noms internationaux, petits villages et liste défilante avec noms et régions. Pays ou région après une virgule facultatifs.',it:'Ricerca migliorata: più risultati, nomi internazionali, piccoli villaggi ed elenco scorrevole con nomi e regioni. Paese o regione dopo una virgola facoltativi.',ja:'地名検索を改善：検索結果、国際的な名称、小さな村に対応し、地名と地域をスクロール一覧で表示します。カンマの後の国や地域は任意です。',ko:'장소 검색 개선: 더 많은 결과, 국제 지명, 작은 마을과 지명·지역이 표시되는 스크롤 목록. 쉼표 뒤 국가나 지역은 선택 사항입니다.',hi:'स्थान खोज में सुधार: अधिक परिणाम, अंतरराष्ट्रीय नाम, छोटे गाँव और नाम व क्षेत्र वाली स्क्रॉल सूची। अल्पविराम के बाद देश या क्षेत्र लिखना वैकल्पिक है।',id:'Pencarian tempat ditingkatkan: lebih banyak hasil, nama internasional, desa kecil dan daftar gulir dengan nama serta wilayah. Negara atau wilayah setelah koma tetap opsional.',ar:'تحسين البحث عن الأماكن: نتائج أكثر وأسماء دولية وقرى صغيرة وقائمة قابلة للتمرير بأسماء الأماكن والمناطق. تحديد الدولة أو المنطقة بعد فاصلة اختياري.',tr:'Yer araması iyileştirildi: daha fazla sonuç, uluslararası adlar, küçük köyler ve adlarla bölgeleri gösteren kaydırılabilir liste. Virgülden sonra ülke veya bölge isteğe bağlıdır.'};
@@ -1107,19 +1111,19 @@ tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ı
 };
 // Embed the matching UPDATES.md entry for offline use and its translations.
 const openReleaseNotes={
- "en": "Fixed the “My location” tap when location is blocked: a notice appears instantly and the app’s system settings open — no spinner, no frozen buttons. Removed heavy blur effects for smoother scrolling and dialogs, enabled WebView hardware acceleration and pre-loaded settings content so buttons respond instantly.",
- "ru": "Исправлена кнопка «Моё местоположение» при запрещённой геолокации: сразу появляется уведомление и открываются системные настройки приложения — без спиннера и зависших кнопок. Убраны тяжёлые эффекты размытия для плавной прокрутки и диалогов, включено аппаратное ускорение WebView и предварительная загрузка настроек, чтобы кнопки отвечали мгновенно.",
- "es": "Corregido el toque en «Mi ubicación» cuando la ubicación está bloqueada: aparece un aviso al instante y se abren los ajustes del sistema de la app, sin rueda de carga ni botones congelados. Eliminados los efectos pesados de desenfoque para un desplazamiento y diálogos más fluidos, activada la aceleración por hardware de WebView y precargados los ajustes para una respuesta inmediata.",
- "pt": "Corrigido o toque em «Minha localização» quando a localização está bloqueada: um aviso aparece na hora e as configurações do sistema do app abrem — sem carregamento nem botões travados. Removidos os efeitos pesados de desfoque para rolagem e diálogos mais fluidos, ativada a aceleração por hardware do WebView e pré-carregadas as configurações para respostas instantâneas.",
- "de": "„Mein Standort“ bei blockiertem Standort reagiert jetzt sofort: Hinweis und Öffnen der Systemeinstellungen der App — ohne Ladekreis oder eingefrorene Schaltflächen. Schwere Unschärfeeffekte entfernt für flüssigeres Scrollen und Dialoge, Hardwarebeschleunigung für WebView aktiviert und Einstellungen vorgeladen für sofortige Reaktion.",
- "fr": "« Ma position » réagit instantanément lorsque la localisation est bloquée : un avis s’affiche et les réglages système de l’appli s’ouvrent — sans roue de chargement ni boutons figés. Effets de flou lourds supprimés pour un défilement et des fenêtres plus fluides, accélération matérielle de WebView activée et réglages préchargés pour une réponse immédiate.",
- "it": "«La mia posizione» con localizzazione bloccata ora risponde subito: avviso immediato e apertura delle impostazioni di sistema dell’app, senza rotellina né pulsanti bloccati. Rimossi gli effetti di sfocatura pesanti per scorrimento e finestre più fluidi, attivata l’accelerazione hardware di WebView e precaricate le impostazioni per una risposta istantanea.",
- "ja": "位置情報がブロックされているときの「現在地」タップを修正しました。通知を即座に表示し、アプリのシステム設定を開きます。読み込み表示やボタンの固まりはありません。重いぼかし効果を廃止してスクロールとダイアログを滑らかにし、WebViewのハードウェアアクセラレーションを有効化、設定内容を先読みしてボタンの反応を瞬時にしました。",
- "ko": "위치가 차단된 상태에서 «내 위치»를 누르면 이제 즉시 안내가 표시되고 앱의 시스템 설정이 열립니다. 로딩 표시나 멈춘 버튼이 없습니다. 무거운 흐림 효과를 제거해 스크롤과 대화상자를 부드럽게 하고, WebView 하드웨어 가속을 켜고 설정 내용을 미리 불러와 버튼이 즉시 반응하도록 했습니다.",
- "hi": "स्थान अवरुद्ध होने पर «मेरा स्थान» टैप को ठीक किया गया: तुरंत सूचना दिखती है और ऐप की सिस्टम सेटिंग खुलती है — न स्पिनर, न अटके बटन। सुगम स्क्रॉल और डायलॉग के लिए भारी धुंधले प्रभाव हटाए गए, WebView हार्डवेयर एक्सेलेरेशन सक्षम किया और तुरंत प्रतिक्रिया के लिए सेटिंग्स पहले से लोड की गईं।",
- "id": "Ketukan «Lokasi saya» saat lokasi diblokir kini langsung menampilkan pemberitahuan dan membuka setelan sistem aplikasi — tanpa spinner atau tombol macet. Efek blur berat dihapus agar gulir dan dialog lebih mulus, akselerasi perangkat keras WebView diaktifkan, dan setelan dimuat lebih awal agar tombol langsung merespons.",
- "ar": "أُصلح الضغط على «موقعي» عند حظر الموقع: تظهر ملاحظة فورًا وتُفتح إعدادات النظام الخاصة بالتطبيق — دون مؤشر تحميل أو تجمّد للأزرار. أُزيلت تأثيرات التمويه الثقيلة لتمرير ونوافذ أكثر سلاسة، وفُعّل التسريع العتادي في WebView، وحُمّلت الإعدادات مسبقًا لاستجابة فورية.",
- "tr": "Konum engelliyken «Konumum» düğmesi artık anında bildirim gösterir ve uygulamanın sistem ayarlarını açar — dönen simge veya donan düğme yok. Daha akıcı kaydırma ve pencereler için ağır bulanıklık efektleri kaldırıldı, WebView donanım hızlandırması açıldı ve ayarlar önceden yüklendi."
+  "en": "• Home-screen widget: a live multi-layer atmosphere (morning, day, evening, night) with weather effects — sun glow, stars, rain, snow, frost and storm — plus exact vector weather icons from the app. One centred “Open full app” button; the card itself is not clickable.\n• Visibility units in Settings: kilometres or miles, placed right after Pressure. The choice is saved on the device and applied instantly.\n• Blocked location now shows a short universal notice and immediately opens App info; after permission is granted, returning to the app requests the location at once.\n• Audit fixes: About shows the current app version and a working Google Play link, the Google Play review button is available, widget and notification-panel switches update immediately, and the interface wording is consistent.",
+  "ru": "• Виджет на рабочем столе: живая многослойная атмосфера (утро, день, вечер, ночь) с эффектами погоды — солнечное свечение, звёзды, дождь, снег, мороз и гроза — и точные векторные иконки погоды из приложения. Одна жёлтая кнопка «Открыть полностью» по центру; фон карточки не кликабельный.\n• Единицы видимости в настройках: километры или мили, сразу после «Давления». Выбор сохраняется на устройстве и применяется мгновенно.\n• При запрещённой геолокации показывается короткое универсальное уведомление и сразу открывается экран «О приложении»; после выдачи разрешения при возврате в приложение местоположение запрашивается сразу.\n• Исправления аудита: в «О приложении» отображается актуальная версия и рабочая ссылка Google Play, кнопка отзыва в Google Play доступна, переключатели виджета и панели уведомлений обновляются сразу, а формулировки интерфейса согласованы.",
+  "es": "• Widget en la pantalla de inicio: atmósfera viva por capas (mañana, día, tarde, noche) con efectos meteorológicos — sol, estrellas, lluvia, nieve, escarcha y tormenta — e iconos vectoriales exactos de la app. Un botón central «Abrir aplicación completa»; el fondo de la tarjeta no es pulsable.\n• Unidades de visibilidad en Ajustes: kilómetros o millas, justo después de Presión. La elección se guarda en el dispositivo y se aplica al instante.\n• Si la ubicación está bloqueada, aparece un aviso breve universal y se abre Información de la app; al conceder el permiso, al volver se solicita la ubicación de inmediato.\n• Correcciones de auditoría: Acerca de muestra la versión actual y un enlace funcional a Google Play, el botón de reseñas está disponible, los interruptores del widget y del panel de notificaciones se actualizan al instante y los textos de la interfaz son coherentes.",
+  "pt": "• Widget na tela inicial: atmosfera viva em camadas (manhã, dia, tarde, noite) com efeitos do tempo — sol, estrelas, chuva, neve, geada e tempestade — e ícones vetoriais exatos do app. Um botão central «Abrir aplicativo completo»; o fundo do cartão não é clicável.\n• Unidades de visibilidade nas configurações: quilômetros ou milhas, logo após Pressão. A escolha é salva no dispositivo e aplicada na hora.\n• Com a localização bloqueada, aparece um aviso curto universal e as Informações do app abrem imediatamente; ao conceder a permissão, ao voltar o local é solicitado na hora.\n• Correções da auditoria: Sobre mostra a versão atual e um link funcional do Google Play, o botão de avaliação está disponível, os interruptores do widget e do painel de notificações atualizam na hora e os textos da interface são consistentes.",
+  "de": "• Startbildschirm-Widget: lebendige mehrschichtige Atmosphäre (Morgen, Tag, Abend, Nacht) mit Wettereffekten — Sonnenglanz, Sterne, Regen, Schnee, Frost und Gewitter — und exakten Vektor-Wettersymbolen aus der App. Eine zentrierte Schaltfläche „Vollständige App öffnen“; der Kartenhintergrund ist nicht anklickbar.\n• Sichtweiten-Einheiten in den Einstellungen: Kilometer oder Meilen, direkt nach „Luftdruck“. Die Auswahl wird auf dem Gerät gespeichert und sofort angewendet.\n• Bei blockiertem Standort erscheint ein kurzer universeller Hinweis und die App-Info öffnet sofort; nach erteilter Berechtigung wird der Standort beim Zurückkehren unmittelbar abgefragt.\n• Audit-Korrekturen: „Über“ zeigt die aktuelle App-Version und einen funktionierenden Google-Play-Link, die Google-Play-Bewertung ist verfügbar, Widget- und Benachrichtigungsschalter aktualisieren sofort, und die Oberflächentexte sind einheitlich.",
+  "fr": "• Widget d’écran d’accueil : atmosphère vivante multicouche (matin, jour, soir, nuit) avec effets météo — soleil, étoiles, pluie, neige, givre et orage — et icônes vectorielles exactes de l’application. Un bouton centré « Ouvrir l’application complète » ; le fond de la carte n’est pas cliquable.\n• Unités de visibilité dans les réglages : kilomètres ou miles, juste après Pression. Le choix est enregistré sur l’appareil et appliqué instantanément.\n• Si la position est bloquée, un court avis universel s’affiche et les infos de l’application s’ouvrent aussitôt ; après autorisation, la position est demandée dès le retour.\n• Corrections d’audit : À propos affiche la version actuelle et un lien Google Play fonctionnel, le bouton d’avis Google Play est disponible, les interrupteurs du widget et du volet de notifications réagissent immédiatement, et les textes de l’interface sont cohérents.",
+  "it": "• Widget nella schermata Home: atmosfera viva a più livelli (mattina, giorno, sera, notte) con effetti meteo — sole, stelle, pioggia, neve, brina e temporale — e icone vettoriali esatte dell’app. Un pulsante centrale «Apri app completa»; lo sfondo della scheda non è cliccabile.\n• Unità di visibilità nelle impostazioni: chilometri o miglia, subito dopo Pressione. La scelta viene salvata sul dispositivo e applicata all’istante.\n• Con la posizione bloccata appare un breve avviso universale e si aprono subito le Informazioni app; dopo aver concesso il permesso, al ritorno la posizione viene richiesta immediatamente.\n• Correzioni dell’audit: Informazioni mostra la versione attuale e un link Google Play funzionante, il pulsante recensioni è disponibile, gli interruttori di widget e pannello notifiche si aggiornano subito e i testi dell’interfaccia sono coerenti.",
+  "ja": "• ホーム画面ウィジェット：朝・昼・夕・夜の多層的な空に、太陽の光、星、雨、雪、霜、雷雨などの天気効果を重ね、アプリと同じ正確なベクター天気アイコンを表示します。中央に「完全版を開く」ボタンが1つだけあり、カード背景はクリックできません。\n• 設定に視程の単位を追加：気圧のすぐ後にキロメートルまたはマイル。選択は端末に保存され、すぐに反映されます。\n• 位置情報がブロックされている場合は短い共通の通知を表示してアプリ情報をすぐ開きます。許可後に戻ると位置情報をすぐに取得します。\n• 監査の修正：アプリ情報に現在のバージョンと有効な Google Play リンクを表示し、Google Play のレビューボタンを利用可能にし、ウィジェットと通知パネルのスイッチを即時反映し、インターフェースの文言を統一しました。",
+  "ko": "• 홈 화면 위젯: 아침·낮·저녁·밤의 다층 대기와 햇빛, 별, 비, 눈, 서리, 폭풍 효과, 앱과 동일한 정확한 벡터 날씨 아이콘을 표시합니다. 중앙에 «전체 앱 열기» 버튼 하나만 있으며 카드 배경은 클릭할 수 없습니다.\n• 설정에 가시거리 단위 추가: 기압 바로 뒤에 킬로미터 또는 마일. 선택은 기기에 저장되고 즉시 적용됩니다.\n• 위치가 차단되면 짧은 공통 안내를 표시하고 앱 정보를 즉시 엽니다. 권한을 허용한 뒤 돌아오면 위치를 바로 요청합니다.\n• 감사 수정: 앱 정보에 현재 버전과 작동하는 Google Play 링크를 표시하고, Google Play 리뷰 버튼을 사용할 수 있게 했으며, 위젯과 알림 패널 스위치가 즉시 반영되고, 인터페이스 문구를 일관되게 정리했습니다.",
+  "hi": "• होम स्क्रीन विजेट: सुबह, दिन, शाम और रात का बहुस्तरीय वातावरण, धूप, तारे, बारिश, बर्फ, पाला और तूफ़ान के प्रभाव तथा ऐप जैसे सटीक वेक्टर मौसम आइकन। बीच में केवल एक «पूरा ऐप खोलें» बटन; कार्ड की पृष्ठभूमि क्लिक करने योग्य नहीं है।\n• सेटिंग में दृश्यता इकाइयाँ: दबाव के ठीक बाद किलोमीटर या मील। चयन डिवाइस पर सहेजा जाता है और तुरंत लागू होता है।\n• स्थान अवरुद्ध होने पर छोटी सार्वभौमिक सूचना दिखती है और ऐप जानकारी तुरंत खुलती है; अनुमति देने के बाद वापस आने पर स्थान तुरंत माँगा जाता है।\n• ऑडिट सुधार: ऐप जानकारी में वर्तमान संस्करण और काम करने वाला Google Play लिंक, Google Play समीक्षा बटन उपलब्ध, विजेट और सूचना पैनल स्विच तुरंत अपडेट, और इंटरफ़ेस के शब्द एकरूप।",
+  "id": "• Widget layar utama: atmosfer berlapis yang hidup (pagi, siang, sore, malam) dengan efek cuaca — sinar matahari, bintang, hujan, salju, embun beku, dan badai — serta ikon cuaca vektor yang sama persis dengan aplikasi. Satu tombol «Buka aplikasi lengkap» di tengah; latar kartu tidak dapat diklik.\n• Satuan jarak pandang di Pengaturan: kilometer atau mil, tepat setelah Tekanan. Pilihan disimpan di perangkat dan langsung diterapkan.\n• Saat lokasi diblokir, pemberitahuan singkat universal muncul dan Info aplikasi langsung terbuka; setelah izin diberikan, lokasi langsung diminta saat kembali.\n• Perbaikan audit: Info aplikasi menampilkan versi saat ini dan tautan Google Play yang berfungsi, tombol ulasan Google Play tersedia, sakelar widget dan panel notifikasi langsung diperbarui, dan istilah antarmuka konsisten.",
+  "ar": "• ودجة الشاشة الرئيسية: أجواء حية متعددة الطبقات (صباح، نهار، مساء، ليل) مع تأثيرات الطقس — ضوء الشمس والنجوم والمطر والثلج والصقيع والعاصفة — وأيقونات طقس متجهية مطابقة للتطبيق. زر واحد في الوسط «فتح التطبيق الكامل»؛ خلفية البطاقة غير قابلة للنقر.\n• وحدات مسافة الرؤية في الإعدادات: كيلومترات أو أميال، مباشرة بعد الضغط. يُحفظ الاختيار على الجهاز ويُطبّق فورًا.\n• عند حظر الموقع تظهر ملاحظة قصيرة عامة وتُفتح معلومات التطبيق فورًا؛ وبعد منح الإذن يُطلب الموقع مباشرة عند العودة.\n• إصلاحات التدقيق: تعرض معلومات التطبيق الإصدار الحالي ورابط Google Play العامل، وزر مراجعة Google Play متاح، وتُحدّث مفاتيح الودجة ولوحة الإشعارات فورًا، وصياغة الواجهة متسقة.",
+  "tr": "• Ana ekran widget’ı: sabah, gündüz, akşam ve gece için çok katmanlı canlı atmosfer; güneş ışığı, yıldızlar, yağmur, kar, kırağı ve fırtına efektleri ile uygulamayla aynı vektör hava durumu simgeleri. Ortada tek bir «Tam uygulamayı aç» düğmesi var; kart arka planı tıklanamaz.\n• Ayarlarda görüş birimi: Basınç’tan hemen sonra kilometre veya mil. Seçim cihazda saklanır ve anında uygulanır.\n• Konum engelliyse kısa ve evrensel bir bildirim gösterilir, uygulama bilgileri hemen açılır; izin verildikten sonra geri dönüldüğünde konum anında istenir.\n• Denetim düzeltmeleri: Uygulama hakkında güncel sürüm ve çalışan Google Play bağlantısı gösterilir, Google Play yorum düğmesi kullanılabilir, widget ve bildirim paneli anahtarları anında güncellenir ve arayüz ifadeleri tutarlıdır."
 };
 async function loadOpenReleaseNotes(){
  if(LANG!=='ru'||!navigator.onLine)return;
@@ -1140,7 +1144,7 @@ function compareBuilds(a,b){
 }
 let appUpdateTimer=null,appUpdateChecking=false,appUpdateStatus=14,appUpdateCheckedDate=null,appUpdateCheckedAt='',appUpdateWelcome=false,appUpdateControllerChanged=false;
 // Keep the open page distinct from a release found on the server.
-const APP_VERSION_LABELS={en:['Open web version','Available web version'],ru:['Открытая веб-версия','Доступная веб-версия'],es:['Versión web abierta','Versión web disponible'],pt:['Versão web aberta','Versão web disponível'],de:['Geöffnete Webversion','Verfügbare Webversion'],fr:['Version web ouverte','Version web disponible'],it:['Versione web aperta','Versione web disponibile'],ja:['表示中のウェブ版','利用可能なウェブ版'],ko:['열린 웹 버전','사용 가능한 웹 버전'],hi:['खुला वेब संस्करण','उपलब्ध वेब संस्करण'],id:['Versi web terbuka','Versi web tersedia'],ar:['إصدار الويب المفتوح','إصدار الويب المتاح'],tr:['Açık web sürümü','Kullanılabilir web sürümü']};
+const APP_VERSION_LABELS={"en":["Current version","Available version"],"ru":["Текущая версия","Доступная версия"],"es":["Versión actual","Versión disponible"],"pt":["Versão atual","Versão disponível"],"de":["Aktuelle Version","Verfügbare Version"],"fr":["Version actuelle","Version disponible"],"it":["Versione attuale","Versione disponibile"],"ja":["現在のバージョン","利用可能なバージョン"],"ko":["현재 버전","사용 가능한 버전"],"hi":["वर्तमान संस्करण","उपलब्ध संस्करण"],"id":["Versi saat ini","Versi tersedia"],"ar":["الإصدار الحالي","الإصدار المتاح"],"tr":["Geçerli sürüm","Kullanılabilir sürüm"]};
 let appUpdateAvailableVersion='';
 const updateElement=id=>document.getElementById(id);
 function refreshAppUpdateText(){
@@ -1303,7 +1307,7 @@ const STR_EN={
  foot:'Search across two world databases: Open-Meteo + OpenStreetMap',
  thous:'k people', mln:'M people',
  today:'Today', tomorrow:'Tomorrow',
- kmh:'km/h', mmhg:'mmHg', hpa:'hPa', mm:'mm', cm:'cm', km:'km', m:'m',
+ kmh:'km/h', mmhg:'mmHg', hpa:'hPa', mm:'mm', cm:'cm', km:'km', mi:'mi', m:'m',
  hShort:'h', minShort:'min',
  gust:'gusts up to', toNoon:'up to at noon', coords:'coordinates',
  visL1:'excellent', visL2:'good', visL3:'moderate', visL4:'poor',
@@ -1330,7 +1334,7 @@ privacyAccept:'Continue',
 privacyDecline:'Decline',
 privacyRead:'Read Privacy Policy',
 privacyLicense:'Read SunCalc license',
-geoDeniedDesc:'Location access was denied. Tap Try again to request it once more. If Android does not show a permission dialog, open Settings → Apps → Yasno Weather → Permissions → Location and allow access. You can still search for a city manually.',
+geoDeniedDesc:"Location access is denied. Allow it in app settings.",
 geoRetry:'Try again', geoLater:'Not now',
 privacyWarn:'⚠️ The app cannot work without your consent. Please accept the Privacy Policy to continue.',
 aqi:'Air quality', aqiL1:'Good', aqiL2:'Moderate', aqiL3:'Unhealthy for sensitive groups', aqiL4:'Unhealthy', aqiL5:'Very unhealthy', aqiL6:'Hazardous', pm25:'PM2.5', pm10:'PM10', twilight:'Civil twilight', goldenHour:'Golden hour', dayLonger:'__N__ min longer than yesterday', dayShorter:'__N__ min shorter than yesterday', daySame:'Same length as yesterday', legPrec:'precipitation', d5more:'Show 7 days', d5less:'Show 5 days', refreshing:'Refreshing…', ms:'m/s',
@@ -1429,6 +1433,8 @@ const I18N = {
     "mm": "мм",
     "cm": "см",
     "km": "км",
+
+    "mi": "мили",
     "m": "м",
     "hShort": "ч",
     "minShort": "мин",
@@ -1478,7 +1484,7 @@ const I18N = {
     "wx_hstorm": "Сильная гроза",
     "geoTitle": "Узнать ваше местоположение?",
     "geoDesc": "Местоположение используется для определения места и загрузки погоды. Если вы разрешите геолокацию, координаты устройства напрямую передаются в Open-Meteo для прогноза и в Nominatim для обратного геокодирования. Yasno локально хранит только последнее выбранное место, включая координаты, а не историю местоположений. Названия городов, введённые в поиск, передаются в Nominatim. Город можно ввести вручную.",
-    "geoDeniedDesc": "Доступ к местоположению был отклонён. Нажмите «Повторить попытку», чтобы запросить его ещё раз. Если Android больше не показывает системный запрос, откройте Настройки → Приложения → Yasno Weather → Разрешения → Местоположение и разрешите доступ. Город по-прежнему можно найти вручную.",
+    "geoDeniedDesc": "Доступ к геолокации запрещён. Разрешите его в настройках приложения.",
     "geoRetry": "Повторить попытку",
     "geoLater": "Не сейчас",
     "privacyLicense": "Прочитать лицензию SunCalc",
@@ -1603,6 +1609,8 @@ const I18N = {
     "mm": "mm",
     "cm": "cm",
     "km": "km",
+
+    "mi": "mi",
     "m": "m",
     "hShort": "h",
     "minShort": "min",
@@ -1652,7 +1660,7 @@ const I18N = {
     "wx_hstorm": "Tormenta eléctrica intensa",
     "geoTitle": "¿Quieres permitir conocer tu ubicación?",
     "geoDesc": "Usamos la ubicación para identificar el lugar y cargar el tiempo. Si la permites, las coordenadas del dispositivo se envían directamente a Open-Meteo para el pronóstico y a Nominatim para la geocodificación inversa. Yasno guarda localmente solo el último lugar seleccionado, incluidas sus coordenadas; no conserva un historial de ubicaciones. Los nombres escritos en la búsqueda se envían a Nominatim. También puedes escribir una ciudad manualmente.",
-    "geoDeniedDesc": "Se denegó el acceso a la ubicación. Toca Intentar de nuevo para volver a solicitarlo. Si Android no muestra el diálogo de permiso, abre Ajustes → Aplicaciones → Yasno Weather → Permisos → Ubicación y permite el acceso. También puedes buscar una ciudad manualmente.",
+    "geoDeniedDesc": "Acceso a la ubicación denegado. Permítelo en los ajustes de la aplicación.",
     "geoRetry": "Intentar de nuevo",
     "geoLater": "Ahora no",
     "privacyLicense": "Leer la licencia de SunCalc",
@@ -1777,6 +1785,8 @@ const I18N = {
     "mm": "mm",
     "cm": "cm",
     "km": "km",
+
+    "mi": "mi",
     "m": "m",
     "hShort": "h",
     "minShort": "min",
@@ -1826,7 +1836,7 @@ const I18N = {
     "wx_hstorm": "Trovoada forte",
     "geoTitle": "Permitir localização?",
     "geoDesc": "Usamos a localização para identificar o local e carregar a previsão. Se você permitir, as coordenadas do dispositivo são enviadas diretamente ao Open-Meteo para a previsão e ao Nominatim para a geocodificação reversa. O Yasno guarda localmente apenas o último local selecionado, incluindo as coordenadas; não mantém histórico de localização. Os nomes digitados na busca são enviados ao Nominatim. Você também pode digitar uma cidade manualmente.",
-    "geoDeniedDesc": "O acesso à localização foi negado. Toque em Tentar novamente para solicitá-lo outra vez. Se o Android não mostrar a janela de permissão, abra Configurações → Apps → Yasno Weather → Permissões → Localização e permita o acesso. Você ainda pode pesquisar uma cidade manualmente.",
+    "geoDeniedDesc": "Acesso à localização negado. Permita-o nas configurações do aplicativo.",
     "geoRetry": "Tentar novamente",
     "geoLater": "Agora não",
     "privacyLicense": "Ler a licença do SunCalc",
@@ -1951,6 +1961,8 @@ const I18N = {
     "mm": "mm",
     "cm": "cm",
     "km": "km",
+
+    "mi": "mi",
     "m": "m",
     "hShort": "h",
     "minShort": "Min.",
@@ -2000,7 +2012,7 @@ const I18N = {
     "wx_hstorm": "Schweres Gewitter",
     "geoTitle": "Standort kennen?",
     "geoDesc": "Wir verwenden den Standort, um den Ort zu bestimmen und das Wetter zu laden. Wenn du zustimmst, werden die Koordinaten deines Geräts direkt an Open-Meteo für die Vorhersage und an Nominatim für die umgekehrte Geokodierung gesendet. Yasno speichert lokal nur den zuletzt ausgewählten Ort einschließlich seiner Koordinaten und führt keinen Standortverlauf. In die Suche eingegebene Ortsnamen werden an Nominatim gesendet. Du kannst einen Ort auch manuell eingeben.",
-    "geoDeniedDesc": "Der Standortzugriff wurde abgelehnt. Tippe auf Erneut versuchen, um ihn noch einmal anzufragen. Wenn Android keinen Berechtigungsdialog mehr anzeigt, öffne Einstellungen → Apps → Yasno Weather → Berechtigungen → Standort und erlaube den Zugriff. Du kannst weiterhin manuell nach einer Stadt suchen.",
+    "geoDeniedDesc": "Standortzugriff verweigert. Erlaube ihn in den App-Einstellungen.",
     "geoRetry": "Erneut versuchen",
     "geoLater": "Nicht jetzt",
     "privacyLicense": "SunCalc-Lizenz lesen",
@@ -2125,6 +2137,8 @@ const I18N = {
     "mm": "mm",
     "cm": "cm",
     "km": "km",
+
+    "mi": "mi",
     "m": "m",
     "hShort": "h",
     "minShort": "min",
@@ -2174,7 +2188,7 @@ const I18N = {
     "wx_hstorm": "Violent orage",
     "geoTitle": "Connaître votre position ?",
     "geoDesc": "Nous utilisons la position pour déterminer le lieu et charger la météo. Si vous l’autorisez, les coordonnées de l’appareil sont envoyées directement à Open-Meteo pour les prévisions et à Nominatim pour le géocodage inverse. Yasno stocke localement uniquement le dernier lieu choisi, coordonnées comprises, sans historique de localisation. Les noms saisis dans la recherche sont envoyés à Nominatim. Vous pouvez aussi saisir une ville manuellement.",
-    "geoDeniedDesc": "L’accès à la position a été refusé. Appuyez sur Réessayer pour le demander à nouveau. Si Android n’affiche plus la boîte d’autorisation, ouvrez Paramètres → Applications → Yasno Weather → Autorisations → Position et autorisez l’accès. Vous pouvez toujours rechercher une ville manuellement.",
+    "geoDeniedDesc": "Accès à la position refusé. Autorisez-le dans les réglages de l’application.",
     "geoRetry": "Réessayer",
     "geoLater": "Pas maintenant",
     "privacyLicense": "Lire la licence SunCalc",
@@ -2299,6 +2313,8 @@ const I18N = {
     "mm": "mm",
     "cm": "cm",
     "km": "km",
+
+    "mi": "mi",
     "m": "m",
     "hShort": "h",
     "minShort": "min",
@@ -2348,7 +2364,7 @@ const I18N = {
     "wx_hstorm": "Temporale forte",
     "geoTitle": "Conoscere la tua posizione?",
     "geoDesc": "Usiamo la posizione per identificare il luogo e caricare il meteo. Se autorizzi la geolocalizzazione, le coordinate del dispositivo vengono inviate direttamente a Open-Meteo per le previsioni e a Nominatim per la geocodifica inversa. Yasno salva localmente solo l’ultimo luogo selezionato, comprese le coordinate, senza conservare una cronologia delle posizioni. I nomi digitati nella ricerca vengono inviati a Nominatim. Puoi anche inserire una città manualmente.",
-    "geoDeniedDesc": "L’accesso alla posizione è stato negato. Tocca Riprova per richiederlo di nuovo. Se Android non mostra più la finestra di autorizzazione, apri Impostazioni → App → Yasno Weather → Autorizzazioni → Posizione e consenti l’accesso. Puoi comunque cercare una città manualmente.",
+    "geoDeniedDesc": "Accesso alla posizione negato. Consentilo nelle impostazioni dell’app.",
     "geoRetry": "Riprova",
     "geoLater": "Non ora",
     "privacyLicense": "Leggi la licenza SunCalc",
@@ -2473,6 +2489,8 @@ const I18N = {
     "mm": "mm",
     "cm": "cm",
     "km": "km",
+
+    "mi": "マイル",
     "m": "m",
     "hShort": "時間",
     "minShort": "分",
@@ -2522,7 +2540,7 @@ const I18N = {
     "wx_hstorm": "激しい雷雨",
     "geoTitle": "位置情報を確認しますか？",
     "geoDesc": "場所の特定と天気の取得に位置情報を使います。許可すると、端末の座標は予報取得のためOpen-Meteoへ、逆ジオコーディングのためNominatimへ直接送信されます。Yasnoが端末内に保存する場所は、座標を含む最後に選択した1か所だけで、位置履歴は保存しません。検索に入力した都市名はNominatimへ送信されます。都市は手動でも入力できます。",
-    "geoDeniedDesc": "位置情報へのアクセスは拒否されました。「再試行」をタップしてもう一度リクエストしてください。Androidで許可ダイアログが表示されない場合は、設定 → アプリ → Yasno Weather → 権限 → 位置情報を開き、アクセスを許可してください。都市は手動でも検索できます。",
+    "geoDeniedDesc": "位置情報へのアクセスが拒否されました。アプリの設定で許可してください。",
     "geoRetry": "再試行",
     "geoLater": "今はしない",
     "privacyLicense": "SunCalcライセンスを読む",
@@ -2647,6 +2665,8 @@ const I18N = {
     "mm": "mm",
     "cm": "cm",
     "km": "km",
+
+    "mi": "마일",
     "m": "m",
     "hShort": "시간",
     "minShort": "분",
@@ -2696,7 +2716,7 @@ const I18N = {
     "wx_hstorm": "강한 뇌우",
     "geoTitle": "위치를 확인할까요?",
     "geoDesc": "장소를 확인하고 날씨를 불러오기 위해 위치를 사용합니다. 허용하면 기기 좌표가 예보를 위해 Open-Meteo로, 역지오코딩을 위해 Nominatim으로 직접 전송됩니다. Yasno는 좌표를 포함한 마지막 선택 장소 하나만 기기에 저장하며 위치 기록은 보관하지 않습니다. 검색창에 입력한 도시 이름은 Nominatim으로 전송됩니다. 도시를 직접 입력할 수도 있습니다.",
-    "geoDeniedDesc": "위치 접근이 거부되었습니다. 다시 시도를 눌러 권한을 다시 요청하세요. Android에서 권한 창이 표시되지 않으면 설정 → 앱 → Yasno Weather → 권한 → 위치에서 접근을 허용하세요. 도시를 직접 검색할 수도 있습니다.",
+    "geoDeniedDesc": "위치 접근이 거부되었습니다. 앱 설정에서 허용하세요.",
     "geoRetry": "다시 시도",
     "geoLater": "나중에",
     "privacyLicense": "SunCalc 라이선스 읽기",
@@ -2821,6 +2841,8 @@ const I18N = {
     "mm": "मिमी",
     "cm": "सेमी",
     "km": "किमी",
+
+    "mi": "मील",
     "m": "मी",
     "hShort": "घं",
     "minShort": "मिनट",
@@ -2870,7 +2892,7 @@ const I18N = {
     "wx_hstorm": "तेज़ आंधी-तूफान",
     "geoTitle": "क्या स्थान जानना है?",
     "geoDesc": "स्थान पहचानने और मौसम लोड करने के लिए हम लोकेशन का उपयोग करते हैं। अनुमति मिलने पर डिवाइस के निर्देशांक पूर्वानुमान के लिए सीधे Open-Meteo और रिवर्स जियोकोडिंग के लिए Nominatim को भेजे जाते हैं। Yasno निर्देशांकों सहित केवल आख़िरी चुना हुआ स्थान डिवाइस पर रखता है; स्थानों का इतिहास नहीं रखता। खोज में टाइप किए गए शहर के नाम Nominatim को भेजे जाते हैं। आप शहर मैन्युअल रूप से भी दर्ज कर सकते हैं।",
-    "geoDeniedDesc": "स्थान की अनुमति अस्वीकार कर दी गई। इसे फिर से माँगने के लिए दोबारा कोशिश करें दबाएँ। यदि Android अनुमति संवाद नहीं दिखाता, तो सेटिंग्स → ऐप्स → Yasno Weather → अनुमतियाँ → स्थान खोलकर अनुमति दें। आप शहर को मैन्युअल रूप से भी खोज सकते हैं।",
+    "geoDeniedDesc": "स्थान पहुँच अस्वीकृत है। ऐप सेटिंग में इसकी अनुमति दें।",
     "geoRetry": "दोबारा कोशिश करें",
     "geoLater": "अभी नहीं",
     "privacyLicense": "SunCalc लाइसेंस पढ़ें",
@@ -2995,6 +3017,8 @@ const I18N = {
     "mm": "mm",
     "cm": "cm",
     "km": "km",
+
+    "mi": "mil",
     "m": "m",
     "hShort": "j",
     "minShort": "mnt",
@@ -3044,7 +3068,7 @@ const I18N = {
     "wx_hstorm": "Badai petir hebat",
     "geoTitle": "Izinkan lokasi?",
     "geoDesc": "Lokasi digunakan untuk mengenali tempat dan memuat cuaca. Jika diizinkan, koordinat perangkat dikirim langsung ke Open-Meteo untuk prakiraan dan ke Nominatim untuk geocoding terbalik. Yasno hanya menyimpan tempat terakhir yang dipilih, termasuk koordinatnya, secara lokal; riwayat lokasi tidak disimpan. Nama kota yang diketik dalam pencarian dikirim ke Nominatim. Anda juga dapat memasukkan kota secara manual.",
-    "geoDeniedDesc": "Akses lokasi ditolak. Ketuk Coba lagi untuk memintanya kembali. Jika Android tidak menampilkan dialog izin, buka Setelan → Aplikasi → Yasno Weather → Izin → Lokasi lalu izinkan akses. Anda tetap dapat mencari kota secara manual.",
+    "geoDeniedDesc": "Akses lokasi ditolak. Izinkan di setelan aplikasi.",
     "geoRetry": "Coba lagi",
     "geoLater": "Jangan sekarang",
     "privacyLicense": "Baca lisensi SunCalc",
@@ -3169,6 +3193,8 @@ const I18N = {
     "mm": "مم",
     "cm": "سم",
     "km": "كم",
+
+    "mi": "ميل",
     "m": "م",
     "hShort": "س",
     "minShort": "د",
@@ -3218,7 +3244,7 @@ const I18N = {
     "wx_hstorm": "عاصفة رعدية شديدة",
     "geoTitle": "هل تريد معرفة موقعك؟",
     "geoDesc": "نستخدم الموقع لتحديد المكان وتحميل الطقس. عند السماح بذلك، تُرسل إحداثيات الجهاز مباشرةً إلى Open-Meteo للتوقعات وإلى Nominatim للترميز الجغرافي العكسي. يحتفظ Yasno محليًا بآخر مكان محدد فقط، مع إحداثياته، ولا يحتفظ بسجل للمواقع. تُرسل أسماء المدن المكتوبة في البحث إلى Nominatim. ويمكنك إدخال المدينة يدويًا أيضًا.",
-    "geoDeniedDesc": "تم رفض الوصول إلى الموقع. اضغط على «إعادة المحاولة» لطلبه مجددًا. إذا لم يعرض Android نافذة الإذن، فافتح الإعدادات ← التطبيقات ← Yasno Weather ← الأذونات ← الموقع واسمح بالوصول. لا يزال بإمكانك البحث عن مدينة يدويًا.",
+    "geoDeniedDesc": "تم رفض الوصول إلى الموقع. اسمح به في إعدادات التطبيق.",
     "geoRetry": "إعادة المحاولة",
     "geoLater": "ليس الآن",
     "privacyLicense": "قراءة ترخيص SunCalc",
@@ -3343,6 +3369,8 @@ const I18N = {
     "mm": "mm",
     "cm": "cm",
     "km": "km",
+
+    "mi": "mil",
     "m": "m",
     "hShort": "sa",
     "minShort": "dk",
@@ -3392,7 +3420,7 @@ const I18N = {
     "wx_hstorm": "Şiddetli gök gürültülü fırtına",
     "geoTitle": "Konumunuz bilinsin mi?",
     "geoDesc": "Yeri belirlemek ve hava durumunu yüklemek için konumu kullanıyoruz. İzin verirseniz cihaz koordinatları tahmin için doğrudan Open-Meteo’ya, ters geocoding için Nominatim’e gönderilir. Yasno koordinatlarıyla birlikte yalnızca son seçilen yeri yerel olarak saklar; konum geçmişi tutmaz. Aramaya yazılan şehir adları Nominatim’e gönderilir. Şehri elle de girebilirsiniz.",
-    "geoDeniedDesc": "Konum erişimi reddedildi. Yeniden istemek için Tekrar dene’ye dokunun. Android izin penceresini göstermiyorsa Ayarlar → Uygulamalar → Yasno Weather → İzinler → Konum bölümünü açıp erişime izin verin. Şehri elle aramaya devam edebilirsiniz.",
+    "geoDeniedDesc": "Konum erişimi reddedildi. Uygulama ayarlarından izin verin.",
     "geoRetry": "Tekrar dene",
     "geoLater": "Şimdi değil",
     "privacyLicense": "SunCalc lisansını oku",
@@ -3499,22 +3527,21 @@ function translateDict(code){
 const PLAY_STORE_LABELS={en:'Download on Google Play',ru:'Скачать в Google Play',es:'Descargar en Google Play',pt:'Baixar no Google Play',de:'Bei Google Play herunterladen',fr:'Télécharger sur Google Play',it:'Scarica su Google Play',ja:'Google Play でダウンロード',ko:'Google Play에서 다운로드',hi:'Google Play से डाउनलोड करें',id:'Unduh di Google Play',ar:'التنزيل من Google Play',tr:'Google Play\'den indirin'};
 const WEATHER_ERROR_TITLES={en:'Weather data unavailable',ru:'Данные о погоде недоступны',es:'Datos meteorológicos no disponibles',pt:'Dados meteorológicos indisponíveis',de:'Wetterdaten nicht verfügbar',fr:'Données météo indisponibles',it:'Dati meteorologici non disponibili',ja:'気象データを取得できません',ko:'날씨 데이터를 불러올 수 없습니다',hi:'मौसम का डेटा उपलब्ध नहीं है',id:'Data cuaca tidak tersedia',ar:'بيانات الطقس غير متاحة',tr:'Hava durumu verileri kullanılamıyor'};
 const GEO_DISABLED_TEXT={
- en:'Location access is blocked. Allow it in App info → Permissions → Location.',
- ru:'Доступ к геолокации запрещён. Разрешите его в «О приложении» → Разрешения → Геолокация.',
- es:'Acceso a la ubicación bloqueado. Permítelo en Información de la app → Permisos → Ubicación.',
- pt:'Acesso à localização bloqueado. Permita em Informações do app → Permissões → Localização.',
- de:'Standortzugriff blockiert. Erlaube ihn in App-Info → Berechtigungen → Standort.',
- fr:'Accès à la position bloqué. Autorisez-le dans Infos sur l’appli → Autorisations → Position.',
- it:'Accesso alla posizione bloccato. Consentilo in Informazioni app → Autorizzazioni → Posizione.',
- ja:'位置情報へのアクセスがブロックされています。アプリ情報 → 権限 → 位置情報 で許可してください。',
- ko:'위치 접근이 차단되었습니다. 앱 정보 → 권한 → 위치에서 허용하세요.',
- hi:'स्थान तक पहुँच अवरुद्ध है। ऐप जानकारी → अनुमतियाँ → स्थान में इसकी अनुमति दें।',
- id:'Akses lokasi diblokir. Izinkan di Info aplikasi → Izin → Lokasi.',
- ar:'تم حظر الوصول إلى الموقع. اسمح به من معلومات التطبيق ← الأذونات ← الموقع.',
- tr:'Konum erişimi engellendi. Uygulama bilgileri → İzinler → Konum bölümünden izin verin.'
+ en:'Allow location access in app settings',
+ ru:'Разрешите доступ к геолокации в настройках приложения',
+ es:'Permite el acceso a la ubicación en los ajustes de la app',
+ pt:'Permita o acesso à localização nas configurações do app',
+ de:'Erlaube den Standortzugriff in den App-Einstellungen',
+ fr:'Autorisez l’accès à la position dans les réglages de l’appli',
+ it:'Consenti l’accesso alla posizione nelle impostazioni dell’app',
+ ja:'アプリの設定で位置情報へのアクセスを許可してください',
+ ko:'앱 설정에서 위치 접근을 허용하세요',
+ hi:'ऐप सेटिंग में स्थान की अनुमति दें',
+ id:'Izinkan akses lokasi di setelan aplikasi',
+ ar:'اسمح بالوصول إلى الموقع من إعدادات التطبيق',
+ tr:'Uygulama ayarlarından konum erişimine izin verin'
 };
 function t(key){
-  if(key==='geoDeniedDesc') return settingsText('geoManualIntro')+' '+settingsText(installedYasno()?'geoApp':'geoBrowser');
   if(key==='geoBlocked') return GEO_DISABLED_TEXT[LANG]||GEO_DISABLED_TEXT.en;
   if(key==='playStore') return PLAY_STORE_LABELS[LANG]||PLAY_STORE_LABELS.en;
   return key==='weatherErrorTitle' ? (WEATHER_ERROR_TITLES[LANG]||WEATHER_ERROR_TITLES.en) : (STR[key] || STR_EN[key] || key);
@@ -3753,7 +3780,9 @@ try{const tf=localStorage.getItem('yasno-time-format');if(tf==='12'||tf==='24')s
 try{ const w=localStorage.getItem('yasno-wind-unit'); if(['ms','kmh','mph','kn','bft'].includes(w)) savedWindUnit=w; }catch(e){}
 try{ const pr=localStorage.getItem('yasno-pressure-unit'); if(['mmhg','hpa','mbar','kpa','inhg'].includes(pr)) savedPressureUnit=pr; }catch(e){}
 try{ if(localStorage.getItem('yasno-aqi-scale')==='eu') savedAqiScale='eu'; }catch(e){}
-const state = { unit:savedUnit, windUnit:savedWindUnit, precipUnit:savedPrecipUnit, pressureUnit:savedPressureUnit, aqiScale:savedAqiScale, data:null, place:null, ctrl:null, lastPlace:null, astro:null, lastWeatherAt:0, cached:false, aqi:null, d5n:savedDays };
+let savedVisibilityUnit='km';
+try{ if(localStorage.getItem('yasno-visibility-unit')==='mi') savedVisibilityUnit='mi'; }catch(e){}
+const state = { unit:savedUnit, windUnit:savedWindUnit, precipUnit:savedPrecipUnit, pressureUnit:savedPressureUnit, aqiScale:savedAqiScale, visibilityUnit:savedVisibilityUnit, data:null, place:null, ctrl:null, lastPlace:null, astro:null, lastWeatherAt:0, cached:false, aqi:null, d5n:savedDays };
 let locationIntent=0, geoRequestId=0;
 let geoShortcutPending=new URLSearchParams(location.search).get('action')==='geo';
 const WEATHER_CACHE_KEY='yasno-last-weather';
@@ -3909,6 +3938,7 @@ function precipNum(mm){
 }
 function precipText(mm){return Number.isFinite(mm)?precipNum(mm)+' '+precipUnitLabel(mm):'—';}
 function windUnitLabel(){ return state.windUnit==='bft'?t('bft'):t(state.windUnit); }
+function visUnitLabel(){ return state.visibilityUnit==='mi'?t('mi'):t('km'); }
 function pressNum(hPa){ if(!Number.isFinite(hPa))return '—';const u=state.pressureUnit; if(u==='kpa') return fmt1(hPa/10); if(u==='inhg') return fmt2(hPa*0.02953); return fmt(u==='mmhg'?hPa*0.750062:hPa); }
 function pressUnitLabel(){ return state.pressureUnit==='inhg'?'inHg':t(state.pressureUnit); }
 function pressDiffNum(dHp){ const u=state.pressureUnit, mag=u==='kpa'?fmt2(Math.abs(dHp)/10):u==='inhg'?fmt2(Math.abs(dHp)*0.02953):u==='mmhg'?fmt(Math.abs(dHp)*0.750062):fmt1(Math.abs(dHp)); return [fmt(0),fmt1(0),fmt2(0)].includes(mag)?mag:(dHp>0?'+':'−')+mag; }
@@ -3940,12 +3970,12 @@ function maxGust24h(hourly,jNow){ const arr=hourly&&hourly.wind_gusts_10m; if(!A
 function refreshUnitsUI(){
  if(!state.data)$('#precipVal i').textContent=precipUnitLabel();
  $('#unit').querySelectorAll('button').forEach(b=>{const on=b.dataset.u===state.unit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
- [['windUnit','windUnit'],['precipUnit','precipUnit'],['pressureUnit','pressureUnit'],['aqiScale','aqiScale']].forEach(pair=>{
+ [['windUnit','windUnit'],['precipUnit','precipUnit'],['pressureUnit','pressureUnit'],['visibilityUnit','visibilityUnit'],['aqiScale','aqiScale']].forEach(pair=>{
   $('#'+pair[0]).querySelectorAll('button').forEach(b=>{const on=b.dataset.v===state[pair[1]];b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
  });
- $('#unitsCurrent').textContent=windUnitLabel()+' · '+precipUnitLabel()+' · '+pressUnitLabel()+' · '+aqiScaleLabel();
+ $('#unitsCurrent').textContent=windUnitLabel()+' · '+precipUnitLabel()+' · '+pressUnitLabel()+' · '+visUnitLabel()+' · '+aqiScaleLabel();
 }
-const unitSettings={unit:['yasno-unit','c','f','k'],windUnit:['yasno-wind-unit','kmh','ms','mph','kn','bft'],precipUnit:['yasno-precip-unit','mm','lm2','in'],pressureUnit:['yasno-pressure-unit','mmhg','hpa','mbar','kpa','inhg'],aqiScale:['yasno-aqi-scale','us','eu']};
+const unitSettings={unit:['yasno-unit','c','f','k'],windUnit:['yasno-wind-unit','kmh','ms','mph','kn','bft'],precipUnit:['yasno-precip-unit','mm','lm2','in'],pressureUnit:['yasno-pressure-unit','mmhg','hpa','mbar','kpa','inhg'],visibilityUnit:['yasno-visibility-unit','km','mi'],aqiScale:['yasno-aqi-scale','us','eu']};
 window.addEventListener('storage',event=>{
  for(const [name,[key,...choices]] of Object.entries(unitSettings)){
   if(event.key!==null&&event.key!==key)continue;
@@ -4370,6 +4400,7 @@ async function requestGeo(silent=false){
   // the WebView UI): show the localized toast and open App info instantly.
   const nativeState=nativeGeoStatus();
   if(nativeState==='denied'&&!silent){
+    if(typeof window.YasnoGeoRequestRetry==='function')window.YasnoGeoRequestRetry();
     toast(t('geoBlocked'));
     openNativeAppSettings();
     return;
@@ -4534,7 +4565,7 @@ $('#unit').addEventListener('click',e=>{
   state.unit=b.dataset.u;
   applyUnits('unit');
 });
-for(const group of [['windUnit','windUnit'],['precipUnit','precipUnit'],['pressureUnit','pressureUnit'],['aqiScale','aqiScale']]){
+for(const group of [['windUnit','windUnit'],['precipUnit','precipUnit'],['pressureUnit','pressureUnit'],['visibilityUnit','visibilityUnit'],['aqiScale','aqiScale']]){
   $('#'+group[0]).addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b||b.classList.contains('on')) return;
     state[group[1]]=b.dataset.v;
@@ -5304,8 +5335,13 @@ function renderDetails(data){
 
   $('#visLbl').textContent='—';
   const vis=c.visibility!=null?c.visibility:(jNow>=0?h.visibility?.[jNow]:null);
+  const visInMiles=state.visibilityUnit==='mi';
   animNum($('#visVal'),vis,v=>{
     if(!Number.isFinite(v))return '—';
+    if(visInMiles){
+      const mi=v/1609.344;
+      return (mi>=10?localNumber(mi,0):mi>=1?localNumber(mi,1):localNumber(mi,2))+' '+t('mi');
+    }
     return v>=1000?localNumber(v/1000,v>=10000?0:1)+' '+t('km'):fmt(v)+' '+t('m');
   });
   if(vis!=null){

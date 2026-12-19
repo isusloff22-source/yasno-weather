@@ -183,7 +183,10 @@ const roadFreeze=(code===56||code===57||code===66||code===67)&&(!finite(temp)||t
 const iceWet=wetNow&&finite(temp)&&temp>=-4&&temp<=3;
 const condensation=finite(temp)&&temp>=-3&&temp<=2&&finite(hum)&&hum>=88&&finite(dew)&&temp-dew<=1.5;
 let road;
-if(stormCode)road=adviceText('advRoadStorm');
+if(!finite(temp)&&!finite(code)&&!finite(precip)&&!finite(vis)&&!finite(snowfall)&&!finite(windMs)&&!finite(gustMs)&&!finite(feels)){
+ road=comfortText('unavailable');
+}
+else if(stormCode)road=adviceText('advRoadStorm');
 else if(roadFreeze||iceWet||condensation)road=adviceText(fogNow?'advRoadIceFog':'advRoadIce');
 else if(code===75||code===86||((snowCode||snowNow)&&gust12))road=adviceText('advRoadBlizzard');
 else if((code===71||code===73||code===77||code===85)&&finite(temp)&&temp<-4)road=adviceText('advRoadSnow');

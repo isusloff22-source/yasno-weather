@@ -59,7 +59,20 @@
   scheduleWeatherRefresh();refreshCurrentWeatherIfStale();
  });
  byId('geoPermissionBtn').addEventListener('click',async()=>{
-  if(geoPermissionState==='denied'||geoPermissionState==='granted'){showSettingsHelp('permission',installedYasno()?'geoApp':'geoBrowser',byId('geoPermissionBtn'));return;}
+  if(geoPermissionState==='denied'){
+   if(typeof toast==='function'&&typeof t==='function')toast(t('geoBlocked'));
+   if(typeof window.YasnoGeoRequestRetry==='function')window.YasnoGeoRequestRetry();
+   if(window.YASNO_ANDROID===true){
+    if(typeof openNativeAppSettings==='function')openNativeAppSettings();
+   }else if(typeof t==='function'){
+    const help=document.getElementById('settingsHelp');
+    settingsHelpOpener=byId('geoPermissionBtn');
+    document.getElementById('settingsHelpTitle').textContent=settingsText('permission');
+    document.getElementById('settingsHelpText').textContent=t('geoDeniedDesc');
+    help.showModal();
+   }
+   return;
+  }
   YasnoMotion.finish(modal,async()=>{modal.close();await requestGeo(false);await readGeoPermission();});
  });
  const mini=document.createElement('section');mini.id='miniScreen';mini.hidden=true;
@@ -77,8 +90,8 @@
 let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=null;
 function installedYasno(){
  // Used to choose location guidance and to hide the Google Play link in the installed app.
- let androidApp=false;
- try{const ref=new URL(document.referrer);androidApp=ref.protocol==='android-app:'&&ref.hostname==='com.github.isusloff22_source.yasno_weather';}catch(e){}
+ let androidApp=window.YASNO_ANDROID===true;
+ try{const ref=new URL(document.referrer);androidApp=androidApp||ref.protocol==='android-app:'&&ref.hostname==='com.github.isusloff22_source.yasno_weather';}catch(e){}
  return androidApp||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 }
 try{window.matchMedia('(display-mode: standalone)').addEventListener('change',()=>{const play=document.getElementById('installBtn');if(play)play.hidden=installedYasno();});}catch(e){}
