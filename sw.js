@@ -1,8 +1,8 @@
-// 2026.12.18.1. Regenerate SHA-256 (LF for text) and bump CACHE on release.
-const CACHE='yasno-v59';
+// 2026.12.19.1. Regenerate SHA-256 (LF for text) and bump CACHE on release.
+const CACHE='yasno-v60';
 const SCOPE=new URL(self.registration.scope);
 const DIGESTS={
-  "index.html": "lUTs4rHtEygHCP0SxbIFpo9FpEpVla7MIwyyXDuI6i8=",
+  "index.html": "ZS0zEO3sP/0lKzMXiX+mYfXUR9pildTvch3V0IoccMk=",
   "privacy.html": "gtqTGlNCxTg8FYGBzxnINWvl4A2ky7lNyffHyM89pDw=",
   "manifest.json": "7s7iGyT1VJkqf9OK0n3G+cTm59pLiGz/9C/MKvnZYX4=",
   "moon-times.js": "ml3p7H94jS3BPmoevhIjztz5EqG+XKfhXeWDMhOpvSg=",
