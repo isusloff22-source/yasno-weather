@@ -1,6 +1,6 @@
 {
-  "name": "Yasno",
-  "short_name": "Yasno",
+  "name": "YASNO",
+  "short_name": "YASNO",
   "start_url": "./index.html",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
@@ -9,7 +9,7 @@
   "orientation": "any",
   "scope": "./",
   "id": "com.github.isusloff22_source.yasno_weather/",
-  "description": "Yasno - smart weather worldwide",
+  "description": "YASNO - smart weather worldwide",
   "lang": "en",
   "dir": "ltr",
   "categories": ["weather", "utilities"],

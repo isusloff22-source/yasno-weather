@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#041e30">
-<title>Yasno — Privacy Policy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>YASNO — Privacy Policy</title>
+<link rel="stylesheet" href="./fonts.css">
 <style>
 :root{
   --ink:#eef7ff; --mut:#a6c3d6; --dim:#7f9bb0;
@@ -156,19 +154,19 @@ body{
 
   <div class="privf-body">
 
-    <div class="privf-updated">Last updated: 17 December 2026</div>
+    <div class="privf-updated">Last updated: 24 December 2026</div>
 
-    <div class="privf-tldr"><b>TL;DR</b> — Yasno has no own backend or analytics. Preferences, consent, favourite cities, one last selected place and one last forecast are stored locally. Coordinates and city searches go directly to external services.</div>
+    <div class="privf-tldr"><b>TL;DR</b> — YASNO has no own backend or analytics. Preferences, consent, favourite cities, one last selected place and one last forecast are stored locally. Coordinates and city searches go directly to external services.</div>
 
     <div class="privf-section">
       <h3>1. Introduction</h3>
-      <p>Yasno is a free weather application developed and operated by Ivan Suslov. This Privacy Policy explains what data the app processes and how.</p>
-      <p>By using Yasno you agree to the terms described below. If you do not agree — please do not use the app.</p>
+      <p>YASNO is a free weather application developed and operated by Ivan Suslov. This Privacy Policy explains what data the app processes and how.</p>
+      <p>By using YASNO you agree to the terms described below. If you do not agree — please do not use the app.</p>
     </div>
 
     <div class="privf-section">
-      <h3>2. Data Yasno does not keep</h3>
-      <p>Yasno does not keep personal profiles or histories of your activity. It has no own backend or analytics. Requests sent directly to external providers are described in section 4.</p>
+      <h3>2. Data YASNO does not keep</h3>
+      <p>YASNO does not keep personal profiles or histories of your activity. It has no own backend or analytics. Requests sent directly to external providers are described in section 4.</p>
       <ul>
         <li>Your name, email, phone number or any identity</li>
         <li>Your location history</li>
@@ -184,49 +182,51 @@ body{
       <p>If you allow geolocation, coordinates are sent directly from your device to Open-Meteo for a forecast and to Nominatim for reverse geocoding.</p>
       <ul>
         <li>Coordinates are sent directly from your device to the weather API (Open-Meteo) — they never pass through our servers.</li>
-        <li>Yasno does not keep a history of your device locations. It stores the last selected place and cities you explicitly add to favourites locally, as described in section 5.</li>
+        <li>YASNO does not keep a history of your device locations. It stores the last selected place and cities you explicitly add to favourites locally, as described in section 5.</li>
         <li>You can always disable location in your device settings or type the city manually.</li>
+        <li>YASNO does not determine your location from your IP address. If device geolocation is unavailable, it can reuse a system-cached location or the last selected place; you can also search for a city manually.</li>
       </ul>
     </div>
 
     <div class="privf-section">
       <h3>4. Weather data</h3>
-      <p>Forecasts are requested from Open-Meteo. City search and reverse geocoding use OpenStreetMap Nominatim. Font files are requested from Google Fonts.</p>
+      <p>Forecasts are requested from Open-Meteo. City search and reverse geocoding use OpenStreetMap Nominatim.</p>
       <ul>
         <li>Weather API (Open-Meteo): coordinates to return the weather data — current conditions and hourly and daily series: temperature, feels-like and wet-bulb temperature, humidity and dew point, wind speed, direction and gusts, pressure, cloud cover, precipitation and snow, visibility, UV index and solar radiation, sunshine duration, soil temperature, day length and sun times.</li>
         <li>Air quality API (Open-Meteo): coordinates to return the US and European air quality indices and PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ concentrations.</li>
         <li>Nominatim (OpenStreetMap): coordinates for reverse geocoding and the city names you type into search.</li>
-        <li>Google Fonts: requests for font files — no coordinates or weather queries are sent.</li>
+        <li>Fonts are bundled with the app and loaded locally; no requests are sent to Google Fonts.</li>
       </ul>
-      <p>These providers may also receive your IP address and standard connection data. Yasno has no own backend or analytics. Nothing else is transmitted: no identifiers, no location history, no usage statistics.</p>
+      <p>These providers may also receive your IP address and standard connection data. YASNO has no own backend or analytics. Nothing else is transmitted: no identifiers, no location history, no usage statistics.</p>
     </div>
 
     <div class="privf-section">
       <h3>5. Local storage</h3>
-      <p>Yasno stores these items locally on your device:</p>
+      <p>YASNO stores these items locally on your device:</p>
       <ul>
         <li>Selected language</li>
         <li>Selected units of measurement (temperature °C / °F / K, wind speed, precipitation, pressure and air quality index scale)</li>
         <li>Senior mode state (on or off), to keep the selected interface size when you reopen the app</li>
         <li>Selected forecast refresh interval, stored only on this device. Location permission is managed by the system; viewing its status does not request coordinates.</li>
         <li>Selected forecast length (5 or 7 days)</li>
-        <li>Favourite cities you explicitly save, including their names, coordinates and available region, country, time zone and place identifier. This list stays on this device, without an account or synchronisation. You can remove cities individually from favourites or clear app data to delete the list. Opening a favourite requests its forecast from the providers described in section 4.</li>
+        <li>Favourite cities you explicitly save, including their names, coordinates and available region, country, time zone and place identifier. YASNO provides no account or city synchronisation; Android system backup and device transfer may copy this list as described below. You can remove cities individually from favourites or clear app data to delete the list. Opening a favourite requests its forecast from the providers described in section 4.</li>
         <li>Last viewed application release, to show release notes once</li>
         <li>The last selected place, including its coordinates, and one last forecast with its original receive time, for reuse and offline viewing</li>
         <li>Your consent to this policy and whether the location prompt has been shown</li>
       </ul>
-      <p>These items are stored locally on your device. Requests described in section 4 go directly to the named providers. The service worker does not cache API responses. Offline, Yasno shows only the last forecast it received, with its original receive time in the Updated field. Clear app data to delete the local items.</p>
+      <p>These items are stored locally on your device. Requests described in section 4 go directly to the named providers. The service worker does not cache API responses. Offline, YASNO shows only the last forecast it received, with its original receive time in the Updated field. Clear app data to delete the local items.</p>
+      <p>On Android, depending on your system backup settings, Google backup and device transfer may include saved places (favourite cities and the last selected place, including names and coordinates), preferences and locally stored weather or widget data. These copies are managed by Android/Google, not by the developer. You can manage or delete backups in your Google account or device settings; clearing app data does not delete an existing cloud backup.</p>
     </div>
 
     <div class="privf-section">
       <h3>6. Language translations</h3>
-      <p>Yasno includes hand-written interface translations for 13 languages: English, Russian, Spanish, Brazilian Portuguese, German, French, Italian, Japanese, Korean, Hindi, Indonesian, Arabic and Turkish.</p>
-      <p>Yasno does not use Google Translate or any other automatic translation service for the app interface or this policy. Only the translations bundled with the app are used.</p>
+      <p>YASNO includes hand-written interface translations for 13 languages: English, Russian, Spanish, Brazilian Portuguese, German, French, Italian, Japanese, Korean, Hindi, Indonesian, Arabic and Turkish.</p>
+      <p>YASNO does not use Google Translate or any other automatic translation service for the app interface or this policy. Only the translations bundled with the app are used.</p>
     </div>
 
     <div class="privf-section">
       <h3>7. Children</h3>
-      <p>Yasno does not ask for your age. The data practices described above apply to all users. Age ratings may vary by region.</p>
+      <p>YASNO does not ask for your age. The data practices described above apply to all users. Age ratings may vary by region.</p>
     </div>
 
     <div class="privf-section">

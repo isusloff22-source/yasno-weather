@@ -206,7 +206,7 @@ const complete=dailyMean(h,'pressure_msl',today,data.timezone)!=null&&samples.le
 const low=complete?Math.min(...samples):null;
 const high=complete?Math.max(...samples):null;
 const range=finite(low)&&finite(high)&&high>=low?high-low:null;
-let meta=range===null?comfortText('unavailable'):adviceText(range>=12?'advPressJump':range>=8?'advPressShift':'advPressStable')+COMFORT_SEP+'Δ '+fmt1(range)+' '+t('hpa');
+let meta=range===null?comfortText('unavailable'):adviceText(range>=12?'advPressJump':range>=8?'advPressShift':'advPressStable')+COMFORT_SEP+'Δ '+pressNum(range)+' '+pressUnitLabel();
 const uv=at(h.uv_index);
 if(Number(c.is_day)===1&&uv!==null&&uv>=6)meta+=COMFORT_SEP+adviceText(uv>=8?'advUvDanger':'advUvHigh').replace('__X__',fmt1(uv));
 const aq=state.aqi;

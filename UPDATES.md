@@ -1,3 +1,12 @@
+## 2026.12.24.1 — Android 1.0.0.29
+
+- Bundled fonts and aligned privacy information; removed IP location services.
+- Real system widget/notification status, native app version and honest forecast timestamps.
+- Unified dialogs, buttons and brand; accessible senior mini mode and day-hour icons.
+- Mini mode refreshes with pull-to-refresh; zero Celsius stays ice blue.
+- Pressure guidance follows the selected unit; Android no longer opens web release notes.
+- Release checks verify complete bridge, local fonts, digests and web/Android asset parity.
+
 # Выпуски YASNO
 
 Текущая версия веб-ресурсов: 2026.12.19.1 (это не новый Android-выпуск и не Android versionCode).

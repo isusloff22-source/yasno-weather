@@ -15,9 +15,17 @@ const FEEDBACK_LABELS = {
  ar: ['كتابة مراجعة على Google Play','الإبلاغ عن مشكلة','ما الذي لا يعمل بشكل صحيح:','ما الذي فعلته قبل حدوث المشكلة:','ما الذي توقعت حدوثه (اختياري):','طراز الهاتف (اختياري):','يمكنك إرفاق لقطة شاشة دون معلومات شخصية.','يفتح الزر مسودة بريد فقط. لا يُرسل شيء تلقائيًا. إذا لم تفتح، اكتب إلى:'],
  tr: ['Google Play’de yorum yap','Sorun bildir','Düzgün çalışmayan şey:','Hemen öncesinde ne yaptınız:','Ne olmasını bekliyordunuz (isteğe bağlı):','Telefon modeli (isteğe bağlı):','Kişisel bilgi içermeyen bir ekran görüntüsü ekleyebilirsiniz.','Bu düğme yalnızca e-posta taslağını açar. Otomatik gönderim yapılmaz. Açılmazsa şu adrese yazın:']
 };
-// Native Android build version (TWA wrapper) is read at click time; site build falls back to APP_VERSION.
-const nativeVersion = () => ((typeof window !== 'undefined' && window.YasnoNative && typeof window.YasnoNative.getAppVersion === 'function' && window.YasnoNative.getAppVersion()) ||
-  (typeof window !== 'undefined' && window.__YASNO_ANDROID_BUILD__ && typeof window.__YASNO_ANDROID_BUILD__.version === 'string' && window.__YASNO_ANDROID_BUILD__.version) || '');
+// Read the installed package version again when opening the email draft.
+const nativeVersion = () => {
+ if (typeof window === 'undefined') return '';
+ try {
+  const native = window.YasnoNative;
+  const version = native && typeof native.getAppVersion === 'function' ? native.getAppVersion() : '';
+  if (typeof version === 'string' && version.trim()) return version.trim();
+ } catch (e) {}
+ const build = window.__YASNO_ANDROID_BUILD__;
+ return build && typeof build.version === 'string' ? build.version.trim() : '';
+};
 const FEEDBACK_HELP = {
  en: ['Describe the problem below in your own words. You can delete any questions you do not need. Review the email before sending.','App version:','Google Play app version (optional; leave blank if unknown):'],
  ru: ['Опишите проблему своими словами ниже. Ненужные вопросы можно удалить. Перед отправкой проверьте письмо.','Версия приложения:','Версия приложения из Google Play (необязательно; если не знаете, оставьте пустым):'],
@@ -39,6 +47,7 @@ function refreshFeedbackLinks() {
  document.getElementById('reviewLink').textContent = labels[0];
  const report = document.getElementById('reportLink');
  report.textContent = labels[1];
+ report.onclick = refreshFeedbackLinks;
  // Blank lines after each prompt are intentionally editable answer spaces.
  const body = [help[0], '', labels[2], '', '', labels[3], '', '', labels[4], '', '', labels[5], '', '', help[2], '', '', help[1] + ' ' + (nativeVersion() || APP_VERSION), '', labels[6]].join('\r\n');
  report.href = 'mailto:yasno.weather@proton.me?subject=' + encodeURIComponent('YASNO: ' + labels[1]) + '&body=' + encodeURIComponent(body);
