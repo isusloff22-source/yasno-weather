@@ -44,12 +44,18 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 .rays{transform-box:fill-box;transform-origin:center;animation:sunspin 22s linear infinite}
 @keyframes sunspin{to{transform:rotate(360deg)}}
-.bolt{animation:boltfl 2.2s ease-in-out infinite}
+/* Only the main icon blinks: dozens of small ones in the hour and day lists cost a layer each. */
+#heroIco .bolt{animation:boltfl 2.2s ease-in-out infinite}
 @keyframes boltfl{0%,44%,56%,78%,100%{opacity:1}50%{opacity:.25}70%{opacity:.55}}
 
 #sky{position:fixed;inset:0;z-index:0;overflow:hidden;
   background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 52%,var(--sky3) 100%);
   transition:background 1.8s ease}
+/* Colour glow is painted into the sky once. Separate moving blend layers were recomposited every frame. */
+body.sky-glow #sky{background:
+  radial-gradient(620px 440px at 22% 28%,var(--amb1),transparent 70%) center/130% 130% no-repeat,
+  radial-gradient(720px 540px at 82% 74%,var(--amb2),transparent 70%) center/130% 130% no-repeat,
+  linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 52%,var(--sky3) 100%)}
 #stars{position:absolute;inset:0;opacity:0;transition:opacity 2s}
 body.night #stars{opacity:1}
 .star{position:absolute;border-radius:50%;background:#dcecff;animation:tw var(--d,3s) ease-in-out var(--dl,0s) infinite alternate}
@@ -65,12 +71,6 @@ body.night #stars{opacity:1}
 .cloud::after{width:38%;height:120%;right:12%;top:-52%}
 .cloud.far{height:44px;filter:blur(16px);opacity:.17}
 @keyframes drift{from{transform:translateX(-42vw)}to{transform:translateX(112vw)}}
-#ambient{position:absolute;inset:0;pointer-events:none}
-.amb{position:absolute;inset:-15%;mix-blend-mode:screen;animation:ambp 18s ease-in-out infinite alternate;transition:opacity 2s;opacity:0}
-.amb.a1{background:radial-gradient(620px 440px at 22% 28%,var(--amb1),transparent 70%)}
-.amb.a2{background:radial-gradient(720px 540px at 82% 74%,var(--amb2),transparent 70%);animation-delay:-9s}
-.amb.on{opacity:1}
-@keyframes ambp{from{transform:translate(0,0) scale(1)}to{transform:translate(3%,-3%) scale(1.08)}}
 #precip{position:absolute;inset:0;overflow:hidden}
 .drop{position:absolute;top:-90px;width:1.5px;border-radius:2px;
   background:linear-gradient(rgba(178,224,255,0),rgba(178,224,255,.78));
@@ -754,7 +754,6 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
   <div class="cloud" style="width:260px;top:26%;--cd:160s;--cl:-90s"></div>
   <div class="cloud far" style="width:420px;top:7%;--cd:210s;--cl:-140s"></div>
   <div class="cloud far" style="width:300px;top:38%;--cd:190s;--cl:-50s"></div>
-  <div id="ambient"><div class="amb a1"></div><div class="amb a2"></div></div>
   <div id="precip"></div>
   <div id="lightning"></div>
 </div>
@@ -1072,7 +1071,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.25.1';
+const APP_VERSION='2026.12.25.2';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -4037,7 +4036,7 @@ function setScene(k,isDay){
   if(k.cls) document.body.classList.add(k.cls);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if(metaTheme) metaTheme.setAttribute('content', getComputedStyle(document.body).getPropertyValue('--sky1').trim() || '#041e30');
-  document.querySelectorAll('.amb').forEach(a=>a.classList.toggle('on',!!k.amb));
+  document.body.classList.toggle('sky-glow',!!k.amb);
   setPrecip(k.rain||0,k.snow||0);
   setStorm(!RM&&!!k.storm);
 }
