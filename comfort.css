@@ -72,3 +72,25 @@ html.senior-mode{--mut:#d4e4f0;--dim:#bed5e5;--panel:#091e30;--panel2:#102c42;--
 .senior-mode .geo-box h2,.senior-mode .offline-box h2,.senior-mode .priv-box h2,.senior-mode .weather-legend-head h2{font-size:28px}.senior-mode .geo-box p,.senior-mode .offline-box p,.senior-mode .priv-box p,.senior-mode .privf-section p,.senior-mode .privf-section ul li{font-size:20px}.senior-mode .geo-actions button,.senior-mode .offline-actions button,.senior-mode .priv-actions button,.senior-mode .privf-actions button{font-size:20px;min-height:54px}.senior-mode .privf-head h2{font-size:19px}.senior-mode .privf-section h3{font-size:21px}.senior-mode .privf-tldr{font-size:20px}.senior-mode .privf-license{font-size:16px}.senior-mode .weather-legend-list{grid-template-columns:1fr}.senior-mode .weather-legend-name{font-size:19px}.senior-mode .weather-legend-item svg{width:64px;height:64px}
 .senior-mode :is(.card,.dcard,.suncard,.favorite-open,.hsub,.ctitle,.geo-box,.priv-box,.offline-box){overflow-wrap:anywhere;min-width:0}
 @media(max-width:700px){.senior-mode #app .grid>.span4{grid-column:span 12}.senior-mode .days5{grid-template-columns:minmax(0,1fr)}.senior-mode .searchRow{flex-wrap:wrap}.senior-mode .search{flex-basis:100%}.senior-mode #goBtn{width:100%}.senior-mode .sunrow{gap:16px;flex-wrap:wrap}.senior-mode .suncard{padding:20px}.senior-mode .moonwrap{display:block}}
+/* Senior mode: "Your location" is a small line above the city, without brackets. */
+.senior-mode .geoHead,.senior-mode .geoCity{display:block}.senior-mode .geoHead{font-size:22px;line-height:1.35}.senior-mode .geoParen{display:none}
+/* Weather warnings: visible only when the next 24 hours contain a risk. */
+#weatherWarnings{--level:#ffd166;margin-top:22px;border:1px solid color-mix(in srgb,var(--level) 38%,transparent);border-inline-start:3px solid var(--level);border-radius:16px;background:rgba(6,24,38,.5);color:var(--ink);font:400 14px/1.5 var(--body)}
+#weatherWarnings[hidden]{display:none}
+#weatherWarnings[data-level="2"],.warning-item[data-level="2"]{--level:#ff8a7a}
+#weatherWarnings summary{display:flex;align-items:center;gap:14px;min-height:48px;padding:14px 16px;cursor:pointer;list-style:none;border-radius:16px}
+#weatherWarnings summary::-webkit-details-marker{display:none}
+#weatherWarnings summary:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.warning-icon{flex:none;width:26px;height:26px;color:var(--level)}.warning-icon svg{display:block;width:100%;height:100%}
+.warning-main{display:flex;flex:1;flex-direction:column;min-width:0;overflow-wrap:break-word}
+#weatherWarnings b{font-weight:600;font-size:15px}.warning-main .warning-more{color:var(--mut)}
+.warning-arrow{flex:none;width:9px;height:9px;margin-inline-end:3px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+#weatherWarnings[open] .warning-arrow{transform:translateY(3px) rotate(225deg)}
+.warning-body{padding:0 16px 16px}
+.warning-item[data-level="1"]{--level:#ffd166}
+.warning-item{display:flex;flex-direction:column;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.warning-item p{margin:4px 0 0;color:var(--mut)}
+.warning-level{margin-bottom:4px;color:var(--level);font-size:13px;font-weight:600}
+.warning-body small{display:block;color:var(--mut);font-size:12px}
+.senior-mode #weatherWarnings{font-size:20px}.senior-mode #weatherWarnings b{font-size:22px}.senior-mode .warning-level{font-size:19px}.senior-mode .warning-body small{font-size:18px}.senior-mode .warning-icon{width:32px;height:32px}
+@media(prefers-reduced-motion:reduce){.warning-arrow{transition:none}}

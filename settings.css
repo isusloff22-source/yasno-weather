@@ -85,3 +85,4 @@ html[lang=ru].senior-mode #settingsModal #geoPermissionBtn [data-settings]{max-i
 .senior-mode #settingsModal #geoPermissionStatus{font-size:17px}
 @media(min-height:501px) and (max-height:740px){.mini-card{gap:8px;padding:16px}#miniIcon svg{width:56px;height:56px}#miniTemperature{font-size:52px}.mini-card p{font-size:13px}}
 @media(max-width:400px){.settings-head{padding:12px 16px}.settings-body{padding:0 16px 16px}#settingsModal #geoPermissionBtn{flex-wrap:wrap}#settingsModal #geoPermissionStatus{margin-inline-start:32px;max-width:100%}}
+#settingsModal>#toast{background:#17425f}

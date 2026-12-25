@@ -69,6 +69,26 @@ let seniorEnabled=false;
 try{seniorEnabled=localStorage.getItem('yasno-senior')==='1';}catch(e){}
 document.documentElement.classList.toggle('senior-mode',seniorEnabled);
 
+/* Shrink the place title until its longest word fits on one line, so a word is
+   never cut in the middle. Languages without spaces wrap normally. */
+function fitCityTitle(){
+const title=document.getElementById('cityName'),row=title&&title.parentElement;
+if(!row||!row.clientWidth)return;
+const star=document.getElementById('favoriteToggle');
+const width=.97*row.clientWidth-(star&&star.offsetWidth?star.offsetWidth+12:0);
+const parts=[title.querySelector('.geoHead'),title.querySelector('.geoCity')].filter(Boolean);
+const pen=fitCityTitle.pen||(fitCityTitle.pen=document.createElement('canvas').getContext('2d'));
+for(const el of parts.length?parts:[title]){
+el.style.fontSize='';
+const css=getComputedStyle(el),base=parseFloat(css.fontSize);
+pen.font=css.fontWeight+' '+base+'px '+css.fontFamily;
+const text=[...el.childNodes].filter(n=>n.nodeType===3||getComputedStyle(n).display!=='none').map(n=>n.textContent).join('');
+const words=text.split(/\s+|(?<=-)/).filter(w=>w&&!/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w));
+const longest=Math.max(0,...words.map(w=>pen.measureText(w).width));
+if(longest>width-2)el.style.fontSize=Math.max(18,Math.floor(base*(width-2)/longest*10)/10)+'px';
+}
+}
+
 function refreshComfortUI(){
 const set=(id,key)=>{const el=document.getElementById(id);if(el)el.textContent=comfortText(key);};
 set('seniorLabel','senior');set('adviceTitle','advice');set('clothingTitle','clothing');set('roadTitle','road');set('pressureTitle','pressure');set('adviceNote','note');set('moonReference','moonReference');
@@ -85,12 +105,15 @@ const lf=document.querySelector('.legend [data-i18n="legFeel"]');if(lf)lf.textCo
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
+if(window.addEventListener)window.addEventListener('resize',fitCityTitle);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitCityTitle).catch(()=>{});
 const btn=document.getElementById('seniorToggle');
 if(btn)btn.addEventListener('click',()=>{
 seniorEnabled=!seniorEnabled;
 document.documentElement.classList.toggle('senior-mode',seniorEnabled);
 try{localStorage.setItem('yasno-senior',seniorEnabled?'1':'0');}catch(e){}
 refreshComfortUI();
+fitCityTitle();
 if(typeof state!=='undefined'&&state.data&&typeof renderChart==='function')renderChart(state.data);
 });
 // Качество воздуха приходит отдельным запросом уже после renderAll.

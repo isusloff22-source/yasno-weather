@@ -85,15 +85,26 @@ async function copyShareText(text) {
   return ok;
  } catch (e) { return false; }
 }
+async function copyShareLink() {
+ const labels = SHARE_LABELS[LANG] || SHARE_LABELS.en;
+ const ok = await copyShareText(labels[1] + '\r\n' + SHARE_STORE_URL);
+ toast(ok ? labels[2] : labels[3]);
+}
+// Android calls this only if the system share menu could not be opened.
+globalThis.YasnoShareFailed = copyShareLink;
 async function shareApp() {
  const labels = SHARE_LABELS[LANG] || SHARE_LABELS.en;
+ // Android WebView has no Web Share API: the app opens the system menu itself.
+ const native = globalThis.YasnoNative;
+ if (native && typeof native.shareText === 'function') {
+  try { native.shareText(labels[1] + '\n' + SHARE_STORE_URL, labels[0]); return; } catch (e) {}
+ }
  // Called directly inside the click handler so the share sheet keeps user activation.
  if (navigator.share) {
   try { await navigator.share({ title: 'YASNO: Weather Forecast', text: labels[1], url: SHARE_STORE_URL }); return; }
   catch (e) { if (e && e.name === 'AbortError') return; }
  }
- const ok = await copyShareText(labels[1] + '\r\n' + SHARE_STORE_URL);
- toast(ok ? labels[2] : labels[3]);
+ await copyShareLink();
 }
 function refreshShareButton() {
  const btn = document.getElementById('shareBtn');

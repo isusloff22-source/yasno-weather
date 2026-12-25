@@ -4,7 +4,7 @@
 @keyframes ui-window-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes ui-shade-in{from{opacity:0}to{opacity:1}}
 @keyframes ui-shade-out{from{opacity:1}to{opacity:0}}
-:is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal)[open],#appUpdate:not([hidden]),#miniScreen:not([hidden]) .mini-card,#app.motion-enter{animation:ui-window-in 200ms var(--ui-ease) both}
+:is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal)[open],#appUpdate:not([hidden]),#miniScreen:not([hidden]) .mini-card,#app.motion-enter{animation:ui-window-in 200ms var(--ui-ease) backwards}
 :is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal)::backdrop{animation:ui-shade-in 200ms var(--ui-ease) both}
 :is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal).motion-closing,#appUpdate.motion-closing,#miniScreen.motion-closing .mini-card,#app.motion-closing{animation:ui-window-out 200ms var(--ui-ease) both}
 :is(#settingsModal,#languageModal,#settingsHelp,#dayDetailsModal).motion-closing::backdrop{animation:ui-shade-out 200ms var(--ui-ease) both}
