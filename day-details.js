@@ -78,6 +78,8 @@ function renderSelectedForecastDay(){
    item.querySelector('dd').append(grid);
   }
  }
+ const pollen=pollenDayItem(Object.fromEntries(POLLEN_FIELDS.map(field=>[field,airMean(field)])),text('mean'));
+ if(pollen)summary.append(pollen);
  document.getElementById('daySummaryTitle').hidden=!summary.children.length;
  summary.hidden=!summary.children.length;
  document.getElementById('dayTemperatureNote').hidden=!hasTemperature;
@@ -108,5 +110,5 @@ function renderSelectedForecastDay(){
   item.append(values);strip.append(item);
  }
  if(!indices.length){const p=document.createElement('p');p.textContent=text('empty');strip.append(p);}
- put('dayDetailsSource',(state.cached?cachedForecastLabel()+' · ':'')+'Open-Meteo'+(aqi!=null||hasComponents?' · CAMS':'')+' · '+document.getElementById('updAt').textContent);
+ put('dayDetailsSource',(state.cached?cachedForecastLabel()+' · ':'')+'Open-Meteo'+(aqi!=null||hasComponents||pollen?' · CAMS':'')+' · '+document.getElementById('updAt').textContent);
 }

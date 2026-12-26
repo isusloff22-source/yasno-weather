@@ -50,22 +50,25 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 #sky{position:fixed;inset:0;z-index:0;overflow:hidden;
   background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 52%,var(--sky3) 100%);
-  transition:background 1.8s ease}
+  }
 /* Colour glow is painted into the sky once. Separate moving blend layers were recomposited every frame. */
 body.sky-glow #sky{background:
   radial-gradient(620px 440px at 22% 28%,var(--amb1),transparent 70%) center/130% 130% no-repeat,
   radial-gradient(720px 540px at 82% 74%,var(--amb2),transparent 70%) center/130% 130% no-repeat,
   linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 52%,var(--sky3) 100%)}
-#stars{position:absolute;inset:0;opacity:0;transition:opacity 2s}
-body.night #stars{opacity:1}
+/* Stars run only at night: by day they are invisible but would still cost style work every frame. */
+#stars{position:absolute;inset:0;display:none}
+body.night #stars{display:block;animation:stars-in 2s ease both}
+@keyframes stars-in{from{opacity:0}}
 .star{position:absolute;border-radius:50%;background:#dcecff;animation:tw var(--d,3s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes tw{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.15)}}
 #halo{position:absolute;left:12%;top:8%;width:min(600px,72vw);aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,var(--glow),transparent 62%);filter:blur(6px);
-  animation:breathe 9s ease-in-out infinite;transition:background 1.8s}
+  animation:breathe 9s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.09);opacity:1}}
 .cloud{position:absolute;height:70px;filter:blur(22px);background:var(--cloud);border-radius:100px;
-  opacity:.34;animation:drift var(--cd,140s) linear var(--cl,0s) infinite;transition:background 1.8s}
+  /* No colour transition: blending a blurred layer repaints it on every frame for the whole transition. */
+  opacity:.34;animation:drift var(--cd,140s) linear var(--cl,0s) infinite}
 .cloud::before,.cloud::after{content:'';position:absolute;background:inherit;border-radius:50%}
 .cloud::before{width:55%;height:170%;left:16%;top:-85%}
 .cloud::after{width:38%;height:120%;right:12%;top:-52%}
@@ -420,6 +423,7 @@ body.night #stars{opacity:1}
     100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(255, 165, 0, 0.5)); }
 }
 #splash-screen.hidden { opacity: 0; visibility: hidden; }
+#splash-screen.hidden .splash-sun { animation-play-state: paused; }
 #offlineModal{position:fixed;inset:0;z-index:100003;display:none;align-items:center;justify-content:center;padding:16px;background:#041e30;}
 #offlineModal.show{display:flex}
 #offlineModal .offline-back{position:absolute;inset:0;background:#041e30;}
@@ -586,8 +590,10 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 #appUpdate::backdrop{background:transparent}
 #cacheNotice{font-size:.9rem;color:#ffd68a;overflow-wrap:anywhere}
 .forecast-hidden,#d5Toggle[hidden]{display:none!important}
-#aqBands{position:relative;margin:12px auto;height:5px;width:96%;border-radius:5px}
-#aqBands i{position:absolute;top:50%;left:var(--x,0%);transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 0 0 2px #152e47;transition:left .45s var(--ui-ease)}
+#pollenCard[hidden]{display:none}
+.pollen-scale{background:linear-gradient(to right,#39d353 25%,#ffd166 25% 50%,#ff8c00 50% 75%,#ff898c 75%)}
+#aqBands,.pollen-scale{position:relative;margin:12px auto;height:5px;width:96%;border-radius:5px}
+#aqBands i,.pollen-scale i{position:absolute;top:50%;left:var(--x,0%);transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 0 0 2px #152e47;transition:left .45s var(--ui-ease)}
 .grid>.span4,.days5>.dcard,.dmetrics .row>*,.srow2>*{min-width:0;overflow-wrap:anywhere}
 .grid .gauge{max-width:100%;height:auto;aspect-ratio:130/72}
 .dcard .dtemps,.dcard .dmetrics .row,.suncard .srow2{flex-wrap:wrap;gap:4px}
@@ -595,7 +601,9 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 html.mini-mode #miniScreen{overflow:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #miniScreen .mini-card{box-sizing:border-box;overflow:auto;min-height:0;min-width:0;overflow-wrap:anywhere;justify-content:safe center;align-content:safe center}
 html.senior-mode #miniScreen .mini-card :is(p,button){font-size:18px;line-height:1.4}
-html.senior-mode #miniScreen #miniCondition{font-size:26px;line-height:1.3}
+#miniScreen #miniCondition{font-size:clamp(20px,6.6vw,26px);line-height:1.25;font-weight:500;margin:-6px 0 8px}
+html.senior-mode #miniScreen #miniCondition{font-size:26px}
+@media(max-height:500px){#miniScreen #miniCondition{font-size:20px;margin:0}}
 html.senior-mode #miniScreen #miniTemperature{font-size:clamp(76px,16vw,88px)}html.senior-mode #miniScreen #miniCity{font-size:28px}html.senior-mode #miniScreen #miniIcon svg{width:115px;height:115px}@media(max-height:500px){html.senior-mode #miniScreen #miniIcon svg{width:96px;height:96px}}
 @media(max-width:600px){#days5{grid-template-columns:repeat(2,minmax(0,1fr))}#dayDetailsModal #daySummary .day-summary-pressure{grid-column:1/-1}}
 @media(max-width:380px){.grid>.span4{grid-column:1/-1}}
@@ -1029,6 +1037,11 @@ worldwide</small></div>
         <div id="aqBands" hidden aria-hidden="true"><i></i></div>
         <div id="airComponents" class="air-grid"></div>
       </div>
+
+      <div class="card span12 reveal" id="pollenCard" style="--d:.55s" hidden>
+        <div class="ctitle"><span class="ci" style="--chip:rgba(250,204,21,.14);--cic:#fde047"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="2.3"/><path d="M12 6.7a2.7 2.7 0 1 1 2.2 1.6 2.7 2.7 0 1 1-1 3 2.7 2.7 0 1 1-2.4 0 2.7 2.7 0 1 1-1-3A2.7 2.7 0 1 1 12 6.7zM12 13.5V21M12 19c1.5-2 3-2.5 4.5-2.5"/></svg></span><span id="pollenTitle">Pollen level</span></div>
+        <div id="pollenBody"></div>
+      </div>
     </section>
   </main>
 
@@ -1063,6 +1076,7 @@ worldwide</small></div>
 <script src="favorites.js"></script>
 <script src="comfort.js"></script>
 <script src="warnings.js"></script>
+<script src="pollen.js"></script>
 <script src="settings-copy.js"></script>
 <script src="day-details-copy.js"></script>
 <script src="ui-motion.js"></script>
@@ -1071,7 +1085,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.25.2';
+const APP_VERSION='2026.12.26.1';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -3841,7 +3855,7 @@ function validWeather(data){
     return validStamp(iso)&&iso.startsWith(day)?iso:null;
    });
   }
-  if(data.yasnoAqiHourly&&!normalizeHours(data.yasnoAqiHourly,tz,stamp,airFields.split(',')))data.yasnoAqiHourly=null;
+  if(data.yasnoAqiHourly&&!normalizeHours(data.yasnoAqiHourly,tz,stamp,[...airFields.split(','),...POLLEN_FIELDS]))data.yasnoAqiHourly=null;
   return true;
  }catch{return false;}
 }
@@ -4014,11 +4028,12 @@ $('#errRetry').addEventListener('click',()=>{
 function setPrecip(rain,snow){
   const box=$('#precip'); box.innerHTML=''; if(RM) return;
   const rn=Math.round((rain||0)*70), sn=Math.round((snow||0)*46);
+  // Negative delays: every particle is already in flight, so the scene is complete from the first frame.
   let h='';
   for(let i=0;i<rn;i++){ const dur=(.65+Math.random()*.55).toFixed(2);
-    h+=`<span class="drop" style="left:${(Math.random()*104-2).toFixed(1)}%;height:${(46+Math.random()*34)|0}px;--pd:${dur}s;--pl:${(Math.random()*2).toFixed(2)}s"></span>`; }
-  for(let i=0;i<sn;i++){ const sz=(3+Math.random()*4).toFixed(1);
-    h+=`<span class="flake" style="left:${(Math.random()*104-2).toFixed(1)}%;width:${sz}px;height:${sz}px;--pd:${(6+Math.random()*7).toFixed(1)}s;--pl:${(Math.random()*6).toFixed(1)}s;--dx:${((Math.random()*140-70)|0)}px;--fo:${(.45+Math.random()*.5).toFixed(2)}"></span>`; }
+    h+=`<span class="drop" style="left:${(Math.random()*104-2).toFixed(1)}%;height:${(46+Math.random()*34)|0}px;--pd:${dur}s;--pl:${(-Math.random()*dur).toFixed(2)}s"></span>`; }
+  for(let i=0;i<sn;i++){ const sz=(3+Math.random()*4).toFixed(1),dur=(6+Math.random()*7).toFixed(1);
+    h+=`<span class="flake" style="left:${(Math.random()*104-2).toFixed(1)}%;width:${sz}px;height:${sz}px;--pd:${dur}s;--pl:${(-Math.random()*dur).toFixed(1)}s;--dx:${((Math.random()*140-70)|0)}px;--fo:${(.45+Math.random()*.5).toFixed(2)}"></span>`; }
   box.innerHTML=h;
 }
 let flashTimer=null;
@@ -4662,7 +4677,8 @@ let airRetryAt=0;
 async function fetchAirQuality(place,signal){
   let aqiData=null;
   try{
-    aqiData=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=${airFields}&hourly=${airFields}&forecast_days=7&timeformat=unixtime&timezone=auto`,2,signal,true);
+    const fields=airFields+','+POLLEN_FIELDS.join(',');
+    aqiData=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=${fields}&hourly=${fields}&forecast_days=7&timeformat=unixtime&timezone=auto`,2,signal,true);
   }catch(e){ aqiData=null; }
   return aqiData;
 }
@@ -4676,12 +4692,13 @@ async function retryAirQuality(force=false){
  const valid=v=>Number.isFinite(v)&&v>=0;
  let current=false,hours=false;
  if(Number.isFinite(c?.time)&&Math.abs(c.time*1000-Date.now())<3600000&&keys.some(k=>valid(c[k]))){
-  state.aqi=Object.fromEntries(keys.map(k=>[k,valid(c[k])?c[k]:null]));state.aqi.time=c.time;
+  // Pollen is optional (Europe only): its gaps must not look like an outage and trigger retries.
+  state.aqi=Object.fromEntries([...keys,...POLLEN_FIELDS].map(k=>[k,valid(c[k])?c[k]:null]));state.aqi.time=c.time;
   current=keys.every(k=>valid(c[k]));
  }
  try{
-  if(normalizeHours(h,data.timezone,localStamp(data.timezone),keys)&&hourIndex(h)>=0&&keys.some(k=>h[k].some(valid))){
-   for(const k of keys)h[k]=h[k].map(v=>valid(v)?v:null);
+  if(normalizeHours(h,data.timezone,localStamp(data.timezone),[...keys,...POLLEN_FIELDS])&&hourIndex(h)>=0&&keys.some(k=>h[k].some(valid))){
+   for(const k of [...keys,...POLLEN_FIELDS])h[k]=h[k].map(v=>valid(v)?v:null);
    data.yasnoAqiHourly=h;hours=keys.every(k=>valid(h[k][hourIndex(h)]));
   }
  }catch{}
@@ -5335,6 +5352,7 @@ function renderDetails(data){
 function renderAQ(){
   const aq=state.aqi, euAqi=state.aqiScale==='eu';
   renderAirComponents($('#airComponents'),aq);
+  safe(()=>renderPollen(aq));
   const raw=aq?(euAqi?aq.european_aqi:aq.us_aqi):null;
   const aqiEl=$('#aqiVal');
   setUnitText(aqiEl,aqiScaleLabel());animNum(aqiEl,raw,v=>Number.isFinite(v)?fmt(v):'--');
