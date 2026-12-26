@@ -76,8 +76,9 @@
   YasnoMotion.finish(modal,async()=>{modal.close();await requestGeo(false);await readGeoPermission();});
  });
  const mini=document.createElement('section');mini.id='miniScreen';mini.hidden=true;
- mini.innerHTML='<article class="mini-card"><h1 id="miniCity">—</h1><div id="miniIcon" aria-hidden="true"></div><p id="miniCondition">—</p><div id="miniTemperature">—</div><p><span data-i18n="feels">Feels like</span> <b id="miniFeels">—</b></p><p><span data-i18n="wind">Wind</span> <b id="miniWind">—</b></p><p id="miniUpdated" role="status">—</p><div class="mini-actions"><button id="miniFull" type="button" data-settings="full"></button></div></article>';
+ mini.innerHTML='<article class="mini-card"><h1 id="miniCity">—</h1><div id="miniIcon" aria-hidden="true"></div><p id="miniCondition">—</p><div id="miniTemperature">—</div><p><span data-i18n="feels">Feels like</span> <b id="miniFeels">—</b></p><p><span data-i18n="wind">Wind</span> <b id="miniWind">—</b></p><p id="miniUpdated" role="status">—</p><div class="mini-actions"><button id="miniFull" type="button" data-settings="full"></button><button id="miniRefresh" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7.5 7.5 0 0 1 12-2l3 5M19 15a7.5 7.5 0 0 1-12 2l-3-5"/></svg><span id="miniRefreshLabel"></span></button></div></article>';
  document.body.append(mini);byId('miniFull').addEventListener('click',()=>setMiniMode(false));
+ byId('miniRefresh').addEventListener('click',()=>refreshWeatherData());
  const help=document.createElement('dialog');help.id='settingsHelp';help.setAttribute('aria-labelledby','settingsHelpTitle');help.setAttribute('aria-describedby','settingsHelpText');
  help.innerHTML='<div class="settings-head"><h2 id="settingsHelpTitle"></h2><button id="settingsHelpClose" type="button">✕</button></div><div class="settings-body"><p id="settingsHelpText"></p></div>';
  document.body.append(help);
@@ -183,7 +184,7 @@ function renderMini(data,place){
  put('miniCity',placeTitle(place));
  document.getElementById('miniIcon').innerHTML=WC[c.weather_code]?weatherIcon(wk,c.is_day):'';
  const temperature=document.getElementById('miniTemperature');
- temperature.classList.add('hbig');temperature.classList.toggle('hot',c.temperature_2m>=25);temperature.classList.toggle('cold',freezingShown(c.temperature_2m));
+ temperature.classList.add('hbig');temperature.classList.toggle('hot',c.temperature_2m>=25);temperature.classList.toggle('cold',c.temperature_2m<=0);
  put('miniCondition',WC[c.weather_code]?t('wx_'+wk):'—');
  animate('miniTemperature',c.temperature_2m,v=>Number.isFinite(v)?dispT(v)+(state.unit==='k'?'K':'°'+state.unit.toUpperCase()):'—');
  animate('miniFeels',c.apparent_temperature,v=>Number.isFinite(v)?dispT(v)+deg():'—');

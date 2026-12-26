@@ -8,13 +8,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="YASNO">
-<title>YASNO — smart weather worldwide</title>
-<meta name="description" content="YASNO — accurate weather forecast for any city, village or island worldwide. Free, no ads, works offline.">
+<meta name="apple-mobile-web-app-title" content="Yasno">
+<title>Yasno — smart weather worldwide</title>
+<meta name="description" content="Yasno — accurate weather forecast for any city, village or island worldwide. Free, no ads, works offline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 
-<link rel="stylesheet" href="./fonts.css">
 <style>
 :root{
   --ink:#eef7ff; --mut:#a6c3d6; --dim:#7f9bb0;
@@ -44,36 +46,33 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 
 .rays{transform-box:fill-box;transform-origin:center;animation:sunspin 22s linear infinite}
 @keyframes sunspin{to{transform:rotate(360deg)}}
-/* Only the main icon blinks: dozens of small ones in the hour and day lists cost a layer each. */
-#heroIco .bolt{animation:boltfl 2.2s ease-in-out infinite}
+.bolt{animation:boltfl 2.2s ease-in-out infinite}
 @keyframes boltfl{0%,44%,56%,78%,100%{opacity:1}50%{opacity:.25}70%{opacity:.55}}
 
 #sky{position:fixed;inset:0;z-index:0;overflow:hidden;
   background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 52%,var(--sky3) 100%);
-  }
-/* Colour glow is painted into the sky once. Separate moving blend layers were recomposited every frame. */
-body.sky-glow #sky{background:
-  radial-gradient(620px 440px at 22% 28%,var(--amb1),transparent 70%) center/130% 130% no-repeat,
-  radial-gradient(720px 540px at 82% 74%,var(--amb2),transparent 70%) center/130% 130% no-repeat,
-  linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 52%,var(--sky3) 100%)}
-/* Stars run only at night: by day they are invisible but would still cost style work every frame. */
-#stars{position:absolute;inset:0;display:none}
-body.night #stars{display:block;animation:stars-in 2s ease both}
-@keyframes stars-in{from{opacity:0}}
+  transition:background 1.8s ease}
+#stars{position:absolute;inset:0;opacity:0;transition:opacity 2s}
+body.night #stars{opacity:1}
 .star{position:absolute;border-radius:50%;background:#dcecff;animation:tw var(--d,3s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes tw{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.15)}}
 #halo{position:absolute;left:12%;top:8%;width:min(600px,72vw);aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle,var(--glow),transparent 62%);filter:blur(6px);
-  animation:breathe 9s ease-in-out infinite}
+  animation:breathe 9s ease-in-out infinite;transition:background 1.8s}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.09);opacity:1}}
 .cloud{position:absolute;height:70px;filter:blur(22px);background:var(--cloud);border-radius:100px;
-  /* No colour transition: blending a blurred layer repaints it on every frame for the whole transition. */
-  opacity:.34;animation:drift var(--cd,140s) linear var(--cl,0s) infinite}
+  opacity:.34;animation:drift var(--cd,140s) linear var(--cl,0s) infinite;transition:background 1.8s}
 .cloud::before,.cloud::after{content:'';position:absolute;background:inherit;border-radius:50%}
 .cloud::before{width:55%;height:170%;left:16%;top:-85%}
 .cloud::after{width:38%;height:120%;right:12%;top:-52%}
 .cloud.far{height:44px;filter:blur(16px);opacity:.17}
 @keyframes drift{from{transform:translateX(-42vw)}to{transform:translateX(112vw)}}
+#ambient{position:absolute;inset:0;pointer-events:none}
+.amb{position:absolute;inset:-15%;mix-blend-mode:screen;animation:ambp 18s ease-in-out infinite alternate;transition:opacity 2s;opacity:0}
+.amb.a1{background:radial-gradient(620px 440px at 22% 28%,var(--amb1),transparent 70%)}
+.amb.a2{background:radial-gradient(720px 540px at 82% 74%,var(--amb2),transparent 70%);animation-delay:-9s}
+.amb.on{opacity:1}
+@keyframes ambp{from{transform:translate(0,0) scale(1)}to{transform:translate(3%,-3%) scale(1.08)}}
 #precip{position:absolute;inset:0;overflow:hidden}
 .drop{position:absolute;top:-90px;width:1.5px;border-radius:2px;
   background:linear-gradient(rgba(178,224,255,0),rgba(178,224,255,.78));
@@ -109,7 +108,7 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
   color:var(--mut);font-size:17px;display:none;transition:.2s}
 #clear:hover{background:rgba(255,255,255,.1);color:#fff}
 #clear.show{display:block}
-#goBtn{padding:0 24px;min-width:96px;border-radius:14px;font:600 14px var(--body);color:#231a04;flex:none;
+#goBtn{padding:0 24px;min-width:96px;border-radius:999px;font:600 14px var(--body);color:#231a04;flex:none;
   background:linear-gradient(180deg,#ffd166,#ffb703);transition:.25s;box-shadow:0 6px 18px rgba(255,183,3,.3)}
 #goBtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,183,3,.42)}
 #goBtn:disabled{opacity:.65;transform:none;cursor:wait}
@@ -351,7 +350,7 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
   #q{padding:16px 50px 16px 46px;font-size:16px;border-radius:18px}
   .search>svg{width:20px;height:20px;left:16px}
   #clear{width:40px;height:40px;right:6px;font-size:19px}
-  #goBtn{padding:0 20px;border-radius:14px;font-size:15px;min-width:88px}
+  #goBtn{padding:0 20px;border-radius:18px;font-size:15px;min-width:88px}
   .icoBtn{width:48px;height:48px}
   .seg button{padding:12px 12px}
   #langSel{max-width:120px}
@@ -384,7 +383,7 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
 #geoModal .geo-back{position:absolute;inset:0;background:rgba(3,11,23,.86)}
 #geoModal .geo-box{position:relative;z-index:1;max-width:460px;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:24px;padding:28px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .geo-icon{font-size:52px;margin-bottom:10px}
-.geo-box h2{font:600 20px/1.3 var(--body);margin-bottom:10px;color:var(--ink)}
+.geo-box h2{font:700 20px/1.3 var(--disp);margin-bottom:10px;color:var(--ink)}
 .geo-box p{font-size:14.5px;color:var(--mut);line-height:1.55;margin-bottom:22px}
 .geo-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .geo-actions button{padding:12px 22px;border-radius:999px;font:600 14px var(--body);border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;transition:.2s}
@@ -410,7 +409,7 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
     animation: splash-pulse 2s infinite ease-in-out;
 }
 .splash-title {
-    color: #ffb703; font-size: 42px; font-weight: 800;
+    color: #fba919; font-size: 42px; font-weight: 800;
     letter-spacing: 2px; margin: 0 0 5px 0; text-transform: uppercase;
 }
 .splash-subtitle {
@@ -423,13 +422,12 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
     100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(255, 165, 0, 0.5)); }
 }
 #splash-screen.hidden { opacity: 0; visibility: hidden; }
-#splash-screen.hidden .splash-sun { animation-play-state: paused; }
 #offlineModal{position:fixed;inset:0;z-index:100003;display:none;align-items:center;justify-content:center;padding:16px;background:#041e30;}
 #offlineModal.show{display:flex}
 #offlineModal .offline-back{position:absolute;inset:0;background:#041e30;}
 #offlineModal .offline-box{position:relative;z-index:1;max-width:480px;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:24px;padding:30px 26px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);}
 .offline-icon{font-size:52px;margin-bottom:12px}
-.offline-box h2{font:600 20px/1.3 var(--body);margin-bottom:10px;color:var(--ink)}
+.offline-box h2{font:700 20px/1.3 var(--disp);margin-bottom:10px;color:var(--ink)}
 .offline-box p{font-size:14.5px;color:var(--mut);line-height:1.55;margin-bottom:22px}
 .offline-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .offline-actions button{padding:12px 24px;border-radius:999px;font:600 14px var(--body);border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;transition:.2s}
@@ -449,7 +447,7 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
 #privacyModal .priv-back{position:absolute;inset:0;background:rgba(3,11,23,.88)}
 #privacyModal .priv-box{position:relative;z-index:1;max-width:480px;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:24px;padding:28px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .priv-icon{font-size:48px;margin-bottom:10px}
-.priv-box h2{font:600 20px/1.3 var(--body);margin-bottom:10px;color:var(--ink)}
+.priv-box h2{font:700 20px/1.3 var(--disp);margin-bottom:10px;color:var(--ink)}
 .priv-box p{font-size:14.5px;color:var(--mut);line-height:1.55;margin-bottom:22px}
 .priv-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .priv-actions button{padding:12px 22px;border-radius:999px;font:600 14px var(--body);border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);cursor:pointer;transition:.2s}
@@ -477,17 +475,17 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 .privf-back{position:absolute;inset:0;background:rgba(3,11,23,.93)}
 .privf-box{position:relative;z-index:1;max-width:640px;width:100%;max-height:88vh;display:flex;flex-direction:column;
   background:var(--panel2);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.privf-head{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.privf-head{display:grid;grid-template-columns:auto minmax(0,1fr) 36px;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
 .privf-head .ico{font-size:30px}
-.privf-head h2{font:600 13px/1.3 var(--body);color:var(--ink);flex:1;min-width:0;overflow-wrap:anywhere}
+.privf-head h2{font:700 13px/1.3 var(--disp);color:var(--ink);flex:1;min-width:0;overflow-wrap:anywhere}
 .privf-lang{appearance:none;-webkit-appearance:none;grid-column:1 / -1;grid-row:2;margin-top:4px;width:150px;max-width:150px;padding:9px 30px 9px 12px;border-radius:999px;
   border:1px solid var(--line);background:rgba(6,18,30,.55) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" fill="none"><path d="M1 1l4 4 4-4" stroke="%238fd8ff" stroke-width="1.6" stroke-linecap="round"/></svg>') no-repeat right 10px center;
   color:var(--ink);font:600 12px var(--mono);cursor:pointer;transition:.25s}
 .privf-lang:hover{border-color:rgba(255,209,102,.5)}
 .privf-lang option{background:#0a1a28;color:#eef7ff}
-.privf-close{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;
-  background:#ffffff12;border:0;color:var(--ink);font-size:20px;transition:.2s;flex:none}
-.privf-close:hover{background:#ffffff1f;color:var(--ink)}
+.privf-close{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--mut);font-size:16px;transition:.2s;flex:none}
+.privf-close:hover{background:rgba(255,100,100,.2);color:#fff}
 .privf-body{flex:1;overflow-y:auto;padding:20px 24px;line-height:1.65;text-align:left}
 .privf-body::-webkit-scrollbar{width:6px}
 .privf-body::-webkit-scrollbar-thumb{background:rgba(160,215,255,.2);border-radius:6px}
@@ -535,10 +533,10 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 .weather-legend-back{position:absolute;inset:0;background:rgba(3,11,23,.9)}
 .weather-legend-box{position:relative;z-index:1;max-width:680px;width:100%;max-height:88vh;display:flex;flex-direction:column;background:var(--panel2);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .weather-legend-head{display:flex;align-items:flex-start;gap:14px;padding:20px 22px;border-bottom:1px solid var(--line)}
-.weather-legend-head h2{font:600 18px/1.3 var(--body);color:var(--ink)}
+.weather-legend-head h2{font:700 18px/1.3 var(--disp);color:var(--ink)}
 .weather-legend-head p{margin-top:5px;font-size:13px;color:var(--mut)}
-.weather-legend-close{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-left:auto;flex:none;background:#ffffff12;border:0;color:var(--ink);font-size:20px}
-.weather-legend-close:hover{background:#ffffff1f;color:var(--ink)}
+.weather-legend-close{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-left:auto;flex:none;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--mut);font-size:16px}
+.weather-legend-close:hover{background:rgba(255,100,100,.2);color:#fff}
 .weather-legend-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-y:auto;padding:16px 18px 20px}
 .weather-legend-item{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(160,215,255,.08)}
 .weather-legend-item svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 5px 12px rgba(0,0,0,.25))}
@@ -590,10 +588,8 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 #appUpdate::backdrop{background:transparent}
 #cacheNotice{font-size:.9rem;color:#ffd68a;overflow-wrap:anywhere}
 .forecast-hidden,#d5Toggle[hidden]{display:none!important}
-#pollenCard[hidden]{display:none}
-.pollen-scale{background:linear-gradient(to right,#39d353 25%,#ffd166 25% 50%,#ff8c00 50% 75%,#ff898c 75%)}
-#aqBands,.pollen-scale{position:relative;margin:12px auto;height:5px;width:96%;border-radius:5px}
-#aqBands i,.pollen-scale i{position:absolute;top:50%;left:var(--x,0%);transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 0 0 2px #152e47;transition:left .45s var(--ui-ease)}
+#aqBands{position:relative;margin:12px auto;height:5px;width:96%;border-radius:5px}
+#aqBands i{position:absolute;top:50%;left:var(--x,0%);transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 0 0 2px #152e47;transition:left .45s var(--ui-ease)}
 .grid>.span4,.days5>.dcard,.dmetrics .row>*,.srow2>*{min-width:0;overflow-wrap:anywhere}
 .grid .gauge{max-width:100%;height:auto;aspect-ratio:130/72}
 .dcard .dtemps,.dcard .dmetrics .row,.suncard .srow2{flex-wrap:wrap;gap:4px}
@@ -601,10 +597,8 @@ button.priv-link{background:none;border:none;cursor:pointer;font-family:inherit;
 html.mini-mode #miniScreen{overflow:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #miniScreen .mini-card{box-sizing:border-box;overflow:auto;min-height:0;min-width:0;overflow-wrap:anywhere;justify-content:safe center;align-content:safe center}
 html.senior-mode #miniScreen .mini-card :is(p,button){font-size:18px;line-height:1.4}
-#miniScreen #miniCondition{font-size:clamp(20px,6.6vw,26px);line-height:1.25;font-weight:500;margin:-6px 0 8px}
-html.senior-mode #miniScreen #miniCondition{font-size:26px}
-@media(max-height:500px){#miniScreen #miniCondition{font-size:20px;margin:0}}
-html.senior-mode #miniScreen #miniTemperature{font-size:clamp(76px,16vw,88px)}html.senior-mode #miniScreen #miniCity{font-size:28px}html.senior-mode #miniScreen #miniIcon svg{width:115px;height:115px}@media(max-height:500px){html.senior-mode #miniScreen #miniIcon svg{width:96px;height:96px}}
+html.senior-mode #miniScreen #miniCondition{font-size:26px;line-height:1.3}
+html.senior-mode #miniScreen #miniTemperature{font-size:clamp(48px,16vw,88px)}
 @media(max-width:600px){#days5{grid-template-columns:repeat(2,minmax(0,1fr))}#dayDetailsModal #daySummary .day-summary-pressure{grid-column:1/-1}}
 @media(max-width:380px){.grid>.span4{grid-column:1/-1}}
 @media(max-width:359px){#days5{grid-template-columns:minmax(0,1fr)}}
@@ -640,7 +634,7 @@ html.senior-mode #miniScreen #miniTemperature{font-size:clamp(76px,16vw,88px)}ht
     <div class="priv-icon">🛡️</div>
     <div class="geo-lang"><select id="privacyLangSel" title="Language" aria-label="Language"></select></div>
     <h2 data-i18n="privacyTitle">Privacy Policy</h2>
-    <p data-i18n="privacyText">To use YASNO, you must agree to our Privacy Policy. YASNO is developed and operated by Ivan Suslov. We do not collect personal data — your location and search queries are processed only on your device.</p>
+    <p data-i18n="privacyText">To use Yasno, you must agree to our Privacy Policy. Yasno is developed and operated by Ivan Suslov. We do not collect personal data — your location and search queries are processed only on your device.</p>
     <div class="priv-actions" style="flex-direction:column;align-items:center;gap:10px;margin-top:14px">
       <button class="priv-link" id="openFullPrivacy" data-i18n="privacyRead">Read Privacy Policy</button>
       <button class="priv-link" id="openSunCalcLicense" data-i18n="privacyLicense">Read SunCalc license</button>
@@ -717,7 +711,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
     <div class="weather-legend-head">
       <div>
         <h2 id="weatherLegendTitle" data-i18n="weatherLegend">Weather phenomena</h2>
-        <p id="weatherLegendSub" data-i18n="weatherLegendSub">All weather states used by YASNO</p>
+        <p id="weatherLegendSub" data-i18n="weatherLegendSub">All weather states used by Yasno</p>
       </div>
       <button class="weather-legend-close" id="weatherLegendClose" aria-label="Close">✕</button>
     </div>
@@ -736,7 +730,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
   <div class="offline-box">
     <div class="offline-icon">📡</div>
     <h2 data-i18n="offlineTitle">No internet connection</h2>
-    <p data-i18n="offlineText">Connect to the internet and press Retry to continue using YASNO.</p>
+    <p data-i18n="offlineText">Connect to the internet and press Retry to continue using Yasno.</p>
     <div class="offline-actions">
       <button id="offlineRetry" data-i18n="retry">Retry</button>
     </div>
@@ -762,6 +756,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
   <div class="cloud" style="width:260px;top:26%;--cd:160s;--cl:-90s"></div>
   <div class="cloud far" style="width:420px;top:7%;--cd:210s;--cl:-140s"></div>
   <div class="cloud far" style="width:300px;top:38%;--cd:190s;--cl:-50s"></div>
+  <div id="ambient"><div class="amb a1"></div><div class="amb a2"></div></div>
   <div id="precip"></div>
   <div id="lightning"></div>
 </div>
@@ -888,7 +883,6 @@ worldwide</small></div>
           <span id="fPrecipWrap" style="display:none"><span data-i18n="precS">Precip</span> <b id="fPrecip"></b></span>
         </div>
         <p id="cacheNotice" hidden><span></span> · <time></time></p>
-        <details id="weatherWarnings" hidden><summary></summary><div class="warning-body"></div></details>
       </div>
       <div class="suncard">
         <div class="shead"><span data-i18n="sun">Sun</span><b id="dayLen">--</b></div>
@@ -1037,11 +1031,6 @@ worldwide</small></div>
         <div id="aqBands" hidden aria-hidden="true"><i></i></div>
         <div id="airComponents" class="air-grid"></div>
       </div>
-
-      <div class="card span12 reveal" id="pollenCard" style="--d:.55s" hidden>
-        <div class="ctitle"><span class="ci" style="--chip:rgba(250,204,21,.14);--cic:#fde047"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="2.3"/><path d="M12 6.7a2.7 2.7 0 1 1 2.2 1.6 2.7 2.7 0 1 1-1 3 2.7 2.7 0 1 1-2.4 0 2.7 2.7 0 1 1-1-3A2.7 2.7 0 1 1 12 6.7zM12 13.5V21M12 19c1.5-2 3-2.5 4.5-2.5"/></svg></span><span id="pollenTitle">Pollen level</span></div>
-        <div id="pollenBody"></div>
-      </div>
     </section>
   </main>
 
@@ -1075,8 +1064,6 @@ worldwide</small></div>
 <script src="feedback.js"></script>
 <script src="favorites.js"></script>
 <script src="comfort.js"></script>
-<script src="warnings.js"></script>
-<script src="pollen.js"></script>
 <script src="settings-copy.js"></script>
 <script src="day-details-copy.js"></script>
 <script src="ui-motion.js"></script>
@@ -1085,7 +1072,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.26.1';
+const APP_VERSION='2026.12.19.1';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1253,8 +1240,6 @@ updateElement('appUpdateApply').addEventListener('click',()=>{
  catch(e){activationRequested=null;clearTimeout(appUpdateTimer);checkActivation();}
 });
 window.addEventListener('load',async()=>{
- // Android owns its About panel and receives releases through Google Play.
- if(window.YASNO_ANDROID||window.YasnoNative)return;
  try{
   const seen=localStorage.getItem('yasno-release-seen');
   localStorage.setItem('yasno-release-seen',APP_VERSION);
@@ -1317,7 +1302,7 @@ const STR_EN={
  netErr:'No connection to the weather server. Check your internet, or press Retry in a moment.',
  weatherErr:'Could not load weather data. The weather service did not respond. Press Retry to try again.',
  offlineTitle:'No internet connection',
- offlineText:'Connect to the internet and press Retry to continue using YASNO.',
+ offlineText:'Connect to the internet and press Retry to continue using Yasno.',
  retry:'Retry', updated:'Updated:',
  foot:'Search across two world databases: Open-Meteo + OpenStreetMap',
  thous:'k people', mln:'M people',
@@ -1331,20 +1316,20 @@ const STR_EN={
  moonN5:'Full Moon', moonN6:'Waning Gibbous', moonN7:'Last Quarter', moonN8:'Waning Crescent',
  dirs:'N,NNE,NE,ENE,E,ESE,SE,SSE,S,SSW,SW,WSW,W,WNW,NW,NNW',
  install:'Install app', installed:'App installed',
- weatherLegend:'Weather phenomena', weatherLegendSub:'All weather states used by YASNO',
+ weatherLegend:'Weather phenomena', weatherLegendSub:'All weather states used by Yasno',
  wx_clear:'Clear sky', wx_ptcl:'Partly cloudy', wx_cloud:'Cloudy', wx_over:'Cloudy',
  wx_fog:'Fog', wx_fog2:'Fog with frost', wx_drz:'Drizzle', wx_rain:'Rain', wx_hrain:'Heavy rain',
  wx_frz:'Freezing rain', wx_ssn:'Rain and snow', wx_snow:'Snow', wx_hsnow:'Heavy snow',
  wx_grn:'Snow grains', wx_showers:'Rain showers', wx_hshow:'Heavy rain showers', wx_sshow:'Snow showers',
  wx_storm:'Thunderstorm', wx_hstorm:'Severe thunderstorm',
  geoTitle:'Know your location?',
- geoDesc:"We use location to find your place and load weather. If allowed, device coordinates go directly to Open-Meteo for the forecast and to Nominatim for reverse geocoding. YASNO stores only the last selected place, including its coordinates, locally; it does not keep a location history. City names typed in search go to Nominatim. You can enter a city manually.",
+ geoDesc:"We use location to find your place and load weather. If allowed, device coordinates go directly to Open-Meteo for the forecast and to Nominatim for reverse geocoding. Yasno stores only the last selected place, including its coordinates, locally; it does not keep a location history. City names typed in search go to Nominatim. You can enter a city manually.",
  geoOk:'Ok',
  geoNo:'No, thanks',
 
 iosHint:'On iPhone/iPad: Share → "Add to Home Screen"',
 privacyTitle:'Privacy Policy',
-privacyText:"Welcome to YASNO. By tapping Continue, you acknowledge the Privacy Policy. You can read the full policy and SunCalc license below.",
+privacyText:"Welcome to Yasno Weather. By tapping Continue, you acknowledge the Privacy Policy. You can read the full policy and SunCalc license below.",
 privacyAccept:'Continue',
 privacyDecline:'Decline',
 privacyRead:'Read Privacy Policy',
@@ -1434,7 +1419,7 @@ const I18N = {
     "netErr": "Нет связи с сервером погоды. Проверьте интернет или нажмите Повторить.",
     "weatherErr": "Не удалось загрузить данные о погоде. Сервис погоды не ответил. Нажмите «Повторить», чтобы попробовать ещё раз.",
     "offlineTitle": "Нет подключения к интернету",
-    "offlineText": "Подключитесь к интернету и нажмите «Повторить», чтобы продолжить пользоваться YASNO.",
+    "offlineText": "Подключитесь к интернету и нажмите «Повторить», чтобы продолжить пользоваться Yasno.",
     "retry": "Повторить",
     "updated": "Обновлено:",
     "foot": "Поиск по двум мировым базам: Open-Meteo + OpenStreetMap",
@@ -1477,7 +1462,7 @@ const I18N = {
     "install": "Установить приложение",
     "installed": "Приложение установлено",
     "weatherLegend": "Погодные явления",
-    "weatherLegendSub": "Все погодные состояния, которые использует YASNO",
+    "weatherLegendSub": "Все погодные состояния, которые использует Yasno",
     "wx_clear": "Ясно",
     "wx_ptcl": "Переменная облачность",
     "wx_cloud": "Облачно",
@@ -1498,7 +1483,7 @@ const I18N = {
     "wx_storm": "Гроза",
     "wx_hstorm": "Сильная гроза",
     "geoTitle": "Узнать ваше местоположение?",
-    "geoDesc": "Местоположение используется для определения места и загрузки погоды. Если вы разрешите геолокацию, координаты устройства напрямую передаются в Open-Meteo для прогноза и в Nominatim для обратного геокодирования. YASNO локально хранит только последнее выбранное место, включая координаты, а не историю местоположений. Названия городов, введённые в поиск, передаются в Nominatim. Город можно ввести вручную.",
+    "geoDesc": "Местоположение используется для определения места и загрузки погоды. Если вы разрешите геолокацию, координаты устройства напрямую передаются в Open-Meteo для прогноза и в Nominatim для обратного геокодирования. Yasno локально хранит только последнее выбранное место, включая координаты, а не историю местоположений. Названия городов, введённые в поиск, передаются в Nominatim. Город можно ввести вручную.",
     "geoDeniedDesc": "Доступ к геолокации запрещён. Разрешите его в настройках приложения.",
     "geoRetry": "Повторить попытку",
     "geoLater": "Не сейчас",
@@ -1508,7 +1493,7 @@ const I18N = {
     "geoNo": "Нет, спасибо",
     "iosHint": "На iPhone/iPad: Поделиться → «На экран Домой»",
     "privacyTitle": "Политика конфиденциальности",
-    "privacyText": "Добро пожаловать в YASNO. Нажимая «Продолжить», вы подтверждаете, что ознакомились с Политикой конфиденциальности. Ниже можно прочитать политику и лицензию SunCalc.",
+    "privacyText": "Добро пожаловать в Yasno Weather. Нажимая «Продолжить», вы подтверждаете, что ознакомились с Политикой конфиденциальности. Ниже можно прочитать политику и лицензию SunCalc.",
     "privacyAccept": "Продолжить",
     "privacyDecline": "Отклонить",
     "privacyRead": "Прочитать Политику конфиденциальности",
@@ -1610,7 +1595,7 @@ const I18N = {
     "netErr": "No hay conexión con el servidor meteorológico. Comprueba tu internet o pulsa Reintentar.",
     "weatherErr": "No se pudieron cargar los datos meteorológicos. El servicio no respondió. Pulsa Reintentar para volver a intentarlo.",
     "offlineTitle": "Sin conexión a Internet",
-    "offlineText": "Conéctate a Internet y pulsa Reintentar para seguir usando YASNO.",
+    "offlineText": "Conéctate a Internet y pulsa Reintentar para seguir usando Yasno.",
     "retry": "Reintentar",
     "updated": "Actualizado:",
     "foot": "Búsqueda en dos bases de datos mundiales: Open-Meteo + OpenStreetMap",
@@ -1653,7 +1638,7 @@ const I18N = {
     "install": "Instalar aplicación",
     "installed": "Aplicación instalada",
     "weatherLegend": "Fenómenos meteorológicos",
-    "weatherLegendSub": "Todos los estados meteorológicos usados por YASNO",
+    "weatherLegendSub": "Todos los estados meteorológicos usados por Yasno",
     "wx_clear": "Cielo despejado",
     "wx_ptcl": "Parcialmente nublado",
     "wx_cloud": "Nublado",
@@ -1674,7 +1659,7 @@ const I18N = {
     "wx_storm": "Tormenta",
     "wx_hstorm": "Tormenta eléctrica intensa",
     "geoTitle": "¿Quieres permitir conocer tu ubicación?",
-    "geoDesc": "Usamos la ubicación para identificar el lugar y cargar el tiempo. Si la permites, las coordenadas del dispositivo se envían directamente a Open-Meteo para el pronóstico y a Nominatim para la geocodificación inversa. YASNO guarda localmente solo el último lugar seleccionado, incluidas sus coordenadas; no conserva un historial de ubicaciones. Los nombres escritos en la búsqueda se envían a Nominatim. También puedes escribir una ciudad manualmente.",
+    "geoDesc": "Usamos la ubicación para identificar el lugar y cargar el tiempo. Si la permites, las coordenadas del dispositivo se envían directamente a Open-Meteo para el pronóstico y a Nominatim para la geocodificación inversa. Yasno guarda localmente solo el último lugar seleccionado, incluidas sus coordenadas; no conserva un historial de ubicaciones. Los nombres escritos en la búsqueda se envían a Nominatim. También puedes escribir una ciudad manualmente.",
     "geoDeniedDesc": "Acceso a la ubicación denegado. Permítelo en los ajustes de la aplicación.",
     "geoRetry": "Intentar de nuevo",
     "geoLater": "Ahora no",
@@ -1684,7 +1669,7 @@ const I18N = {
     "geoNo": "No, gracias",
     "iosHint": "En iPhone/iPad: Compartir → «Añadir a pantalla de inicio»",
     "privacyTitle": "Política de privacidad",
-    "privacyText": "Te damos la bienvenida a YASNO. Al tocar Continuar, confirmas que has leído la Política de privacidad. A continuación puedes leer la política completa y la licencia de SunCalc.",
+    "privacyText": "Te damos la bienvenida a Yasno Weather. Al tocar Continuar, confirmas que has leído la Política de privacidad. A continuación puedes leer la política completa y la licencia de SunCalc.",
     "privacyAccept": "Continuar",
     "privacyDecline": "Rechazar",
     "privacyRead": "Leer la Política de privacidad",
@@ -1786,7 +1771,7 @@ const I18N = {
     "netErr": "Sem conexão com o servidor meteorológico. Verifique sua internet ou toque em Tentar novamente.",
     "weatherErr": "Não foi possível carregar os dados meteorológicos. O serviço não respondeu. Toque em Tentar novamente.",
     "offlineTitle": "Sem conexão com a internet",
-    "offlineText": "Conecte-se à internet e toque em Tentar novamente para continuar usando o YASNO.",
+    "offlineText": "Conecte-se à internet e toque em Tentar novamente para continuar usando o Yasno.",
     "retry": "Tentar novamente",
     "updated": "Atualizado:",
     "foot": "Pesquisa em dois bancos de dados mundiais: Open-Meteo + OpenStreetMap",
@@ -1829,7 +1814,7 @@ const I18N = {
     "install": "Instalar aplicativo",
     "installed": "Aplicativo instalado",
     "weatherLegend": "Fenômenos meteorológicos",
-    "weatherLegendSub": "Todos os estados meteorológicos usados pelo YASNO",
+    "weatherLegendSub": "Todos os estados meteorológicos usados pelo Yasno",
     "wx_clear": "Céu limpo",
     "wx_ptcl": "Parcialmente nublado",
     "wx_cloud": "Nublado",
@@ -1850,7 +1835,7 @@ const I18N = {
     "wx_storm": "Trovoada",
     "wx_hstorm": "Trovoada forte",
     "geoTitle": "Permitir localização?",
-    "geoDesc": "Usamos a localização para identificar o local e carregar a previsão. Se você permitir, as coordenadas do dispositivo são enviadas diretamente ao Open-Meteo para a previsão e ao Nominatim para a geocodificação reversa. O YASNO guarda localmente apenas o último local selecionado, incluindo as coordenadas; não mantém histórico de localização. Os nomes digitados na busca são enviados ao Nominatim. Você também pode digitar uma cidade manualmente.",
+    "geoDesc": "Usamos a localização para identificar o local e carregar a previsão. Se você permitir, as coordenadas do dispositivo são enviadas diretamente ao Open-Meteo para a previsão e ao Nominatim para a geocodificação reversa. O Yasno guarda localmente apenas o último local selecionado, incluindo as coordenadas; não mantém histórico de localização. Os nomes digitados na busca são enviados ao Nominatim. Você também pode digitar uma cidade manualmente.",
     "geoDeniedDesc": "Acesso à localização negado. Permita-o nas configurações do aplicativo.",
     "geoRetry": "Tentar novamente",
     "geoLater": "Agora não",
@@ -1860,7 +1845,7 @@ const I18N = {
     "geoNo": "Não, obrigado",
     "iosHint": "No iPhone/iPad: Compartilhar → “Adicionar à Tela de Início”",
     "privacyTitle": "Política de Privacidade",
-    "privacyText": "Boas-vindas ao YASNO. Ao tocar em Continuar, você confirma que leu a Política de Privacidade. Abaixo, você pode ler a política completa e a licença do SunCalc.",
+    "privacyText": "Boas-vindas ao Yasno Weather. Ao tocar em Continuar, você confirma que leu a Política de Privacidade. Abaixo, você pode ler a política completa e a licença do SunCalc.",
     "privacyAccept": "Continuar",
     "privacyDecline": "Recusar",
     "privacyRead": "Ler a Política de Privacidade",
@@ -1962,7 +1947,7 @@ const I18N = {
     "netErr": "Keine Verbindung zum Wetterserver. Prüfe deine Internetverbindung oder drücke Erneut versuchen.",
     "weatherErr": "Wetterdaten konnten nicht geladen werden. Der Wetterdienst hat nicht geantwortet. Drücke Erneut versuchen.",
     "offlineTitle": "Keine Internetverbindung",
-    "offlineText": "Verbinde dich mit dem Internet und drücke Erneut versuchen, um YASNO weiter zu nutzen.",
+    "offlineText": "Verbinde dich mit dem Internet und drücke Erneut versuchen, um Yasno weiter zu nutzen.",
     "retry": "Erneut versuchen",
     "updated": "Aktualisiert:",
     "foot": "Suche in zwei weltweiten Datenbanken: Open-Meteo + OpenStreetMap",
@@ -2005,7 +1990,7 @@ const I18N = {
     "install": "App installieren",
     "installed": "App installiert",
     "weatherLegend": "Wetterphänomene",
-    "weatherLegendSub": "Alle von YASNO verwendeten Wetterzustände",
+    "weatherLegendSub": "Alle von Yasno verwendeten Wetterzustände",
     "wx_clear": "Klarer Himmel",
     "wx_ptcl": "Teilweise bewölkt",
     "wx_cloud": "Bewölkt",
@@ -2026,7 +2011,7 @@ const I18N = {
     "wx_storm": "Gewitter",
     "wx_hstorm": "Schweres Gewitter",
     "geoTitle": "Standort kennen?",
-    "geoDesc": "Wir verwenden den Standort, um den Ort zu bestimmen und das Wetter zu laden. Wenn du zustimmst, werden die Koordinaten deines Geräts direkt an Open-Meteo für die Vorhersage und an Nominatim für die umgekehrte Geokodierung gesendet. YASNO speichert lokal nur den zuletzt ausgewählten Ort einschließlich seiner Koordinaten und führt keinen Standortverlauf. In die Suche eingegebene Ortsnamen werden an Nominatim gesendet. Du kannst einen Ort auch manuell eingeben.",
+    "geoDesc": "Wir verwenden den Standort, um den Ort zu bestimmen und das Wetter zu laden. Wenn du zustimmst, werden die Koordinaten deines Geräts direkt an Open-Meteo für die Vorhersage und an Nominatim für die umgekehrte Geokodierung gesendet. Yasno speichert lokal nur den zuletzt ausgewählten Ort einschließlich seiner Koordinaten und führt keinen Standortverlauf. In die Suche eingegebene Ortsnamen werden an Nominatim gesendet. Du kannst einen Ort auch manuell eingeben.",
     "geoDeniedDesc": "Standortzugriff verweigert. Erlaube ihn in den App-Einstellungen.",
     "geoRetry": "Erneut versuchen",
     "geoLater": "Nicht jetzt",
@@ -2036,7 +2021,7 @@ const I18N = {
     "geoNo": "Nein, danke",
     "iosHint": "Auf iPhone/iPad: Teilen → „Zum Home-Bildschirm“",
     "privacyTitle": "Datenschutzerklärung",
-    "privacyText": "Willkommen bei YASNO. Wenn du auf Weiter tippst, bestätigst du, dass du die Datenschutzerklärung zur Kenntnis genommen hast. Unten kannst du die vollständige Erklärung und die SunCalc-Lizenz lesen.",
+    "privacyText": "Willkommen bei Yasno Weather. Wenn du auf Weiter tippst, bestätigst du, dass du die Datenschutzerklärung zur Kenntnis genommen hast. Unten kannst du die vollständige Erklärung und die SunCalc-Lizenz lesen.",
     "privacyAccept": "Weiter",
     "privacyDecline": "Ablehnen",
     "privacyRead": "Datenschutzerklärung lesen",
@@ -2138,7 +2123,7 @@ const I18N = {
     "netErr": "Aucune connexion au serveur météo. Vérifiez Internet ou appuyez sur Réessayer.",
     "weatherErr": "Impossible de charger les données météo. Le service météo n’a pas répondu. Appuyez sur Réessayer.",
     "offlineTitle": "Pas de connexion Internet",
-    "offlineText": "Connectez-vous à Internet et appuyez sur Réessayer pour continuer à utiliser YASNO.",
+    "offlineText": "Connectez-vous à Internet et appuyez sur Réessayer pour continuer à utiliser Yasno.",
     "retry": "Réessayer",
     "updated": "Mis à jour :",
     "foot": "Recherche dans deux bases de données mondiales : Open-Meteo + OpenStreetMap",
@@ -2181,7 +2166,7 @@ const I18N = {
     "install": "Installer l’application",
     "installed": "Application installée",
     "weatherLegend": "Phénomènes météorologiques",
-    "weatherLegendSub": "Tous les états météo utilisés par YASNO",
+    "weatherLegendSub": "Tous les états météo utilisés par Yasno",
     "wx_clear": "Ciel dégagé",
     "wx_ptcl": "Partiellement nuageux",
     "wx_cloud": "Nuageux",
@@ -2202,7 +2187,7 @@ const I18N = {
     "wx_storm": "Orage",
     "wx_hstorm": "Violent orage",
     "geoTitle": "Connaître votre position ?",
-    "geoDesc": "Nous utilisons la position pour déterminer le lieu et charger la météo. Si vous l’autorisez, les coordonnées de l’appareil sont envoyées directement à Open-Meteo pour les prévisions et à Nominatim pour le géocodage inverse. YASNO stocke localement uniquement le dernier lieu choisi, coordonnées comprises, sans historique de localisation. Les noms saisis dans la recherche sont envoyés à Nominatim. Vous pouvez aussi saisir une ville manuellement.",
+    "geoDesc": "Nous utilisons la position pour déterminer le lieu et charger la météo. Si vous l’autorisez, les coordonnées de l’appareil sont envoyées directement à Open-Meteo pour les prévisions et à Nominatim pour le géocodage inverse. Yasno stocke localement uniquement le dernier lieu choisi, coordonnées comprises, sans historique de localisation. Les noms saisis dans la recherche sont envoyés à Nominatim. Vous pouvez aussi saisir une ville manuellement.",
     "geoDeniedDesc": "Accès à la position refusé. Autorisez-le dans les réglages de l’application.",
     "geoRetry": "Réessayer",
     "geoLater": "Pas maintenant",
@@ -2212,7 +2197,7 @@ const I18N = {
     "geoNo": "Non, merci",
     "iosHint": "Sur iPhone/iPad : Partager → « Ajouter à l’écran d’accueil »",
     "privacyTitle": "Politique de confidentialité",
-    "privacyText": "Bienvenue dans YASNO. En appuyant sur Continuer, vous confirmez avoir pris connaissance de la Politique de confidentialité. Vous pouvez lire ci-dessous la politique complète et la licence SunCalc.",
+    "privacyText": "Bienvenue dans Yasno Weather. En appuyant sur Continuer, vous confirmez avoir pris connaissance de la Politique de confidentialité. Vous pouvez lire ci-dessous la politique complète et la licence SunCalc.",
     "privacyAccept": "Continuer",
     "privacyDecline": "Refuser",
     "privacyRead": "Lire la Politique de confidentialité",
@@ -2314,7 +2299,7 @@ const I18N = {
     "netErr": "Nessuna connessione al server meteo. Controlla Internet o premi Riprova.",
     "weatherErr": "Impossibile caricare i dati meteo. Il servizio non ha risposto. Premi Riprova per tentare di nuovo.",
     "offlineTitle": "Nessuna connessione a Internet",
-    "offlineText": "Connettiti a Internet e premi Riprova per continuare a usare YASNO.",
+    "offlineText": "Connettiti a Internet e premi Riprova per continuare a usare Yasno.",
     "retry": "Riprova",
     "updated": "Aggiornato:",
     "foot": "Ricerca in due database mondiali: Open-Meteo + OpenStreetMap",
@@ -2357,7 +2342,7 @@ const I18N = {
     "install": "Installa app",
     "installed": "App installata",
     "weatherLegend": "Fenomeni meteorologici",
-    "weatherLegendSub": "Tutti gli stati meteorologici usati da YASNO",
+    "weatherLegendSub": "Tutti gli stati meteorologici usati da Yasno",
     "wx_clear": "Cielo sereno",
     "wx_ptcl": "Parzialmente nuvoloso",
     "wx_cloud": "Nuvoloso",
@@ -2378,7 +2363,7 @@ const I18N = {
     "wx_storm": "Temporale",
     "wx_hstorm": "Temporale forte",
     "geoTitle": "Conoscere la tua posizione?",
-    "geoDesc": "Usiamo la posizione per identificare il luogo e caricare il meteo. Se autorizzi la geolocalizzazione, le coordinate del dispositivo vengono inviate direttamente a Open-Meteo per le previsioni e a Nominatim per la geocodifica inversa. YASNO salva localmente solo l’ultimo luogo selezionato, comprese le coordinate, senza conservare una cronologia delle posizioni. I nomi digitati nella ricerca vengono inviati a Nominatim. Puoi anche inserire una città manualmente.",
+    "geoDesc": "Usiamo la posizione per identificare il luogo e caricare il meteo. Se autorizzi la geolocalizzazione, le coordinate del dispositivo vengono inviate direttamente a Open-Meteo per le previsioni e a Nominatim per la geocodifica inversa. Yasno salva localmente solo l’ultimo luogo selezionato, comprese le coordinate, senza conservare una cronologia delle posizioni. I nomi digitati nella ricerca vengono inviati a Nominatim. Puoi anche inserire una città manualmente.",
     "geoDeniedDesc": "Accesso alla posizione negato. Consentilo nelle impostazioni dell’app.",
     "geoRetry": "Riprova",
     "geoLater": "Non ora",
@@ -2388,7 +2373,7 @@ const I18N = {
     "geoNo": "No, grazie",
     "iosHint": "Su iPhone/iPad: Condividi → «Aggiungi alla schermata Home»",
     "privacyTitle": "Informativa sulla privacy",
-    "privacyText": "Benvenuto in YASNO. Toccando Continua, confermi di aver preso visione dell’Informativa sulla privacy. Qui sotto puoi leggere l’informativa completa e la licenza SunCalc.",
+    "privacyText": "Benvenuto in Yasno Weather. Toccando Continua, confermi di aver preso visione dell’Informativa sulla privacy. Qui sotto puoi leggere l’informativa completa e la licenza SunCalc.",
     "privacyAccept": "Continua",
     "privacyDecline": "Rifiuta",
     "privacyRead": "Leggi l’Informativa sulla privacy",
@@ -2490,7 +2475,7 @@ const I18N = {
     "netErr": "気象サーバーに接続できません。インターネットを確認するか「再試行」を押してください。",
     "weatherErr": "天気データを読み込めませんでした。気象サービスから応答がありません。「再試行」を押してください。",
     "offlineTitle": "インターネット接続なし",
-    "offlineText": "インターネットに接続して「再試行」を押すと、YASNOを続けて利用できます。",
+    "offlineText": "インターネットに接続して「再試行」を押すと、Yasnoを続けて利用できます。",
     "retry": "再試行",
     "updated": "更新:",
     "foot": "2つの世界規模データベースで検索: Open-Meteo + OpenStreetMap",
@@ -2533,7 +2518,7 @@ const I18N = {
     "install": "アプリをインストール",
     "installed": "アプリをインストール済み",
     "weatherLegend": "気象現象",
-    "weatherLegendSub": "YASNOで使用するすべての天候状態",
+    "weatherLegendSub": "Yasnoで使用するすべての天候状態",
     "wx_clear": "快晴",
     "wx_ptcl": "晴れ時々曇り",
     "wx_cloud": "曇り",
@@ -2554,7 +2539,7 @@ const I18N = {
     "wx_storm": "雷雨",
     "wx_hstorm": "激しい雷雨",
     "geoTitle": "位置情報を確認しますか？",
-    "geoDesc": "場所の特定と天気の取得に位置情報を使います。許可すると、端末の座標は予報取得のためOpen-Meteoへ、逆ジオコーディングのためNominatimへ直接送信されます。YASNOが端末内に保存する場所は、座標を含む最後に選択した1か所だけで、位置履歴は保存しません。検索に入力した都市名はNominatimへ送信されます。都市は手動でも入力できます。",
+    "geoDesc": "場所の特定と天気の取得に位置情報を使います。許可すると、端末の座標は予報取得のためOpen-Meteoへ、逆ジオコーディングのためNominatimへ直接送信されます。Yasnoが端末内に保存する場所は、座標を含む最後に選択した1か所だけで、位置履歴は保存しません。検索に入力した都市名はNominatimへ送信されます。都市は手動でも入力できます。",
     "geoDeniedDesc": "位置情報へのアクセスが拒否されました。アプリの設定で許可してください。",
     "geoRetry": "再試行",
     "geoLater": "今はしない",
@@ -2564,7 +2549,7 @@ const I18N = {
     "geoNo": "いいえ",
     "iosHint": "iPhone/iPad: 共有 → 「ホーム画面に追加」",
     "privacyTitle": "プライバシーポリシー",
-    "privacyText": "YASNOへようこそ。「続行」をタップすると、プライバシーポリシーを確認したことを示します。以下からポリシー全文とSunCalcライセンスを読めます。",
+    "privacyText": "Yasno Weatherへようこそ。「続行」をタップすると、プライバシーポリシーを確認したことを示します。以下からポリシー全文とSunCalcライセンスを読めます。",
     "privacyAccept": "続行",
     "privacyDecline": "拒否",
     "privacyRead": "プライバシーポリシーを読む",
@@ -2666,7 +2651,7 @@ const I18N = {
     "netErr": "날씨 서버에 연결할 수 없습니다. 인터넷을 확인하거나 다시 시도를 누르세요.",
     "weatherErr": "날씨 데이터를 불러오지 못했습니다. 날씨 서비스가 응답하지 않았습니다. 다시 시도를 누르세요.",
     "offlineTitle": "인터넷 연결 없음",
-    "offlineText": "인터넷에 연결한 후 다시 시도를 눌러 YASNO를 계속 사용하세요.",
+    "offlineText": "인터넷에 연결한 후 다시 시도를 눌러 Yasno를 계속 사용하세요.",
     "retry": "다시 시도",
     "updated": "업데이트:",
     "foot": "두 개의 세계 데이터베이스에서 검색: Open-Meteo + OpenStreetMap",
@@ -2709,7 +2694,7 @@ const I18N = {
     "install": "앱 설치",
     "installed": "앱 설치됨",
     "weatherLegend": "기상 현상",
-    "weatherLegendSub": "YASNO에서 사용하는 모든 날씨 상태",
+    "weatherLegendSub": "Yasno에서 사용하는 모든 날씨 상태",
     "wx_clear": "맑음",
     "wx_ptcl": "구름 조금",
     "wx_cloud": "흐림",
@@ -2730,7 +2715,7 @@ const I18N = {
     "wx_storm": "뇌우",
     "wx_hstorm": "강한 뇌우",
     "geoTitle": "위치를 확인할까요?",
-    "geoDesc": "장소를 확인하고 날씨를 불러오기 위해 위치를 사용합니다. 허용하면 기기 좌표가 예보를 위해 Open-Meteo로, 역지오코딩을 위해 Nominatim으로 직접 전송됩니다. YASNO는 좌표를 포함한 마지막 선택 장소 하나만 기기에 저장하며 위치 기록은 보관하지 않습니다. 검색창에 입력한 도시 이름은 Nominatim으로 전송됩니다. 도시를 직접 입력할 수도 있습니다.",
+    "geoDesc": "장소를 확인하고 날씨를 불러오기 위해 위치를 사용합니다. 허용하면 기기 좌표가 예보를 위해 Open-Meteo로, 역지오코딩을 위해 Nominatim으로 직접 전송됩니다. Yasno는 좌표를 포함한 마지막 선택 장소 하나만 기기에 저장하며 위치 기록은 보관하지 않습니다. 검색창에 입력한 도시 이름은 Nominatim으로 전송됩니다. 도시를 직접 입력할 수도 있습니다.",
     "geoDeniedDesc": "위치 접근이 거부되었습니다. 앱 설정에서 허용하세요.",
     "geoRetry": "다시 시도",
     "geoLater": "나중에",
@@ -2740,7 +2725,7 @@ const I18N = {
     "geoNo": "괜찮아요",
     "iosHint": "iPhone/iPad: 공유 → “홈 화면에 추가”",
     "privacyTitle": "개인정보 보호정책",
-    "privacyText": "YASNO에 오신 것을 환영합니다. 계속을 누르면 개인정보 보호정책을 확인했음을 나타냅니다. 아래에서 전체 정책과 SunCalc 라이선스를 읽을 수 있습니다.",
+    "privacyText": "Yasno Weather에 오신 것을 환영합니다. 계속을 누르면 개인정보 보호정책을 확인했음을 나타냅니다. 아래에서 전체 정책과 SunCalc 라이선스를 읽을 수 있습니다.",
     "privacyAccept": "계속",
     "privacyDecline": "거부",
     "privacyRead": "개인정보 보호정책 읽기",
@@ -2842,7 +2827,7 @@ const I18N = {
     "netErr": "मौसम सर्वर से कनेक्शन नहीं है। इंटरनेट जाँचें या पुनः प्रयास दबाएँ।",
     "weatherErr": "मौसम डेटा लोड नहीं हो सका। मौसम सेवा ने जवाब नहीं दिया। पुनः प्रयास दबाएँ।",
     "offlineTitle": "इंटरनेट कनेक्शन नहीं है",
-    "offlineText": "इंटरनेट से जुड़ें और YASNO का उपयोग जारी रखने के लिए पुनः प्रयास दबाएँ।",
+    "offlineText": "इंटरनेट से जुड़ें और Yasno का उपयोग जारी रखने के लिए पुनः प्रयास दबाएँ।",
     "retry": "पुनः प्रयास",
     "updated": "अपडेट किया गया:",
     "foot": "दो वैश्विक डेटाबेस में खोज: Open-Meteo + OpenStreetMap",
@@ -2885,7 +2870,7 @@ const I18N = {
     "install": "ऐप इंस्टॉल करें",
     "installed": "ऐप इंस्टॉल हो गया",
     "weatherLegend": "मौसम संबंधी घटनाएँ",
-    "weatherLegendSub": "YASNO में उपयोग की जाने वाली सभी मौसम स्थितियाँ",
+    "weatherLegendSub": "Yasno में उपयोग की जाने वाली सभी मौसम स्थितियाँ",
     "wx_clear": "साफ आसमान",
     "wx_ptcl": "आंशिक बादल",
     "wx_cloud": "बादल",
@@ -2906,7 +2891,7 @@ const I18N = {
     "wx_storm": "आंधी-तूफान",
     "wx_hstorm": "तेज़ आंधी-तूफान",
     "geoTitle": "क्या स्थान जानना है?",
-    "geoDesc": "स्थान पहचानने और मौसम लोड करने के लिए हम लोकेशन का उपयोग करते हैं। अनुमति मिलने पर डिवाइस के निर्देशांक पूर्वानुमान के लिए सीधे Open-Meteo और रिवर्स जियोकोडिंग के लिए Nominatim को भेजे जाते हैं। YASNO निर्देशांकों सहित केवल आख़िरी चुना हुआ स्थान डिवाइस पर रखता है; स्थानों का इतिहास नहीं रखता। खोज में टाइप किए गए शहर के नाम Nominatim को भेजे जाते हैं। आप शहर मैन्युअल रूप से भी दर्ज कर सकते हैं।",
+    "geoDesc": "स्थान पहचानने और मौसम लोड करने के लिए हम लोकेशन का उपयोग करते हैं। अनुमति मिलने पर डिवाइस के निर्देशांक पूर्वानुमान के लिए सीधे Open-Meteo और रिवर्स जियोकोडिंग के लिए Nominatim को भेजे जाते हैं। Yasno निर्देशांकों सहित केवल आख़िरी चुना हुआ स्थान डिवाइस पर रखता है; स्थानों का इतिहास नहीं रखता। खोज में टाइप किए गए शहर के नाम Nominatim को भेजे जाते हैं। आप शहर मैन्युअल रूप से भी दर्ज कर सकते हैं।",
     "geoDeniedDesc": "स्थान पहुँच अस्वीकृत है। ऐप सेटिंग में इसकी अनुमति दें।",
     "geoRetry": "दोबारा कोशिश करें",
     "geoLater": "अभी नहीं",
@@ -2916,7 +2901,7 @@ const I18N = {
     "geoNo": "नहीं, धन्यवाद",
     "iosHint": "iPhone/iPad: शेयर → “होम स्क्रीन पर जोड़ें”",
     "privacyTitle": "गोपनीयता नीति",
-    "privacyText": "YASNO में आपका स्वागत है। जारी रखें दबाकर आप पुष्टि करते हैं कि आपने गोपनीयता नीति पढ़ ली है। नीचे पूरी नीति और SunCalc लाइसेंस पढ़ सकते हैं।",
+    "privacyText": "Yasno Weather में आपका स्वागत है। जारी रखें दबाकर आप पुष्टि करते हैं कि आपने गोपनीयता नीति पढ़ ली है। नीचे पूरी नीति और SunCalc लाइसेंस पढ़ सकते हैं।",
     "privacyAccept": "जारी रखें",
     "privacyDecline": "अस्वीकार करें",
     "privacyRead": "गोपनीयता नीति पढ़ें",
@@ -3018,7 +3003,7 @@ const I18N = {
     "netErr": "Tidak ada koneksi ke server cuaca. Periksa internet atau tekan Coba lagi.",
     "weatherErr": "Data cuaca tidak dapat dimuat. Layanan cuaca tidak merespons. Tekan Coba lagi.",
     "offlineTitle": "Tidak ada koneksi internet",
-    "offlineText": "Hubungkan ke internet dan tekan Coba lagi untuk terus menggunakan YASNO.",
+    "offlineText": "Hubungkan ke internet dan tekan Coba lagi untuk terus menggunakan Yasno.",
     "retry": "Coba lagi",
     "updated": "Diperbarui:",
     "foot": "Pencarian di dua basis data dunia: Open-Meteo + OpenStreetMap",
@@ -3061,7 +3046,7 @@ const I18N = {
     "install": "Instal aplikasi",
     "installed": "Aplikasi terpasang",
     "weatherLegend": "Fenomena cuaca",
-    "weatherLegendSub": "Semua kondisi cuaca yang digunakan YASNO",
+    "weatherLegendSub": "Semua kondisi cuaca yang digunakan Yasno",
     "wx_clear": "Cerah",
     "wx_ptcl": "Berawan sebagian",
     "wx_cloud": "Berawan",
@@ -3082,7 +3067,7 @@ const I18N = {
     "wx_storm": "Badai petir",
     "wx_hstorm": "Badai petir hebat",
     "geoTitle": "Izinkan lokasi?",
-    "geoDesc": "Lokasi digunakan untuk mengenali tempat dan memuat cuaca. Jika diizinkan, koordinat perangkat dikirim langsung ke Open-Meteo untuk prakiraan dan ke Nominatim untuk geocoding terbalik. YASNO hanya menyimpan tempat terakhir yang dipilih, termasuk koordinatnya, secara lokal; riwayat lokasi tidak disimpan. Nama kota yang diketik dalam pencarian dikirim ke Nominatim. Anda juga dapat memasukkan kota secara manual.",
+    "geoDesc": "Lokasi digunakan untuk mengenali tempat dan memuat cuaca. Jika diizinkan, koordinat perangkat dikirim langsung ke Open-Meteo untuk prakiraan dan ke Nominatim untuk geocoding terbalik. Yasno hanya menyimpan tempat terakhir yang dipilih, termasuk koordinatnya, secara lokal; riwayat lokasi tidak disimpan. Nama kota yang diketik dalam pencarian dikirim ke Nominatim. Anda juga dapat memasukkan kota secara manual.",
     "geoDeniedDesc": "Akses lokasi ditolak. Izinkan di setelan aplikasi.",
     "geoRetry": "Coba lagi",
     "geoLater": "Jangan sekarang",
@@ -3092,7 +3077,7 @@ const I18N = {
     "geoNo": "Tidak, terima kasih",
     "iosHint": "Di iPhone/iPad: Bagikan → “Tambahkan ke Layar Utama”",
     "privacyTitle": "Kebijakan Privasi",
-    "privacyText": "Selamat datang di YASNO. Dengan mengetuk Lanjutkan, Anda menyatakan telah membaca Kebijakan Privasi. Anda dapat membaca kebijakan lengkap dan lisensi SunCalc di bawah.",
+    "privacyText": "Selamat datang di Yasno Weather. Dengan mengetuk Lanjutkan, Anda menyatakan telah membaca Kebijakan Privasi. Anda dapat membaca kebijakan lengkap dan lisensi SunCalc di bawah.",
     "privacyAccept": "Lanjutkan",
     "privacyDecline": "Tolak",
     "privacyRead": "Baca Kebijakan Privasi",
@@ -3194,7 +3179,7 @@ const I18N = {
     "netErr": "لا يوجد اتصال بخادم الطقس. تحقق من الإنترنت أو اضغط إعادة المحاولة.",
     "weatherErr": "تعذر تحميل بيانات الطقس. لم تستجب خدمة الطقس. اضغط إعادة المحاولة.",
     "offlineTitle": "لا يوجد اتصال بالإنترنت",
-    "offlineText": "اتصل بالإنترنت واضغط إعادة المحاولة لمواصلة استخدام YASNO.",
+    "offlineText": "اتصل بالإنترنت واضغط إعادة المحاولة لمواصلة استخدام Yasno.",
     "retry": "إعادة المحاولة",
     "updated": "تم التحديث:",
     "foot": "البحث في قاعدتي بيانات عالميتين: Open-Meteo + OpenStreetMap",
@@ -3237,7 +3222,7 @@ const I18N = {
     "install": "تثبيت التطبيق",
     "installed": "تم تثبيت التطبيق",
     "weatherLegend": "الظواهر الجوية",
-    "weatherLegendSub": "جميع حالات الطقس المستخدمة في YASNO",
+    "weatherLegendSub": "جميع حالات الطقس المستخدمة في Yasno",
     "wx_clear": "سماء صافية",
     "wx_ptcl": "غائم جزئيًا",
     "wx_cloud": "غائم",
@@ -3258,7 +3243,7 @@ const I18N = {
     "wx_storm": "عاصفة رعدية",
     "wx_hstorm": "عاصفة رعدية شديدة",
     "geoTitle": "هل تريد معرفة موقعك؟",
-    "geoDesc": "نستخدم الموقع لتحديد المكان وتحميل الطقس. عند السماح بذلك، تُرسل إحداثيات الجهاز مباشرةً إلى Open-Meteo للتوقعات وإلى Nominatim للترميز الجغرافي العكسي. يحتفظ YASNO محليًا بآخر مكان محدد فقط، مع إحداثياته، ولا يحتفظ بسجل للمواقع. تُرسل أسماء المدن المكتوبة في البحث إلى Nominatim. ويمكنك إدخال المدينة يدويًا أيضًا.",
+    "geoDesc": "نستخدم الموقع لتحديد المكان وتحميل الطقس. عند السماح بذلك، تُرسل إحداثيات الجهاز مباشرةً إلى Open-Meteo للتوقعات وإلى Nominatim للترميز الجغرافي العكسي. يحتفظ Yasno محليًا بآخر مكان محدد فقط، مع إحداثياته، ولا يحتفظ بسجل للمواقع. تُرسل أسماء المدن المكتوبة في البحث إلى Nominatim. ويمكنك إدخال المدينة يدويًا أيضًا.",
     "geoDeniedDesc": "تم رفض الوصول إلى الموقع. اسمح به في إعدادات التطبيق.",
     "geoRetry": "إعادة المحاولة",
     "geoLater": "ليس الآن",
@@ -3268,7 +3253,7 @@ const I18N = {
     "geoNo": "لا، شكرًا",
     "iosHint": "على iPhone/iPad: مشاركة → «إضافة إلى الشاشة الرئيسية»",
     "privacyTitle": "سياسة الخصوصية",
-    "privacyText": "مرحبًا بك في YASNO. بالضغط على «متابعة»، تؤكد أنك اطّلعت على سياسة الخصوصية. يمكنك قراءة السياسة كاملةً وترخيص SunCalc أدناه.",
+    "privacyText": "مرحبًا بك في Yasno Weather. بالضغط على «متابعة»، تؤكد أنك اطّلعت على سياسة الخصوصية. يمكنك قراءة السياسة كاملةً وترخيص SunCalc أدناه.",
     "privacyAccept": "متابعة",
     "privacyDecline": "رفض",
     "privacyRead": "قراءة سياسة الخصوصية",
@@ -3370,7 +3355,7 @@ const I18N = {
     "netErr": "Hava durumu sunucusuna bağlantı yok. İnternetinizi kontrol edin veya Yeniden dene’ye basın.",
     "weatherErr": "Hava durumu verileri yüklenemedi. Hava durumu hizmeti yanıt vermedi. Yeniden dene’ye basın.",
     "offlineTitle": "İnternet bağlantısı yok",
-    "offlineText": "İnternete bağlanın ve YASNO’yu kullanmaya devam etmek için Yeniden dene’ye basın.",
+    "offlineText": "İnternete bağlanın ve Yasno’yu kullanmaya devam etmek için Yeniden dene’ye basın.",
     "retry": "Yeniden dene",
     "updated": "Güncellendi:",
     "foot": "İki dünya veritabanında arama: Open-Meteo + OpenStreetMap",
@@ -3413,7 +3398,7 @@ const I18N = {
     "install": "Uygulamayı yükle",
     "installed": "Uygulama yüklendi",
     "weatherLegend": "Hava olayları",
-    "weatherLegendSub": "YASNO tarafından kullanılan tüm hava durumları",
+    "weatherLegendSub": "Yasno tarafından kullanılan tüm hava durumları",
     "wx_clear": "Açık",
     "wx_ptcl": "Parçalı bulutlu",
     "wx_cloud": "Bulutlu",
@@ -3434,7 +3419,7 @@ const I18N = {
     "wx_storm": "Gök gürültülü fırtına",
     "wx_hstorm": "Şiddetli gök gürültülü fırtına",
     "geoTitle": "Konumunuz bilinsin mi?",
-    "geoDesc": "Yeri belirlemek ve hava durumunu yüklemek için konumu kullanıyoruz. İzin verirseniz cihaz koordinatları tahmin için doğrudan Open-Meteo’ya, ters geocoding için Nominatim’e gönderilir. YASNO koordinatlarıyla birlikte yalnızca son seçilen yeri yerel olarak saklar; konum geçmişi tutmaz. Aramaya yazılan şehir adları Nominatim’e gönderilir. Şehri elle de girebilirsiniz.",
+    "geoDesc": "Yeri belirlemek ve hava durumunu yüklemek için konumu kullanıyoruz. İzin verirseniz cihaz koordinatları tahmin için doğrudan Open-Meteo’ya, ters geocoding için Nominatim’e gönderilir. Yasno koordinatlarıyla birlikte yalnızca son seçilen yeri yerel olarak saklar; konum geçmişi tutmaz. Aramaya yazılan şehir adları Nominatim’e gönderilir. Şehri elle de girebilirsiniz.",
     "geoDeniedDesc": "Konum erişimi reddedildi. Uygulama ayarlarından izin verin.",
     "geoRetry": "Tekrar dene",
     "geoLater": "Şimdi değil",
@@ -3444,7 +3429,7 @@ const I18N = {
     "geoNo": "Hayır, teşekkürler",
     "iosHint": "iPhone/iPad: Paylaş → “Ana Ekrana Ekle”",
     "privacyTitle": "Gizlilik Politikası",
-    "privacyText": "YASNO’a hoş geldiniz. Devam’a dokunarak Gizlilik Politikasını okuduğunuzu onaylarsınız. Aşağıdan politikanın tamamını ve SunCalc lisansını okuyabilirsiniz.",
+    "privacyText": "Yasno Weather’a hoş geldiniz. Devam’a dokunarak Gizlilik Politikasını okuduğunuzu onaylarsınız. Aşağıdan politikanın tamamını ve SunCalc lisansını okuyabilirsiniz.",
     "privacyAccept": "Devam",
     "privacyDecline": "Reddet",
     "privacyRead": "Gizlilik Politikasını oku",
@@ -3761,25 +3746,25 @@ const SUN_S = '<g class="rays" stroke="#ffc61a" stroke-width="2.6" stroke-lineca
 const ICON = {
   sun:`<svg viewBox="0 0 64 64"><g class="rays" stroke="#ffc61a" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4.3 4.3M44.7 44.7 49 49M49 15l-4.3 4.3M19.3 44.7 15 49"/></g><circle cx="32" cy="32" r="11.5" fill="url(#gSun)"/></svg>`,
   moon:`<svg viewBox="0 0 64 64"><g transform="rotate(-24 32 32)"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A15.2 15.2 0 0 1 41 12z"/></g></svg>`,
-  ptcl:`<svg viewBox="0 0 64 64"><g transform="translate(5 3) scale(.72)"><g class="rays" stroke="#ffc61a" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4.3 4.3M44.7 44.7 49 49M49 15l-4.3 4.3M19.3 44.7 15 49"/></g><circle cx="32" cy="32" r="11.5" fill="url(#gSun)"/></g><path fill="url(#gCloud)" d="M24 50a9 9 0 0 1 1.2-17.9A11 11 0 0 1 46.5 34 8 8 0 0 1 45 50H24z"/></svg>`,
-  ptclNight:`<svg viewBox="0 0 64 64"><g transform="translate(0 -1) scale(.72) rotate(-24 32 32)"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A15.2 15.2 0 0 1 41 12z"/></g><path fill="url(#gCloud)" d="M24 50a9 9 0 0 1 1.2-17.9A11 11 0 0 1 46.5 34 8 8 0 0 1 45 50H24z"/></svg>`,
-  cloud:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" opacity=".75" d="M30 31a7 7 0 0 1 1-13.9A9 9 0 0 1 48 18.5 6.5 6.5 0 0 1 47 31z"/><path fill="url(#gCloud)" d="M21 49a9.5 9.5 0 0 1 1.3-18.9A12 12 0 0 1 45.5 32 8.5 8.5 0 0 1 44 49H21z"/></svg>`,
-  over:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" opacity=".7" d="M25 31a8 8 0 0 1 1-15.9A10 10 0 0 1 47 18 7 7 0 0 1 46 31z"/><path fill="url(#gCloudDark)" d="M18 51a10 10 0 0 1 1.4-19.8A13 13 0 0 1 46 34a9 9 0 0 1-1.5 17H18z"/></svg>`,
-  fog:`<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path fill="url(#gCloud)" stroke="none" d="M22 34a8 8 0 0 1 1-15.9A9.5 9.5 0 0 1 41.5 20 7 7 0 0 1 41 34H22z"/><g stroke="#b9cfdc" stroke-width="3"><path d="M17 41h30"/><path d="M13 48h36"/><path d="M19 55h26"/></g></svg>`,
-  fog2:`<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path fill="url(#gCloudDark)" stroke="none" d="M22 34a8 8 0 0 1 1-15.9A9.5 9.5 0 0 1 41.5 20 7 7 0 0 1 41 34H22z"/><g stroke="#aedfff" stroke-width="2.4"><path d="M12 42h40"/><path d="M9 49h46"/><path d="M14 56h36"/></g></svg>`,
-  drz:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 38a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M23 45v5M31 47v6M39 45v5"/></g></svg>`,
-  rain:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 38a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M22 44l-2.5 8M32 46l-2.5 8M42 44l-2.5 8"/></g></svg>`,
-  hrain:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 36a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M19 42l-3 9M28 44l-3 9M37 44l-3 9M46 42l-3 9"/></g></svg>`,
-  frz:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 38a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="#aee6ec" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M24 44l-2 7M38 44l-2 7"/></g><g fill="#eafcff"><circle cx="17" cy="44" r="1.1"/><circle cx="46" cy="48" r="1.1"/><circle cx="29" cy="49" r="1.1"/></g></svg>`,
-  ssn:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 38a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M20 44l-2.5 8M31 46l-2.5 8M42 44l-2.5 8"/></g><g fill="#eaf6ff"><circle cx="24" cy="48" r="1.35"/><circle cx="35" cy="51" r="1.15"/><circle cx="46" cy="49" r="1.25"/><circle cx="14" cy="51" r="1.05"/></g></svg>`,
-  snow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 38a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g fill="#eaf6ff"><circle cx="22" cy="46" r="2.2"/><circle cx="32" cy="52" r="2.2"/><circle cx="42" cy="46" r="2.2"/><circle cx="27" cy="57" r="1.7" fill="#cfe8ff"/><circle cx="37" cy="58" r="1.7" fill="#cfe8ff"/></g></svg>`,
-  hsnow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 36a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g fill="#eaf6ff"><circle cx="19" cy="44" r="2.2"/><circle cx="29" cy="49" r="2.2"/><circle cx="39" cy="44" r="2.2"/><circle cx="49" cy="49" r="2" fill="#cfe8ff"/><circle cx="24" cy="56" r="1.9" fill="#cfe8ff"/><circle cx="34" cy="59" r="1.9" fill="#cfe8ff"/><circle cx="44" cy="56" r="1.9" fill="#cfe8ff"/></g></svg>`,
-  grn:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 38a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g fill="#dff2ff"><circle cx="20" cy="46" r="3"/><circle cx="29" cy="51" r="2.5"/><circle cx="38" cy="46" r="3"/><circle cx="47" cy="52" r="2.5"/><circle cx="25" cy="58" r="2.2"/><circle cx="40" cy="59" r="2.2"/></g></svg>`,
-  showers:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 38a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.7" stroke-linecap="round" fill="none"><path d="M20 44l-2.5 8M28 46l-2.5 8M36 46l-2.5 8M44 44l-2.5 8"/></g><path d="M14 58h36" stroke="#76c8f2" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg>`,
-  hshow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 36a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M16 41l-3 9M24 43l-3 9M32 44l-3 9M40 43l-3 9M48 41l-3 9"/></g><path d="M12 57h40" stroke="#9ed7ff" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>`,
-  sshow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 38a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="#eaf6ff" stroke-width="1.7" stroke-linecap="round"><path d="M20 44v8M16 48h8M17.2 45.2l5.6 5.6M22.8 45.2l-5.6 5.6"/><path d="M38 46v9M33.5 50.5h9M34.8 47.3l6.4 6.4M41.2 47.3l-6.4 6.4"/><path d="M49 43v6M46 46h6M47 44l4 4M51 44l-4 4"/></g></svg>`,
-  storm:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 36a9 9 0 0 1 1.2-17.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g stroke="url(#gDrop)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".9"><path d="M21 42l-2 6M43 42l-2 6"/></g><path class="bolt" fill="#ffd166" d="M33 38l-7.5 11h5.5l-3.5 10 11-13.5h-6l4.5-7.5z"/></svg>`,
-  hstorm:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M20 35a9 9 0 0 1 1.2-17.9A11 11 0 0 1 44 19 8 8 0 0 1 43 35H20z"/><g stroke="url(#gDrop)" stroke-width="2.4" stroke-linecap="round"><path d="M16 41l-2 6M48 41l-2 6"/><path d="M22 47l-2 5M42 47l-2 5"/></g><path class="bolt" fill="#ffd166" d="M33 35l-8 12h5.8l-3.5 9.5L39 42h-6l4.5-7z"/><path class="bolt" fill="#ffe08a" d="M19 34l-4.5 6.5h3.1l-1.8 5 6.2-7.1h-3.1z" opacity=".9"/><path class="bolt" fill="#ffe08a" d="M46 34l-4.5 6.5h3.1l-1.8 5 6.2-7.1h-3.1z" opacity=".9"/></svg>`,
+  ptcl:`<svg viewBox="0 0 64 64"><g transform="translate(5 3) scale(.72)"><g class="rays" stroke="#ffc61a" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4.3 4.3M44.7 44.7 49 49M49 15l-4.3 4.3M19.3 44.7 15 49"/></g><circle cx="32" cy="32" r="11.5" fill="url(#gSun)"/></g><path fill="url(#gCloud)" d="M24 48a8 8 0 0 1 1.2-15.9A11 11 0 0 1 46.5 34 8 8 0 0 1 45 50H24z"/></svg>`,
+  ptclNight:`<svg viewBox="0 0 64 64"><g transform="translate(0 -1) scale(.72) rotate(-24 32 32)"><path fill="url(#gMoon)" d="M41 12a20 20 0 1 0 11 27A15.2 15.2 0 0 1 41 12z"/></g><path fill="url(#gCloud)" d="M24 48a8 8 0 0 1 1.2-15.9A11 11 0 0 1 46.5 34 8 8 0 0 1 45 50H24z"/></svg>`,
+  cloud:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" opacity=".75" d="M30 30a6.5 6.5 0 0 1 1-12.9A9 9 0 0 1 48 18.5 6.5 6.5 0 0 1 47 31z"/><path fill="url(#gCloud)" d="M21 47a8.5 8.5 0 0 1 1.3-16.9A12 12 0 0 1 45.5 32 8.5 8.5 0 0 1 44 49H21z"/></svg>`,
+  over:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" opacity=".7" d="M25 29a7 7 0 0 1 1-13.9A10 10 0 0 1 47 18 7 7 0 0 1 46 31z"/><path fill="url(#gCloudDark)" d="M18 49a9 9 0 0 1 1.4-17.8A13 13 0 0 1 46 34a9 9 0 0 1-1.5 17H18z"/></svg>`,
+  fog:`<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path fill="url(#gCloud)" stroke="none" d="M22 32a7 7 0 0 1 1-13.9A9.5 9.5 0 0 1 41.5 20 7 7 0 0 1 41 34H22z"/><g stroke="#b9cfdc" stroke-width="3"><path d="M17 41h30"/><path d="M13 48h36"/><path d="M19 55h26"/></g></svg>`,
+  fog2:`<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><path fill="url(#gCloudDark)" stroke="none" d="M22 32a7 7 0 0 1 1-13.9A9.5 9.5 0 0 1 41.5 20 7 7 0 0 1 41 34H22z"/><g stroke="#aedfff" stroke-width="2.4"><path d="M12 42h40"/><path d="M9 49h46"/><path d="M14 56h36"/></g></svg>`,
+  drz:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M23 45v5M31 47v6M39 45v5"/></g></svg>`,
+  rain:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M22 44l-2.5 8M32 46l-2.5 8M42 44l-2.5 8"/></g></svg>`,
+  hrain:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 34a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M19 42l-3 9M28 44l-3 9M37 44l-3 9M46 42l-3 9"/></g></svg>`,
+  frz:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="#aee6ec" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M24 44l-2 7M38 44l-2 7"/></g><g fill="#eafcff"><circle cx="17" cy="44" r="1.1"/><circle cx="46" cy="48" r="1.1"/><circle cx="29" cy="49" r="1.1"/></g></svg>`,
+  ssn:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M20 44l-2.5 8M31 46l-2.5 8M42 44l-2.5 8"/></g><g fill="#eaf6ff"><circle cx="24" cy="48" r="1.35"/><circle cx="35" cy="51" r="1.15"/><circle cx="46" cy="49" r="1.25"/><circle cx="14" cy="51" r="1.05"/></g></svg>`,
+  snow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g fill="#eaf6ff"><circle cx="22" cy="46" r="2.2"/><circle cx="32" cy="52" r="2.2"/><circle cx="42" cy="46" r="2.2"/><circle cx="27" cy="57" r="1.7" fill="#cfe8ff"/><circle cx="37" cy="58" r="1.7" fill="#cfe8ff"/></g></svg>`,
+  hsnow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 34a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g fill="#eaf6ff"><circle cx="19" cy="44" r="2.2"/><circle cx="29" cy="49" r="2.2"/><circle cx="39" cy="44" r="2.2"/><circle cx="49" cy="49" r="2" fill="#cfe8ff"/><circle cx="24" cy="56" r="1.9" fill="#cfe8ff"/><circle cx="34" cy="59" r="1.9" fill="#cfe8ff"/><circle cx="44" cy="56" r="1.9" fill="#cfe8ff"/></g></svg>`,
+  grn:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g fill="#dff2ff"><circle cx="20" cy="46" r="3"/><circle cx="29" cy="51" r="2.5"/><circle cx="38" cy="46" r="3"/><circle cx="47" cy="52" r="2.5"/><circle cx="25" cy="58" r="2.2"/><circle cx="40" cy="59" r="2.2"/></g></svg>`,
+  showers:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="url(#gDrop)" stroke-width="2.7" stroke-linecap="round" fill="none"><path d="M20 44l-2.5 8M28 46l-2.5 8M36 46l-2.5 8M44 44l-2.5 8"/></g><path d="M14 58h36" stroke="#76c8f2" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg>`,
+  hshow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 34a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g stroke="url(#gDrop)" stroke-width="2.8" stroke-linecap="round" fill="none"><path d="M16 41l-3 9M24 43l-3 9M32 44l-3 9M40 43l-3 9M48 41l-3 9"/></g><path d="M12 57h40" stroke="#9ed7ff" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>`,
+  sshow:`<svg viewBox="0 0 64 64"><path fill="url(#gCloud)" d="M21 36a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 22 8 8 0 0 1 42 38H21z"/><g stroke="#eaf6ff" stroke-width="1.7" stroke-linecap="round"><path d="M20 44v8M16 48h8M17.2 45.2l5.6 5.6M22.8 45.2l-5.6 5.6"/><path d="M38 46v9M33.5 50.5h9M34.8 47.3l6.4 6.4M41.2 47.3l-6.4 6.4"/><path d="M49 43v6M46 46h6M47 44l4 4M51 44l-4 4"/></g></svg>`,
+  storm:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M21 34a8 8 0 0 1 1.2-15.9A11 11 0 0 1 43.5 20 8 8 0 0 1 42 36H21z"/><g stroke="url(#gDrop)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".9"><path d="M21 42l-2 6M43 42l-2 6"/></g><path class="bolt" fill="#ffd166" d="M33 38l-7.5 11h5.5l-3.5 10 11-13.5h-6l4.5-7.5z"/></svg>`,
+  hstorm:`<svg viewBox="0 0 64 64"><path fill="url(#gCloudDark)" d="M20 33a8 8 0 0 1 1.2-15.9A11 11 0 0 1 44 19 8 8 0 0 1 43 35H20z"/><g stroke="url(#gDrop)" stroke-width="2.4" stroke-linecap="round"><path d="M16 41l-2 6M48 41l-2 6"/><path d="M22 47l-2 5M42 47l-2 5"/></g><path class="bolt" fill="#ffd166" d="M33 35l-8 12h5.8l-3.5 9.5L39 42h-6l4.5-7z"/><path class="bolt" fill="#ffe08a" d="M19 34l-4.5 6.5h3.1l-1.8 5 6.2-7.1h-3.1z" opacity=".9"/><path class="bolt" fill="#ffe08a" d="M46 34l-4.5 6.5h3.1l-1.8 5 6.2-7.1h-3.1z" opacity=".9"/></svg>`,
 };
 
 const $ = s => document.querySelector(s);
@@ -3855,7 +3840,7 @@ function validWeather(data){
     return validStamp(iso)&&iso.startsWith(day)?iso:null;
    });
   }
-  if(data.yasnoAqiHourly&&!normalizeHours(data.yasnoAqiHourly,tz,stamp,[...airFields.split(','),...POLLEN_FIELDS]))data.yasnoAqiHourly=null;
+  if(data.yasnoAqiHourly&&!normalizeHours(data.yasnoAqiHourly,tz,stamp,airFields.split(',')))data.yasnoAqiHourly=null;
   return true;
  }catch{return false;}
 }
@@ -4028,12 +4013,11 @@ $('#errRetry').addEventListener('click',()=>{
 function setPrecip(rain,snow){
   const box=$('#precip'); box.innerHTML=''; if(RM) return;
   const rn=Math.round((rain||0)*70), sn=Math.round((snow||0)*46);
-  // Negative delays: every particle is already in flight, so the scene is complete from the first frame.
   let h='';
   for(let i=0;i<rn;i++){ const dur=(.65+Math.random()*.55).toFixed(2);
-    h+=`<span class="drop" style="left:${(Math.random()*104-2).toFixed(1)}%;height:${(46+Math.random()*34)|0}px;--pd:${dur}s;--pl:${(-Math.random()*dur).toFixed(2)}s"></span>`; }
-  for(let i=0;i<sn;i++){ const sz=(3+Math.random()*4).toFixed(1),dur=(6+Math.random()*7).toFixed(1);
-    h+=`<span class="flake" style="left:${(Math.random()*104-2).toFixed(1)}%;width:${sz}px;height:${sz}px;--pd:${dur}s;--pl:${(-Math.random()*dur).toFixed(1)}s;--dx:${((Math.random()*140-70)|0)}px;--fo:${(.45+Math.random()*.5).toFixed(2)}"></span>`; }
+    h+=`<span class="drop" style="left:${(Math.random()*104-2).toFixed(1)}%;height:${(46+Math.random()*34)|0}px;--pd:${dur}s;--pl:${(Math.random()*2).toFixed(2)}s"></span>`; }
+  for(let i=0;i<sn;i++){ const sz=(3+Math.random()*4).toFixed(1);
+    h+=`<span class="flake" style="left:${(Math.random()*104-2).toFixed(1)}%;width:${sz}px;height:${sz}px;--pd:${(6+Math.random()*7).toFixed(1)}s;--pl:${(Math.random()*6).toFixed(1)}s;--dx:${((Math.random()*140-70)|0)}px;--fo:${(.45+Math.random()*.5).toFixed(2)}"></span>`; }
   box.innerHTML=h;
 }
 let flashTimer=null;
@@ -4051,7 +4035,7 @@ function setScene(k,isDay){
   if(k.cls) document.body.classList.add(k.cls);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if(metaTheme) metaTheme.setAttribute('content', getComputedStyle(document.body).getPropertyValue('--sky1').trim() || '#041e30');
-  document.body.classList.toggle('sky-glow',!!k.amb);
+  document.querySelectorAll('.amb').forEach(a=>a.classList.toggle('on',!!k.amb));
   setPrecip(k.rain||0,k.snow||0);
   setStorm(!RM&&!!k.storm);
 }
@@ -4107,7 +4091,7 @@ function syncWeatherClock(){
     // Rebuild only on a change of hour or a solar boundary.
     if(hour!==displayedHour||daylightNow(state.data)!==displayedDaylight)
       renderAll(state.data,state.place);
-    else {updateSunArc(state.data);if(state.cached){updateCacheAge();renderComfort(state.data);renderWarnings(state.data,state.place);}}
+    else {updateSunArc(state.data);if(state.cached){updateCacheAge();renderComfort(state.data);}}
   });
   refreshCurrentWeatherIfStale();
 }
@@ -4158,7 +4142,7 @@ q.addEventListener('keydown',e=>{
 });
 goBtn.addEventListener('click',submitSearch);
 async function refreshWeatherData(){
-  const buttons=[$('#refreshPageBtn')];
+  const buttons=[$('#refreshPageBtn'),$('#miniRefresh')];
   if(changingLocation()||buttons.some(btn=>btn.disabled)) return;
   buttons.forEach(btn=>{btn.disabled=true;btn.setAttribute('aria-busy','true');});
   try{
@@ -4390,6 +4374,26 @@ function nativeGeoGranted(){ return nativeGeoStatus()==='granted'; }
 function openNativeAppSettings(){
   try{if(window.YasnoNative&&typeof YasnoNative.openAppSettings==='function')YasnoNative.openAppSettings();}catch(e){}
 }
+function fetchGeoJson(url,ms){
+  const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  const timer=setTimeout(()=>{try{ctrl&&ctrl.abort();}catch(e){}},ms);
+  return fetch(url,{signal:ctrl?ctrl.signal:undefined,cache:'no-store'}).then(r=>r.ok?r.json():null).finally(()=>clearTimeout(timer));
+}
+async function networkCityPlace(){
+  const parsers=[
+    j=>j&&j.success!==false?{la:Number(j.latitude),lo:Number(j.longitude),geoCity:j.city||'',admin:j.region||'',country:j.country||'',cc:String(j.country_code||'').toUpperCase(),tz:(j.timezone&&j.timezone.id)||'auto'}:null,
+    j=>j&&!j.error?{la:Number(j.latitude),lo:Number(j.longitude),geoCity:j.city||'',admin:j.region||'',country:j.country_name||'',cc:String(j.country_code||'').toUpperCase(),tz:j.timezone||'auto'}:null
+  ];
+  const urls=['https://ipwho.is/','https://ipapi.co/json/'];
+  for(let i=0;i<urls.length;i++){
+    try{
+      const j=await fetchGeoJson(urls[i],2500);
+      const p=j&&parsers[i](j);
+      if(p&&Number.isFinite(p.la)&&Number.isFinite(p.lo)&&Math.abs(p.la)<=90&&Math.abs(p.lo)<=180)return p;
+    }catch(e){}
+  }
+  return null;
+}
 async function requestGeo(silent=false){
   // Android: when the permission is permanently blocked the system dialog
   // will not appear again. Do not call navigator.geolocation (that freezes
@@ -4470,8 +4474,15 @@ async function requestGeo(silent=false){
       fallbackStarted=true; clearTimeout(timer);
       const last=nativeLastKnownLocation();
       if(last && (!last.time || Date.now()-last.time<=24*3600*1000)){
-        const ok=await applyCoords(last.la,last.lo,null);
+        const ok=await applyCoords(last.la,last.lon,null);
         if(ok){ done(); return; }
+      }
+      if(!settled){
+        const net=await networkCityPlace();
+        if(net){
+          const ok=await applyCoords(net.la,net.lon,net);
+          if(ok){ done(); return; }
+        }
       }
       await unavailable(error);
       done();
@@ -4638,7 +4649,7 @@ function applyLang(){
   refreshShareButton();
   document.documentElement.lang=LANG;
   document.documentElement.dir=RTL.has(LANG)?'rtl':'ltr';
-  document.title=LANG==='en'?'YASNO — smart weather worldwide':'YASNO — '+t('tagline');
+  document.title=LANG==='en'?'Yasno — smart weather worldwide':'Yasno — '+t('tagline');
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
     $('#langSel').value=LANG;
@@ -4660,6 +4671,7 @@ function applyLang(){
   const refreshLabel={en:'Refresh data',ru:'Обновить данные',es:'Actualizar datos',pt:'Atualizar dados',de:'Daten aktualisieren',fr:'Actualiser les données',it:'Aggiorna dati',ja:'データを更新',ko:'데이터 새로고침',hi:'डेटा अपडेट करें',id:'Perbarui data',ar:'تحديث البيانات',tr:'Verileri yenile'}[LANG]||'Refresh data';
   const refreshPageBtn=$('#refreshPageBtn'),miniHeaderBtn=$('#miniHeaderBtn');
   refreshPageBtn.title=refreshLabel;refreshPageBtn.setAttribute('aria-label',refreshLabel);$('#refreshPageLabel').textContent=refreshLabel;
+  $('#miniRefreshLabel').textContent=refreshLabel;$('#miniRefresh').title=refreshLabel;
   miniHeaderBtn.title=settingsText('mini');miniHeaderBtn.setAttribute('aria-label',settingsText('mini'));
   const wlBtn=$('#weatherLegendBtn'); if(wlBtn) wlBtn.title=t('weatherLegend');
   const legalBtn=$('#legalBtn'); if(legalBtn){legalBtn.title=t('privacyTitle');legalBtn.setAttribute('aria-label',t('privacyTitle'));}
@@ -4677,8 +4689,7 @@ let airRetryAt=0;
 async function fetchAirQuality(place,signal){
   let aqiData=null;
   try{
-    const fields=airFields+','+POLLEN_FIELDS.join(',');
-    aqiData=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=${fields}&hourly=${fields}&forecast_days=7&timeformat=unixtime&timezone=auto`,2,signal,true);
+    aqiData=await fetchRetry(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${place.lat}&longitude=${place.lon}&current=${airFields}&hourly=${airFields}&forecast_days=7&timeformat=unixtime&timezone=auto`,2,signal,true);
   }catch(e){ aqiData=null; }
   return aqiData;
 }
@@ -4692,13 +4703,12 @@ async function retryAirQuality(force=false){
  const valid=v=>Number.isFinite(v)&&v>=0;
  let current=false,hours=false;
  if(Number.isFinite(c?.time)&&Math.abs(c.time*1000-Date.now())<3600000&&keys.some(k=>valid(c[k]))){
-  // Pollen is optional (Europe only): its gaps must not look like an outage and trigger retries.
-  state.aqi=Object.fromEntries([...keys,...POLLEN_FIELDS].map(k=>[k,valid(c[k])?c[k]:null]));state.aqi.time=c.time;
+  state.aqi=Object.fromEntries(keys.map(k=>[k,valid(c[k])?c[k]:null]));state.aqi.time=c.time;
   current=keys.every(k=>valid(c[k]));
  }
  try{
-  if(normalizeHours(h,data.timezone,localStamp(data.timezone),[...keys,...POLLEN_FIELDS])&&hourIndex(h)>=0&&keys.some(k=>h[k].some(valid))){
-   for(const k of [...keys,...POLLEN_FIELDS])h[k]=h[k].map(v=>valid(v)?v:null);
+  if(normalizeHours(h,data.timezone,localStamp(data.timezone),keys)&&hourIndex(h)>=0&&keys.some(k=>h[k].some(valid))){
+   for(const k of keys)h[k]=h[k].map(v=>valid(v)?v:null);
    data.yasnoAqiHourly=h;hours=keys.every(k=>valid(h[k][hourIndex(h)]));
   }
  }catch{}
@@ -4895,15 +4905,12 @@ function dateShort(iso){ try{ return new Date(String(iso).slice(0,10)+'T12:00:00
 function windDirName(deg){ return dirsArr()[Math.round(deg/22.5)%16]; }
 function uvInfo(v){ let l=0; for(const [th,i] of UV){ if(v>=th) l=i; } return t('uvL'+(l+1)); }
 
-// Ice blue follows the whole °C degree people read: 0.3 and 0.45 both show "0".
-function freezingShown(tv){ return Number.isFinite(tv)&&Math.round(tv)<=0; }
 function tempColor(tv){
   const el=$('#tempBig'); if(!el) return;
-  const cold=freezingShown(tv);
   el.classList.toggle('hot',tv>=25);
-  el.classList.toggle('cold',cold);
+  el.classList.toggle('cold',tv<=0);
   const u=$('#unitLab');
-  if(u) u.style.color=tv>=25?'#ffd166':(cold?'#9fdcff':'#eaf2f8');
+  if(u) u.style.color=tv>=25?'#ffd166':(tv<=0?'#9fdcff':'#eaf2f8');
 }
 
 function freezeReveals(){
@@ -4994,12 +5001,10 @@ function renderAll(data,place){
     function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     const primary = LANG==='en' ? (place.nameEn||place.name||'') : (place.name||place.nameEn||'');
     if(place.geo){
-      const city=place.geoCity?` <span class="geoCity"><span class="geoParen">(</span>${esc(place.geoCity)}<span class="geoParen">)</span></span>`:'';
-      $('#cityName').innerHTML=`<span class="geoLbl"><span class="geoHead">${esc(t('yourPlace'))}</span>${city}</span>`;
+      $('#cityName').innerHTML=`<span class="geoLbl">${esc(placeTitle(place))}</span>`;
     }else{
       $('#cityName').textContent=primary;
     }
-    fitCityTitle();
     const sub=(LANG==='en' ? [place.adminEn||place.admin,place.countryEn||place.country] : [place.admin,place.country]).filter(Boolean).join(' · ');
     let subHtml=`<span>${flag(place.cc)}</span><span>${esc(sub)||t('coords')+': '+(+place.lat).toFixed(2)+'°, '+(+place.lon).toFixed(2)+'°'}</span>`;
     if(place.geo) subHtml+=`<span title="GPS">📍 ${(+place.lat).toFixed(2)}°, ${(+place.lon).toFixed(2)}°</span>`;
@@ -5052,7 +5057,6 @@ function renderAll(data,place){
   safe(()=>renderMoon());
   safe(()=>renderDetails(data));
   safe(()=>renderComfort(data));
-  safe(()=>renderWarnings(data,place));
   safe(()=>{
     const received=new Date(state.cached?c.epoch:state.lastWeatherAt);
     const stamp=state.cached?formatCityDateTime(received,data.timezone):formatClockTime(received,data.timezone,false);
@@ -5352,7 +5356,6 @@ function renderDetails(data){
 function renderAQ(){
   const aq=state.aqi, euAqi=state.aqiScale==='eu';
   renderAirComponents($('#airComponents'),aq);
-  safe(()=>renderPollen(aq));
   const raw=aq?(euAqi?aq.european_aqi:aq.us_aqi):null;
   const aqiEl=$('#aqiVal');
   setUnitText(aqiEl,aqiScaleLabel());animNum(aqiEl,raw,v=>Number.isFinite(v)?fmt(v):'--');
@@ -5391,7 +5394,7 @@ function renderAQ(){
 }
 
 function showOfflineScreen(){
-  // Always refresh the offline screen from the currently selected YASNO language.
+  // Always refresh the offline screen from the currently selected Yasno language.
   // First launch = English; returning users = their saved language.
   applyLang();
   document.getElementById('splash-screen').classList.add('hidden');
@@ -5502,12 +5505,12 @@ async function continueInit(retry=false){
 const PRIVACY_EN = {
   pTitle: "Privacy Policy",
   pUpdated: "Last updated: 28 November 2026",
-  pTldr: "YASNO has no own backend or analytics. Preferences, consent, one last selected place and one last forecast are stored locally. Coordinates and city searches go directly to external services.",
+  pTldr: "Yasno has no own backend or analytics. Preferences, consent, one last selected place and one last forecast are stored locally. Coordinates and city searches go directly to external services.",
   p1t: "1. Introduction",
-  p1a: "YASNO is a free weather application developed and operated by Ivan Suslov. This Privacy Policy explains what data the app processes and how.",
-  p1b: "By using YASNO you agree to the terms described below. If you do not agree — please do not use the app.",
-  p2t: "2. Data YASNO does not keep",
-  p2a: "YASNO does not keep personal profiles or histories of your activity. It has no own backend or analytics. Requests sent directly to external providers are described in section 4.",
+  p1a: "Yasno is a free weather application developed and operated by Ivan Suslov. This Privacy Policy explains what data the app processes and how.",
+  p1b: "By using Yasno you agree to the terms described below. If you do not agree — please do not use the app.",
+  p2t: "2. Data Yasno does not keep",
+  p2a: "Yasno does not keep personal profiles or histories of your activity. It has no own backend or analytics. Requests sent directly to external providers are described in section 4.",
   p2l1: "Your name, email, phone number or any identity",
   p2l2: "Your location history",
   p2l3: "Your search queries for cities",
@@ -5517,29 +5520,27 @@ const PRIVACY_EN = {
   p3t: "3. Location data",
   p3a: "If you allow geolocation, coordinates are sent directly from your device to Open-Meteo for a forecast and to Nominatim for reverse geocoding.",
   p3l1: "Coordinates are sent directly from your device to the weather API (Open-Meteo) — they never pass through our servers.",
-  p3l2: "YASNO does not keep a location history. It stores only the last selected place and the cities you explicitly add to favourites locally, as described in section 5.",
+  p3l2: "Yasno does not keep a location history. It stores only the last selected place and the cities you explicitly add to favourites locally, as described in section 5.",
   p3l3: "You can always disable location in your device settings or type the city manually.",
-  "p3l4": "YASNO does not determine your location from your IP address. If device geolocation is unavailable, it can reuse a system-cached location or the last selected place; you can also search for a city manually.",
   p4t: "4. Weather data",
-  p4a: "Forecasts are requested from Open-Meteo. City search and reverse geocoding use OpenStreetMap Nominatim.",
+  p4a: "Forecasts are requested from Open-Meteo. City search and reverse geocoding use OpenStreetMap Nominatim. Font files are requested from Google Fonts.",
   p4l1: "Weather API (Open-Meteo): coordinates to return the weather data — current conditions and hourly and daily series: temperature, feels-like and wet-bulb temperature, humidity and dew point, wind speed, direction and gusts, pressure, cloud cover, precipitation and snow, visibility, UV index and solar radiation, sunshine duration, soil temperature, day length and sun times.",
   p4l2: "Air quality API (Open-Meteo): coordinates to return the US and European air quality indices and PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ concentrations.",
   p4l3: "Nominatim (OpenStreetMap): coordinates for reverse geocoding and the city names you type into search.",
-  p4l4: "Fonts are bundled with the app and loaded locally; no requests are sent to Google Fonts.",
-  p4b: "These providers may also receive your IP address and standard connection data. YASNO has no own backend or analytics. Nothing else is transmitted: no identifiers, no location history, no usage statistics.",
+  p4l4: "Google Fonts: requests for font files — no coordinates or weather queries are sent.",
+  p4b: "These providers may also receive your IP address and standard connection data. Yasno has no own backend or analytics. Nothing else is transmitted: no identifiers, no location history, no usage statistics.",
   p5t: "5. Local storage",
-  p5a: "YASNO stores these items locally on your device:",
+  p5a: "Yasno stores these items locally on your device:",
   p5l1: "Selected language",
   p5l2: "Selected units of measurement (precipitation, temperature °C / °F / K, wind speed, pressure and air quality index scale)",
   p5l3: "The last selected place, including its coordinates, and one last forecast with its original receive time, for reuse and offline viewing",
   p5l4: "Your consent to this policy and whether the location prompt has been shown",
-  p5b: "These items are stored locally on your device. Requests described in section 4 go directly to the named providers. The service worker does not cache API responses. Offline, YASNO shows only the last forecast it received, with its original receive time in the Updated field. Clear app data to delete the local items.",
-  "p5c": "On Android, depending on your system backup settings, Google backup and device transfer may include saved places (favourite cities and the last selected place, including names and coordinates), preferences and locally stored weather or widget data. These copies are managed by Android/Google, not by the developer. You can manage or delete backups in your Google account or device settings; clearing app data does not delete an existing cloud backup.",
+  p5b: "These items are stored locally on your device. Requests described in section 4 go directly to the named providers. The service worker does not cache API responses. Offline, Yasno shows only the last forecast it received, with its original receive time in the Updated field. Clear app data to delete the local items.",
   p6t: "6. Language translations",
-  p6a: "YASNO includes hand-written interface translations for 13 languages: English, Russian, Spanish, Brazilian Portuguese, German, French, Italian, Japanese, Korean, Hindi, Indonesian, Arabic and Turkish.",
-  p6b: "YASNO does not use Google Translate or any other automatic translation service for the app interface or this policy. Only the translations bundled with the app are used.",
+  p6a: "Yasno includes hand-written interface translations for 13 languages: English, Russian, Spanish, Brazilian Portuguese, German, French, Italian, Japanese, Korean, Hindi, Indonesian, Arabic and Turkish.",
+  p6b: "Yasno does not use Google Translate or any other automatic translation service for the app interface or this policy. Only the translations bundled with the app are used.",
   p7t: "7. Children",
-  p7a: "YASNO does not ask for your age. The data practices described above apply to all users. Age ratings may vary by region.",
+  p7a: "Yasno does not ask for your age. The data practices described above apply to all users. Age ratings may vary by region.",
   p8t: "8. Changes to this policy",
   p8a: "If this policy changes, we will update the “Last updated” date above. Continued use of the app means you accept the new version.",
   p9t: "9. Contact",
@@ -5552,12 +5553,12 @@ const PRIVACY_EN = {
 const PRIVACY_RU = {
   pTitle: "Политика конфиденциальности",
   pUpdated: "Обновлено: 28 ноября 2026",
-  pTldr: "У YASNO нет собственного сервера и аналитики. Настройки, согласие, последнее выбранное место и один последний прогноз хранятся локально. Координаты и поисковые запросы напрямую передаются внешним сервисам.",
+  pTldr: "У Yasno нет собственного сервера и аналитики. Настройки, согласие, последнее выбранное место и один последний прогноз хранятся локально. Координаты и поисковые запросы напрямую передаются внешним сервисам.",
   p1t: "1. Введение",
-  p1a: "YASNO — бесплатное погодное приложение, разработанное и поддерживаемое Иваном Сусловым. Эта Политика конфиденциальности объясняет, какие данные обрабатывает приложение и как.",
-  p1b: "Используя YASNO, вы соглашаетесь с описанными ниже условиями. Если вы не согласны — пожалуйста, не используйте приложение.",
-  p2t: "2. Что YASNO не хранит",
-  p2a: "YASNO не ведёт личные профили и историю ваших действий. У приложения нет собственного сервера и аналитики. Запросы, напрямую отправляемые внешним сервисам, описаны в разделе 4.",
+  p1a: "Yasno — бесплатное погодное приложение, разработанное и поддерживаемое Иваном Сусловым. Эта Политика конфиденциальности объясняет, какие данные обрабатывает приложение и как.",
+  p1b: "Используя Yasno, вы соглашаетесь с описанными ниже условиями. Если вы не согласны — пожалуйста, не используйте приложение.",
+  p2t: "2. Что Yasno не хранит",
+  p2a: "Yasno не ведёт личные профили и историю ваших действий. У приложения нет собственного сервера и аналитики. Запросы, напрямую отправляемые внешним сервисам, описаны в разделе 4.",
   p2l1: "Ваше имя, email, номер телефона или любые личные данные",
   p2l2: "Историю ваших перемещений",
   p2l3: "Ваши поисковые запросы городов",
@@ -5567,29 +5568,27 @@ const PRIVACY_RU = {
   p3t: "3. Данные о местоположении",
   p3a: "Если вы разрешите геолокацию, координаты устройства напрямую передаются в Open-Meteo для прогноза и в Nominatim для обратного геокодирования.",
   p3l1: "Координаты отправляются напрямую с вашего устройства в погодный API (Open-Meteo) — они никогда не проходят через наши серверы.",
-  p3l2: "YASNO не ведёт историю местоположений. Локально хранятся только последнее выбранное место и города, которые вы явно добавили в избранное, как описано в разделе 5.",
+  p3l2: "Yasno не ведёт историю местоположений. Локально хранятся только последнее выбранное место и города, которые вы явно добавили в избранное, как описано в разделе 5.",
   p3l3: "Вы всегда можете отключить геолокацию в настройках устройства или ввести город вручную.",
-  "p3l4": "YASNO не определяет местоположение по IP-адресу. Если геолокация устройства недоступна, можно использовать координаты из системного кеша или последнее выбранное место; также можно найти город вручную.",
   p4t: "4. Погодные данные",
-  p4a: "Прогнозы запрашиваются у Open-Meteo. Поиск городов и обратное геокодирование выполняются через OpenStreetMap Nominatim.",
+  p4a: "Прогнозы запрашиваются у Open-Meteo. Поиск городов и обратное геокодирование выполняются через OpenStreetMap Nominatim. Файлы шрифтов запрашиваются у Google Fonts.",
   p4l1: "Погодный API (Open-Meteo): координаты для возврата данных о погоде — текущие условия и почасовые и дневные серии: температура, ощущаемая и смоченного термометра, влажность и точка росы, скорость, направление и порывы ветра, давление, облачность, осадки и снег, видимость, УФ-индекс и солнечная радиация, продолжительность солнечного сияния, температура почвы, длина светового дня и времена солнца.",
   p4l2: "API качества воздуха (Open-Meteo): координаты для возврата американского и европейского индексов качества воздуха и концентраций PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
   p4l3: "Nominatim (OpenStreetMap): координаты для обратного геокодирования и названия городов, которые вы вводите в поиск.",
-  p4l4: "Шрифты входят в состав приложения и загружаются локально; запросы к Google Fonts не отправляются.",
-  p4b: "Эти сервисы также могут получать ваш IP-адрес и стандартные данные соединения. У YASNO нет собственного сервера и аналитики. Ничего другого не передаётся: ни идентификаторов, ни истории местоположений, ни статистики использования.",
+  p4l4: "Google Fonts: запросы файлов шрифтов — координаты и погодные запросы не передаются.",
+  p4b: "Эти сервисы также могут получать ваш IP-адрес и стандартные данные соединения. У Yasno нет собственного сервера и аналитики. Ничего другого не передаётся: ни идентификаторов, ни истории местоположений, ни статистики использования.",
   p5t: "5. Локальное хранилище",
-  p5a: "YASNO хранит на вашем устройстве локально следующие данные:",
+  p5a: "Yasno хранит на вашем устройстве локально следующие данные:",
   p5l1: "Выбранный язык",
   p5l2: "Выбранные единицы измерения (осадки, температура °C / °F / K, скорость ветра, давление и шкала индекса качества воздуха)",
   p5l3: "Последнее выбранное место, включая координаты, и один последний прогноз с исходным временем получения — для повторного открытия и просмотра без сети",
   p5l4: "Ваше согласие с этой Политикой конфиденциальности и отметку о том, что запрос разрешения геолокации уже показывался",
-  p5b: "Эти данные хранятся локально на устройстве. Запросы из раздела 4 напрямую отправляются указанным сервисам. Service worker не кеширует ответы API. Без сети YASNO показывает только последний полученный прогноз, сохраняя исходное время получения в поле «Обновлено». Чтобы удалить локальные данные, очистите данные приложения.",
-  "p5c": "На Android, в зависимости от системных настроек, резервное копирование Google и перенос на другое устройство могут включать сохранённые места (избранные города и последнее выбранное место, включая названия и координаты), настройки и локальные данные погоды или виджетов. Этими копиями управляет Android/Google, а не разработчик. Управлять копиями и удалять их можно в аккаунте Google или настройках устройства; очистка данных приложения не удаляет существующую облачную копию.",
+  p5b: "Эти данные хранятся локально на устройстве. Запросы из раздела 4 напрямую отправляются указанным сервисам. Service worker не кеширует ответы API. Без сети Yasno показывает только последний полученный прогноз, сохраняя исходное время получения в поле «Обновлено». Чтобы удалить локальные данные, очистите данные приложения.",
   p6t: "6. Переводы языков",
-  p6a: "YASNO использует ручные переводы интерфейса для 13 языков: английского, русского, испанского, бразильского португальского, немецкого, французского, итальянского, японского, корейского, хинди, индонезийского, арабского и турецкого.",
+  p6a: "Yasno использует ручные переводы интерфейса для 13 языков: английского, русского, испанского, бразильского португальского, немецкого, французского, итальянского, японского, корейского, хинди, индонезийского, арабского и турецкого.",
   p6b: "Google Translate и другие сервисы автоматического перевода не используются для интерфейса приложения или этой политики. Применяются только переводы, встроенные в приложение.",
   p7t: "7. Дети",
-  p7a: "YASNO не запрашивает возраст пользователя. Описанные выше правила обработки данных одинаковы для всех пользователей. Возрастной рейтинг может различаться в зависимости от региона.",
+  p7a: "Yasno не запрашивает возраст пользователя. Описанные выше правила обработки данных одинаковы для всех пользователей. Возрастной рейтинг может различаться в зависимости от региона.",
   p8t: "8. Изменения этой политики",
   p8a: "Если политика изменится, мы обновим дату «Обновлено» выше. Продолжение использования приложения означает принятие новой версии.",
   p9t: "9. Контакты",
@@ -5603,12 +5602,12 @@ const PRIVACY_I18N = {
   "es": {
     "pTitle": "Política de privacidad",
     "pUpdated": "Última actualización: 11 de octubre de 2026",
-    "pTldr": "YASNO no tiene backend ni analítica propios. Las preferencias, el consentimiento, el último lugar elegido y el último pronóstico se guardan localmente. Las coordenadas y las búsquedas se envían directamente a servicios externos.",
+    "pTldr": "Yasno no tiene backend ni analítica propios. Las preferencias, el consentimiento, el último lugar elegido y el último pronóstico se guardan localmente. Las coordenadas y las búsquedas se envían directamente a servicios externos.",
     "p1t": "1. Introducción",
-    "p1a": "YASNO es una aplicación meteorológica gratuita desarrollada y operada por Ivan Suslov. Esta Política de privacidad explica qué datos procesa la aplicación y cómo.",
-    "p1b": "Al usar YASNO aceptas las condiciones descritas a continuación. Si no estás de acuerdo, no uses la aplicación.",
-    "p2t": "2. Datos que YASNO no conserva",
-    "p2a": "YASNO no guarda perfiles personales ni un historial de tu actividad. No tiene backend ni analítica propios. Las solicitudes enviadas directamente a servicios externos se describen en la sección 4.",
+    "p1a": "Yasno es una aplicación meteorológica gratuita desarrollada y operada por Ivan Suslov. Esta Política de privacidad explica qué datos procesa la aplicación y cómo.",
+    "p1b": "Al usar Yasno aceptas las condiciones descritas a continuación. Si no estás de acuerdo, no uses la aplicación.",
+    "p2t": "2. Datos que Yasno no conserva",
+    "p2a": "Yasno no guarda perfiles personales ni un historial de tu actividad. No tiene backend ni analítica propios. Las solicitudes enviadas directamente a servicios externos se describen en la sección 4.",
     "p2l1": "Tu nombre, correo electrónico, teléfono o cualquier dato de identidad",
     "p2l2": "Tu historial de ubicación",
     "p2l3": "Tus búsquedas de ciudades",
@@ -5618,29 +5617,27 @@ const PRIVACY_I18N = {
     "p3t": "3. Datos de ubicación",
     "p3a": "Si permites la geolocalización, las coordenadas se envían directamente desde tu dispositivo a Open-Meteo para el pronóstico y a Nominatim para la geocodificación inversa.",
     "p3l1": "Las coordenadas se envían directamente desde tu dispositivo a la API meteorológica (Open-Meteo) y nunca pasan por nuestros servidores.",
-    "p3l2": "YASNO no conserva un historial de ubicaciones. Solo guarda localmente el último lugar elegido y las ciudades que añades explícitamente a favoritos, como se explica en la sección 5.",
+    "p3l2": "Yasno no conserva un historial de ubicaciones. Solo guarda localmente el último lugar elegido y las ciudades que añades explícitamente a favoritos, como se explica en la sección 5.",
     "p3l3": "Puedes desactivar la ubicación en los ajustes de tu dispositivo o escribir la ciudad manualmente.",
-    "p3l4": "YASNO no determina tu ubicación mediante la dirección IP. Si la geolocalización no está disponible, puede reutilizar una ubicación guardada por el sistema o el último lugar elegido; también puedes buscar una ciudad manualmente.",
     "p4t": "4. Datos meteorológicos",
-    "p4a": "Los pronósticos se solicitan a Open-Meteo. La búsqueda de ciudades y la geocodificación inversa usan OpenStreetMap Nominatim.",
+    "p4a": "Los pronósticos se solicitan a Open-Meteo. La búsqueda de ciudades y la geocodificación inversa usan OpenStreetMap Nominatim. Los archivos de fuentes se solicitan a Google Fonts.",
     "p4l1": "API meteorológica (Open-Meteo): coordenadas para devolver los datos del tiempo — condiciones actuales y series horarias y diarias: temperatura, sensación térmica y temperatura de bulbo húmedo, humedad y punto de rocío, velocidad, dirección y ráfagas del viento, presión, nubosidad, precipitación y nieve, visibilidad, índice UV y radiación solar, duración de la insolación, temperatura del suelo, duración del día y horas del sol.",
     "p4l2": "API de calidad del aire (Open-Meteo): coordenadas para devolver los índices de calidad del aire de EE. UU. y europeo y las concentraciones de PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): coordenadas para la geocodificación inversa y los nombres de las ciudades que escribes en la búsqueda.",
-    "p4l4": "Las fuentes se incluyen en la aplicación y se cargan localmente; no se envían solicitudes a Google Fonts.",
-    "p4b": "Estos servicios también pueden recibir tu dirección IP y datos de conexión estándar. YASNO no tiene backend ni analítica propios. No se transmite nada más: ni identificadores, ni historial de ubicaciones, ni estadísticas de uso.",
+    "p4l4": "Google Fonts: solicitudes de archivos de fuentes; no se envían coordenadas ni consultas meteorológicas.",
+    "p4b": "Estos servicios también pueden recibir tu dirección IP y datos de conexión estándar. Yasno no tiene backend ni analítica propios. No se transmite nada más: ni identificadores, ni historial de ubicaciones, ni estadísticas de uso.",
     "p5t": "5. Almacenamiento local",
-    "p5a": "YASNO guarda estos elementos localmente en tu dispositivo:",
+    "p5a": "Yasno guarda estos elementos localmente en tu dispositivo:",
     "p5l1": "Idioma seleccionado",
     "p5l2": "Unidades de medida seleccionadas (precipitación, temperatura °C / °F / K, velocidad del viento, presión y escala del índice de calidad del aire)",
     "p5l3": "El último lugar elegido, incluidas sus coordenadas, y el último pronóstico con su hora original de recepción, para volver a abrirlo y consultarlo sin conexión",
     "p5l4": "Tu consentimiento a esta política y si ya se mostró la solicitud de permiso de ubicación",
-    "p5b": "Estos elementos se guardan localmente en tu dispositivo. Las solicitudes descritas en la sección 4 se envían directamente a los servicios indicados. El service worker no almacena en caché respuestas de la API. Sin conexión, YASNO muestra solo el último pronóstico recibido y su hora original en el campo «Actualizado». Borra los datos de la aplicación para eliminar los elementos locales.",
-    "p5c": "En Android, según los ajustes del sistema, las copias de seguridad de Google y la transferencia de dispositivos pueden incluir lugares guardados (ciudades favoritas y último lugar elegido, con nombres y coordenadas), preferencias y datos locales del tiempo o de widgets. Android/Google gestiona estas copias, no el desarrollador. Puedes gestionarlas o eliminarlas en tu cuenta de Google o en los ajustes del dispositivo; borrar los datos de la aplicación no elimina una copia existente en la nube.",
+    "p5b": "Estos elementos se guardan localmente en tu dispositivo. Las solicitudes descritas en la sección 4 se envían directamente a los servicios indicados. El service worker no almacena en caché respuestas de la API. Sin conexión, Yasno muestra solo el último pronóstico recibido y su hora original en el campo «Actualizado». Borra los datos de la aplicación para eliminar los elementos locales.",
     "p6t": "6. Traducciones de idiomas",
-    "p6a": "YASNO incluye traducciones escritas manualmente para 13 idiomas: inglés, ruso, español, portugués de Brasil, alemán, francés, italiano, japonés, coreano, hindi, indonesio, árabe y turco.",
+    "p6a": "Yasno incluye traducciones escritas manualmente para 13 idiomas: inglés, ruso, español, portugués de Brasil, alemán, francés, italiano, japonés, coreano, hindi, indonesio, árabe y turco.",
     "p6b": "No se utiliza Google Translate ni ningún otro servicio de traducción automática para la interfaz de la aplicación ni para esta política. Solo se usan las traducciones incluidas en la aplicación.",
     "p7t": "7. Niños",
-    "p7a": "YASNO no pregunta la edad del usuario. Las prácticas de datos descritas arriba se aplican a todos. La clasificación por edades puede variar según la región.",
+    "p7a": "Yasno no pregunta la edad del usuario. Las prácticas de datos descritas arriba se aplican a todos. La clasificación por edades puede variar según la región.",
     "p8t": "8. Cambios en esta política",
     "p8a": "Si esta política cambia, actualizaremos la fecha de “Última actualización” indicada arriba. Seguir utilizando la aplicación significa que aceptas la nueva versión.",
     "p9t": "9. Contacto",
@@ -5652,12 +5649,12 @@ const PRIVACY_I18N = {
   "pt": {
     "pTitle": "Política de Privacidade",
     "pUpdated": "Última atualização: 11 de outubro de 2026",
-    "pTldr": "O YASNO não tem servidor próprio nem análise de uso. Preferências, consentimento, o último local selecionado e a última previsão ficam armazenados localmente. Coordenadas e buscas são enviadas diretamente a serviços externos.",
+    "pTldr": "O Yasno não tem servidor próprio nem análise de uso. Preferências, consentimento, o último local selecionado e a última previsão ficam armazenados localmente. Coordenadas e buscas são enviadas diretamente a serviços externos.",
     "p1t": "1. Introdução",
-    "p1a": "O YASNO é um aplicativo gratuito de clima desenvolvido e operado por Ivan Suslov. Esta Política de Privacidade explica quais dados o aplicativo processa e como.",
-    "p1b": "Ao usar o YASNO, você concorda com os termos descritos abaixo. Se não concordar, não use o aplicativo.",
-    "p2t": "2. Dados que o YASNO não mantém",
-    "p2a": "O YASNO não mantém perfis pessoais nem histórico da sua atividade. O aplicativo não tem servidor próprio nem análise de uso. As solicitações enviadas diretamente a serviços externos são descritas na seção 4.",
+    "p1a": "O Yasno é um aplicativo gratuito de clima desenvolvido e operado por Ivan Suslov. Esta Política de Privacidade explica quais dados o aplicativo processa e como.",
+    "p1b": "Ao usar o Yasno, você concorda com os termos descritos abaixo. Se não concordar, não use o aplicativo.",
+    "p2t": "2. Dados que o Yasno não mantém",
+    "p2a": "O Yasno não mantém perfis pessoais nem histórico da sua atividade. O aplicativo não tem servidor próprio nem análise de uso. As solicitações enviadas diretamente a serviços externos são descritas na seção 4.",
     "p2l1": "Seu nome, e-mail, telefone ou qualquer identidade",
     "p2l2": "Seu histórico de localização",
     "p2l3": "Suas pesquisas de cidades",
@@ -5667,29 +5664,27 @@ const PRIVACY_I18N = {
     "p3t": "3. Dados de localização",
     "p3a": "Se você permitir a geolocalização, as coordenadas são enviadas diretamente do seu dispositivo ao Open-Meteo para a previsão e ao Nominatim para a geocodificação reversa.",
     "p3l1": "As coordenadas são enviadas diretamente do seu dispositivo para a API de clima (Open-Meteo) e nunca passam pelos nossos servidores.",
-    "p3l2": "O YASNO não mantém histórico de localização. Guarda localmente apenas o último local selecionado e as cidades que você adiciona explicitamente aos favoritos, como descrito na seção 5.",
+    "p3l2": "O Yasno não mantém histórico de localização. Guarda localmente apenas o último local selecionado e as cidades que você adiciona explicitamente aos favoritos, como descrito na seção 5.",
     "p3l3": "Você pode desativar a localização nas configurações do dispositivo ou digitar a cidade manualmente.",
-    "p3l4": "O YASNO não determina sua localização pelo endereço IP. Se a geolocalização estiver indisponível, poderá reutilizar uma localização em cache do sistema ou o último lugar selecionado; você também pode buscar uma cidade manualmente.",
     "p4t": "4. Dados meteorológicos",
-    "p4a": "As previsões são solicitadas ao Open-Meteo. A busca de cidades e a geocodificação reversa usam o OpenStreetMap Nominatim.",
+    "p4a": "As previsões são solicitadas ao Open-Meteo. A busca de cidades e a geocodificação reversa usam o OpenStreetMap Nominatim. Os arquivos de fontes são solicitados ao Google Fonts.",
     "p4l1": "API de clima (Open-Meteo): coordenadas para retornar os dados do tempo — condições atuais e séries horárias e diárias: temperatura, sensação térmica e temperatura de bulbo úmido, umidade e ponto de orvalho, velocidade, direção e rajadas do vento, pressão, nebulosidade, precipitação e neve, visibilidade, índice UV e radiação solar, duração da insolação, temperatura do solo, duração do dia e horários do sol.",
     "p4l2": "API de qualidade do ar (Open-Meteo): coordenadas para retornar os índices de qualidade do ar dos EUA e europeu e as concentrações de PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): coordenadas para a geocodificação reversa e os nomes das cidades que você digita na busca.",
-    "p4l4": "As fontes estão incluídas no aplicativo e são carregadas localmente; nenhuma solicitação é enviada ao Google Fonts.",
-    "p4b": "Esses serviços também podem receber seu endereço IP e dados comuns de conexão. O YASNO não tem servidor próprio nem análise de uso. Nada mais é transmitido: nem identificadores, nem histórico de localização, nem estatísticas de uso.",
+    "p4l4": "Google Fonts: solicitações de arquivos de fontes; coordenadas e consultas meteorológicas não são enviadas.",
+    "p4b": "Esses serviços também podem receber seu endereço IP e dados comuns de conexão. O Yasno não tem servidor próprio nem análise de uso. Nada mais é transmitido: nem identificadores, nem histórico de localização, nem estatísticas de uso.",
     "p5t": "5. Armazenamento local",
-    "p5a": "O YASNO armazena estes itens localmente no seu dispositivo:",
+    "p5a": "O Yasno armazena estes itens localmente no seu dispositivo:",
     "p5l1": "Idioma selecionado",
     "p5l2": "Unidades de medida selecionadas (precipitação, temperatura °C / °F / K, velocidade do vento, pressão e escala do índice de qualidade do ar)",
     "p5l3": "O último local selecionado, incluindo as coordenadas, e a última previsão com o horário original de recebimento, para reabrir e consultar sem conexão",
     "p5l4": "Seu consentimento com esta política e se a solicitação de permissão de localização já foi exibida",
-    "p5b": "Estes itens ficam armazenados localmente no seu dispositivo. As solicitações descritas na seção 4 são enviadas diretamente aos serviços indicados. O service worker não armazena respostas da API em cache. Sem conexão, o YASNO mostra apenas a última previsão recebida, com o horário original no campo “Atualizado”. Apague os dados do aplicativo para remover os itens locais.",
-    "p5c": "No Android, dependendo das configurações do sistema, o backup do Google e a transferência entre dispositivos podem incluir lugares salvos (cidades favoritas e último lugar selecionado, com nomes e coordenadas), preferências e dados locais de clima ou widgets. Essas cópias são gerenciadas pelo Android/Google, não pelo desenvolvedor. Você pode gerenciá-las ou excluí-las na conta Google ou nas configurações do dispositivo; limpar os dados do aplicativo não exclui um backup já existente na nuvem.",
+    "p5b": "Estes itens ficam armazenados localmente no seu dispositivo. As solicitações descritas na seção 4 são enviadas diretamente aos serviços indicados. O service worker não armazena respostas da API em cache. Sem conexão, o Yasno mostra apenas a última previsão recebida, com o horário original no campo “Atualizado”. Apague os dados do aplicativo para remover os itens locais.",
     "p6t": "6. Traduções de idiomas",
-    "p6a": "O YASNO inclui traduções escritas manualmente para 13 idiomas: inglês, russo, espanhol, português do Brasil, alemão, francês, italiano, japonês, coreano, hindi, indonésio, árabe e turco.",
+    "p6a": "O Yasno inclui traduções escritas manualmente para 13 idiomas: inglês, russo, espanhol, português do Brasil, alemão, francês, italiano, japonês, coreano, hindi, indonésio, árabe e turco.",
     "p6b": "O Google Translate ou qualquer outro serviço de tradução automática não é usado para a interface do aplicativo ou para esta política. Apenas as traduções incluídas no aplicativo são usadas.",
     "p7t": "7. Crianças",
-    "p7a": "O YASNO não pergunta a idade do usuário. As práticas de dados descritas acima valem para todos. A classificação etária pode variar por região.",
+    "p7a": "O Yasno não pergunta a idade do usuário. As práticas de dados descritas acima valem para todos. A classificação etária pode variar por região.",
     "p8t": "8. Alterações desta política",
     "p8a": "Se esta política mudar, atualizaremos a data de “Última atualização” acima. Continuar usando o aplicativo significa aceitar a nova versão.",
     "p9t": "9. Contato",
@@ -5701,12 +5696,12 @@ const PRIVACY_I18N = {
   "de": {
     "pTitle": "Datenschutzerklärung",
     "pUpdated": "Zuletzt aktualisiert: 11. Oktober 2026",
-    "pTldr": "YASNO hat kein eigenes Backend und keine eigene Analyse. Einstellungen, Einwilligung, der zuletzt ausgewählte Ort und die letzte Vorhersage werden lokal gespeichert. Koordinaten und Suchanfragen gehen direkt an externe Dienste.",
+    "pTldr": "Yasno hat kein eigenes Backend und keine eigene Analyse. Einstellungen, Einwilligung, der zuletzt ausgewählte Ort und die letzte Vorhersage werden lokal gespeichert. Koordinaten und Suchanfragen gehen direkt an externe Dienste.",
     "p1t": "1. Einführung",
-    "p1a": "YASNO ist eine kostenlose Wetter-App, die von Ivan Suslov entwickelt und betrieben wird. Diese Datenschutzerklärung erklärt, welche Daten die App verarbeitet und wie.",
-    "p1b": "Durch die Nutzung von YASNO stimmst du den unten beschriebenen Bedingungen zu. Wenn du nicht zustimmst, nutze die App bitte nicht.",
-    "p2t": "2. Daten, die YASNO nicht speichert",
-    "p2a": "YASNO führt keine persönlichen Profile oder Aktivitätsverläufe. Die App hat kein eigenes Backend und keine eigene Analyse. Direkt an externe Dienste gesendete Anfragen werden in Abschnitt 4 beschrieben.",
+    "p1a": "Yasno ist eine kostenlose Wetter-App, die von Ivan Suslov entwickelt und betrieben wird. Diese Datenschutzerklärung erklärt, welche Daten die App verarbeitet und wie.",
+    "p1b": "Durch die Nutzung von Yasno stimmst du den unten beschriebenen Bedingungen zu. Wenn du nicht zustimmst, nutze die App bitte nicht.",
+    "p2t": "2. Daten, die Yasno nicht speichert",
+    "p2a": "Yasno führt keine persönlichen Profile oder Aktivitätsverläufe. Die App hat kein eigenes Backend und keine eigene Analyse. Direkt an externe Dienste gesendete Anfragen werden in Abschnitt 4 beschrieben.",
     "p2l1": "Deinen Namen, deine E-Mail-Adresse, Telefonnummer oder andere Identitätsdaten",
     "p2l2": "Deinen Standortverlauf",
     "p2l3": "Deine Stadtsuchen",
@@ -5716,29 +5711,27 @@ const PRIVACY_I18N = {
     "p3t": "3. Standortdaten",
     "p3a": "Wenn du die Standortbestimmung erlaubst, werden die Koordinaten deines Geräts direkt an Open-Meteo für die Vorhersage und an Nominatim für die umgekehrte Geokodierung gesendet.",
     "p3l1": "Die Koordinaten werden direkt von deinem Gerät an die Wetter-API (Open-Meteo) gesendet und passieren niemals unsere Server.",
-    "p3l2": "YASNO führt keinen Standortverlauf. Lokal werden nur der zuletzt ausgewählte Ort und die Städte gespeichert, die du ausdrücklich zu den Favoriten hinzufügst, wie in Abschnitt 5 beschrieben.",
+    "p3l2": "Yasno führt keinen Standortverlauf. Lokal werden nur der zuletzt ausgewählte Ort und die Städte gespeichert, die du ausdrücklich zu den Favoriten hinzufügst, wie in Abschnitt 5 beschrieben.",
     "p3l3": "Du kannst den Standort jederzeit in den Geräteeinstellungen deaktivieren oder die Stadt manuell eingeben.",
-    "p3l4": "YASNO bestimmt Ihren Standort nicht anhand Ihrer IP-Adresse. Ist die Geräteortung nicht verfügbar, kann ein vom System gespeicherter Standort oder der zuletzt gewählte Ort verwendet werden; Sie können auch manuell nach einer Stadt suchen.",
     "p4t": "4. Wetterdaten",
-    "p4a": "Vorhersagen werden bei Open-Meteo abgerufen. Stadtsuche und umgekehrte Geokodierung verwenden OpenStreetMap Nominatim.",
+    "p4a": "Vorhersagen werden bei Open-Meteo abgerufen. Stadtsuche und umgekehrte Geokodierung verwenden OpenStreetMap Nominatim. Schriftdateien werden bei Google Fonts angefragt.",
     "p4l1": "Wetter-API (Open-Meteo): Koordinaten, um die Wetterdaten zu liefern — aktuelle Werte sowie stündliche und tägliche Reihen: Temperatur, gefühlte und Feuchtkugeltemperatur, Luftfeuchte und Taupunkt, Windgeschwindigkeit, -richtung und -böen, Luftdruck, Bewölkung, Niederschlag und Schnee, Sichtweite, UV-Index und Sonnenstrahlung, Sonnenscheindauer, Bodentemperatur, Tageslänge und Sonnenzeiten.",
     "p4l2": "Luftqualitäts-API (Open-Meteo): Koordinaten, um den US-amerikanischen und den europäischen Luftqualitätsindex sowie die PM2.5-/PM10 / O₃ / NO₂ / CO / SO₂-Konzentrationen zu liefern.",
     "p4l3": "Nominatim (OpenStreetMap): Koordinaten für die umgekehrte Geokodierung und die Städtenamen, die du in die Suche eingibst.",
-    "p4l4": "Die Schriftarten sind in der App enthalten und werden lokal geladen; es werden keine Anfragen an Google Fonts gesendet.",
-    "p4b": "Diese Anbieter können auch deine IP-Adresse und übliche Verbindungsdaten erhalten. YASNO hat kein eigenes Backend und keine eigene Analyse. Nichts anderes wird übertragen: keine Kennungen, kein Standortverlauf, keine Nutzungsstatistiken.",
+    "p4l4": "Google Fonts: Anfragen für Schriftdateien; Koordinaten und Wetteranfragen werden nicht übermittelt.",
+    "p4b": "Diese Anbieter können auch deine IP-Adresse und übliche Verbindungsdaten erhalten. Yasno hat kein eigenes Backend und keine eigene Analyse. Nichts anderes wird übertragen: keine Kennungen, kein Standortverlauf, keine Nutzungsstatistiken.",
     "p5t": "5. Lokaler Speicher",
-    "p5a": "YASNO speichert diese Daten lokal auf deinem Gerät:",
+    "p5a": "Yasno speichert diese Daten lokal auf deinem Gerät:",
     "p5l1": "Ausgewählte Sprache",
     "p5l2": "Gewählte Maßeinheiten (Niederschlag, Temperatur °C / °F / K, Windgeschwindigkeit, Luftdruck und Skala des Luftqualitätsindex)",
     "p5l3": "Den zuletzt ausgewählten Ort einschließlich Koordinaten und die letzte Vorhersage mit ihrem ursprünglichen Empfangszeitpunkt, zur erneuten Anzeige und Offline-Nutzung",
     "p5l4": "Deine Zustimmung zu dieser Erklärung und ob die Standortabfrage bereits angezeigt wurde",
-    "p5b": "Diese Daten werden lokal auf deinem Gerät gespeichert. Die in Abschnitt 4 beschriebenen Anfragen gehen direkt an die genannten Anbieter. Der Service Worker speichert keine API-Antworten im Cache. Offline zeigt YASNO nur die zuletzt empfangene Vorhersage mit ihrem ursprünglichen Empfangszeitpunkt im Feld „Aktualisiert“. Lösche die App-Daten, um die lokalen Daten zu entfernen.",
-    "p5c": "Unter Android können Google-Sicherungen und Geräteübertragungen je nach Systemeinstellungen gespeicherte Orte (Favoriten und zuletzt gewählter Ort samt Namen und Koordinaten), Einstellungen sowie lokale Wetter- oder Widget-Daten enthalten. Diese Kopien verwaltet Android/Google, nicht der Entwickler. Sie können Sicherungen im Google-Konto oder in den Geräteeinstellungen verwalten oder löschen; das Löschen der App-Daten entfernt keine bestehende Cloud-Sicherung.",
+    "p5b": "Diese Daten werden lokal auf deinem Gerät gespeichert. Die in Abschnitt 4 beschriebenen Anfragen gehen direkt an die genannten Anbieter. Der Service Worker speichert keine API-Antworten im Cache. Offline zeigt Yasno nur die zuletzt empfangene Vorhersage mit ihrem ursprünglichen Empfangszeitpunkt im Feld „Aktualisiert“. Lösche die App-Daten, um die lokalen Daten zu entfernen.",
     "p6t": "6. Sprachübersetzungen",
-    "p6a": "YASNO enthält manuell erstellte Oberflächenübersetzungen für 13 Sprachen: Englisch, Russisch, Spanisch, brasilianisches Portugiesisch, Deutsch, Französisch, Italienisch, Japanisch, Koreanisch, Hindi, Indonesisch, Arabisch und Türkisch.",
+    "p6a": "Yasno enthält manuell erstellte Oberflächenübersetzungen für 13 Sprachen: Englisch, Russisch, Spanisch, brasilianisches Portugiesisch, Deutsch, Französisch, Italienisch, Japanisch, Koreanisch, Hindi, Indonesisch, Arabisch und Türkisch.",
     "p6b": "Google Translate oder andere automatische Übersetzungsdienste werden nicht für die App-Oberfläche oder diese Richtlinie verwendet. Es werden nur die in die App integrierten Übersetzungen genutzt.",
     "p7t": "7. Kinder",
-    "p7a": "YASNO fragt nicht nach dem Alter. Die oben beschriebenen Datenpraktiken gelten für alle Nutzer. Die Altersfreigabe kann je nach Region abweichen.",
+    "p7a": "Yasno fragt nicht nach dem Alter. Die oben beschriebenen Datenpraktiken gelten für alle Nutzer. Die Altersfreigabe kann je nach Region abweichen.",
     "p8t": "8. Änderungen dieser Richtlinie",
     "p8a": "Wenn sich diese Richtlinie ändert, aktualisieren wir das oben angegebene Datum „Zuletzt aktualisiert“. Die weitere Nutzung der App bedeutet, dass du die neue Version akzeptierst.",
     "p9t": "9. Kontakt",
@@ -5750,12 +5743,12 @@ const PRIVACY_I18N = {
   "fr": {
     "pTitle": "Politique de confidentialité",
     "pUpdated": "Dernière mise à jour : 11 octobre 2026",
-    "pTldr": "YASNO n’a ni serveur propre ni outil d’analyse. Les préférences, le consentement, le dernier lieu choisi et la dernière prévision sont stockés localement. Les coordonnées et recherches sont envoyées directement à des services externes.",
+    "pTldr": "Yasno n’a ni serveur propre ni outil d’analyse. Les préférences, le consentement, le dernier lieu choisi et la dernière prévision sont stockés localement. Les coordonnées et recherches sont envoyées directement à des services externes.",
     "p1t": "1. Introduction",
-    "p1a": "YASNO est une application météo gratuite développée et exploitée par Ivan Suslov. Cette Politique de confidentialité explique quelles données l’application traite et comment.",
-    "p1b": "En utilisant YASNO, vous acceptez les conditions décrites ci-dessous. Si vous n’êtes pas d’accord, veuillez ne pas utiliser l’application.",
-    "p2t": "2. Données que YASNO ne conserve pas",
-    "p2a": "YASNO ne crée pas de profils personnels ni d’historique de votre activité. L’application n’a ni serveur propre ni outil d’analyse. Les requêtes envoyées directement à des services externes sont décrites à la section 4.",
+    "p1a": "Yasno est une application météo gratuite développée et exploitée par Ivan Suslov. Cette Politique de confidentialité explique quelles données l’application traite et comment.",
+    "p1b": "En utilisant Yasno, vous acceptez les conditions décrites ci-dessous. Si vous n’êtes pas d’accord, veuillez ne pas utiliser l’application.",
+    "p2t": "2. Données que Yasno ne conserve pas",
+    "p2a": "Yasno ne crée pas de profils personnels ni d’historique de votre activité. L’application n’a ni serveur propre ni outil d’analyse. Les requêtes envoyées directement à des services externes sont décrites à la section 4.",
     "p2l1": "Votre nom, e-mail, numéro de téléphone ou toute identité",
     "p2l2": "Votre historique de localisation",
     "p2l3": "Vos recherches de villes",
@@ -5765,29 +5758,27 @@ const PRIVACY_I18N = {
     "p3t": "3. Données de localisation",
     "p3a": "Si vous autorisez la géolocalisation, les coordonnées de votre appareil sont envoyées directement à Open-Meteo pour les prévisions et à Nominatim pour le géocodage inverse.",
     "p3l1": "Les coordonnées sont envoyées directement de votre appareil à l’API météo (Open-Meteo) et ne passent jamais par nos serveurs.",
-    "p3l2": "YASNO ne conserve pas d’historique de localisation. Seuls le dernier lieu choisi et les villes que vous ajoutez explicitement aux favoris sont stockés localement, comme indiqué à la section 5.",
+    "p3l2": "Yasno ne conserve pas d’historique de localisation. Seuls le dernier lieu choisi et les villes que vous ajoutez explicitement aux favoris sont stockés localement, comme indiqué à la section 5.",
     "p3l3": "Vous pouvez désactiver la localisation dans les réglages de votre appareil ou saisir la ville manuellement.",
-    "p3l4": "YASNO ne détermine pas votre position à partir de votre adresse IP. Si la géolocalisation est indisponible, une position mise en cache par le système ou le dernier lieu choisi peut être réutilisé ; vous pouvez aussi rechercher une ville manuellement.",
     "p4t": "4. Données météo",
-    "p4a": "Les prévisions sont demandées à Open-Meteo. La recherche de villes et le géocodage inverse utilisent OpenStreetMap Nominatim.",
+    "p4a": "Les prévisions sont demandées à Open-Meteo. La recherche de villes et le géocodage inverse utilisent OpenStreetMap Nominatim. Les fichiers de polices sont demandés à Google Fonts.",
     "p4l1": "API météo (Open-Meteo) : coordonnées pour renvoyer les données météo — conditions actuelles et séries horaires et quotidiennes : température, ressentie et température de thermomètre mouillé, humidité et point de rosée, vitesse, direction et rafales du vent, pression, nébulosité, précipitations et neige, visibilité, indice UV et rayonnement solaire, durée d’ensoleillement, température du sol, durée du jour et heures du soleil.",
     "p4l2": "API qualité de l’air (Open-Meteo) : coordonnées pour renvoyer les indices de qualité de l’air américain et européen ainsi que les concentrations de PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap) : coordonnées pour le géocodage inverse et noms des villes que vous saisissez dans la recherche.",
-    "p4l4": "Les polices sont incluses dans l’application et chargées localement ; aucune requête n’est envoyée à Google Fonts.",
-    "p4b": "Ces services peuvent aussi recevoir votre adresse IP et des données de connexion standard. YASNO n’a ni serveur propre ni outil d’analyse. Rien d’autre n’est transmis : ni identifiants, ni historique de localisation, ni statistiques d’utilisation.",
+    "p4l4": "Google Fonts : requêtes de fichiers de polices ; aucune coordonnée ni requête météo n’est envoyée.",
+    "p4b": "Ces services peuvent aussi recevoir votre adresse IP et des données de connexion standard. Yasno n’a ni serveur propre ni outil d’analyse. Rien d’autre n’est transmis : ni identifiants, ni historique de localisation, ni statistiques d’utilisation.",
     "p5t": "5. Stockage local",
-    "p5a": "YASNO stocke localement sur votre appareil les éléments suivants :",
+    "p5a": "Yasno stocke localement sur votre appareil les éléments suivants :",
     "p5l1": "Langue sélectionnée",
     "p5l2": "Unités de mesure choisies (précipitations, température °C / °F / K, vitesse du vent, pression et échelle de l’indice de qualité de l’air)",
     "p5l3": "Le dernier lieu choisi, coordonnées comprises, et la dernière prévision avec son heure de réception d’origine, pour la rouvrir et la consulter hors connexion",
     "p5l4": "Votre consentement à cette politique et le fait que la demande d’autorisation de localisation ait été affichée",
-    "p5b": "Ces éléments sont stockés localement sur votre appareil. Les requêtes décrites à la section 4 sont envoyées directement aux services indiqués. Le service worker ne met pas en cache les réponses de l’API. Hors connexion, YASNO affiche uniquement la dernière prévision reçue, avec son heure d’origine dans le champ « Mis à jour ». Effacez les données de l’application pour supprimer les éléments locaux.",
-    "p5c": "Sur Android, selon les réglages système, la sauvegarde Google et le transfert vers un autre appareil peuvent inclure les lieux enregistrés (villes favorites et dernier lieu choisi, avec noms et coordonnées), les préférences et les données locales de météo ou de widgets. Ces copies sont gérées par Android/Google, pas par le développeur. Vous pouvez les gérer ou les supprimer dans votre compte Google ou les réglages de l’appareil ; effacer les données de l’application ne supprime pas une sauvegarde déjà présente dans le cloud.",
+    "p5b": "Ces éléments sont stockés localement sur votre appareil. Les requêtes décrites à la section 4 sont envoyées directement aux services indiqués. Le service worker ne met pas en cache les réponses de l’API. Hors connexion, Yasno affiche uniquement la dernière prévision reçue, avec son heure d’origine dans le champ « Mis à jour ». Effacez les données de l’application pour supprimer les éléments locaux.",
     "p6t": "6. Traductions linguistiques",
-    "p6a": "YASNO inclut des traductions rédigées manuellement pour 13 langues : anglais, russe, espagnol, portugais brésilien, allemand, français, italien, japonais, coréen, hindi, indonésien, arabe et turc.",
+    "p6a": "Yasno inclut des traductions rédigées manuellement pour 13 langues : anglais, russe, espagnol, portugais brésilien, allemand, français, italien, japonais, coréen, hindi, indonésien, arabe et turc.",
     "p6b": "Google Traduction et tout autre service de traduction automatique ne sont pas utilisés pour l’interface de l’application ni pour cette politique. Seules les traductions intégrées à l’application sont utilisées.",
     "p7t": "7. Enfants",
-    "p7a": "YASNO ne demande pas l’âge de ses utilisateurs. Les pratiques décrites ci-dessus s’appliquent à tout le monde. La classification d’âge peut varier selon la région.",
+    "p7a": "Yasno ne demande pas l’âge de ses utilisateurs. Les pratiques décrites ci-dessus s’appliquent à tout le monde. La classification d’âge peut varier selon la région.",
     "p8t": "8. Modifications de cette politique",
     "p8a": "Si cette politique change, nous mettrons à jour la date « Dernière mise à jour » ci-dessus. Continuer à utiliser l’application signifie que vous acceptez la nouvelle version.",
     "p9t": "9. Contact",
@@ -5799,12 +5790,12 @@ const PRIVACY_I18N = {
   "it": {
     "pTitle": "Informativa sulla privacy",
     "pUpdated": "Ultimo aggiornamento: 11 ottobre 2026",
-    "pTldr": "YASNO non ha un backend né analisi proprie. Preferenze, consenso, ultimo luogo selezionato e ultima previsione sono salvati localmente. Coordinate e ricerche vengono inviate direttamente a servizi esterni.",
+    "pTldr": "Yasno non ha un backend né analisi proprie. Preferenze, consenso, ultimo luogo selezionato e ultima previsione sono salvati localmente. Coordinate e ricerche vengono inviate direttamente a servizi esterni.",
     "p1t": "1. Introduzione",
-    "p1a": "YASNO è un’app meteo gratuita sviluppata e gestita da Ivan Suslov. Questa Informativa sulla privacy spiega quali dati elabora l’app e come.",
-    "p1b": "Usando YASNO accetti i termini descritti di seguito. Se non sei d’accordo, non usare l’app.",
-    "p2t": "2. Dati che YASNO non conserva",
-    "p2a": "YASNO non crea profili personali né conserva la cronologia delle attività. L’app non ha un backend né analisi proprie. Le richieste inviate direttamente ai servizi esterni sono descritte nella sezione 4.",
+    "p1a": "Yasno è un’app meteo gratuita sviluppata e gestita da Ivan Suslov. Questa Informativa sulla privacy spiega quali dati elabora l’app e come.",
+    "p1b": "Usando Yasno accetti i termini descritti di seguito. Se non sei d’accordo, non usare l’app.",
+    "p2t": "2. Dati che Yasno non conserva",
+    "p2a": "Yasno non crea profili personali né conserva la cronologia delle attività. L’app non ha un backend né analisi proprie. Le richieste inviate direttamente ai servizi esterni sono descritte nella sezione 4.",
     "p2l1": "Il tuo nome, e-mail, numero di telefono o qualsiasi dato identificativo",
     "p2l2": "La cronologia della tua posizione",
     "p2l3": "Le tue ricerche di città",
@@ -5814,29 +5805,27 @@ const PRIVACY_I18N = {
     "p3t": "3. Dati sulla posizione",
     "p3a": "Se autorizzi la geolocalizzazione, le coordinate del dispositivo vengono inviate direttamente a Open-Meteo per le previsioni e a Nominatim per la geocodifica inversa.",
     "p3l1": "Le coordinate vengono inviate direttamente dal dispositivo all’API meteo (Open-Meteo) e non passano mai dai nostri server.",
-    "p3l2": "YASNO non conserva una cronologia delle posizioni. Salva localmente solo l’ultimo luogo selezionato e le città che aggiungi esplicitamente ai preferiti, come descritto nella sezione 5.",
+    "p3l2": "Yasno non conserva una cronologia delle posizioni. Salva localmente solo l’ultimo luogo selezionato e le città che aggiungi esplicitamente ai preferiti, come descritto nella sezione 5.",
     "p3l3": "Puoi disattivare la posizione nelle impostazioni del dispositivo o inserire manualmente la città.",
-    "p3l4": "YASNO non determina la posizione tramite l’indirizzo IP. Se la geolocalizzazione non è disponibile, può riutilizzare una posizione memorizzata dal sistema o l’ultimo luogo selezionato; puoi anche cercare manualmente una città.",
     "p4t": "4. Dati meteo",
-    "p4a": "Le previsioni sono richieste a Open-Meteo. La ricerca delle città e la geocodifica inversa usano OpenStreetMap Nominatim.",
+    "p4a": "Le previsioni sono richieste a Open-Meteo. La ricerca delle città e la geocodifica inversa usano OpenStreetMap Nominatim. I file dei caratteri sono richiesti a Google Fonts.",
     "p4l1": "API meteo (Open-Meteo): coordinate per restituire i dati meteo — condizioni attuali e serie orarie e giornaliere: temperatura, percepita e di bulbo umido, umidità e punto di rugiada, velocità, direzione e raffiche del vento, pressione, copertura nuvolosa, precipitazioni e neve, visibilità, indice UV e radiazione solare, durata dell’insolazione, temperatura del suolo, durata del giorno e orari del sole.",
     "p4l2": "API qualità dell’aria (Open-Meteo): coordinate per restituire gli indici di qualità dell’aria USA ed europeo e le concentrazioni di PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): coordinate per la geocodifica inversa e nomi delle città che digiti nella ricerca.",
-    "p4l4": "I caratteri sono inclusi nell’app e caricati localmente; nessuna richiesta viene inviata a Google Fonts.",
-    "p4b": "Questi servizi possono ricevere anche il tuo indirizzo IP e i normali dati di connessione. YASNO non ha un backend né analisi proprie. Non viene trasmesso nulla d’altro: né identificatori, né cronologia delle posizioni, né statistiche di utilizzo.",
+    "p4l4": "Google Fonts: richieste di file di caratteri; non vengono inviate coordinate né richieste meteo.",
+    "p4b": "Questi servizi possono ricevere anche il tuo indirizzo IP e i normali dati di connessione. Yasno non ha un backend né analisi proprie. Non viene trasmesso nulla d’altro: né identificatori, né cronologia delle posizioni, né statistiche di utilizzo.",
     "p5t": "5. Archiviazione locale",
-    "p5a": "YASNO salva localmente sul dispositivo questi elementi:",
+    "p5a": "Yasno salva localmente sul dispositivo questi elementi:",
     "p5l1": "Lingua selezionata",
     "p5l2": "Unità di misura selezionate (precipitazioni, temperatura °C / °F / K, velocità del vento, pressione e scala dell’indice di qualità dell’aria)",
     "p5l3": "L’ultimo luogo selezionato, comprese le coordinate, e l’ultima previsione con l’ora originale di ricezione, per riaprirla e consultarla offline",
     "p5l4": "Il tuo consenso a questa informativa e l’indicazione che la richiesta di autorizzazione alla posizione è già stata mostrata",
-    "p5b": "Questi elementi sono salvati localmente sul dispositivo. Le richieste descritte nella sezione 4 vanno direttamente ai servizi indicati. Il service worker non memorizza nella cache le risposte API. Offline, YASNO mostra solo l’ultima previsione ricevuta, con l’ora originale nel campo “Aggiornato”. Cancella i dati dell’app per rimuovere gli elementi locali.",
-    "p5c": "Su Android, a seconda delle impostazioni di sistema, il backup Google e il trasferimento tra dispositivi possono includere luoghi salvati (città preferite e ultimo luogo selezionato, con nomi e coordinate), preferenze e dati locali meteo o dei widget. Queste copie sono gestite da Android/Google, non dallo sviluppatore. Puoi gestirle o eliminarle nell’account Google o nelle impostazioni del dispositivo; cancellare i dati dell’app non elimina un backup già presente nel cloud.",
+    "p5b": "Questi elementi sono salvati localmente sul dispositivo. Le richieste descritte nella sezione 4 vanno direttamente ai servizi indicati. Il service worker non memorizza nella cache le risposte API. Offline, Yasno mostra solo l’ultima previsione ricevuta, con l’ora originale nel campo “Aggiornato”. Cancella i dati dell’app per rimuovere gli elementi locali.",
     "p6t": "6. Traduzioni delle lingue",
-    "p6a": "YASNO include traduzioni scritte manualmente per 13 lingue: inglese, russo, spagnolo, portoghese brasiliano, tedesco, francese, italiano, giapponese, coreano, hindi, indonesiano, arabo e turco.",
+    "p6a": "Yasno include traduzioni scritte manualmente per 13 lingue: inglese, russo, spagnolo, portoghese brasiliano, tedesco, francese, italiano, giapponese, coreano, hindi, indonesiano, arabo e turco.",
     "p6b": "Google Traduttore e altri servizi di traduzione automatica non vengono utilizzati per l’interfaccia dell’app né per la presente informativa. Vengono usate solo le traduzioni integrate nell’app.",
     "p7t": "7. Minori",
-    "p7a": "YASNO non chiede l’età dell’utente. Le pratiche sui dati descritte sopra valgono per tutti. La classificazione per età può variare in base alla regione.",
+    "p7a": "Yasno non chiede l’età dell’utente. Le pratiche sui dati descritte sopra valgono per tutti. La classificazione per età può variare in base alla regione.",
     "p8t": "8. Modifiche a questa informativa",
     "p8a": "Se questa informativa cambia, aggiorneremo la data «Ultimo aggiornamento» sopra. Continuare a usare l’app significa accettare la nuova versione.",
     "p9t": "9. Contatti",
@@ -5848,12 +5837,12 @@ const PRIVACY_I18N = {
   "ja": {
     "pTitle": "プライバシーポリシー",
     "pUpdated": "最終更新日: 2026年10月11日",
-    "pTldr": "YASNOには独自のバックエンドや分析機能はありません。設定、同意、最後に選択した場所、最新の予報1件を端末内に保存します。座標と都市検索語は外部サービスへ直接送信されます。",
+    "pTldr": "Yasnoには独自のバックエンドや分析機能はありません。設定、同意、最後に選択した場所、最新の予報1件を端末内に保存します。座標と都市検索語は外部サービスへ直接送信されます。",
     "p1t": "1. はじめに",
-    "p1a": "YASNOは、Ivan Suslov（イワン・ススロフ）が開発・運営する無料の天気アプリです。このプライバシーポリシーでは、アプリがどのようなデータをどのように処理するかを説明します。",
-    "p1b": "YASNOを利用することで、以下の条件に同意したものとします。同意しない場合はアプリを使用しないでください。",
-    "p2t": "2. YASNOが保存しないデータ",
-    "p2a": "YASNOは個人プロフィールや利用履歴を作成しません。独自のバックエンドや分析機能もありません。外部サービスへ直接送信されるリクエストについては第4項で説明します。",
+    "p1a": "Yasnoは、Ivan Suslov（イワン・ススロフ）が開発・運営する無料の天気アプリです。このプライバシーポリシーでは、アプリがどのようなデータをどのように処理するかを説明します。",
+    "p1b": "Yasnoを利用することで、以下の条件に同意したものとします。同意しない場合はアプリを使用しないでください。",
+    "p2t": "2. Yasnoが保存しないデータ",
+    "p2a": "Yasnoは個人プロフィールや利用履歴を作成しません。独自のバックエンドや分析機能もありません。外部サービスへ直接送信されるリクエストについては第4項で説明します。",
     "p2l1": "氏名、メールアドレス、電話番号などの本人識別情報",
     "p2l2": "位置情報の履歴",
     "p2l3": "都市の検索履歴",
@@ -5863,29 +5852,27 @@ const PRIVACY_I18N = {
     "p3t": "3. 位置情報",
     "p3a": "位置情報を許可すると、端末の座標は予報取得のためOpen-Meteoへ、逆ジオコーディングのためNominatimへ直接送信されます。",
     "p3l1": "座標は端末から天気API（Open-Meteo）へ直接送信され、私たちのサーバーを経由することはありません。",
-    "p3l2": "YASNOは位置情報の履歴を保持しません。セクション5に記載のとおり、最後に選択した場所と、明示的にお気に入りに追加した都市のみを端末に保存します。",
+    "p3l2": "Yasnoは位置情報の履歴を保持しません。セクション5に記載のとおり、最後に選択した場所と、明示的にお気に入りに追加した都市のみを端末に保存します。",
     "p3l3": "端末の設定で位置情報をいつでも無効にするか、都市を手動で入力できます。",
-    "p3l4": "YASNOはIPアドレスから位置を特定しません。端末の位置情報が利用できない場合、システムにキャッシュされた位置や最後に選択した場所を再利用できます。都市を手動で検索することもできます。",
     "p4t": "4. 天気データ",
-    "p4a": "予報はOpen-Meteoにリクエストします。都市検索と逆ジオコーディングにはOpenStreetMap Nominatimを使います。",
+    "p4a": "予報はOpen-Meteoにリクエストします。都市検索と逆ジオコーディングにはOpenStreetMap Nominatimを使います。フォントファイルはGoogle Fontsから取得します。",
     "p4l1": "天気API（Open-Meteo）：天気データを返すための座標。現在の状況と時間別・日別の系列：気温、体感温度、湿球温度、湿度と露点、風速・風向・突風、気圧、雲量、降水と雪、視程、UV指数と日射量、日照時間、地中温度、昼の長さと太陽の時刻。",
     "p4l2": "大気質API（Open-Meteo）：米国式と欧州式の大気質指数とPM2.5 / PM10 / O₃ / NO₂ / CO / SO₂の濃度を返すための座標。",
     "p4l3": "Nominatim（OpenStreetMap）：逆ジオコーディング用の座標と、検索に入力した都市名。",
-    "p4l4": "フォントはアプリに同梱され、ローカルで読み込まれます。Google Fontsへのリクエストは送信されません。",
-    "p4b": "これらのサービスはIPアドレスと一般的な接続情報も受け取る場合があります。YASNOには独自のバックエンドや分析機能はありません。その他の情報（識別子、位置情報の履歴、利用統計）は一切送信されません。",
+    "p4l4": "Google Fonts：フォントファイルのリクエスト。座標や天気の照会は送信されません。",
+    "p4b": "これらのサービスはIPアドレスと一般的な接続情報も受け取る場合があります。Yasnoには独自のバックエンドや分析機能はありません。その他の情報（識別子、位置情報の履歴、利用統計）は一切送信されません。",
     "p5t": "5. ローカルストレージ",
-    "p5a": "YASNOは次の項目を端末内に保存します。",
+    "p5a": "Yasnoは次の項目を端末内に保存します。",
     "p5l1": "選択した言語",
     "p5l2": "選択した測定単位（降水量、温度 °C / °F / K、風速、気圧、大気質指数のスケール）",
     "p5l3": "最後に選択した場所（座標を含む）と最新の予報1件（元の取得時刻付き）。再表示やオフライン閲覧に使います",
     "p5l4": "このポリシーへの同意と、位置情報の許可を求める画面が表示済みかどうか",
     "p5b": "これらの項目は端末内に保存されます。第4項のリクエストは記載したサービスへ直接送信されます。Service WorkerはAPI応答をキャッシュしません。オフラインでは最後に取得した予報だけを表示し、元の取得時刻を「更新」欄に表示します。ローカルデータはアプリデータを消去すると削除できます。",
-    "p5c": "Androidでは、システム設定によって、Googleバックアップや端末間のデータ移行に保存済みの場所（お気に入り都市と最後に選択した場所の名前・座標）、設定、ローカルの天気・ウィジェットデータが含まれる場合があります。これらのコピーは開発者ではなくAndroid/Googleが管理します。Googleアカウントや端末の設定で管理・削除できます。アプリデータを消去しても既存のクラウドバックアップは削除されません。",
     "p6t": "6. 言語翻訳",
-    "p6a": "YASNOには、英語、ロシア語、スペイン語、ブラジルポルトガル語、ドイツ語、フランス語、イタリア語、日本語、韓国語、ヒンディー語、インドネシア語、アラビア語、トルコ語の13言語の手動翻訳が含まれています。",
+    "p6a": "Yasnoには、英語、ロシア語、スペイン語、ブラジルポルトガル語、ドイツ語、フランス語、イタリア語、日本語、韓国語、ヒンディー語、インドネシア語、アラビア語、トルコ語の13言語の手動翻訳が含まれています。",
     "p6b": "Google翻訳などの自動翻訳サービスは、アプリのインターフェースや本ポリシーには使用していません。アプリに同梱された翻訳のみを使用します。",
     "p7t": "7. 子ども",
-    "p7a": "YASNOは年齢を尋ねません。上記のデータ取扱いはすべての利用者に適用されます。年齢区分は地域によって異なる場合があります。",
+    "p7a": "Yasnoは年齢を尋ねません。上記のデータ取扱いはすべての利用者に適用されます。年齢区分は地域によって異なる場合があります。",
     "p8t": "8. ポリシーの変更",
     "p8a": "ポリシーを変更した場合は、上記の「最終更新日」を更新します。アプリの利用を続けることで、新しい版に同意したものとします。",
     "p9t": "9. お問い合わせ",
@@ -5897,12 +5884,12 @@ const PRIVACY_I18N = {
   "ko": {
     "pTitle": "개인정보 보호정책",
     "pUpdated": "최종 업데이트: 2026년 10월 11일",
-    "pTldr": "YASNO에는 자체 백엔드나 분석 기능이 없습니다. 설정, 동의, 마지막으로 선택한 장소와 최신 예보 하나를 기기에 저장합니다. 좌표와 도시 검색어는 외부 서비스로 직접 전송됩니다.",
+    "pTldr": "Yasno에는 자체 백엔드나 분석 기능이 없습니다. 설정, 동의, 마지막으로 선택한 장소와 최신 예보 하나를 기기에 저장합니다. 좌표와 도시 검색어는 외부 서비스로 직접 전송됩니다.",
     "p1t": "1. 소개",
-    "p1a": "YASNO는 Ivan Suslov(이반 수슬로프)이 개발하고 운영하는 무료 날씨 앱입니다. 이 개인정보 보호정책은 앱이 어떤 데이터를 어떻게 처리하는지 설명합니다.",
-    "p1b": "YASNO를 사용하면 아래 조건에 동의하는 것입니다. 동의하지 않는 경우 앱을 사용하지 마세요.",
-    "p2t": "2. YASNO가 보관하지 않는 데이터",
-    "p2a": "YASNO는 개인 프로필이나 활동 기록을 만들지 않습니다. 자체 백엔드나 분석 기능도 없습니다. 외부 서비스로 직접 전송되는 요청은 4절에 설명되어 있습니다.",
+    "p1a": "Yasno는 Ivan Suslov(이반 수슬로프)이 개발하고 운영하는 무료 날씨 앱입니다. 이 개인정보 보호정책은 앱이 어떤 데이터를 어떻게 처리하는지 설명합니다.",
+    "p1b": "Yasno를 사용하면 아래 조건에 동의하는 것입니다. 동의하지 않는 경우 앱을 사용하지 마세요.",
+    "p2t": "2. Yasno가 보관하지 않는 데이터",
+    "p2a": "Yasno는 개인 프로필이나 활동 기록을 만들지 않습니다. 자체 백엔드나 분석 기능도 없습니다. 외부 서비스로 직접 전송되는 요청은 4절에 설명되어 있습니다.",
     "p2l1": "이름, 이메일, 전화번호 또는 신원 정보",
     "p2l2": "위치 기록",
     "p2l3": "도시 검색 기록",
@@ -5912,29 +5899,27 @@ const PRIVACY_I18N = {
     "p3t": "3. 위치 데이터",
     "p3a": "위치 정보를 허용하면 기기 좌표가 예보를 위해 Open-Meteo로, 역지오코딩을 위해 Nominatim으로 직접 전송됩니다.",
     "p3l1": "좌표는 기기에서 날씨 API(Open-Meteo)로 직접 전송되며 당사 서버를 거치지 않습니다.",
-    "p3l2": "YASNO는 위치 기록을 보관하지 않습니다. 5절에 설명된 대로 마지막으로 선택한 장소와 사용자가 명시적으로 즐겨찾기에 추가한 도시만 기기에 저장합니다.",
+    "p3l2": "Yasno는 위치 기록을 보관하지 않습니다. 5절에 설명된 대로 마지막으로 선택한 장소와 사용자가 명시적으로 즐겨찾기에 추가한 도시만 기기에 저장합니다.",
     "p3l3": "기기 설정에서 언제든 위치 정보를 끄거나 도시를 직접 입력할 수 있습니다.",
-    "p3l4": "YASNO는 IP 주소로 위치를 확인하지 않습니다. 기기 위치 정보를 사용할 수 없으면 시스템에 캐시된 위치나 마지막으로 선택한 장소를 다시 사용할 수 있으며 도시를 직접 검색할 수도 있습니다.",
     "p4t": "4. 날씨 데이터",
-    "p4a": "예보는 Open-Meteo에 요청합니다. 도시 검색과 역지오코딩에는 OpenStreetMap Nominatim을 사용합니다.",
+    "p4a": "예보는 Open-Meteo에 요청합니다. 도시 검색과 역지오코딩에는 OpenStreetMap Nominatim을 사용합니다. 글꼴 파일은 Google Fonts에 요청합니다.",
     "p4l1": "날씨 API(Open-Meteo): 날씨 데이터를 반환하기 위한 좌표. 현재 상태와 시간별·일별 데이터: 기온, 체감 온도와 습구 온도, 습도와 이슬점, 풍속·풍향·돌풍, 기압, 구름, 강수와 눈, 가시거리, UV 지수와 일사량, 일조 시간, 지표 온도, 낮의 길이와 태양 시각.",
     "p4l2": "대기질 API(Open-Meteo): 미국식·유럽식 대기질 지수와 PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ 농도를 반환하기 위한 좌표.",
     "p4l3": "Nominatim(OpenStreetMap): 역지오코딩용 좌표와 검색에 입력한 도시 이름.",
-    "p4l4": "글꼴은 앱에 포함되어 로컬로 로드되며 Google Fonts로 요청을 보내지 않습니다.",
-    "p4b": "이 서비스들은 IP 주소와 일반적인 연결 정보도 받을 수 있습니다. YASNO에는 자체 백엔드나 분석 기능이 없습니다. 그 외의 정보(식별자, 위치 기록, 사용 통계)는 전송되지 않습니다.",
+    "p4l4": "Google Fonts: 글꼴 파일 요청. 좌표나 날씨 조회는 전송되지 않습니다.",
+    "p4b": "이 서비스들은 IP 주소와 일반적인 연결 정보도 받을 수 있습니다. Yasno에는 자체 백엔드나 분석 기능이 없습니다. 그 외의 정보(식별자, 위치 기록, 사용 통계)는 전송되지 않습니다.",
     "p5t": "5. 로컬 저장소",
-    "p5a": "YASNO는 다음 항목을 기기에 로컬로 저장합니다:",
+    "p5a": "Yasno는 다음 항목을 기기에 로컬로 저장합니다:",
     "p5l1": "선택한 언어",
     "p5l2": "선택한 측정 단위(강수량, 온도 °C / °F / K, 풍속, 기압, 대기질 지수 척도)",
     "p5l3": "좌표를 포함한 마지막 선택 장소와 원래 수신 시각이 기록된 최신 예보 하나. 다시 열거나 오프라인에서 보는 데 사용됩니다",
     "p5l4": "이 정책에 대한 동의와 위치 권한 안내가 이미 표시되었는지 여부",
     "p5b": "위 항목은 기기에 로컬로 저장됩니다. 4절에 설명된 요청은 해당 서비스로 직접 전송됩니다. 서비스 워커는 API 응답을 캐시하지 않습니다. 오프라인에서는 마지막으로 받은 예보만 표시하며 원래 수신 시각을 “업데이트” 항목에 표시합니다. 앱 데이터를 지우면 로컬 항목이 삭제됩니다.",
-    "p5c": "Android에서는 시스템 설정에 따라 Google 백업과 기기 간 전송에 저장된 장소(즐겨찾는 도시와 마지막으로 선택한 장소의 이름 및 좌표), 환경설정, 로컬 날씨 또는 위젯 데이터가 포함될 수 있습니다. 이 사본은 개발자가 아닌 Android/Google에서 관리합니다. Google 계정이나 기기 설정에서 백업을 관리하거나 삭제할 수 있으며 앱 데이터를 지워도 기존 클라우드 백업은 삭제되지 않습니다.",
     "p6t": "6. 언어 번역",
-    "p6a": "YASNO에는 영어, 러시아어, 스페인어, 브라질 포르투갈어, 독일어, 프랑스어, 이탈리아어, 일본어, 한국어, 힌디어, 인도네시아어, 아랍어, 터키어 등 13개 언어의 수동 번역이 포함되어 있습니다.",
+    "p6a": "Yasno에는 영어, 러시아어, 스페인어, 브라질 포르투갈어, 독일어, 프랑스어, 이탈리아어, 일본어, 한국어, 힌디어, 인도네시아어, 아랍어, 터키어 등 13개 언어의 수동 번역이 포함되어 있습니다.",
     "p6b": "Google 번역 등 자동 번역 서비스는 앱 인터페이스나 본 정책에는 사용되지 않습니다. 앱에 포함된 번역만 사용합니다.",
     "p7t": "7. 어린이",
-    "p7a": "YASNO는 사용자의 나이를 묻지 않습니다. 위의 데이터 처리 방식은 모든 사용자에게 동일하게 적용됩니다. 연령 등급은 지역에 따라 다를 수 있습니다.",
+    "p7a": "Yasno는 사용자의 나이를 묻지 않습니다. 위의 데이터 처리 방식은 모든 사용자에게 동일하게 적용됩니다. 연령 등급은 지역에 따라 다를 수 있습니다.",
     "p8t": "8. 정책 변경",
     "p8a": "정책이 변경되면 위의 “최종 업데이트” 날짜를 갱신합니다. 앱을 계속 사용하는 것은 새 버전에 동의하는 것을 의미합니다.",
     "p9t": "9. 문의",
@@ -5946,12 +5931,12 @@ const PRIVACY_I18N = {
   "hi": {
     "pTitle": "गोपनीयता नीति",
     "pUpdated": "अंतिम अपडेट: 11 अक्टूबर 2026",
-    "pTldr": "YASNO का अपना बैकएंड या विश्लेषिकी नहीं है। प्राथमिकताएँ, सहमति, आख़िरी चुना गया स्थान और एक नवीनतम पूर्वानुमान डिवाइस पर सहेजे जाते हैं। निर्देशांक और शहर की खोजें सीधे बाहरी सेवाओं को भेजी जाती हैं।",
+    "pTldr": "Yasno का अपना बैकएंड या विश्लेषिकी नहीं है। प्राथमिकताएँ, सहमति, आख़िरी चुना गया स्थान और एक नवीनतम पूर्वानुमान डिवाइस पर सहेजे जाते हैं। निर्देशांक और शहर की खोजें सीधे बाहरी सेवाओं को भेजी जाती हैं।",
     "p1t": "1. परिचय",
-    "p1a": "YASNO एक मुफ़्त मौसम ऐप है जिसे Ivan Suslov (इवान सुस्लोव) ने विकसित और संचालित किया है। यह गोपनीयता नीति बताती है कि ऐप कौन-सा डेटा और कैसे संसाधित करता है।",
-    "p1b": "YASNO का उपयोग करके आप नीचे दी गई शर्तों से सहमत होते हैं। यदि आप सहमत नहीं हैं, तो कृपया ऐप का उपयोग न करें।",
-    "p2t": "2. YASNO कौन-सा डेटा नहीं रखता",
-    "p2a": "YASNO व्यक्तिगत प्रोफ़ाइल या आपकी गतिविधि का इतिहास नहीं रखता। इसका अपना बैकएंड या विश्लेषिकी नहीं है। बाहरी सेवाओं को सीधे भेजे जाने वाले अनुरोधों का विवरण अनुभाग 4 में है।",
+    "p1a": "Yasno एक मुफ़्त मौसम ऐप है जिसे Ivan Suslov (इवान सुस्लोव) ने विकसित और संचालित किया है। यह गोपनीयता नीति बताती है कि ऐप कौन-सा डेटा और कैसे संसाधित करता है।",
+    "p1b": "Yasno का उपयोग करके आप नीचे दी गई शर्तों से सहमत होते हैं। यदि आप सहमत नहीं हैं, तो कृपया ऐप का उपयोग न करें।",
+    "p2t": "2. Yasno कौन-सा डेटा नहीं रखता",
+    "p2a": "Yasno व्यक्तिगत प्रोफ़ाइल या आपकी गतिविधि का इतिहास नहीं रखता। इसका अपना बैकएंड या विश्लेषिकी नहीं है। बाहरी सेवाओं को सीधे भेजे जाने वाले अनुरोधों का विवरण अनुभाग 4 में है।",
     "p2l1": "आपका नाम, ईमेल, फ़ोन नंबर या कोई पहचान संबंधी जानकारी",
     "p2l2": "आपका स्थान इतिहास",
     "p2l3": "शहरों की आपकी खोजें",
@@ -5961,29 +5946,27 @@ const PRIVACY_I18N = {
     "p3t": "3. स्थान डेटा",
     "p3a": "यदि आप लोकेशन की अनुमति देते हैं, तो डिवाइस के निर्देशांक पूर्वानुमान के लिए सीधे Open-Meteo और रिवर्स जियोकोडिंग के लिए Nominatim को भेजे जाते हैं।",
     "p3l1": "निर्देशांक सीधे आपके डिवाइस से मौसम API (Open-Meteo) को भेजे जाते हैं और वे हमारे सर्वर से कभी नहीं गुजरते।",
-    "p3l2": "YASNO स्थानों का इतिहास नहीं रखता। अनुभाग 5 में बताए अनुसार केवल आख़िरी चुना गया स्थान और वे शहर, जिन्हें आप स्पष्ट रूप से पसंदीदा में जोड़ते हैं, डिवाइस पर सहेजे जाते हैं।",
+    "p3l2": "Yasno स्थानों का इतिहास नहीं रखता। अनुभाग 5 में बताए अनुसार केवल आख़िरी चुना गया स्थान और वे शहर, जिन्हें आप स्पष्ट रूप से पसंदीदा में जोड़ते हैं, डिवाइस पर सहेजे जाते हैं।",
     "p3l3": "आप डिवाइस सेटिंग में स्थान को कभी भी बंद कर सकते हैं या शहर मैन्युअल रूप से लिख सकते हैं।",
-    "p3l4": "YASNO आपके IP पते से स्थान निर्धारित नहीं करता। डिवाइस का जियोलोकेशन उपलब्ध न होने पर सिस्टम में कैश किया गया स्थान या अंतिम चुना गया स्थान फिर इस्तेमाल हो सकता है; आप शहर स्वयं भी खोज सकते हैं।",
     "p4t": "4. मौसम डेटा",
-    "p4a": "पूर्वानुमान Open-Meteo से माँगे जाते हैं। शहर की खोज और रिवर्स जियोकोडिंग के लिए OpenStreetMap Nominatim का उपयोग होता है।",
+    "p4a": "पूर्वानुमान Open-Meteo से माँगे जाते हैं। शहर की खोज और रिवर्स जियोकोडिंग के लिए OpenStreetMap Nominatim का उपयोग होता है। फ़ॉन्ट फ़ाइलें Google Fonts से माँगी जाती हैं।",
     "p4l1": "मौसम API (Open-Meteo): मौसम डेटा लौटाने के लिए निर्देशांक — वर्तमान स्थिति और प्रति घंटा व प्रतिदिन श्रृंखलाएँ: तापमान, अनुभूत और गीले बल्ब का तापमान, आर्द्रता और ओसांक, हवा की गति, दिशा और झोंके, दबाव, बादल, वर्षा और बर्फ़, दृश्यता, UV सूचकांक और सौर विकिरण, धूप की अवधि, मिट्टी का तापमान, दिन की लंबाई और सूर्य के समय।",
     "p4l2": "वायु गुणवत्ता API (Open-Meteo): अमेरिकी और यूरोपीय वायु गुणवत्ता सूचकांक तथा PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ सांद्रता लौटाने के लिए निर्देशांक।",
     "p4l3": "Nominatim (OpenStreetMap): रिवर्स जियोकोडिंग के लिए निर्देशांक और खोज में लिखे गए शहरों के नाम।",
-    "p4l4": "फ़ॉन्ट ऐप में शामिल हैं और स्थानीय रूप से लोड होते हैं; Google Fonts को कोई अनुरोध नहीं भेजा जाता।",
-    "p4b": "इन सेवाओं को आपका IP पता और सामान्य कनेक्शन डेटा भी मिल सकता है। YASNO का अपना बैकएंड या विश्लेषिकी नहीं है। इसके अलावा कुछ भी नहीं भेजा जाता: न पहचानकर्ता, न स्थान इतिहास, न उपयोग आँकड़े।",
+    "p4l4": "Google Fonts: फ़ॉन्ट फ़ाइलों के अनुरोध; निर्देशांक या मौसम संबंधी जानकारी नहीं भेजी जाती।",
+    "p4b": "इन सेवाओं को आपका IP पता और सामान्य कनेक्शन डेटा भी मिल सकता है। Yasno का अपना बैकएंड या विश्लेषिकी नहीं है। इसके अलावा कुछ भी नहीं भेजा जाता: न पहचानकर्ता, न स्थान इतिहास, न उपयोग आँकड़े।",
     "p5t": "5. स्थानीय संग्रहण",
-    "p5a": "YASNO निम्नलिखित चीज़ें आपके डिवाइस पर स्थानीय रूप से सहेजता है:",
+    "p5a": "Yasno निम्नलिखित चीज़ें आपके डिवाइस पर स्थानीय रूप से सहेजता है:",
     "p5l1": "चयनित भाषा",
     "p5l2": "चयनित माप इकाइयाँ (वर्षा, तापमान °C / °F / K, हवा की गति, दबाव और वायु गुणवत्ता सूचकांक का पैमाना)",
     "p5l3": "आख़िरी चुना गया स्थान, निर्देशांकों सहित, और मूल प्राप्ति समय वाला एक नवीनतम पूर्वानुमान, ताकि उसे फिर खोल सकें और ऑफ़लाइन देख सकें",
     "p5l4": "इस नीति के लिए आपकी सहमति और क्या लोकेशन अनुमति का अनुरोध दिखाया जा चुका है",
-    "p5b": "ये चीज़ें डिवाइस पर स्थानीय रूप से सहेजी जाती हैं। अनुभाग 4 में बताए अनुरोध सीधे संबंधित सेवाओं को भेजे जाते हैं। Service worker API जवाबों को कैश नहीं करता। ऑफ़लाइन होने पर YASNO केवल आख़िरी प्राप्त पूर्वानुमान दिखाता है और “अपडेट” में उसका मूल प्राप्ति समय दिखाता है। स्थानीय चीज़ें हटाने के लिए ऐप डेटा साफ़ करें।",
-    "p5c": "Android पर, सिस्टम की बैकअप सेटिंग के अनुसार, Google बैकअप और डिवाइस ट्रांसफ़र में सहेजे गए स्थान (पसंदीदा शहर और अंतिम चुना गया स्थान, नाम और निर्देशांक सहित), प्राथमिकताएँ तथा स्थानीय मौसम या विजेट डेटा शामिल हो सकते हैं। इन प्रतियों का प्रबंधन Android/Google करता है, डेवलपर नहीं। Google खाते या डिवाइस सेटिंग में बैकअप का प्रबंधन या उन्हें हटाया जा सकता है; ऐप डेटा साफ़ करने से मौजूदा क्लाउड बैकअप नहीं मिटता।",
+    "p5b": "ये चीज़ें डिवाइस पर स्थानीय रूप से सहेजी जाती हैं। अनुभाग 4 में बताए अनुरोध सीधे संबंधित सेवाओं को भेजे जाते हैं। Service worker API जवाबों को कैश नहीं करता। ऑफ़लाइन होने पर Yasno केवल आख़िरी प्राप्त पूर्वानुमान दिखाता है और “अपडेट” में उसका मूल प्राप्ति समय दिखाता है। स्थानीय चीज़ें हटाने के लिए ऐप डेटा साफ़ करें।",
     "p6t": "6. भाषा अनुवाद",
-    "p6a": "YASNO में 13 भाषाओं के लिए हस्तलिखित इंटरफ़ेस अनुवाद शामिल हैं: अंग्रेज़ी, रूसी, स्पेनिश, ब्राज़ीलियाई पुर्तगाली, जर्मन, फ़्रेंच, इतालवी, जापानी, कोरियाई, हिन्दी, इंडोनेशियाई, अरबी और तुर्की।",
+    "p6a": "Yasno में 13 भाषाओं के लिए हस्तलिखित इंटरफ़ेस अनुवाद शामिल हैं: अंग्रेज़ी, रूसी, स्पेनिश, ब्राज़ीलियाई पुर्तगाली, जर्मन, फ़्रेंच, इतालवी, जापानी, कोरियाई, हिन्दी, इंडोनेशियाई, अरबी और तुर्की।",
     "p6b": "Google Translate या किसी अन्य स्वचालित अनुवाद सेवा का उपयोग ऐप इंटरफ़ेस या इस नीति के लिए नहीं किया जाता। केवल ऐप में शामिल अनुवादों का उपयोग किया जाता है।",
     "p7t": "7. बच्चे",
-    "p7a": "YASNO उपयोगकर्ता की उम्र नहीं पूछता। ऊपर बताई गई डेटा प्रथाएँ सभी उपयोगकर्ताओं पर लागू होती हैं। आयु रेटिंग क्षेत्र के अनुसार अलग हो सकती है।",
+    "p7a": "Yasno उपयोगकर्ता की उम्र नहीं पूछता। ऊपर बताई गई डेटा प्रथाएँ सभी उपयोगकर्ताओं पर लागू होती हैं। आयु रेटिंग क्षेत्र के अनुसार अलग हो सकती है।",
     "p8t": "8. इस नीति में परिवर्तन",
     "p8a": "यदि यह नीति बदलती है, तो हम ऊपर दी गई “अंतिम अपडेट” तारीख़ बदल देंगे। ऐप का उपयोग जारी रखना नए संस्करण की स्वीकृति माना जाएगा।",
     "p9t": "9. संपर्क",
@@ -5995,12 +5978,12 @@ const PRIVACY_I18N = {
   "id": {
     "pTitle": "Kebijakan Privasi",
     "pUpdated": "Terakhir diperbarui: 11 Oktober 2026",
-    "pTldr": "YASNO tidak memiliki backend atau analitik sendiri. Preferensi, persetujuan, tempat terakhir yang dipilih, dan satu prakiraan terbaru disimpan secara lokal. Koordinat dan pencarian kota dikirim langsung ke layanan eksternal.",
+    "pTldr": "Yasno tidak memiliki backend atau analitik sendiri. Preferensi, persetujuan, tempat terakhir yang dipilih, dan satu prakiraan terbaru disimpan secara lokal. Koordinat dan pencarian kota dikirim langsung ke layanan eksternal.",
     "p1t": "1. Pendahuluan",
-    "p1a": "YASNO adalah aplikasi cuaca gratis yang dikembangkan dan dioperasikan oleh Ivan Suslov. Kebijakan Privasi ini menjelaskan data apa yang diproses aplikasi dan bagaimana.",
-    "p1b": "Dengan menggunakan YASNO, Anda menyetujui ketentuan di bawah ini. Jika tidak setuju, jangan gunakan aplikasi.",
-    "p2t": "2. Data yang tidak disimpan YASNO",
-    "p2a": "YASNO tidak membuat profil pribadi atau menyimpan riwayat aktivitas Anda. Aplikasi ini tidak memiliki backend atau analitik sendiri. Permintaan yang dikirim langsung ke layanan eksternal dijelaskan di bagian 4.",
+    "p1a": "Yasno adalah aplikasi cuaca gratis yang dikembangkan dan dioperasikan oleh Ivan Suslov. Kebijakan Privasi ini menjelaskan data apa yang diproses aplikasi dan bagaimana.",
+    "p1b": "Dengan menggunakan Yasno, Anda menyetujui ketentuan di bawah ini. Jika tidak setuju, jangan gunakan aplikasi.",
+    "p2t": "2. Data yang tidak disimpan Yasno",
+    "p2a": "Yasno tidak membuat profil pribadi atau menyimpan riwayat aktivitas Anda. Aplikasi ini tidak memiliki backend atau analitik sendiri. Permintaan yang dikirim langsung ke layanan eksternal dijelaskan di bagian 4.",
     "p2l1": "Nama, email, nomor telepon, atau identitas Anda",
     "p2l2": "Riwayat lokasi Anda",
     "p2l3": "Pencarian kota Anda",
@@ -6010,29 +5993,27 @@ const PRIVACY_I18N = {
     "p3t": "3. Data lokasi",
     "p3a": "Jika Anda mengizinkan geolokasi, koordinat perangkat dikirim langsung ke Open-Meteo untuk prakiraan dan ke Nominatim untuk geocoding terbalik.",
     "p3l1": "Koordinat dikirim langsung dari perangkat Anda ke API cuaca (Open-Meteo) dan tidak pernah melalui server kami.",
-    "p3l2": "YASNO tidak menyimpan riwayat lokasi. Hanya tempat terakhir yang dipilih dan kota yang Anda tambahkan secara eksplisit ke favorit yang disimpan secara lokal, seperti dijelaskan di bagian 5.",
+    "p3l2": "Yasno tidak menyimpan riwayat lokasi. Hanya tempat terakhir yang dipilih dan kota yang Anda tambahkan secara eksplisit ke favorit yang disimpan secara lokal, seperti dijelaskan di bagian 5.",
     "p3l3": "Anda dapat menonaktifkan lokasi kapan saja di pengaturan perangkat atau mengetikkan kota secara manual.",
-    "p3l4": "YASNO tidak menentukan lokasi dari alamat IP Anda. Jika geolokasi perangkat tidak tersedia, lokasi dalam cache sistem atau tempat terakhir yang dipilih dapat digunakan kembali; Anda juga dapat mencari kota secara manual.",
     "p4t": "4. Data cuaca",
-    "p4a": "Prakiraan diminta dari Open-Meteo. Pencarian kota dan geocoding terbalik menggunakan OpenStreetMap Nominatim.",
+    "p4a": "Prakiraan diminta dari Open-Meteo. Pencarian kota dan geocoding terbalik menggunakan OpenStreetMap Nominatim. Berkas font diminta dari Google Fonts.",
     "p4l1": "API cuaca (Open-Meteo): koordinat untuk mengembalikan data cuaca — kondisi saat ini serta rangkaian per jam dan harian: suhu, suhu terasa dan suhu bola basah, kelembapan dan titik embun, kecepatan, arah dan hembusan angin, tekanan, tutupan awan, presipitasi dan salju, jarak pandang, indeks UV dan radiasi matahari, durasi penyinaran, suhu tanah, panjang siang dan waktu matahari.",
     "p4l2": "API kualitas udara (Open-Meteo): koordinat untuk mengembalikan indeks kualitas udara AS dan Eropa serta konsentrasi PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): koordinat untuk geocoding terbalik dan nama kota yang Anda ketik di pencarian.",
-    "p4l4": "Font disertakan dalam aplikasi dan dimuat secara lokal; tidak ada permintaan yang dikirim ke Google Fonts.",
-    "p4b": "Layanan ini juga dapat menerima alamat IP dan data koneksi standar Anda. YASNO tidak memiliki backend atau analitik sendiri. Tidak ada data lain yang dikirim: tidak ada pengenal, riwayat lokasi, atau statistik penggunaan.",
+    "p4l4": "Google Fonts: permintaan berkas font; koordinat dan kueri cuaca tidak dikirim.",
+    "p4b": "Layanan ini juga dapat menerima alamat IP dan data koneksi standar Anda. Yasno tidak memiliki backend atau analitik sendiri. Tidak ada data lain yang dikirim: tidak ada pengenal, riwayat lokasi, atau statistik penggunaan.",
     "p5t": "5. Penyimpanan lokal",
-    "p5a": "YASNO menyimpan item berikut secara lokal di perangkat Anda:",
+    "p5a": "Yasno menyimpan item berikut secara lokal di perangkat Anda:",
     "p5l1": "Bahasa yang dipilih",
     "p5l2": "Satuan ukuran yang dipilih (curah hujan, suhu °C / °F / K, kecepatan angin, tekanan dan skala indeks kualitas udara)",
     "p5l3": "Tempat terakhir yang dipilih, termasuk koordinatnya, dan satu prakiraan terbaru dengan waktu penerimaan aslinya untuk dibuka kembali dan dilihat saat offline",
     "p5l4": "Persetujuan Anda terhadap kebijakan ini dan apakah permintaan izin lokasi sudah pernah ditampilkan",
-    "p5b": "Item ini disimpan secara lokal di perangkat. Permintaan yang dijelaskan di bagian 4 dikirim langsung ke layanan terkait. Service worker tidak menyimpan respons API dalam cache. Saat offline, YASNO hanya menampilkan prakiraan terakhir yang diterima beserta waktu penerimaan aslinya di kolom “Diperbarui”. Hapus data aplikasi untuk menghapus item lokal.",
-    "p5c": "Di Android, bergantung pada pengaturan sistem, cadangan Google dan transfer antarperangkat dapat mencakup tempat tersimpan (kota favorit dan tempat terakhir yang dipilih, termasuk nama dan koordinat), preferensi, serta data cuaca atau widget lokal. Salinan ini dikelola oleh Android/Google, bukan pengembang. Anda dapat mengelola atau menghapus cadangan di akun Google atau pengaturan perangkat; menghapus data aplikasi tidak menghapus cadangan cloud yang sudah ada.",
+    "p5b": "Item ini disimpan secara lokal di perangkat. Permintaan yang dijelaskan di bagian 4 dikirim langsung ke layanan terkait. Service worker tidak menyimpan respons API dalam cache. Saat offline, Yasno hanya menampilkan prakiraan terakhir yang diterima beserta waktu penerimaan aslinya di kolom “Diperbarui”. Hapus data aplikasi untuk menghapus item lokal.",
     "p6t": "6. Terjemahan bahasa",
-    "p6a": "YASNO menyertakan terjemahan antarmuka yang ditulis manual untuk 13 bahasa: Inggris, Rusia, Spanyol, Portugis Brasil, Jerman, Prancis, Italia, Jepang, Korea, Hindi, Indonesia, Arab, dan Turki.",
+    "p6a": "Yasno menyertakan terjemahan antarmuka yang ditulis manual untuk 13 bahasa: Inggris, Rusia, Spanyol, Portugis Brasil, Jerman, Prancis, Italia, Jepang, Korea, Hindi, Indonesia, Arab, dan Turki.",
     "p6b": "Google Translate atau layanan terjemahan otomatis lainnya tidak digunakan untuk antarmuka aplikasi atau kebijakan ini. Hanya terjemahan yang disertakan dalam aplikasi yang digunakan.",
     "p7t": "7. Anak-anak",
-    "p7a": "YASNO tidak menanyakan usia pengguna. Praktik data di atas berlaku bagi semua pengguna. Peringkat usia dapat berbeda menurut wilayah.",
+    "p7a": "Yasno tidak menanyakan usia pengguna. Praktik data di atas berlaku bagi semua pengguna. Peringkat usia dapat berbeda menurut wilayah.",
     "p8t": "8. Perubahan kebijakan",
     "p8a": "Jika kebijakan ini berubah, kami akan memperbarui tanggal “Terakhir diperbarui” di atas. Melanjutkan penggunaan aplikasi berarti menerima versi baru.",
     "p9t": "9. Kontak",
@@ -6044,12 +6025,12 @@ const PRIVACY_I18N = {
   "ar": {
     "pTitle": "سياسة الخصوصية",
     "pUpdated": "آخر تحديث: 11 أكتوبر 2026",
-    "pTldr": "لا يملك YASNO خادمًا خلفيًا أو تحليلات خاصة به. تُحفظ الإعدادات والموافقة وآخر مكان محدد وتوقع واحد أخير محليًا. تُرسل الإحداثيات وعمليات بحث المدن مباشرةً إلى خدمات خارجية.",
+    "pTldr": "لا يملك Yasno خادمًا خلفيًا أو تحليلات خاصة به. تُحفظ الإعدادات والموافقة وآخر مكان محدد وتوقع واحد أخير محليًا. تُرسل الإحداثيات وعمليات بحث المدن مباشرةً إلى خدمات خارجية.",
     "p1t": "1. المقدمة",
-    "p1a": "YASNO تطبيق طقس مجاني تم تطويره وتشغيله بواسطة Ivan Suslov (إيفان سوسلوف). توضح سياسة الخصوصية هذه البيانات التي يعالجها التطبيق وكيفية ذلك.",
-    "p1b": "باستخدام YASNO فإنك توافق على الشروط الموضحة أدناه. إذا لم توافق، فالرجاء عدم استخدام التطبيق.",
-    "p2t": "2. البيانات التي لا يحتفظ بها YASNO",
-    "p2a": "لا ينشئ YASNO ملفات تعريف شخصية أو سجلًا لنشاطك. ولا يملك خادمًا خلفيًا أو تحليلات خاصة به. الطلبات المرسلة مباشرةً إلى خدمات خارجية موضحة في القسم 4.",
+    "p1a": "Yasno تطبيق طقس مجاني تم تطويره وتشغيله بواسطة Ivan Suslov (إيفان سوسلوف). توضح سياسة الخصوصية هذه البيانات التي يعالجها التطبيق وكيفية ذلك.",
+    "p1b": "باستخدام Yasno فإنك توافق على الشروط الموضحة أدناه. إذا لم توافق، فالرجاء عدم استخدام التطبيق.",
+    "p2t": "2. البيانات التي لا يحتفظ بها Yasno",
+    "p2a": "لا ينشئ Yasno ملفات تعريف شخصية أو سجلًا لنشاطك. ولا يملك خادمًا خلفيًا أو تحليلات خاصة به. الطلبات المرسلة مباشرةً إلى خدمات خارجية موضحة في القسم 4.",
     "p2l1": "اسمك أو بريدك الإلكتروني أو رقم هاتفك أو أي معلومات تعريفية",
     "p2l2": "سجل موقعك",
     "p2l3": "عمليات البحث عن المدن",
@@ -6059,29 +6040,27 @@ const PRIVACY_I18N = {
     "p3t": "3. بيانات الموقع",
     "p3a": "إذا سمحت بتحديد الموقع، تُرسل إحداثيات جهازك مباشرةً إلى Open-Meteo للتوقعات وإلى Nominatim للترميز الجغرافي العكسي.",
     "p3l1": "تُرسل الإحداثيات مباشرة من جهازك إلى واجهة الطقس (Open-Meteo) ولا تمر عبر خوادمنا مطلقًا.",
-    "p3l2": "لا يحتفظ YASNO بسجل للمواقع. يحفظ محليًا آخر مكان محدد فقط والمدن التي تضيفها صراحةً إلى المفضلة، كما هو موضح في القسم 5.",
+    "p3l2": "لا يحتفظ Yasno بسجل للمواقع. يحفظ محليًا آخر مكان محدد فقط والمدن التي تضيفها صراحةً إلى المفضلة، كما هو موضح في القسم 5.",
     "p3l3": "يمكنك تعطيل الموقع في إعدادات جهازك في أي وقت أو كتابة المدينة يدويًا.",
-    "p3l4": "لا يحدد YASNO موقعك من عنوان IP. إذا تعذر تحديد الموقع من الجهاز، يمكن إعادة استخدام موقع مخزّن مؤقتًا في النظام أو آخر مكان اخترته؛ ويمكنك أيضًا البحث عن مدينة يدويًا.",
     "p4t": "4. بيانات الطقس",
-    "p4a": "تُطلب التوقعات من Open-Meteo. ويستخدم البحث عن المدن والترميز الجغرافي العكسي OpenStreetMap Nominatim.",
+    "p4a": "تُطلب التوقعات من Open-Meteo. ويستخدم البحث عن المدن والترميز الجغرافي العكسي OpenStreetMap Nominatim. وتُطلب ملفات الخطوط من Google Fonts.",
     "p4l1": "واجهة الطقس (Open-Meteo): الإحداثيات لإرجاع بيانات الطقس — الظروف الحالية والسلاسل الساعية واليومية: درجة الحرارة والمحسوسة ودرجة حرارة البصلة الرطبة، الرطوبة ونقطة الندى، سرعة الرياح واتجاهها وهبّاتها، الضغط، الغيوم، الهطول والثلج، مدى الرؤية، مؤشر UV والإشعاع الشمسي، مدة السطوع، حرارة التربة، طول النهار وأوقات الشمس.",
     "p4l2": "واجهة جودة الهواء (Open-Meteo): الإحداثيات لإرجاع مؤشري جودة الهواء الأمريكي والأوروبي وتركيزات PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂.",
     "p4l3": "Nominatim (OpenStreetMap): الإحداثيات للترميز الجغرافي العكسي وأسماء المدن التي تكتبها في البحث.",
-    "p4l4": "الخطوط مضمّنة في التطبيق وتُحمَّل محليًا؛ ولا تُرسل طلبات إلى Google Fonts.",
-    "p4b": "قد تتلقى هذه الخدمات أيضًا عنوان IP وبيانات الاتصال المعتادة. لا يملك YASNO خادمًا خلفيًا أو تحليلات خاصة به. لا يُرسل أي شيء آخر: لا معرّفات، ولا سجل مواقع، ولا إحصاءات استخدام.",
+    "p4l4": "Google Fonts: طلبات ملفات الخطوط؛ لا تُرسل إحداثيات ولا استعلامات طقس.",
+    "p4b": "قد تتلقى هذه الخدمات أيضًا عنوان IP وبيانات الاتصال المعتادة. لا يملك Yasno خادمًا خلفيًا أو تحليلات خاصة به. لا يُرسل أي شيء آخر: لا معرّفات، ولا سجل مواقع، ولا إحصاءات استخدام.",
     "p5t": "5. التخزين المحلي",
-    "p5a": "يحفظ YASNO العناصر التالية محليًا على جهازك:",
+    "p5a": "يحفظ Yasno العناصر التالية محليًا على جهازك:",
     "p5l1": "اللغة المختارة",
     "p5l2": "وحدات القياس المختارة (الهطول، الحرارة °C / °F / K، سرعة الرياح، الضغط ومقياس مؤشر جودة الهواء)",
     "p5l3": "آخر مكان محدد، بما في ذلك إحداثياته، وتوقع واحد أخير مع وقت استلامه الأصلي، لإعادة فتحه ومشاهدته دون اتصال",
     "p5l4": "موافقتك على هذه السياسة وما إذا كان طلب إذن الموقع قد ظهر من قبل",
-    "p5b": "تُحفظ هذه العناصر محليًا على جهازك. تُرسل الطلبات الموضحة في القسم 4 مباشرةً إلى الخدمات المذكورة. لا يخزن عامل الخدمة استجابات API مؤقتًا. دون اتصال، يعرض YASNO آخر توقع تلقاه فقط مع وقت استلامه الأصلي في خانة «تم التحديث». امسح بيانات التطبيق لحذف العناصر المحلية.",
-    "p5c": "على Android، وبحسب إعدادات النظام، قد تتضمن نسخ Google الاحتياطية ونقل البيانات بين الأجهزة الأماكن المحفوظة (المدن المفضلة وآخر مكان مختار، بما في ذلك الأسماء والإحداثيات)، والتفضيلات وبيانات الطقس أو الودجات المحلية. يدير Android/Google هذه النسخ وليس المطوّر. يمكنك إدارتها أو حذفها في حساب Google أو إعدادات الجهاز؛ ومسح بيانات التطبيق لا يحذف نسخة سحابية موجودة.",
+    "p5b": "تُحفظ هذه العناصر محليًا على جهازك. تُرسل الطلبات الموضحة في القسم 4 مباشرةً إلى الخدمات المذكورة. لا يخزن عامل الخدمة استجابات API مؤقتًا. دون اتصال، يعرض Yasno آخر توقع تلقاه فقط مع وقت استلامه الأصلي في خانة «تم التحديث». امسح بيانات التطبيق لحذف العناصر المحلية.",
     "p6t": "6. ترجمات اللغات",
-    "p6a": "يتضمن YASNO ترجمات واجهة مكتوبة يدويًا لـ13 لغة: الإنجليزية والروسية والإسبانية والبرتغالية البرازيلية والألمانية والفرنسية والإيطالية واليابانية والكورية والهندية والإندونيسية والعربية والتركية.",
+    "p6a": "يتضمن Yasno ترجمات واجهة مكتوبة يدويًا لـ13 لغة: الإنجليزية والروسية والإسبانية والبرتغالية البرازيلية والألمانية والفرنسية والإيطالية واليابانية والكورية والهندية والإندونيسية والعربية والتركية.",
     "p6b": "لا يتم استخدام Google Translate أو أي خدمة ترجمة آلية أخرى لواجهة التطبيق أو لهذه السياسة. تُستخدم فقط الترجمات المضمنة في التطبيق.",
     "p7t": "7. الأطفال",
-    "p7a": "لا يطلب YASNO عمر المستخدم. وتنطبق ممارسات البيانات الموضحة أعلاه على الجميع. قد يختلف التصنيف العمري حسب المنطقة.",
+    "p7a": "لا يطلب Yasno عمر المستخدم. وتنطبق ممارسات البيانات الموضحة أعلاه على الجميع. قد يختلف التصنيف العمري حسب المنطقة.",
     "p8t": "8. تغييرات هذه السياسة",
     "p8a": "إذا تغيرت هذه السياسة، سنحدّث تاريخ «آخر تحديث» أعلاه. ويعني الاستمرار في استخدام التطبيق قبول النسخة الجديدة.",
     "p9t": "9. الاتصال",
@@ -6093,12 +6072,12 @@ const PRIVACY_I18N = {
   "tr": {
     "pTitle": "Gizlilik Politikası",
     "pUpdated": "Son güncelleme: 11 Ekim 2026",
-    "pTldr": "YASNO’nun kendi arka ucu veya analiz sistemi yoktur. Tercihler, onay, son seçilen yer ve en son tahmin yerel olarak saklanır. Koordinatlar ve şehir aramaları doğrudan harici hizmetlere gönderilir.",
+    "pTldr": "Yasno’nun kendi arka ucu veya analiz sistemi yoktur. Tercihler, onay, son seçilen yer ve en son tahmin yerel olarak saklanır. Koordinatlar ve şehir aramaları doğrudan harici hizmetlere gönderilir.",
     "p1t": "1. Giriş",
-    "p1a": "YASNO, Ivan Suslov tarafından geliştirilen ve işletilen ücretsiz bir hava durumu uygulamasıdır. Bu Gizlilik Politikası, uygulamanın hangi verileri ve nasıl işlediğini açıklar.",
-    "p1b": "YASNO’yu kullanarak aşağıdaki koşulları kabul etmiş olursunuz. Kabul etmiyorsanız uygulamayı kullanmayın.",
-    "p2t": "2. YASNO’nun saklamadığı veriler",
-    "p2a": "YASNO kişisel profil veya etkinlik geçmişi oluşturmaz. Kendi arka ucu ya da analiz sistemi yoktur. Harici hizmetlere doğrudan gönderilen istekler 4. bölümde açıklanmıştır.",
+    "p1a": "Yasno, Ivan Suslov tarafından geliştirilen ve işletilen ücretsiz bir hava durumu uygulamasıdır. Bu Gizlilik Politikası, uygulamanın hangi verileri ve nasıl işlediğini açıklar.",
+    "p1b": "Yasno’yu kullanarak aşağıdaki koşulları kabul etmiş olursunuz. Kabul etmiyorsanız uygulamayı kullanmayın.",
+    "p2t": "2. Yasno’nun saklamadığı veriler",
+    "p2a": "Yasno kişisel profil veya etkinlik geçmişi oluşturmaz. Kendi arka ucu ya da analiz sistemi yoktur. Harici hizmetlere doğrudan gönderilen istekler 4. bölümde açıklanmıştır.",
     "p2l1": "Adınız, e-postanız, telefon numaranız veya kimlik bilgileriniz",
     "p2l2": "Konum geçmişiniz",
     "p2l3": "Şehir aramalarınız",
@@ -6108,29 +6087,27 @@ const PRIVACY_I18N = {
     "p3t": "3. Konum verileri",
     "p3a": "Konum iznini verirseniz cihaz koordinatları tahmin için doğrudan Open-Meteo’ya, ters geocoding için Nominatim’e gönderilir.",
     "p3l1": "Koordinatlar doğrudan cihazınızdan hava durumu API’sine (Open-Meteo) gönderilir ve sunucularımızdan geçmez.",
-    "p3l2": "YASNO konum geçmişi tutmaz. 5. bölümde açıklandığı gibi yalnızca son seçilen yer ve açıkça favorilere eklediğiniz şehirler yerel olarak saklanır.",
+    "p3l2": "Yasno konum geçmişi tutmaz. 5. bölümde açıklandığı gibi yalnızca son seçilen yer ve açıkça favorilere eklediğiniz şehirler yerel olarak saklanır.",
     "p3l3": "Konumu cihaz ayarlarından istediğiniz zaman kapatabilir veya şehri manuel olarak yazabilirsiniz.",
-    "p3l4": "YASNO, konumunuzu IP adresinizden belirlemez. Cihaz konumu kullanılamıyorsa sistem önbelleğindeki konum veya son seçilen yer yeniden kullanılabilir; ayrıca elle şehir arayabilirsiniz.",
     "p4t": "4. Hava durumu verileri",
-    "p4a": "Tahminler Open-Meteo’dan istenir. Şehir arama ve ters geocoding için OpenStreetMap Nominatim kullanılır.",
+    "p4a": "Tahminler Open-Meteo’dan istenir. Şehir arama ve ters geocoding için OpenStreetMap Nominatim kullanılır. Yazı tipi dosyaları Google Fonts’tan istenir.",
     "p4l1": "Hava durumu API’si (Open-Meteo): hava durumu verilerini döndürmek için koordinatlar — mevcut koşullar ile saatlik ve günlük seriler: sıcaklık, hissedilen ve ıslak termometre sıcaklığı, nem ve çiy noktası, rüzgâr hızı, yönü ve hamleleri, basınç, bulutluluk, yağış ve kar, görüş mesafesi, UV indeksi ve güneş radyasyonu, güneşlenme süresi, toprak sıcaklığı, gündüz uzunluğu ve güneş saatleri.",
     "p4l2": "Hava kalitesi API’si (Open-Meteo): ABD ve Avrupa hava kalitesi indeksleri ile PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ konsantrasyonlarını döndürmek için koordinatlar.",
     "p4l3": "Nominatim (OpenStreetMap): ters geocoding için koordinatlar ve aramaya yazdığınız şehir adları.",
-    "p4l4": "Yazı tipleri uygulamaya dahildir ve yerel olarak yüklenir; Google Fonts’a istek gönderilmez.",
-    "p4b": "Bu hizmetler IP adresinizi ve standart bağlantı bilgilerinizi de alabilir. YASNO’nun kendi arka ucu veya analiz sistemi yoktur. Başka hiçbir şey iletilmez: tanımlayıcı, konum geçmişi veya kullanım istatistiği gönderilmez.",
+    "p4l4": "Google Fonts: yazı tipi dosyası istekleri; koordinat veya hava durumu sorgusu gönderilmez.",
+    "p4b": "Bu hizmetler IP adresinizi ve standart bağlantı bilgilerinizi de alabilir. Yasno’nun kendi arka ucu veya analiz sistemi yoktur. Başka hiçbir şey iletilmez: tanımlayıcı, konum geçmişi veya kullanım istatistiği gönderilmez.",
     "p5t": "5. Yerel depolama",
-    "p5a": "YASNO aşağıdaki öğeleri cihazınızda yerel olarak saklar:",
+    "p5a": "Yasno aşağıdaki öğeleri cihazınızda yerel olarak saklar:",
     "p5l1": "Seçilen dil",
     "p5l2": "Seçilen ölçü birimleri (yağış, sıcaklık °C / °F / K, rüzgâr hızı, basınç ve hava kalitesi indeksi ölçeği)",
     "p5l3": "Koordinatlarıyla birlikte son seçilen yer ve yeniden açıp çevrimdışı görüntülemek için özgün alınma zamanı korunan en son tahmin",
     "p5l4": "Bu politikaya verdiğiniz onay ve konum izni isteğinin daha önce gösterilip gösterilmediği",
-    "p5b": "Bu öğeler cihazınızda yerel olarak saklanır. 4. bölümde açıklanan istekler doğrudan belirtilen hizmetlere gönderilir. Service worker API yanıtlarını önbelleğe almaz. Çevrimdışıyken YASNO yalnızca aldığı son tahmini gösterir ve özgün alınma zamanını “Güncellendi” alanında korur. Yerel öğeleri silmek için uygulama verilerini temizleyin.",
-    "p5c": "Android’de, sistem ayarlarına bağlı olarak Google yedeklemesi ve cihazlar arası aktarım; kayıtlı yerleri (adları ve koordinatlarıyla favori şehirler ve son seçilen yer), tercihleri ve yerel hava durumu veya widget verilerini içerebilir. Bu kopyaları geliştirici değil Android/Google yönetir. Yedekleri Google hesabınızdan veya cihaz ayarlarından yönetebilir ya da silebilirsiniz; uygulama verilerini temizlemek mevcut bulut yedeğini silmez.",
+    "p5b": "Bu öğeler cihazınızda yerel olarak saklanır. 4. bölümde açıklanan istekler doğrudan belirtilen hizmetlere gönderilir. Service worker API yanıtlarını önbelleğe almaz. Çevrimdışıyken Yasno yalnızca aldığı son tahmini gösterir ve özgün alınma zamanını “Güncellendi” alanında korur. Yerel öğeleri silmek için uygulama verilerini temizleyin.",
     "p6t": "6. Dil çevirileri",
-    "p6a": "YASNO, 13 dil için elle yazılmış arayüz çevirileri içerir: İngilizce, Rusça, İspanyolca, Brezilya Portekizcesi, Almanca, Fransızca, İtalyanca, Japonca, Korece, Hintçe, Endonezce, Arapça ve Türkçe.",
+    "p6a": "Yasno, 13 dil için elle yazılmış arayüz çevirileri içerir: İngilizce, Rusça, İspanyolca, Brezilya Portekizcesi, Almanca, Fransızca, İtalyanca, Japonca, Korece, Hintçe, Endonezce, Arapça ve Türkçe.",
     "p6b": "Google Translate veya başka bir otomatik çeviri hizmeti uygulama arayüzü veya bu politika için kullanılmaz. Yalnızca uygulamaya dahil edilen çeviriler kullanılır.",
     "p7t": "7. Çocuklar",
-    "p7a": "YASNO kullanıcıların yaşını sormaz. Yukarıda açıklanan veri uygulamaları herkes için geçerlidir. Yaş derecelendirmesi bölgeye göre değişebilir.",
+    "p7a": "Yasno kullanıcıların yaşını sormaz. Yukarıda açıklanan veri uygulamaları herkes için geçerlidir. Yaş derecelendirmesi bölgeye göre değişebilir.",
     "p8t": "8. Bu politikadaki değişiklikler",
     "p8a": "Bu politika değişirse yukarıdaki “Son güncelleme” tarihini güncelleriz. Uygulamayı kullanmaya devam etmek yeni sürümü kabul ettiğiniz anlamına gelir.",
     "p9t": "9. İletişim",
@@ -6194,7 +6171,7 @@ for(const [lang,policy] of [['en',PRIVACY_EN],['ru',PRIVACY_RU],...Object.entrie
   policy.p10l2=androidSection.l2;
   policy.p10l3=androidSection.l3;
   policy.p10b=androidSection.b;
-  policy.pUpdated=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-12-24T12:00:00Z'));
+  policy.pUpdated=new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date('2026-12-17T12:00:00Z'));
 }
 let PRIVACY_STR = {...PRIVACY_EN};
 
@@ -6215,9 +6192,9 @@ function renderPrivacyContent(){
   const sections = [
     {t:'p1t', ps:['p1a','p1b']},
     {t:'p2t', ps:['p2a'], list:['p2l1','p2l2','p2l3','p2l4','p2l5'], after:['p2b']},
-    {t:'p3t', ps:['p3a'], list:['p3l1','p3l2','p3l3','p3l4']},
+    {t:'p3t', ps:['p3a'], list:['p3l1','p3l2','p3l3']},
     {t:'p4t', ps:['p4a'], list:['p4l1','p4l2','p4l3','p4l4'], after:['p4b']},
-    {t:'p5t', ps:['p5a'], list:['p5l1','p5l2','p5l3','p5l4','p5l5','p5l6','p5l7','p5l8','p5l9'], after:['p5b','p5c']},
+    {t:'p5t', ps:['p5a'], list:['p5l1','p5l2','p5l3','p5l4','p5l5','p5l6','p5l7','p5l8','p5l9'], after:['p5b']},
     {t:'p6t', ps:['p6a','p6b']},
     {t:'p7t', ps:['p7a']},
     {t:'p8t', ps:['p8a']},
