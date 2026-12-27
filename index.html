@@ -630,6 +630,7 @@ html.senior-mode #miniScreen #miniTemperature{font-size:clamp(76px,16vw,88px)}ht
 @media(max-width:359px){.grid>.span4{grid-column:1/-1}
   .grid>.span4.metric-card .metric-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
   .grid>.span4.metric-card .metric-aside{display:flex}}
+html.senior-mode .grid>.span4{grid-column:1/-1}
 @media(max-width:700px){html.senior-mode .grid>.span4.metric-card .metric-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
   html.senior-mode .grid>.span4.metric-card .metric-aside{display:flex}}
 @media(max-width:359px){#days5{grid-template-columns:minmax(0,1fr)}}
@@ -1186,7 +1187,7 @@ async function loadOpenReleaseNotes(){
   if(text){openReleaseNotes.ru=text;refreshAppUpdateText();}
  }catch(e){} // Keep the embedded entry when offline.
 }
-let appUpdateRegistration=null,appUpdateBusy=false,appUpdateReloaded=false;
+let appUpdateRegistration=null,appUpdateRegistrationPromise=null,appUpdateBusy=false,appUpdateReloaded=false;
 let activationRequested=null;
 function compareBuilds(a,b){
  if(!/^\d+\.\d+\.\d+\.\d+$/.test(a))throw Error('Invalid version');
@@ -1241,10 +1242,15 @@ async function checkAppUpdates(){
  const timeout=setTimeout(()=>controller.abort(),15000);
  try{
   let deadline;
-  const workerCheck=appUpdateRegistration?Promise.race([
-    appUpdateRegistration.update().then(()=>true,()=>false),
+  const workerCheck=!('serviceWorker' in navigator)?Promise.resolve(true):Promise.race([
+    (async()=>{
+     const registration=appUpdateRegistration||await appUpdateRegistrationPromise;
+     if(!registration)return false;
+     appUpdateRegistration=registration;
+     return registration.update().then(()=>true,()=>false);
+    })(),
     new Promise(resolve=>{deadline=setTimeout(()=>resolve(false),12000);})
-  ]).finally(()=>clearTimeout(deadline)):Promise.resolve(!('serviceWorker' in navigator));
+  ]).finally(()=>clearTimeout(deadline));
   const response=await fetch('./release.json?t='+Date.now(),{cache:'no-store',signal:controller.signal});
   if(!response.ok)throw Error('release unavailable');
   const release=await response.json();
@@ -1308,7 +1314,8 @@ window.addEventListener('load',async()=>{
   appUpdateControllerChanged=true;refreshAppUpdateText();
  });
  try{
-  const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+  appUpdateRegistrationPromise=navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+  const reg=await appUpdateRegistrationPromise;
   appUpdateRegistration=reg;
   const watch=()=>{
    const worker=reg.installing;

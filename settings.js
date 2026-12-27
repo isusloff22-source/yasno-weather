@@ -1,4 +1,5 @@
 'use strict';
+let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=null;
 // Move the original controls, retaining their IDs and existing event handlers.
 (function buildSettings(){
  const byId=id=>document.getElementById(id);
@@ -85,8 +86,9 @@
  byId('settingsHelpClose').addEventListener('click',()=>YasnoMotion.closeDialog(help));
  help.addEventListener('close',()=>{if(settingsHelpOpener?.isConnected)settingsHelpOpener.focus();});
  syncMiniMode(true);window.addEventListener('popstate',()=>{syncMiniMode();if(state.data)renderAll(state.data,state.place);});
+ // Read the existing permission state at startup so the first-run hint reflects it.
+ readGeoPermission();
 })();
-let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=null;
 function installedYasno(){
  // Used to choose location guidance and to hide the Google Play link in the installed app.
  let androidApp=window.YASNO_ANDROID===true;
