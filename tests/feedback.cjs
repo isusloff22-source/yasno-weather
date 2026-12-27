@@ -1,0 +1,61 @@
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const version=JSON.parse(fs.readFileSync('release.json','utf8')).version;
+const nodes=Object.fromEntries(['reviewLink','reportLink','feedbackEmail'].map(id=>[id,{}]));
+const ctx=vm.createContext({LANG:'en',APP_VERSION:version,encodeURIComponent,document:{getElementById:id=>nodes[id]}});
+vm.runInContext(fs.readFileSync('feedback.js','utf8'),ctx);
+const languages=vm.runInContext('Object.keys(FEEDBACK_LABELS)',ctx);
+assert.equal(languages.length,13);
+for(const lang of languages){
+ ctx.LANG=lang;ctx.refreshFeedbackLinks();
+ const uri=new URL(nodes.reportLink.href);
+ assert.equal(uri.protocol,'mailto:');
+ assert.equal(uri.pathname,'yasno.weather@proton.me');
+ assert.equal(uri.searchParams.get('subject'),'YASNO: '+nodes.reportLink.textContent);
+ const body=uri.searchParams.get('body');
+ assert.ok(body.includes(version));
+ const labels=vm.runInContext('FEEDBACK_LABELS[LANG]',ctx);
+ for(const field of labels.slice(2,7)) assert.ok(body.includes(field));
+ const help=vm.runInContext('FEEDBACK_HELP[LANG]',ctx);
+ assert.ok(body.startsWith(help[0]+'\r\n\r\n'));
+ assert.ok(body.includes(help[2]+'\r\n\r\n\r\n'+help[1]+' '+version));
+ for(const prompt of labels.slice(2,6)) assert.ok(body.includes(prompt+'\r\n\r\n\r\n'));
+ assert.ok(nodes.feedbackEmail.textContent.includes('yasno.weather@proton.me'));
+}
+ctx.LANG='ru';ctx.refreshFeedbackLinks();
+assert.equal(nodes.reportLink.textContent,'Сообщить о проблеме');
+const ruBody=new URL(nodes.reportLink.href).searchParams.get('body');
+assert.ok(ruBody.includes('Что не работает или выглядит неправильно:\r\n\r\n\r\n'));
+assert.match(ruBody,/Версия приложения: /);
+assert.match(ruBody,/Версия приложения из Google Play \(необязательно; если не знаете, оставьте пустым\):\r\n\r\n\r\nВерсия приложения/);
+for(const lang of languages){
+  const helpText=vm.runInContext(`FEEDBACK_HELP[${JSON.stringify(lang)}].join(' ')`,ctx);
+  assert.doesNotMatch(helpText,/сайт|браузер|\bsite\b|\bbrowser\b/i,lang);
+}
+assert.ok(nodes.feedbackEmail.textContent.includes('ничего не отправляется автоматически'));
+assert.ok(!ruBody.includes('версия Android/браузера'));
+assert.equal((ruBody.match(new RegExp(version.replaceAll('.', '\\.'),'g'))||[]).length,1);
+ctx.LANG='unknown';ctx.refreshFeedbackLinks();assert.equal(nodes.reportLink.textContent,'Report a problem');
+console.log('PASS 13 languages, encoded email template, recipient, version and fallback');
+assert.equal(nodes.reviewLink.textContent,'Leave a review on Google Play');
+assert.match(html,/<a class="feedback-link" id="reviewLink" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.github\.isusloff22_source\.yasno_weather" target="_blank" rel="noopener noreferrer">/);
+assert.doesNotMatch(html,/id="reviewDialog"|src="review\.js"|href="review\.css"/);
+assert.doesNotMatch(fs.readFileSync('feedback.js','utf8'),/refreshReview\(/);
+assert.doesNotMatch(fs.readFileSync('sw.js','utf8'),/'review\.(js|css)'/);
+assert.match(html,/id="reportLink"/);
+assert.match(html,/<script src="feedback.js"><\/script>/);
+assert.match(html,/refreshFeedbackLinks\(\);/);
+assert.match(fs.readFileSync('sw.js','utf8'),/"feedback\.js":/);
+console.log('PASS Google Play review link restored, custom form absent, report button and offline asset preserved');
+(async()=>{
+ const sent=[],toasts=[];ctx.toast=m=>toasts.push(m);ctx.LANG='ru';
+ vm.runInContext('globalThis.__share=shareApp',ctx);
+ ctx.YasnoNative={shareText:(text,title)=>sent.push([text,title])};
+ await ctx.__share();
+ assert.equal(sent.length,1);assert.match(sent[0][0],/^Загрузить приложение YASNO[\s\S]*https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.github\.isusloff22_source\.yasno_weather$/);
+ assert.equal(sent[0][1],'Поделиться приложением');assert.deepEqual(toasts,[],'the system menu needs no copied-link message');
+ assert.equal(typeof ctx.YasnoShareFailed,'function');
+ console.log('PASS Android share uses the native system menu without copying the link');
+})().catch(e=>{console.error(e);process.exit(1);});

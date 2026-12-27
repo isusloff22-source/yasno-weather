@@ -23,7 +23,7 @@ async function main() {
   let release;
   const ctx = vm.createContext({
     q: {value: 'City A', focus() {}}, locationIntent: 0,
-    state: {ctrl: null}, hideErr() {}, hidePickBar() {},
+    state: {ctrl: null}, hideErr() {}, hidePickBar() {}, cancelCitySearch() {}, AbortController,
     goBtn: {}, t: x => x,
     geocode: async () => ({items: [{name: 'City A', lat: 1, lon: 1}]}),
     canon: p => p.name,
@@ -51,6 +51,7 @@ async function main() {
       restoreWeatherCache: () => { restores++; return true; },
       showErr: () => warnings++, t: x => x,
       showWeatherErrorScreen: () => blocking++,
+      scheduleWeatherRefresh() {}, prepareForecast: data => !(data && (data.error || typeof data.json === 'function')),
       hasInternetConnection: () => { throw new Error('Should use cache first'); }
     });
     vm.runInContext(extract('loadWeather'), weather);
@@ -61,24 +62,46 @@ async function main() {
   }
   console.log('PASS network and invalid-payload errors preserve matching cache');
 
-  let response, cached;
+  // Current service worker: shell assets are pre-cached with SHA-256 verification
+  // and served cache-first; missing shell entries are fetched once and cached.
+  const fetchEvents = {}, cachePuts = [];
+  const cachedResponse = {status: 200, ok: true, body: 'cached'};
+  const cache = {
+    match: async () => cachedResponse,
+    put: async (key, value) => cachePuts.push(key)
+  };
   const worker = vm.createContext({
-    URL, self: {registration: {scope: 'https://example.test/yasno/'}, addEventListener() {}},
-    fetch: async () => response,
-    caches: {open: async () => ({match: async () => cached, put: async () => {}})}
+    URL, TextEncoder, crypto: globalThis.crypto, btoa,
+    self: {registration: {scope: 'https://example.test/yasno/'}, addEventListener(name, fn) { fetchEvents[name] = fn; }},
+    fetch: async () => { throw new Error('cache hit should not fetch'); },
+    caches: {open: async () => cache}
   });
   vm.runInContext(sw, worker);
-  for (const status of [502, 503, 504]) {
-    response = {status, ok: false}; cached = {status: 200};
-    for (const name of ['networkFirstHtml', 'navigationWithOfflineFallback']) {
-      assert.equal(await worker[name]({url: 'https://example.test/yasno/index.html'}), cached);
-      cached = undefined;
-      assert.equal(await worker[name]({url: 'https://example.test/yasno/index.html'}), response);
-      cached = {status: 200};
-    }
-  }
-  response = {status: 404, ok: false};
-  assert.equal(await worker.networkFirstHtml({url: 'https://example.test/yasno/index.html'}), response);
-  console.log('PASS service-worker transient HTTP fallback and uncached/404 behavior');
+  let handled;
+  fetchEvents.fetch({
+    request: {method: 'GET', url: 'https://example.test/yasno/index.html'},
+    respondWith(promise) { handled = promise; }
+  });
+  assert.equal(await handled, cachedResponse);
+  let untouched = true;
+  fetchEvents.fetch({request: {method: 'POST', url: 'https://example.test/yasno/index.html'}, respondWith() { untouched = false; }});
+  fetchEvents.fetch({request: {method: 'GET', url: 'https://example.test/other/index.html'}, respondWith() { untouched = false; }});
+  assert.equal(untouched, true, 'non-GET or out-of-scope requests stay untouched');
+  assert.equal(cachePuts.length, 0);
+  // A mismatched digest must reject instead of installing a mixed release.
+  const rejectCtx = vm.createContext({
+    URL, TextEncoder, crypto: globalThis.crypto, btoa,
+    self: {registration: {scope: 'https://example.test/yasno/'}, addEventListener() {}},
+    fetch: async () => ({
+      ok: true,
+      clone() { return this; },
+      text: async () => '<!doctype html><html>different</html>',
+      arrayBuffer: async () => new ArrayBuffer(0)
+    }),
+    caches: {open: async () => cache}
+  });
+  vm.runInContext(sw, rejectCtx);
+  await assert.rejects(rejectCtx.getAsset('index.html'), /Mixed release|invalid|digest|decode/i);
+  console.log('PASS service worker serves verified cached shell, ignores other requests and rejects mismatched digests');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

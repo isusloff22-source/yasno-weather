@@ -1,0 +1,36 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync('index.html', 'utf8').replace(/\r\n/g, '\n');
+const cards = html.slice(html.indexOf('id="windVal"') - 500, html.indexOf('id="visVal"') + 700);
+assert.doesNotMatch(html, /metric-aside|aside-scale|aside-ticks|data-aside|setAsideFill/);
+assert.match(cards, /id="pressScale"/);
+assert.match(cards, /id="precipScale"/);
+assert.match(html, /setRange\('pressScale',\(c\.pressure_msl-970\)\/\(1045-970\)\)/);
+assert.match(html, /precipitation_probability_max\?\.\[0\]/);
+assert.match(html, /Math\.max\(0,Math\.min\(20,precipSum\)\)\/20/);
+assert.match(html, /metric-range:not\(\.has-value\) i\{display:none\}/);
+assert.match(html, /classList\.toggle\('has-value',valid\)/);
+assert.match(html, /@media\(max-width:359px\)\{\.grid>\.span4\.metric-card\{grid-column:1\/-1\}/);
+assert.match(html, /senior-mode \.grid>\.span4\.metric-card \.metric-body\{width:100%;display:block\}/);
+// Narrow two-column cards must not squeeze the compact row label into one letter per line.
+assert.match(html, /\.metric-compact\{[^}]*flex-wrap:wrap/);
+assert.match(html, /\.metric-compact span\{white-space:nowrap\}/);
+assert.match(html, /\.metric-compact b\{[^}]*margin-left:auto/);
+assert.match(html, /@media\(max-width:379px\)\{\.metric-card \.ctitle\{gap:8px;letter-spacing:\.12em\}/);
+// Every card must close before the Air quality card: a stray </div> drops AQI out of the grid and leaves the rainbow scale outside.
+const visStart = html.indexOf('<div class="card span4 reveal metric-card" style="--d:.48s');
+const aqiCard = html.indexOf('<div class="card span12 reveal" style="--d:.52s">', visStart);
+assert.ok(visStart > 0 && aqiCard > visStart, 'visibility and AQI cards must be present in order');
+const visBlock = html.slice(visStart, aqiCard);
+assert.equal((visBlock.match(/<div\b/g) || []).length, (visBlock.match(/<\/div>/g) || []).length, 'Visibility card must be balanced inside the grid before AQI');
+const gridStart = html.indexOf('<section class="grid">');
+const gridEnd = html.indexOf('</section>', html.indexOf('id="pollenCard"'));
+const grid = html.slice(gridStart, gridEnd);
+assert.equal((grid.match(/<div\b/g) || []).length, (grid.match(/<\/div>/g) || []).length, 'Grid cards must have balanced divs');
+const gridAfterVis = grid.slice(grid.indexOf('<div class="card span4 reveal metric-card" style="--d:.48s'));
+assert.ok(gridAfterVis.startsWith('<div class="card span4 reveal metric-card" style="--d:.48s'), 'Visibility card opens after the other metric cards');
+assert.match(gridAfterVis, /<\/div>\s*<div class="card span12 reveal" style="--d:\.52s">/, 'AQI card must directly follow the closed Visibility card inside section.grid');
+assert.match(gridAfterVis.slice(gridAfterVis.indexOf('--d:.52s')), /id="aqiVal"[\s\S]*id="aqBands"[\s\S]*id="airComponents"/, 'AQI card keeps its value, rainbow bands and air components');
+assert.match(gridAfterVis, /id="pollenCard"[\s\S]*id="pollenBody"/, 'Pollen card stays inside the grid too');
+assert.doesNotMatch(html, /<i style="visibility:hidden"><\/i>/, 'range markers must be hidden by CSS until .has-value, not by a stuck inline style');
+console.log('PASS metric indicators use raw hPa, precipitation probability/fallback, full-width narrow/senior cards, no vertical scales, compact rows wrap cleanly, AQI stays inside the grid and range markers can appear');
