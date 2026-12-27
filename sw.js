@@ -23,14 +23,14 @@ const DIGESTS={
   "ui-motion.css": "arPT+zKedwR+P1btDtmAhc35gB7jTcmGR18k2Zfn7+4=",
   "icon-192.png": "tmaxjx2tATbhz2pnFADdJ0xehbWKu6l0fxQcTQpoMF4=",
   "icon-512.png": "E8RccLjU5M8aviIu0lUsgTbOnEiEPscX8qPhuoiYtVA=",
-  "fonts.css": "cUABMj+54c6G+EpCI064U5o7snfHLYiwdU33tcrOIvU=",
-  "assets/fonts/README.txt": "hLwZ/U3Y/YVUxSq2Pq+F2ILRmsHg8HgqevzAwx+tQq0=",
-  "assets/fonts/golos-text-OFL.txt": "/1MvnoeJ8Jqf3/w8CVTu37Cki+d7Li65D1+C5PNH9Qw=",
-  "assets/fonts/golos-text-variable.woff2": "+2/KeVB8UaOWt4hrZ4mzeLwfWyJLeZeZH15Jg6W7fZ8=",
-  "assets/fonts/jetbrains-mono-OFL.txt": "sv5eiYdZTp/9HSylKi9dc+uDNSQ4k8XWJUta1pJpWR0=",
-  "assets/fonts/jetbrains-mono-variable.woff2": "FJPBY5pyQ6rdPhm/oiMoEpo9aQtj2L5LSSSXVgO8jFU=",
-  "assets/fonts/unbounded-OFL.txt": "MeXU6DlV5xA8NFcN1JsFcO9JCAC9ZbQpI8DdAkRSY7M=",
-  "assets/fonts/unbounded-variable.woff2": "Hku2oJGI3ybUZc+6wxj9CIDmotHAEO5cFBrgEn/jBoo="
+  "fonts.css": "wYwBIQA9IM3dYjaxdT6UaIw/pQbIXaQ+15ARe6Jicv4=",
+  "README.txt": "hLwZ/U3Y/YVUxSq2Pq+F2ILRmsHg8HgqevzAwx+tQq0=",
+  "golos-text-OFL.txt": "/1MvnoeJ8Jqf3/w8CVTu37Cki+d7Li65D1+C5PNH9Qw=",
+  "golos-text-variable.woff2": "+2/KeVB8UaOWt4hrZ4mzeLwfWyJLeZeZH15Jg6W7fZ8=",
+  "jetbrains-mono-OFL.txt": "sv5eiYdZTp/9HSylKi9dc+uDNSQ4k8XWJUta1pJpWR0=",
+  "jetbrains-mono-variable.woff2": "FJPBY5pyQ6rdPhm/oiMoEpo9aQtj2L5LSSSXVgO8jFU=",
+  "unbounded-OFL.txt": "MeXU6DlV5xA8NFcN1JsFcO9JCAC9ZbQpI8DdAkRSY7M=",
+  "unbounded-variable.woff2": "Hku2oJGI3ybUZc+6wxj9CIDmotHAEO5cFBrgEn/jBoo="
 };
 const shell=new Map(Object.keys(DIGESTS).map(file=>[new URL(file,SCOPE).pathname,file]));
 shell.set(SCOPE.pathname,'index.html');
