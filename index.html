@@ -286,21 +286,22 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
 .senior-mode .air-cell b{font-size:24px}
 #daySummary .day-air{grid-column:1/-1;min-width:0}
 .span4{grid-column:span 4}.span12{grid-column:span 12}
-.metric-body,.metric-main{min-width:0}
-.metric-aside{display:none;align-items:center;justify-content:center;gap:7px;width:54px;flex:none;opacity:.92}
-.metric-aside .aside-scale{position:relative;width:14px;height:92px;border-radius:999px;
-  background:rgba(255,255,255,.08);border:1px solid rgba(160,215,255,.22);box-shadow:inset 0 0 6px rgba(0,0,0,.25)}
-.metric-aside .aside-scale::before{content:'';position:absolute;left:0;right:0;bottom:0;
-  height:var(--fill,0%);max-height:100%;border-radius:999px;background:var(--tint,#7cc7ff);opacity:.72;
-  transition:height 1s cubic-bezier(.3,.8,.3,1)}
-.metric-aside .aside-scale i{position:absolute;left:50%;bottom:var(--fill,0%);width:10px;height:10px;
-  border-radius:50%;background:#fff;border:2px solid #0b1c2c;transform:translate(-50%,50%);
-  box-shadow:0 0 8px rgba(255,255,255,.3);transition:bottom 1s cubic-bezier(.3,.8,.3,1)}
-.metric-aside .aside-ticks{width:9px;height:92px;flex:none;
-  background:repeating-linear-gradient(to bottom,rgba(190,220,240,.34) 0 1px,transparent 1px 25%)}
-.senior-mode .metric-aside{width:44px;gap:5px}
-.senior-mode .metric-aside .aside-scale{width:12px;height:72px}
-.senior-mode .metric-aside .aside-ticks{height:72px}
+ .metric-body,.metric-main{min-width:0;width:100%}
+ .metric-body{display:block}
+ .metric-range{height:5px;margin:12px 0 8px;border-radius:999px;position:relative;background:rgba(255,255,255,.1);overflow:visible}
+ .metric-range::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--range-color,#91caff);opacity:.72}
+ .metric-range i{position:absolute;top:50%;left:var(--position,0%);width:11px;height:11px;border:2px solid #102338;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0006;transform:translate(-50%,-50%);transition:left .45s var(--ui-ease)}
+ .metric-range:not(.has-value) i{display:none}
+ .metric-range.pressure{--range-color:linear-gradient(90deg,#60a5fa,#c4b5fd,#f0abfc)}
+ .metric-range.precip{--range-color:linear-gradient(90deg,#7dd3fc,#38bdf8,#2563eb)}
+ .metric-compact{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:7px;color:var(--mut);font-size:12px;line-height:1.3}
+ .metric-compact b{color:var(--ink);font:600 12px var(--mono);white-space:nowrap}
+ .metric-card .hrow2{margin-top:9px}
+ .metric-card .metric-main{max-width:100%}
+ @media(max-width:359px){.grid>.span4.metric-card .metric-body{width:100%;display:block}.metric-card .c-big{font-size:clamp(34px,9vw,42px)}}
+ .senior-mode .grid>.span4.metric-card .metric-body{width:100%;display:block}
+ .senior-mode .metric-card .c-big{font-size:clamp(36px,8vw,44px)}
+ .metric-card .hrow2 b{white-space:nowrap}
 #chartBox{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(143,216,255,.45) transparent}
 #chart{height:auto;display:block}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font-size:12px;color:var(--mut)}
@@ -627,12 +628,9 @@ html.senior-mode #miniScreen #miniCondition{font-size:26px}
 @media(max-height:500px){#miniScreen #miniCondition{font-size:20px;margin:0}}
 html.senior-mode #miniScreen #miniTemperature{font-size:clamp(76px,16vw,88px)}html.senior-mode #miniScreen #miniCity{font-size:28px}html.senior-mode #miniScreen #miniIcon svg{width:115px;height:115px}@media(max-height:500px){html.senior-mode #miniScreen #miniIcon svg{width:96px;height:96px}}
 @media(max-width:600px){#days5{grid-template-columns:repeat(2,minmax(0,1fr))}#dayDetailsModal #daySummary .day-summary-pressure{grid-column:1/-1}}
-@media(max-width:359px){.grid>.span4{grid-column:1/-1}
-  .grid>.span4.metric-card .metric-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
-  .grid>.span4.metric-card .metric-aside{display:flex}}
-html.senior-mode .grid>.span4{grid-column:1/-1}
-@media(max-width:700px){html.senior-mode .grid>.span4.metric-card .metric-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
-  html.senior-mode .grid>.span4.metric-card .metric-aside{display:flex}}
+@media(max-width:359px){.grid>.span4.metric-card{grid-column:1/-1}.grid>.span4.metric-card .metric-body{width:100%;display:block}}
+html.senior-mode .grid>.span4.metric-card{grid-column:1/-1}
+html.senior-mode .grid>.span4.metric-card .metric-body{width:100%;display:block}
 @media(max-width:359px){#days5{grid-template-columns:minmax(0,1fr)}}
 </style>
 <base target="_blank">
@@ -1010,7 +1008,7 @@ worldwide</small></div>
             <div class="c-sub" id="windGustMax"><span id="windGustMaxLabel"></span><span id="windGustMaxVal" style="white-space:nowrap"></span></div>
           </div>
         </div>
-        </div><div class="metric-aside" aria-hidden="true"><span class="aside-ticks"></span><span class="aside-scale" data-aside="wind"><i></i></span></div></div>
+        </div></div>
       </div>
 
       <div class="card span4 reveal metric-card" style="--d:.32s;--tint:#7dd3fc">
@@ -1027,7 +1025,7 @@ worldwide</small></div>
         </div>
         <div class="hrow2"><span data-i18n="dew">Dew point</span><b id="dewVal">--</b></div>
         <div class="hrow2 wetbulb"><span data-i18n="wetBulb">Wet-bulb temperature</span><b id="wetBulbVal">--</b></div>
-        </div><div class="metric-aside" aria-hidden="true"><span class="aside-ticks"></span><span class="aside-scale" data-aside="hum"><i></i></span></div></div>
+        </div></div>
       </div>
 
       <div class="card span4 reveal metric-card" style="--d:.36s;--tint:#d8b4fe">
@@ -1035,9 +1033,10 @@ worldwide</small></div>
         <div class="metric-body"><div class="metric-main">
         <div class="c-big" id="pressVal">--<i data-i18n="mmhg">mmHg</i></div>
         <div class="c-sub" id="pressHpa"></div>
-        <div class="hrow2"><span data-i18n="pressTend3">Last 3 h</span><b id="pressTend">--</b></div>
-        <div class="hrow2"><span data-i18n="range">24 h range</span><b id="pressRange">--</b></div>
-        </div><div class="metric-aside" aria-hidden="true"><span class="aside-ticks"></span><span class="aside-scale" data-aside="press"><i></i></span></div></div>
+        <div class="metric-range pressure" id="pressScale" role="img" aria-label="Pressure range from 970 to 1045 hPa"><i style="visibility:hidden"></i></div>
+        <div class="metric-compact"><span data-i18n="pressTend3">Last 3 h</span><b id="pressTend">--</b></div>
+        <div class="metric-compact"><span data-i18n="range">24 h range</span><b id="pressRange">--</b></div>
+        </div></div>
       </div>
 
       <div class="card span4 reveal metric-card" style="--d:.4s;--tint:#fcd34d">
@@ -1047,16 +1046,17 @@ worldwide</small></div>
         <div class="c-sub" id="uvLbl">—</div>
         <div class="uvscale"><b id="uvDot"></b></div>
         <div class="hrow2"><span data-i18n="solarRad">Solar radiation</span><b id="solarVal">--</b></div>
-        </div><div class="metric-aside" aria-hidden="true"><span class="aside-ticks"></span><span class="aside-scale" data-aside="uv"><i></i></span></div></div>
+        </div></div>
       </div>
 
       <div class="card span4 reveal metric-card" style="--d:.44s;--tint:#93c5fd">
         <div class="ctitle"><span class="ci" style="--chip:rgba(96,165,250,.14);--cic:#93c5fd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 2.2V3"/></svg></span><span data-i18n="prec">Precipitation (Today)</span></div>
         <div class="metric-body"><div class="metric-main">
         <div class="c-big" id="precipVal">--<i>mm</i></div>
-        <div class="c-sub" id="precipProb"></div>
-        <div class="c-sub" id="snowWrap" style="display:none">❄ <span data-i18n="snow">Snow</span>: <b id="snowVal" style="color:var(--ink)"></b></div>
-        </div><div class="metric-aside" aria-hidden="true"><span class="aside-ticks"></span><span class="aside-scale" data-aside="precip"><i></i></span></div></div>
+        <div class="metric-range precip" id="precipScale" role="img" aria-label="Precipitation probability from 0 to 100 percent"><i style="visibility:hidden"></i></div>
+        <div class="metric-compact"><span id="precipProb"></span></div>
+        <div class="c-sub" id="snowWrap" style="display:none">❄ <span data-i18n="snow">Snow</span>: <b id="snowVal" style="color:var(--ink);white-space:nowrap"></b></div>
+        </div></div>
       </div>
 
       <div class="card span4 reveal metric-card" style="--d:.48s;--tint:#86efac">
@@ -1066,7 +1066,8 @@ worldwide</small></div>
         <div class="c-sub" id="visLbl">—</div>
         <div class="sunpct"><div id="sunBar"></div></div>
         <div class="hrow2"><span data-i18n="clear">Clear sky</span><b id="sunPct">--%</b></div>
-        </div><div class="metric-aside" aria-hidden="true"><span class="aside-ticks"></span><span class="aside-scale" data-aside="vis"><i></i></span></div></div>
+        </div></div>
+      </div>
       </div>
 
       <div class="card span12 reveal" style="--d:.52s">
@@ -1124,7 +1125,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.26.2';
+const APP_VERSION='2026.12.27.1';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -5331,9 +5332,10 @@ function renderChart(data){
 
 function renderDetails(data){
   const c=data.current, d=data.daily, h=data.hourly;
-  const setAsideFill=(key,ratio)=>{
-    const el=$(`.aside-scale[data-aside="${key}"]`);
-    if(el?.style?.setProperty)el.style.setProperty('--fill',Number.isFinite(ratio)?`${Math.max(0,Math.min(1,ratio))*100}%`:'0%');
+  const setRange=(id,ratio)=>{
+    const el=$('#'+id),valid=Number.isFinite(ratio);
+    if(el?.style?.setProperty&&valid)el.style.setProperty('--position',`${Math.max(0,Math.min(1,ratio))*100}%`);
+    if(el){el.classList.toggle('has-value',valid);el.style.visibility='';}
   };
   const windEl=$('#windVal');
   setUnitText(windEl,Number.isFinite(c.wind_speed_10m)?windUnitLabel():'');animNum(windEl,c.wind_speed_10m,windNum);
@@ -5372,6 +5374,7 @@ function renderDetails(data){
 
   const pressEl=$('#pressVal');
   setUnitText(pressEl,Number.isFinite(c.pressure_msl)?pressUnitLabel():'');animNum(pressEl,c.pressure_msl,pressNum);
+  setRange('pressScale',(c.pressure_msl-970)/(1045-970));
   animNum($('#pressHpa'),c.pressure_msl,v=>{
     if(!Number.isFinite(v))return '—';
     return state.pressureUnit==='mmhg'?fmt(v)+' '+t('hpa'):fmt(v*0.750062)+' '+t('mmhg');
@@ -5393,8 +5396,11 @@ function renderDetails(data){
 
   const precipEl=$('#precipVal'),precipSum=d.precipitation_sum?.[0];
   setUnitText(precipEl,Number.isFinite(precipSum)?precipUnitLabel(precipSum):'');animNum(precipEl,precipSum,precipNum);
-  const prob=d.precipitation_probability_max[0];
-  animNum($('#precipProb'),prob,v=>Number.isFinite(v)?`${t('prob')} ${fmt(v)}%`:' ');
+  const prob=d.precipitation_probability_max?.[0];
+  const precipRatio=Number.isFinite(prob)?Math.max(0,Math.min(100,prob))/100:
+    Number.isFinite(precipSum)?Math.max(0,Math.min(20,precipSum))/20:NaN;
+  setRange('precipScale',precipRatio);
+  animNum($('#precipProb'),Number.isFinite(prob)?prob:null,v=>Number.isFinite(v)?`${t('prob')} ${fmt(v)}%`:'');
   if(d.snowfall_sum[0]>0){
     $('#snowWrap').style.display='';
     animNum($('#snowVal'),d.snowfall_sum[0],v=>Number.isFinite(v)?fmt1(v)+' '+t('cm'):'—');
@@ -5417,13 +5423,6 @@ function renderDetails(data){
   const sunPct=Number.isFinite(c.cloud_cover)?Math.max(0,Math.min(100,c.cloud_cover)):null;
   animNum($('#sunPct'),sunPct,v=>Number.isFinite(v)?fmt(v)+'%':'—');
   $('#sunBar').style.width=(sunPct===null?0:sunPct)+'%';
-
-  setAsideFill('wind',Number.isFinite(c.wind_speed_10m)?c.wind_speed_10m/120:null);
-  setAsideFill('hum',Number.isFinite(hum)?hum/100:null);
-  setAsideFill('press',Number.isFinite(c.pressure_msl)?(c.pressure_msl-970)/80:null);
-  setAsideFill('uv',uvNow==null?null:Math.min(uvNow/11,1));
-  setAsideFill('precip',precipSum==null?null:Math.min(precipSum/25,1));
-  setAsideFill('vis',vis==null?null:Math.min(vis/20000,1));
 
   renderAQ();
 }
