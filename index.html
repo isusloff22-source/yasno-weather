@@ -642,7 +642,120 @@ html.senior-mode .grid>.span4.metric-card .metric-body{width:100%;display:block}
 <link rel="stylesheet" href="settings.css">
 <link rel="stylesheet" href="day-details.css">
 <link rel="stylesheet" href="ui-motion.css">
-</head>
+<style id="wide-layout">
+/* Wide screens: tablets, Chromebooks, desktops and TV (900 px and up).
+   Everything for narrow screens (320–899 px) is defined earlier and stays untouched. */
+.aqi-layout{display:contents}
+@media(min-width:900px){
+  /* Header: compact two-row bar instead of a tall stack. */
+  #app .top{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"logo search clock" "controls controls controls";
+    align-items:center;
+    gap:12px 16px;
+    padding-bottom:14px;
+  }
+  #app .top .logo{grid-area:logo}
+  #app .top .searchRow{grid-area:search;max-width:none;min-width:0}
+  #app .top #chipClock{grid-area:clock;margin-left:0;justify-self:end}
+  #app .top .headerControls{grid-area:controls;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:none;width:100%}
+  .senior-mode #app .top{
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"logo clock" "search search" "controls controls";
+  }
+  @media(min-width:1100px){
+    html:not(.senior-mode) #app .top .headerControls{grid-template-columns:repeat(6,minmax(0,1fr))}
+  }
+
+  /* Hero: forecast and sun card stay side by side from 900 px. */
+  #app .hero{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:26px;margin-bottom:26px}
+  #app .hero .suncard{width:100%;max-width:460px;justify-self:end}
+
+  /* Five-day forecast: five equal columns; compact typography at 900–1023 px. */
+  html:not(.senior-mode) #app .days5{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  @media(max-width:1023px){
+    html:not(.senior-mode) #app .top{gap:12px 10px}
+    html:not(.senior-mode) #app .top .logo{min-width:0}
+    html:not(.senior-mode) #app .top .search>svg{left:13px}
+    html:not(.senior-mode) #app .top #q{padding-left:38px;padding-right:36px}
+    html:not(.senior-mode) #app .top #q::placeholder{font-size:13px}
+    html:not(.senior-mode) #app .top #goBtn{min-width:84px;padding-left:14px;padding-right:14px}
+    html:not(.senior-mode) #app .days5{gap:10px}
+    html:not(.senior-mode) #app .days5 .dcard{padding:14px 10px 12px}
+    html:not(.senior-mode) #app .days5 .dico{margin:10px 0 6px}
+    html:not(.senior-mode) #app .days5 .dico svg{width:42px;height:42px}
+    html:not(.senior-mode) #app .days5 .dtemps{gap:6px}
+    html:not(.senior-mode) #app .days5 .dtemps b{font-size:25px}
+    html:not(.senior-mode) #app .days5 .dtemps span{font-size:13px}
+    html:not(.senior-mode) #app .days5 .dmetrics{font-size:12px}
+    html:not(.senior-mode) #app .days5 .dmetrics b{font-size:12px}
+    html:not(.senior-mode) #app .days5 .dmetrics .row{flex-wrap:wrap;gap:0 6px}
+  }
+
+  /* Metric cards: three per row again at 900–960 px. */
+  #app .grid > .span4{grid-column:span 4}
+
+  /* Moon calendar: the seven-day strip fills the card, no empty right half. */
+  #app .moonwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center;justify-content:normal}
+  #app .moonmain{min-width:0}
+  #app .moonwrap .moonstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:auto;max-width:none;overflow:visible}
+  #app .moonwrap .mday{min-width:0}
+  @media(min-width:1120px){
+    html:not(.senior-mode) #app .moonwrap{grid-template-columns:minmax(330px,.8fr) minmax(0,1.25fr);gap:28px}
+  }
+
+  /* Air quality: index and scale on the left, pollutants on the right. */
+  #app .aqi-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);column-gap:32px;align-items:center;min-width:0}
+  #app .aqi-layout > .aqi-main{grid-column:1;min-width:0}
+  #app .aqi-layout > #airComponents{grid-column:2;margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #app .aqi-layout #aqBands{width:100%;margin:12px 0 0}
+
+  /* Pollen: a slim status bar while there is no pollen in the air. */
+  #app .grid > #pollenCard:not([hidden]):not(:has(#pollenBody > .c-big)){display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:14px 20px}
+  #app .grid > #pollenCard:not([hidden]):not(:has(#pollenBody > .c-big)) > .ctitle{margin-bottom:0}
+  #app .grid > #pollenCard:not([hidden]):not(:has(#pollenBody > .c-big)) > #pollenBody{flex:1 1 220px;min-width:0}
+
+  /* Large desktops and TV: use more of the 1920-wide canvas. */
+  @media(min-width:1500px){
+    #app{max-width:1400px}
+  }
+}
+</style>
+<style id="narrow-units">
+/* Narrow screens only (below 900 px): metric units stay on the number's line. */
+@media(max-width:899px){
+  #app .metric-card .c-big{flex-wrap:nowrap;min-width:0;gap:3px}
+  #app .metric-card .c-big i{flex:none;white-space:nowrap}
+  html.senior-mode #app .metric-card .c-big i{white-space:nowrap}
+  /* The pressure value and its unit stay on one line in today's summary card. */
+  #app .days5 .dcard .dmetrics .v-press{white-space:nowrap;overflow-wrap:normal;max-width:none;margin-inline-start:auto;text-align:end}
+}
+@media(max-width:600px){
+  /* Senior mode: one forecast card per row so the pressure value stays on a single line. */
+  html.senior-mode #app .days5{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:360px) and (max-width:500px){
+  html:not(.senior-mode) #app .metric-card .c-big{font-size:clamp(26px,7.2vw,28px);gap:2px}
+  html:not(.senior-mode) #app .metric-card .c-big i{font-size:clamp(10px,calc(6.36vw - 12.9px),18px);letter-spacing:0}
+}
+/* Two-line geolocation heading on narrow screens: even snowflakes and a snowdrift under the second line. */
+.city-snow{display:none}
+@media(max-width:899px){
+  .city-heading{position:relative}
+  .city-heading #cityName{position:relative;z-index:1}
+  .city-heading #favoriteToggle{position:relative;z-index:3}
+  .city-snow{display:none}
+  .city-heading.has-snow .city-snow{display:block;position:absolute;left:0;right:0;top:-5px;bottom:-5px;z-index:2;pointer-events:none;overflow:hidden;border-radius:14px}
+  .city-heading.has-snow .city-snow i{position:absolute;top:-4px;left:var(--x);width:var(--sz,4px);height:var(--sz,4px);border-radius:50%;background:#f4fbff;box-shadow:0 0 6px rgba(190,226,255,.9);opacity:0;animation:citySnowFall var(--dur,5s) linear var(--delay,0s) infinite}
+  .city-heading.has-snow .city-snow::after{content:'';position:absolute;left:3%;right:3%;bottom:1px;height:10px;border-radius:50% 50% 10px 10px/100% 100% 5px 5px;background:linear-gradient(180deg,#f5fbff 0%,rgba(222,241,255,.82) 48%,rgba(188,224,255,.2) 100%);box-shadow:0 3px 10px rgba(170,215,255,.35),0 -1px 6px rgba(235,248,255,.45);pointer-events:none}
+  @keyframes citySnowFall{0%{transform:translate3d(0,0,0);opacity:0}14%{opacity:.95}78%{opacity:.8}100%{transform:translate3d(var(--sway,8px),var(--fall,96px),0);opacity:0}}
+}
+@media(max-width:899px) and (prefers-reduced-motion:reduce){
+  .city-heading.has-snow .city-snow i{display:none}
+  .city-heading.has-snow .city-snow::after{display:none}
+}
+</style></head>
 <body>
 <div id="geoModal" style="display:none">
   <div class="geo-back"></div>
@@ -900,7 +1013,7 @@ worldwide</small></div>
   <main id="main">
     <section class="hero reveal" style="--d:.08s">
       <div>
-        <div class="city-heading"><h1 class="hcity" id="cityName">—</h1><button id="favoriteToggle" class="icoBtn" type="button" hidden aria-label="Add to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg></button></div>
+        <div class="city-heading"><h1 class="hcity" id="cityName">—</h1><button id="favoriteToggle" class="icoBtn" type="button" hidden aria-label="Add to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg></button><span class="city-snow" id="citySnow" aria-hidden="true"></span></div>
         <div class="hsub" id="citySub"></div>
         <p class="hdesc" id="condText">—</p>
         <div class="hrow">
@@ -1073,10 +1186,14 @@ worldwide</small></div>
 
       <div class="card span12 reveal" style="--d:.52s">
         <div class="ctitle"><span class="ci" style="--chip:rgba(52,211,153,.14);--cic:#6ee7b7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c4 4.6 4 9.4 0 13-4-3.6-4-8.4 0-13z"/><path d="M12 16v5M8 21h8"/></svg></span><span data-i18n="aqi">Air quality</span></div>
-        <div class="c-big" id="aqiVal">--<i>US AQI</i></div>
-        <div class="c-sub" id="aqiLbl">—</div>
-        <div id="aqBands" hidden aria-hidden="true"><i></i></div>
-        <div id="airComponents" class="air-grid"></div>
+        <div class="aqi-layout">
+          <div class="aqi-main">
+            <div class="c-big" id="aqiVal">--<i>US AQI</i></div>
+            <div class="c-sub" id="aqiLbl">—</div>
+            <div id="aqBands" hidden aria-hidden="true"><i></i></div>
+          </div>
+          <div id="airComponents" class="air-grid"></div>
+        </div>
       </div>
 
       <div class="card span12 reveal" id="pollenCard" style="--d:.55s" hidden>
@@ -1126,7 +1243,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.27.2';
+const APP_VERSION='2026.12.30.1';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -4528,48 +4645,80 @@ async function requestGeo(silent=false){
     if(ok) return;
   }
   btn.classList.add('spin');
+  // Cold start: WebView/geolocation may wait for the permission dialog or a
+  // first GPS fix well past 3 s. Give the fix its own longer timeout and one
+  // retry before reporting an error; the soft timer only checks a native cache.
+  const GEO_FIX_TIMEOUT=12000, GEO_RETRY_TIMEOUT=12000;
   await new Promise(resolve=>{
-    let settled=false, fallbackStarted=false;
-    const done=()=>{ if(settled)return; settled=true; clearTimeout(timer); finish(); resolve(); };
-    const fallback=async(error)=>{
-      if(settled||fallbackStarted)return;
-      fallbackStarted=true; clearTimeout(timer);
+    let settled=false, attempt=0, applying=false, cacheBusy=null, cacheApplied=false, givingUp=false;
+    const done=()=>{ if(settled)return; settled=true; clearTimeout(softTimer); finish(); resolve(); };
+    const useNativeCache=()=>{
+      if(cacheApplied) return Promise.resolve(true);
+      if(cacheBusy) return cacheBusy;
+      if(applying||settled) return Promise.resolve(false);
       const last=nativeLastKnownLocation();
-      if(last && (!last.time || Date.now()-last.time<=24*3600*1000)){
-        const ok=await applyCoords(last.la,last.lo,null);
-        if(ok){ done(); return; }
-      }
+      if(!last || (last.time && Date.now()-last.time>24*3600*1000)) return Promise.resolve(false);
+      cacheBusy=(async()=>{
+        if(settled||applying){ cacheBusy=null; return false; }
+        applying=true;
+        let ok=false;
+        try{ ok=await applyCoords(last.la,last.lo,null); }catch(e){ ok=false; }
+        applying=false;
+        if(ok){ cacheApplied=true; done(); } else cacheBusy=null;
+        return ok;
+      })();
+      return cacheBusy;
+    };
+    const giveUp=async error=>{
+      if(settled||givingUp)return;
+      givingUp=true;
+      clearTimeout(softTimer);
+      if(await useNativeCache())return;
+      if(settled)return;
       await unavailable(error);
       done();
     };
-    const timer=setTimeout(()=>{ fallback({code:3}); },GEO_SOFT_TIMEOUT);
-    const success=async pos=>{
-      if(settled||fallbackStarted)return;
-      fallbackStarted=true;
-      try{
+    // The soft timer only offers a cached native fix; without one the real
+    // getCurrentPosition request keeps running instead of failing early.
+    const softTimer=setTimeout(()=>{ if(!settled&&!applying&&!cacheBusy) useNativeCache(); },GEO_SOFT_TIMEOUT);
+    const success=pos=>{
+      if(settled)return;
+      clearTimeout(softTimer);
+      const applyFix=async()=>{
+        if(cacheBusy){ const used=await cacheBusy; if(used||settled)return; }
+        if(settled)return;
         if(intent!==locationIntent){ done(); return; }
-        const la=pos.coords.latitude, lo=pos.coords.longitude;
-        const ok=await applyCoords(la,lo,null);
+        applying=true;
+        let ok=false;
+        try{ ok=await applyCoords(pos.coords.latitude,pos.coords.longitude,null); }catch(e){ ok=false; }
+        applying=false;
         if(ok){ done(); return; }
-        fallbackStarted=false;
-        await fallback({code:2});
-      }catch(e){
-        fallbackStarted=false;
-        await fallback({code:2});
-      }
+        giveUp({code:2});
+      };
+      applyFix();
     };
     const fail=error=>{
-      if(settled||fallbackStarted)return;
-      if(error && error.code===1 && !nativeGeoGranted()){
-        fallbackStarted=true; clearTimeout(timer);
-        unavailable(error).then(done,done);
+      if(settled)return;
+      if(intent!==locationIntent){ done(); return; }
+      const err=error||{code:3};
+      if(err.code===1 && !nativeGeoGranted()){
+        clearTimeout(softTimer);
+        unavailable(err).then(done,done);
         return;
       }
-      fallback(error||{code:3});
+      if(attempt<2 && navigator.geolocation){
+        attempt++;
+        try{ navigator.geolocation.getCurrentPosition(success,fail,{timeout:GEO_RETRY_TIMEOUT,maximumAge:300000,enableHighAccuracy:false}); }
+        catch(e){ fail(e); }
+        return;
+      }
+      giveUp(err);
     };
     if(navigator.geolocation&&nativeState!=='denied'){
-      try{ navigator.geolocation.getCurrentPosition(success,fail,{timeout:9000,maximumAge:60000,enableHighAccuracy:false}); }catch(e){ fail(e); }
-    } else fallback({code:3});
+      attempt=1;
+      try{ navigator.geolocation.getCurrentPosition(success,fail,{timeout:GEO_FIX_TIMEOUT,maximumAge:60000,enableHighAccuracy:false}); }
+      catch(e){ fail(e); }
+    } else giveUp({code:3});
   });
 }
 $('#geo').addEventListener('click',()=>requestGeo(false));
@@ -5024,6 +5173,34 @@ function updateCacheAge(){
  const age=Math.max(0,Math.floor((Date.now()-state.lastWeatherAt)/60000));
  $('#cacheNotice time').textContent=fmt(age)+' '+t('minShort');
 }
+function syncCitySnow(){
+  const row=document.querySelector('.city-heading'), title=document.getElementById('cityName');
+  if(!row||!title) return;
+  const narrow=typeof window.matchMedia==='function'?window.matchMedia('(max-width:899px)').matches:true;
+  const head=title.querySelector('.geoHead'), city=title.querySelector('.geoCity');
+  let two=false;
+  if(narrow&&head&&city){
+    const a=head.getBoundingClientRect(), b=city.getBoundingClientRect();
+    two=b.top-a.top>4;
+  }
+  const box=document.getElementById('citySnow');
+  if(box&&two){
+    if(box.children.length!==12){
+      box.replaceChildren();
+      for(let i=0;i<12;i++){
+        const f=document.createElement('i');
+        f.style.setProperty('--x',(((i+.5)/12)*100).toFixed(2)+'%');
+        f.style.setProperty('--sz',[4.6,3.8,3,4.2,3.4][i%5]+'px');
+        f.style.setProperty('--dur',(4.2+(i%4)*.55).toFixed(2)+'s');
+        f.style.setProperty('--delay',(-(i*0.63)).toFixed(2)+'s');
+        f.style.setProperty('--sway',((i%2?1:-1)*(6+(i%4)*2))+'px');
+        box.appendChild(f);
+      }
+    }
+    box.style.setProperty('--fall',Math.max(56,row.offsetHeight+12)+'px');
+  }
+  row.classList.toggle('has-snow',!!two);
+}
 function renderAll(data,place){
   displayedHour=clockKey(data);
   const today=displayedHour.slice(0,10),offset=data.daily.time.indexOf(today);
@@ -5075,6 +5252,7 @@ function renderAll(data,place){
       $('#cityName').textContent=primary;
     }
     fitCityTitle();
+    syncCitySnow();
     const sub=(LANG==='en' ? [place.adminEn||place.admin,place.countryEn||place.country] : [place.admin,place.country]).filter(Boolean).join(' · ');
     let subHtml=`<span>${flag(place.cc)}</span><span>${esc(sub)||t('coords')+': '+(+place.lat).toFixed(2)+'°, '+(+place.lon).toFixed(2)+'°'}</span>`;
     if(place.geo) subHtml+=`<span title="GPS">📍 ${(+place.lat).toFixed(2)}°, ${(+place.lon).toFixed(2)}°</span>`;
@@ -5232,13 +5410,15 @@ const MI = {
   umb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 2.2V3"/></svg>'
 };
 function renderDays5(data){
-  const d=data.daily, h=data.hourly;
+  const d=data.daily, h=data.hourly, c=data.current||{};
   let html='';
   for(let i=0;i<Math.min(state.d5n||5,d.time.length);i++){
     const wk=kindForDay(d,i);
     const kk=KIND[wk];
-    const hum=dailyMean(h,'relative_humidity_2m',d.time[i],data.timezone);
-    const p=dailyMean(h,'pressure_msl',d.time[i],data.timezone);
+    const today=i===0&&d.time[i]===cityDateStr(0);
+    // Today's summary card shows the same current sensor readings as the hero and the metric cards.
+    const hum=today&&Number.isFinite(c.relative_humidity_2m)?c.relative_humidity_2m:dailyMean(h,'relative_humidity_2m',d.time[i],data.timezone);
+    const p=today&&Number.isFinite(c.pressure_msl)?c.pressure_msl:dailyMean(h,'pressure_msl',d.time[i],data.timezone);
     const pmm=p==null?'—':pressNum(p)+' '+pressUnitLabel();
     const prob=d.precipitation_probability_max[i];
     html+=`<button type="button" data-forecast-day="${d.time[i]}" aria-haspopup="dialog" aria-controls="dayDetailsModal" class="dcard${i===0&&d.time[i]===cityDateStr(0)?' today':''}" style="--tint:${kk.tint||'#ffd166'};--d:${(i*0.07).toFixed(2)}s" title="${!WC[d.weather_code[i]]?'—':t('wx_'+wk).replace(/"/g,'&quot;')}">

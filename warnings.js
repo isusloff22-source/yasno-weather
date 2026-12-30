@@ -29,7 +29,7 @@ tr:['Hava uyarıları','Tahmine dayanır. Resmî bir uyarı değildir.','Dikkat'
 const WARNING_ICONS={
  wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/>',
  rain:'<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/>',
- ice:'<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
+ ice:'<path d="M12 3.4L12 20.6M19.45 7.7L4.55 16.3M19.45 16.3L4.55 7.7M12 6.7L9.95 5.27M12 6.7L14.05 5.27M16.59 9.35L16.81 6.86M16.59 9.35L18.86 10.41M16.59 14.65L18.86 13.59M16.59 14.65L16.81 17.14M12 17.3L14.05 18.73M12 17.3L9.95 18.73M7.41 14.65L7.19 17.14M7.41 14.65L5.14 13.59M7.41 9.35L5.14 10.41M7.41 9.35L7.19 6.86"/>',
  drop:'<path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0zM19 5v7M16.5 9.5 19 12l2.5-2.5"/>',
  storm:'<path d="m13 2-8 12h6l-1 8 9-12h-6z"/>'
 };
@@ -115,7 +115,7 @@ function renderWarnings(data,place){
  card.hidden=!list.length;
  if(!list.length){card.open=false;return;}
  const node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;};
- const icon=type=>{const el=node('span','warning-icon');el.setAttribute('aria-hidden','true');el.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${WARNING_ICONS[type]}</svg>`;return el;};
+ const icon=type=>{const el=node('span','warning-icon');el.setAttribute('aria-hidden','true');el.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${WARNING_ICONS[type]}</svg>`;return el;};
  const when=w=>warningPeriod(w,data.timezone);
  const top=list[0],summary=card.querySelector('summary'),body=card.querySelector('.warning-body');
  card.dataset.level=top.level;

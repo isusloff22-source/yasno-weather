@@ -87,6 +87,7 @@ const words=text.split(/\s+|(?<=-)/).filter(w=>w&&!/[\u3040-\u30ff\u3400-\u9fff\
 const longest=Math.max(0,...words.map(w=>pen.measureText(w).width));
 if(longest>width-2)el.style.fontSize=Math.max(18,Math.floor(base*(width-2)/longest*10)/10)+'px';
 }
+if(typeof syncCitySnow==='function')syncCitySnow();
 }
 
 function refreshComfortUI(){
@@ -173,22 +174,26 @@ const rainNow=rainCode||code===65||code===81||code===82||(finite(precip)&&precip
 const wind11=(gustMs!==null&&gustMs>=11)||(windMs!==null&&windMs>=11);
 const gust12=gustMs!==null&&gustMs>=12;
 const gust14=(gustMs!==null&&gustMs>=14)||(windMs!==null&&windMs>=13.9); // Бофорт 7+
-const fogNow=(finite(vis)&&vis<1000)||code===45||code===48;
+// Visibility is the primary signal; fog codes 45/48 are only a fallback when the sensor value is missing.
+const fogByCode=!finite(vis)&&(code===45||code===48);
+const fogNow=(finite(vis)&&vis<1000)||fogByCode;
 // Количество осадков добавляем только когда оно реально измерено (> 0).
 const amount=finite(precip)&&precip>0?' ('+precipText(precip)+')':'';
 
-/* ===== 1) Одежда на сейчас: 9 ступеней по ощущаемой температуре ===== */
+/* ===== 1) Одежда на сейчас: 9 ступеней по ощущаемой и фактической температуре ===== */
 let clothing=comfortText('unavailable');
-if(finite(feels)){
+const wear=finite(feels)?feels:temp;
+if(finite(wear)){
+const actual=finite(temp)?temp:null;
 clothing=adviceText(
-feels<=-20?'advWearExtreme':
-feels<=-10?'advWearSevere':
-feels<=-2?'advWearFrost':
-feels<=4?'advWearZero':
-feels<=12?'advWearCool':
-feels<=19?'advWearFresh':
-feels<=26?'advWearComfort':
-feels<=31?'advWearHot':'advWearScorch');
+wear<=-20?'advWearExtreme':
+wear<=-10?'advWearSevere':
+(wear<=-2||(actual!==null&&actual<=-2&&wear<=2))?'advWearFrost':
+(wear<=2||(wear<=4&&actual!==null&&actual<=4))?'advWearZero':
+wear<=12?'advWearCool':
+wear<=19?'advWearFresh':
+wear<=26?'advWearComfort':
+wear<=31?'advWearHot':'advWearScorch');
 let gear='';
 if(heavyCode||(rainNow&&wind11))gear=adviceText('advGearStorm')+amount;
 else if(rainCode&&finite(temp)&&temp>2)gear=adviceText('advGearUmbrella')+amount;

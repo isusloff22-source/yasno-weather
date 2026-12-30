@@ -81,7 +81,7 @@ html.senior-mode{--mut:#d4e4f0;--dim:#bed5e5;--panel:#091e30;--panel2:#102c42;--
 #weatherWarnings summary{display:flex;align-items:center;gap:14px;min-height:48px;padding:14px 16px;cursor:pointer;list-style:none;border-radius:16px}
 #weatherWarnings summary::-webkit-details-marker{display:none}
 #weatherWarnings summary:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
-.warning-icon{flex:none;width:26px;height:26px;color:var(--level)}.warning-icon svg{display:block;width:100%;height:100%}
+.warning-icon{flex:none;flex-shrink:0;width:26px;height:26px;color:var(--level)}.warning-icon svg{display:block;flex-shrink:0;width:100%;height:100%}
 .warning-main{display:flex;flex:1;flex-direction:column;min-width:0;overflow-wrap:break-word}
 #weatherWarnings b{font-weight:600;font-size:15px}.warning-main .warning-more{color:var(--mut)}
 .warning-arrow{flex:none;width:9px;height:9px;margin-inline-end:3px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
