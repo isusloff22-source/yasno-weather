@@ -87,7 +87,6 @@ const words=text.split(/\s+|(?<=-)/).filter(w=>w&&!/[\u3040-\u30ff\u3400-\u9fff\
 const longest=Math.max(0,...words.map(w=>pen.measureText(w).width));
 if(longest>width-2)el.style.fontSize=Math.max(18,Math.floor(base*(width-2)/longest*10)/10)+'px';
 }
-if(typeof syncCitySnow==='function')syncCitySnow();
 }
 
 function refreshComfortUI(){

@@ -1,21 +1,21 @@
-// 2026.12.30.1. Regenerate SHA-256 (LF for text) and bump CACHE on release.
-const CACHE='yasno-v69';
+// 2027.01.02.1. Regenerate SHA-256 (LF for text) and bump CACHE on release.
+const CACHE='yasno-v70';
 const SCOPE=new URL(self.registration.scope);
 const DIGESTS={
-  "index.html": "fEzqywsVvboagRDVQblX+3XAN9l3VN1QFqPoWuxv0Xk=",
+  "index.html": "LbqJT1JMxqJLaBT7remdupEH3Eg8+QF7kIfeyDuZ0Qg=",
   "privacy.html": "GO35wOo8ND2+Y8gyLbM+MYWptzyEDGsRJCGwBAhX6uc=",
   "manifest.json": "KRjJH5tD5cd9uQsi+6CbTGfUiB6vZV1+D8EXNIhX1vI=",
   "moon-times.js": "ml3p7H94jS3BPmoevhIjztz5EqG+XKfhXeWDMhOpvSg=",
   "feedback.js": "3sfuxS4PqZ/7ZiYF29ynYMuFTnyzZymC1o1jG3TnBLA=",
   "favorites.js": "9NJpvszemyQYYU4dD649brkNpzkZTdMufOjJPcmsUHQ=",
   "favorites.css": "xpw1ay67LdeP6kZ62vEm5lBEQkT3kxsEptZOOhoyf+0=",
-  "comfort.js": "0LZyVx8uhQ2z85oKf5VD5HUpjJs0FhiNukGyFgiE31Y=",
+  "comfort.js": "EAzalu1BX4ioHjNoVL+6hpXJRyBPhhk7M/DUbSPm7q0=",
   "pollen.js": "2GzgTggi4IrUX2G9Hhp3vJ1rm9JK5Kb4FrsDT8IE0d4=",
   "warnings.js": "FUvlp74VoKsJ7V4qkB6e4WmccAaEM79L5+YBIhrlURo=",
   "comfort.css": "OFH9DVCfFjZ5NVoR6VIdqHrPxXgZ0chg6571RR/8PCg=",
-  "settings-copy.js": "+zDLs4aWTfOm3kf+EUoO1qQI9JFT/oy77W/9xoRkzuU=",
-  "settings.js": "ntgonNql/yebSZHjcepjlX0JhMzP4oWed0xEazwWK7A=",
-  "settings.css": "w8WzAEOelTCkKNjfkga02wWdLmfNvXGoOp9piX45gsE=",
+  "settings-copy.js": "SwX8IKpFUvPdFdtPLlaJkjqTZ6ONLFZEFPqHSexkWBM=",
+  "settings.js": "AKqCcy0fIsegCSXIeTkkJAhTCm1Fm+UbZz5vOPHRTmI=",
+  "settings.css": "UGmchlgmT/5yrP+kxRtKVXUfFcQBfbyArjCqGFj3124=",
   "day-details-copy.js": "M8V+f1hrR4RQ7Iu0sYSEsZRjaOIPsBXjX378Ih0hHHE=",
   "day-details.js": "nz3UXJRKuNXujM4LBcL10jVrvTBixwNwRVyrZ7Ahl9o=",
   "day-details.css": "363sCOxo5lwTvhFYog7RUY9W/HcQp8Nn6tniIR8J/OU=",

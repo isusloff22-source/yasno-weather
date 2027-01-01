@@ -105,4 +105,257 @@ for(const [lang,row] of Object.entries(TIME_FORMAT_COPY)){
  if(!SETTINGS_COPY[lang])continue;
  SETTINGS_COPY[lang].timeFormat=row[0];SETTINGS_COPY[lang].time24=row[1];SETTINGS_COPY[lang].time12=row[2];
 }
+const HELP_COPY={
+ en:{help:'Help',helpIndicators:'Weather indicators',helpFeatures:'Settings and features',indTitle:'Weather indicators',indIntro:'What each figure on the screen means and where it comes from.',indItems:[
+  ['Temperature and feels-like','Air temperature at 2 m and apparent temperature: how the air feels with wind, humidity and solar radiation.'],
+  ['Wind and gusts','Wind speed and direction at 10 m; gusts are stronger short peaks. The compass needle shows where the wind blows from.'],
+  ['Humidity and dew point','Relative humidity in percent. Dew point is the temperature to which air must cool to reach saturation.'],
+  ['Pressure','Atmospheric pressure at sea level in the selected unit. The range and change over 3 h and 24 h help track trends.'],
+  ['Precipitation','Total precipitation for the day in millimetres or inches, probability in percent, and snowfall in centimetres.'],
+  ['UV index','Strength of ultraviolet radiation from 0 to 11+. Higher values need stronger skin protection.'],
+  ['Visibility and cloudiness','Visibility distance in kilometres or miles; the percentage shows cloud cover of the sky.'],
+  ['Air quality','US AQI with PM2.5, PM10, O₃, NO₂, SO₂ and CO. Low values are better; the colour shows the level.'],
+  ['Pollen','Pollen level where data is available; it is shown as low, moderate, high or very high.'],
+  ['Sun and Moon','Sunrise, sunset, daylight, moon phase and moonrise or moonset. A dash (—) means there is no event today or data is temporarily unavailable.']
+ ],featTitle:'Settings and features',featIntro:'Short overview of what can be adjusted in YASNO.',featItems:[
+  ['Mini mode','A compact weather screen on one page without scrolling. Switch back to the full view at any time.'],
+  ['Senior mode','Larger text, icons and controls, and one forecast card per row on narrow screens.'],
+  ['Favorite cities','Star a city to keep it in the favourite list and switch between saved places quickly.'],
+  ['Forecasts','Hourly conditions, 5-day or 7-day forecast, details for each day and a weekly temperature chart.'],
+  ['Widgets','Home-screen widgets and the notification-panel weather card update in the background while a city is selected.'],
+  ['Auto-refresh','Choose the refresh interval; weather updates while YASNO is open and checks freshness when you return.']
+ ]},
+ ru:{help:'Справка',helpIndicators:'Показатели погоды',helpFeatures:'Настройки и возможности',indTitle:'Показатели погоды',indIntro:'Что означает каждая цифра на экране и откуда она берётся.',indItems:[
+  ['Температура и ощущаемая','Температура воздуха на высоте 2 м и ощущаемая температура: как воздух воспринимается с ветром, влажностью и солнечной радиацией.'],
+  ['Ветер и порывы','Скорость и направление ветра на высоте 10 м; порывы — более сильные короткие пики. Стрелка компаса показывает, откуда дует ветер.'],
+  ['Влажность и точка росы','Относительная влажность в процентах. Точка росы — температура, до которой воздух должен охладиться для насыщения.'],
+  ['Давление','Атмосферное давление на уровне моря в выбранных единицах. Диапазон и изменение за 3 ч и 24 ч помогают следить за тенденцией.'],
+  ['Осадки','Сумма осадков за день в миллиметрах или дюймах, вероятность в процентах и снег в сантиметрах.'],
+  ['УФ-индекс','Сила ультрафиолетового излучения от 0 до 11+. При высоких значениях нужна более сильная защита кожи.'],
+  ['Видимость и облачность','Дальность видимости в километрах или милях; процент показывает облачность неба.'],
+  ['Качество воздуха','US AQI с PM2.5, PM10, O₃, NO₂, SO₂ и CO. Низкие значения лучше; цвет показывает уровень.'],
+  ['Пыльца','Уровень пыльцы там, где есть данные; показывается как низкий, средний, высокий или очень высокий.'],
+  ['Солнце и Луна','Восход, закат, длина дня, фаза Луны и восход или заход Луны. Прочерк (—) означает, что сегодня события нет или данные временно отсутствуют.']
+ ],featTitle:'Настройки и возможности',featIntro:'Краткий обзор того, что можно настроить в YASNO.',featItems:[
+  ['Мини-режим','Компактный экран погоды на одной странице без прокрутки. Вернуться к полному виду можно в любой момент.'],
+  ['Режим для старших','Крупнее шрифт, значки и элементы управления, а на узких экранах — одна карточка прогноза в строке.'],
+  ['Любимые города','Отметьте город звездой, чтобы хранить его в списке избранного и быстро переключаться между сохранёнными местами.'],
+  ['Прогнозы','Погода по часам, прогноз на 5 или 7 дней, подробности на каждый день и недельный график температуры.'],
+  ['Виджеты','Виджеты на главном экране и карточка погоды в панели уведомлений обновляются в фоне, пока выбран город.'],
+  ['Автообновление','Выберите интервал; погода обновляется, пока YASNO открыт, и проверяется на актуальность при возврате.']
+ ]},
+ es:{help:'Ayuda',helpIndicators:'Indicadores del tiempo',helpFeatures:'Ajustes y funciones',indTitle:'Indicadores del tiempo',indIntro:'Qué significa cada cifra de la pantalla y de dónde procede.',indItems:[
+  ['Temperatura y sensación térmica','Temperatura del aire a 2 m y temperatura aparente: cómo se siente el aire con el viento, la humedad y la radiación solar.'],
+  ['Viento y ráfagas','Velocidad y dirección del viento a 10 m; las ráfagas son picos breves más fuertes. La aguja de la brújula indica de dónde sopla.'],
+  ['Humedad y punto de rocío','Humedad relativa en porcentaje. El punto de rocío es la temperatura a la que el aire debe enfriarse para saturarse.'],
+  ['Presión','Presión atmosférica a nivel del mar en la unidad elegida. El rango y el cambio en 3 h y 24 h ayudan a seguir la tendencia.'],
+  ['Precipitación','Precipitación total del día en milímetros o pulgadas, probabilidad en porcentaje y nieve en centímetros.'],
+  ['Índice UV','Intensidad de la radiación ultravioleta de 0 a 11+. Los valores altos exigen mayor protección de la piel.'],
+  ['Visibilidad y nubosidad','Distancia de visibilidad en kilómetros o millas; el porcentaje muestra la nubosidad del cielo.'],
+  ['Calidad del aire','US AQI con PM2.5, PM10, O₃, NO₂, SO₂ y CO. Los valores bajos son mejores; el color indica el nivel.'],
+  ['Polen','Nivel de polen cuando hay datos; se muestra como bajo, moderado, alto o muy alto.'],
+  ['Sol y Luna','Amanecer, atardecer, luz diurna, fase lunar y salida o puesta de la Luna. Un guion (—) significa que hoy no hay evento o que faltan datos temporalmente.']
+ ],featTitle:'Ajustes y funciones',featIntro:'Resumen breve de lo que se puede ajustar en YASNO.',featItems:[
+  ['Modo mini','Pantalla compacta del tiempo en una sola página sin desplazamiento. Vuelve a la vista completa cuando quieras.'],
+  ['Modo senior','Texto, iconos y controles más grandes, y una tarjeta de pronóstico por fila en pantallas estrechas.'],
+  ['Ciudades favoritas','Marca una ciudad con estrella para guardarla en la lista de favoritas y cambiar entre lugares guardados rápidamente.'],
+  ['Pronósticos','Condiciones por horas, pronóstico de 5 o 7 días, detalles de cada día y un gráfico semanal de temperatura.'],
+  ['Widgets','Los widgets de inicio y la tarjeta del panel de notificaciones se actualizan en segundo plano mientras hay una ciudad seleccionada.'],
+  ['Actualización automática','Elige el intervalo de actualización; el tiempo se actualiza con YASNO abierto y comprueba la frescura al volver.']
+ ]},
+ pt:{help:'Ajuda',helpIndicators:'Indicadores do tempo',helpFeatures:'Configurações e recursos',indTitle:'Indicadores do tempo',indIntro:'O que significa cada número na tela e de onde ele vem.',indItems:[
+  ['Temperatura e sensação térmica','Temperatura do ar a 2 m e temperatura aparente: como o ar é sentido com vento, umidade e radiação solar.'],
+  ['Vento e rajadas','Velocidade e direção do vento a 10 m; as rajadas são picos curtos mais fortes. A agulha da bússola mostra de onde o vento sopra.'],
+  ['Umidade e ponto de orvalho','Umidade relativa em porcentagem. O ponto de orvalho é a temperatura à qual o ar deve esfriar para ficar saturado.'],
+  ['Pressão','Pressão atmosférica ao nível do mar na unidade escolhida. A faixa e a variação em 3 h e 24 h ajudam a acompanhar a tendência.'],
+  ['Precipitação','Precipitação total do dia em milímetros ou polegadas, probabilidade em porcentagem e neve em centímetros.'],
+  ['Índice UV','Força da radiação ultravioleta de 0 a 11+. Valores mais altos exigem maior proteção da pele.'],
+  ['Visibilidade e nebulosidade','Distância de visibilidade em quilômetros ou milhas; a porcentagem mostra a cobertura de nuvens do céu.'],
+  ['Qualidade do ar','US AQI com PM2.5, PM10, O₃, NO₂, SO₂ e CO. Valores baixos são melhores; a cor indica o nível.'],
+  ['Pólen','Nível de pólen onde há dados; exibido como baixo, moderado, alto ou muito alto.'],
+  ['Sol e Lua','Nascer e pôr do sol, luz do dia, fase da Lua e nascer ou pôr da Lua. Um traço (—) significa sem evento hoje ou dados temporariamente ausentes.']
+ ],featTitle:'Configurações e recursos',featIntro:'Visão breve do que pode ser ajustado no YASNO.',featItems:[
+  ['Modo mini','Tela compacta do tempo em uma página sem rolagem. Volte à visualização completa quando quiser.'],
+  ['Modo sênior','Texto, ícones e controles maiores e um cartão de previsão por linha em telas estreitas.'],
+  ['Cidades favoritas','Marque uma cidade com estrela para mantê-la nos favoritos e alternar rapidamente entre lugares salvos.'],
+  ['Previsões','Condições por hora, previsão de 5 ou 7 dias, detalhes de cada dia e gráfico semanal de temperatura.'],
+  ['Widgets','Widgets da tela inicial e o cartão do painel de notificações são atualizados em segundo plano enquanto há uma cidade selecionada.'],
+  ['Atualização automática','Escolha o intervalo; o tempo atualiza com o YASNO aberto e verifica a validade ao retornar.']
+ ]},
+ de:{help:'Hilfe',helpIndicators:'Wetterindikatoren',helpFeatures:'Einstellungen und Funktionen',indTitle:'Wetterindikatoren',indIntro:'Was jede Zahl auf dem Bildschirm bedeutet und woher sie kommt.',indItems:[
+  ['Temperatur und gefühlte Temperatur','Lufttemperatur in 2 m Höhe und gefühlte Temperatur: wie sich die Luft mit Wind, Feuchtigkeit und Sonnenstrahlung anfühlt.'],
+  ['Wind und Böen','Windgeschwindigkeit und -richtung in 10 m Höhe; Böen sind stärkere kurze Spitzen. Die Kompassnadel zeigt, woher der Wind weht.'],
+  ['Luftfeuchtigkeit und Taupunkt','Relative Luftfeuchtigkeit in Prozent. Der Taupunkt ist die Temperatur, auf die die Luft abkühlen muss, um gesättigt zu sein.'],
+  ['Luftdruck','Luftdruck auf Meereshöhe in der gewählten Einheit. Bereich und Änderung über 3 h und 24 h zeigen den Trend.'],
+  ['Niederschlag','Gesamtniederschlag des Tages in Millimetern oder Zoll, Wahrscheinlichkeit in Prozent und Schnee in Zentimetern.'],
+  ['UV-Index','Stärke der ultravioletten Strahlung von 0 bis 11+. Höhere Werte brauchen stärkeren Hautschutz.'],
+  ['Sichtweite und Bewölkung','Sichtweite in Kilometern oder Meilen; der Prozentwert zeigt die Bewölkung des Himmels.'],
+  ['Luftqualität','US AQI mit PM2.5, PM10, O₃, NO₂, SO₂ und CO. Niedrige Werte sind besser; die Farbe zeigt die Stufe.'],
+  ['Pollen','Pollenbelastung, wo Daten vorliegen; angegeben als niedrig, mäßig, hoch oder sehr hoch.'],
+  ['Sonne und Mond','Sonnenaufgang, Sonnenuntergang, Tageslicht, Mondphase sowie Mondaufgang oder Monduntergang. Ein Strich (—) bedeutet: heute kein Ereignis oder Daten fehlen vorübergehend.']
+ ],featTitle:'Einstellungen und Funktionen',featIntro:'Kurzer Überblick, was sich in YASNO einstellen lässt.',featItems:[
+  ['Mini-Modus','Kompakte Wetteransicht auf einer Seite ohne Scrollen. Jederzeit zur vollständigen Ansicht zurückkehren.'],
+  ['Seniorenmodus','Größere Schrift, Symbole und Bedienelemente sowie eine Vorhersagekarte pro Zeile auf schmalen Bildschirmen.'],
+  ['Lieblingsstädte','Eine Stadt mit Stern markieren, um sie in der Favoritenliste zu behalten und schnell zwischen Orten zu wechseln.'],
+  ['Vorhersagen','Stündliche Werte, 5- oder 7-Tage-Vorhersage, Details je Tag und ein Wochen-Temperaturdiagramm.'],
+  ['Widgets','Startbildschirm-Widgets und die Wetterkarte im Benachrichtigungsfeld aktualisieren sich im Hintergrund, solange eine Stadt gewählt ist.'],
+  ['Automatische Aktualisierung','Intervall wählen; bei geöffnetem YASNO wird aktualisiert und bei Rückkehr die Frische geprüft.']
+ ]},
+ fr:{help:'Aide',helpIndicators:'Indicateurs météo',helpFeatures:'Paramètres et fonctions',indTitle:'Indicateurs météo',indIntro:'Ce que signifie chaque chiffre à l’écran et d’où il vient.',indItems:[
+  ['Température et ressenti','Température de l’air à 2 m et température ressentie : sensation de l’air avec le vent, l’humidité et le rayonnement solaire.'],
+  ['Vent et rafales','Vitesse et direction du vent à 10 m ; les rafales sont de brèves pointes plus fortes. L’aiguille de la boussole indique d’où souffle le vent.'],
+  ['Humidité et point de rosée','Humidité relative en pourcentage. Le point de rosée est la température à laquelle l’air doit refroidir pour être saturé.'],
+  ['Pression','Pression atmosphérique au niveau de la mer dans l’unité choisie. La plage et l’évolution sur 3 h et 24 h indiquent la tendance.'],
+  ['Précipitations','Total des précipitations du jour en millimètres ou pouces, probabilité en pourcentage et neige en centimètres.'],
+  ['Indice UV','Force du rayonnement ultraviolet de 0 à 11+. Les valeurs élevées demandent une meilleure protection de la peau.'],
+  ['Visibilité et nébulosité','Distance de visibilité en kilomètres ou miles ; le pourcentage indique la couverture nuageuse du ciel.'],
+  ['Qualité de l’air','US AQI avec PM2.5, PM10, O₃, NO₂, SO₂ et CO. Les valeurs basses sont meilleures ; la couleur indique le niveau.'],
+  ['Pollen','Niveau de pollen lorsque des données existent ; affiché comme faible, modéré, élevé ou très élevé.'],
+  ['Soleil et Lune','Lever, coucher du soleil, durée du jour, phase lunaire et lever ou coucher de la Lune. Un tiret (—) signifie aucun événement aujourd’hui ou données temporairement absentes.']
+ ],featTitle:'Paramètres et fonctions',featIntro:'Aperçu rapide de ce qui peut être ajusté dans YASNO.',featItems:[
+  ['Mode mini','Vue météo compacte sur une page sans défilement. Revenir à la vue complète à tout moment.'],
+  ['Mode senior','Texte, icônes et commandes plus grands, et une carte de prévision par ligne sur écrans étroits.'],
+  ['Villes favorites','Marquer une ville d’une étoile pour la garder dans les favoris et passer rapidement entre les lieux enregistrés.'],
+  ['Prévisions','Conditions horaires, prévision sur 5 ou 7 jours, détails de chaque jour et graphique hebdomadaire des températures.'],
+  ['Widgets','Les widgets d’écran d’accueil et la carte météo du panneau de notifications s’actualisent en arrière-plan tant qu’une ville est choisie.'],
+  ['Actualisation automatique','Choisir l’intervalle ; la météo s’actualise avec YASNO ouvert et vérifie sa fraîcheur à votre retour.']
+ ]},
+ it:{help:'Guida',helpIndicators:'Indicatori meteo',helpFeatures:'Impostazioni e funzioni',indTitle:'Indicatori meteo',indIntro:'Cosa significa ogni cifra sullo schermo e da dove proviene.',indItems:[
+  ['Temperatura e percepita','Temperatura dell’aria a 2 m e temperatura percepita: come si sente l’aria con vento, umidità e radiazione solare.'],
+  ['Vento e raffiche','Velocità e direzione del vento a 10 m; le raffiche sono brevi picchi più forti. L’ago della bussola indica da dove soffia.'],
+  ['Umidità e punto di rugiada','Umidità relativa in percentuale. Il punto di rugiada è la temperatura a cui l’aria deve raffreddarsi per saturarsi.'],
+  ['Pressione','Pressione atmosferica al livello del mare nell’unità scelta. Intervallo e variazione in 3 h e 24 h mostrano la tendenza.'],
+  ['Precipitazioni','Precipitazioni totali del giorno in millimetri o pollici, probabilità in percentuale e neve in centimetri.'],
+  ['Indice UV','Forza della radiazione ultravioletta da 0 a 11+. Valori più alti richiedono maggiore protezione della pelle.'],
+  ['Visibilità e nuvolosità','Distanza di visibilità in chilometri o miglia; la percentuale mostra la copertura nuvolosa del cielo.'],
+  ['Qualità dell’aria','US AQI con PM2.5, PM10, O₃, NO₂, SO₂ e CO. Valori bassi sono migliori; il colore indica il livello.'],
+  ['Polline','Livello di polline dove ci sono dati; mostrato come basso, moderato, alto o molto alto.'],
+  ['Sole e Luna','Alba, tramonto, luce diurna, fase lunare e sorgere o tramonto della Luna. Un trattino (—) significa nessun evento oggi o dati temporaneamente mancanti.']
+ ],featTitle:'Impostazioni e funzioni',featIntro:'Breve panoramica di ciò che si può regolare in YASNO.',featItems:[
+  ['Modalità mini','Vista meteo compatta su una pagina senza scorrimento. Si torna alla vista completa in qualsiasi momento.'],
+  ['Modalità senior','Testo, icone e controlli più grandi e una scheda di previsione per riga su schermi stretti.'],
+  ['Città preferite','Segna una città con la stella per tenerla nei preferiti e passare rapidamente tra i luoghi salvati.'],
+  ['Previsioni','Condizioni orarie, previsione a 5 o 7 giorni, dettagli di ogni giorno e grafico settimanale delle temperature.'],
+  ['Widget','I widget della schermata Home e la scheda meteo del pannello notifiche si aggiornano in background mentre è selezionata una città.'],
+  ['Aggiornamento automatico','Scegli l’intervallo; il meteo si aggiorna con YASNO aperto e controlla la freschezza al ritorno.']
+ ]},
+ ja:{help:'ヘルプ',helpIndicators:'天気の指標',helpFeatures:'設定と機能',indTitle:'天気の指標',indIntro:'画面の各数値の意味と出どころです。',indItems:[
+  ['気温と体感温度','地上2 mの気温と体感温度。風・湿度・日射を考慮した空気の感じ方です。'],
+  ['風と突風','地上10 mの風速と風向。突風は短時間の強いピークです。コンパスの針は風が吹いてくる方向を示します。'],
+  ['湿度と露点','相対湿度（％）。露点は空気が飽和するまで冷える温度です。'],
+  ['気圧','選択した単位の海面気圧。3時間・24時間の範囲と変化で傾向を確認できます。'],
+  ['降水','その日の総降水量（mmまたはインチ）、降水確率（％）、降雪量（cm）。'],
+  ['UV指数','紫外線の強さを0〜11+で表示。高い値ではより強い肌の保護が必要です。'],
+  ['視程と雲量','視程をkmまたはマイルで表示。割合は空の雲量を示します。'],
+  ['大気質','US AQIとPM2.5、PM10、O₃、NO₂、SO₂、CO。値が低いほど良く、色でレベルを示します。'],
+  ['花粉','データがある地域の花粉レベル。低い・中程度・高い・非常に高いで表示します。'],
+  ['太陽と月','日の出、日の入り、昼の長さ、月相、月の出・月の入り。ダッシュ（—）は今日の出来事がない、またはデータが一時的に欠けていることを意味します。']
+ ],featTitle:'設定と機能',featIntro:'YASNOで調整できる項目の簡単な一覧です。',featItems:[
+  ['ミニモード','スクロールせずに1ページで見られるコンパクトな天気画面。いつでも通常表示に戻れます。'],
+  ['シニアモード','文字・アイコン・操作を大きくし、狭い画面では予報カードを1行に1枚表示します。'],
+  ['お気に入りの都市','星を付けた都市をお気に入りに保存し、保存した場所をすばやく切り替えます。'],
+  ['予報','時間ごとの天気、5日・7日予報、各日の詳細、週間気温グラフ。'],
+  ['ウィジェット','都市を選択している間、ホーム画面のウィジェットと通知パネルの天気カードがバックグラウンドで更新されます。'],
+  ['自動更新','更新間隔を選択。アプリを開いている間は更新し、戻ったときに予報の新しさを確認します。']
+ ]},
+ ko:{help:'도움말',helpIndicators:'날씨 지표',helpFeatures:'설정 및 기능',indTitle:'날씨 지표',indIntro:'화면의 각 숫자가 뜻하는 바와 출처입니다.',indItems:[
+  ['기온과 체감 온도','지상 2 m 기온과 체감 온도. 바람, 습도, 일사에 따른 공기 감각을 보여 줍니다.'],
+  ['바람과 돌풍','지상 10 m 풍속과 풍향. 돌풍은 짧고 강한 피크입니다. 나침반 바늘은 바람이 불어오는 방향을 나타냅니다.'],
+  ['습도와 이슬점','상대 습도(%). 이슬점은 공기가 포화되도록 식어야 하는 온도입니다.'],
+  ['기압','선택한 단위의 해면 기압. 3시간·24시간 범위와 변화로 추세를 확인합니다.'],
+  ['강수','오늘 총 강수량(mm 또는 인치), 강수 확률(%), 강설량(cm).'],
+  ['자외선 지수','자외선 세기를 0~11+로 표시. 높을수록 더 강한 피부 보호가 필요합니다.'],
+  ['가시거리와 구름량','가시거리를 km 또는 마일로 표시. 백분율은 하늘의 구름량입니다.'],
+  ['대기질','US AQI와 PM2.5, PM10, O₃, NO₂, SO₂, CO. 낮을수록 좋으며 색으로 단계를 표시합니다.'],
+  ['꽃가루','자료가 있는 곳의 꽃가루 농도. 낮음, 보통, 높음, 매우 높음으로 표시합니다.'],
+  ['태양과 달','일출, 일몰, 낮 길이, 달 위상, 월출·월몰. 대시(—)는 오늘 해당 현상이 없거나 자료가 일시적으로 없음을 뜻합니다.']
+ ],featTitle:'설정 및 기능',featIntro:'YASNO에서 조정할 수 있는 항목을 간단히 정리했습니다.',featItems:[
+  ['미니 모드','스크롤 없이 한 화면에서 보는 간결한 날씨 화면. 언제든 전체 화면으로 돌아갈 수 있습니다.'],
+  ['시니어 모드','글자, 아이콘, 조작을 크게 하고 좁은 화면에서는 예보 카드를 한 줄에 하나씩 표시합니다.'],
+  ['즐겨찾는 도시','도시에 별을 표시해 즐겨찾기에 저장하고 저장한 곳을 빠르게 전환합니다.'],
+  ['예보','시간별 날씨, 5일·7일 예보, 날짜별 상세, 주간 기온 그래프.'],
+  ['위젯','도시를 선택한 동안 홈 화면 위젯과 알림 패널 날씨 카드가 백그라운드에서 업데이트됩니다.'],
+  ['자동 새로고침','새로고침 간격을 선택. 앱이 열려 있는 동안 업데이트하고 돌아오면 예보의 최신 정도를 확인합니다.']
+ ]},
+ hi:{help:'सहायता',helpIndicators:'मौसम संकेतक',helpFeatures:'सेटिंग और सुविधाएँ',indTitle:'मौसम संकेतक',indIntro:'स्क्रीन पर हर आँकड़े का मतलब और वह कहाँ से आता है।',indItems:[
+  ['तापमान और अनुभव','2 मीटर पर हवा का तापमान और अनुभव तापमान: हवा, नमी और सौर विकिरण के साथ हवा कैसी लगती है।'],
+  ['हवा और झोंके','10 मीटर पर हवा की गति और दिशा; झोंके छोटे तेज़ शिखर होते हैं। कंपास सुई दिखाती है कि हवा कहाँ से चल रही है।'],
+  ['नमी और ओसांक','सापेक्ष नमी प्रतिशत में। ओसांक वह तापमान है जिस तक हवा ठंडी होने पर संतृप्त होती है।'],
+  ['दाब','चुनी गई इकाई में समुद्र तल का वायुमंडलीय दाब। 3 घंटे और 24 घंटे की सीमा व बदलाव प्रवृत्ति दिखाते हैं।'],
+  ['वर्षण','दिन की कुल वर्षण मात्रा मिमी या इंच में, संभावना प्रतिशत में और बर्फबारी सेंटीमीटर में।'],
+  ['UV सूचकांक','0 से 11+ तक पराबैंगनी विकिरण की तीव्रता। अधिक मान पर त्वचा की अधिक सुरक्षा ज़रूरी है।'],
+  ['दृश्यता और बादल','दृश्यता किमी या मील में; प्रतिशत आकाश में बादलों की मात्रा दिखाता है।'],
+  ['वायु गुणवत्ता','US AQI और PM2.5, PM10, O₃, NO₂, SO₂, CO। कम मान बेहतर हैं; रंग स्तर दिखाता है।'],
+  ['परागकण','जहाँ डेटा उपलब्ध है वहाँ परागकण स्तर; कम, मध्यम, उच्च या बहुत उच्च दिखाया जाता है।'],
+  ['सूर्य और चंद्रमा','सूर्योदय, सूर्यास्त, दिन का प्रकाश, चंद्र कला और चंद्रमा का उदय या अस्त। डैश (—) का अर्थ है आज कोई घटना नहीं या डेटा अस्थायी रूप से अनुपलब्ध है।']
+ ],featTitle:'सेटिंग और सुविधाएँ',featIntro:'YASNO में समायोजित किए जा सकने वाले विकल्पों का संक्षिप्त विवरण।',featItems:[
+  ['मिनी मोड','बिना स्क्रॉल किए एक पृष्ठ पर मौसम की छोटी स्क्रीन। कभी भी पूर्ण दृश्य पर लौटें।'],
+  ['सीनियर मोड','बड़े अक्षर, आइकन और नियंत्रण, और संकरी स्क्रीन पर प्रति पंक्ति एक पूर्वानुमान कार्ड।'],
+  ['पसंदीदा शहर','शहर पर तारा लगाकर उसे पसंदीदा सूची में रखें और सहेजे स्थानों के बीच जल्दी बदलें।'],
+  ['पूर्वानुमान','घंटेवार स्थिति, 5 या 7 दिन का पूर्वानुमान, हर दिन का विवरण और साप्ताहिक तापमान चार्ट।'],
+  ['विजेट','शहर चुने रहने पर होम स्क्रीन विजेट और सूचना पैनल का मौसम कार्ड पृष्ठभूमि में अपडेट होते हैं।'],
+  ['स्वतः अपडेट','अपडेट अंतराल चुनें; YASNO खुला रहने पर मौसम अपडेट होता है और वापस आने पर ताज़गी जाँची जाती है।']
+ ]},
+ id:{help:'Bantuan',helpIndicators:'Indikator cuaca',helpFeatures:'Pengaturan dan fitur',indTitle:'Indikator cuaca',indIntro:'Arti setiap angka di layar dan dari mana asalnya.',indItems:[
+  ['Suhu dan suhu terasa','Suhu udara 2 m dan suhu terasa: bagaimana udara terasa dengan angin, kelembapan, dan radiasi matahari.'],
+  ['Angin dan hembusan','Kecepatan dan arah angin 10 m; hembusan adalah puncak singkat yang lebih kuat. Jarum kompas menunjukkan arah datangnya angin.'],
+  ['Kelembapan dan titik embun','Kelembapan relatif dalam persen. Titik embun adalah suhu saat udara harus mendingin agar jenuh.'],
+  ['Tekanan','Tekanan atmosfer di permukaan laut dalam unit pilihan. Rentang dan perubahan 3 jam serta 24 jam membantu melihat tren.'],
+  ['Curah hujan','Total curah hujan hari ini dalam milimeter atau inci, peluang dalam persen, dan salju dalam sentimeter.'],
+  ['Indeks UV','Kekuatan radiasi ultraviolet 0–11+. Nilai tinggi membutuhkan perlindungan kulit lebih kuat.'],
+  ['Jarak pandang dan awan','Jarak pandang dalam kilometer atau mil; persentase menunjukkan tutupan awan di langit.'],
+  ['Kualitas udara','US AQI dengan PM2.5, PM10, O₃, NO₂, SO₂, dan CO. Nilai rendah lebih baik; warna menunjukkan tingkatnya.'],
+  ['Serbuk sari','Tingkat serbuk sari jika data tersedia; ditampilkan rendah, sedang, tinggi, atau sangat tinggi.'],
+  ['Matahari dan Bulan','Terbit, terbenam, lama siang, fase Bulan, serta terbit atau terbenamnya Bulan. Tanda pisah (—) berarti tidak ada peristiwa hari ini atau data sementara tidak tersedia.']
+ ],featTitle:'Pengaturan dan fitur',featIntro:'Ringkasan singkat hal yang dapat diatur di YASNO.',featItems:[
+  ['Mode mini','Tampilan cuaca ringkas dalam satu halaman tanpa menggulir. Kembali ke tampilan penuh kapan saja.'],
+  ['Mode senior','Teks, ikon, dan kontrol lebih besar, serta satu kartu prakiraan per baris di layar sempit.'],
+  ['Kota favorit','Beri bintang pada kota agar tersimpan di daftar favorit dan beralih cepat antar tempat tersimpan.'],
+  ['Prakiraan','Kondisi per jam, prakiraan 5 atau 7 hari, detail tiap hari, dan grafik suhu mingguan.'],
+  ['Widget','Widget layar utama dan kartu cuaca panel notifikasi diperbarui di latar belakang selama sebuah kota dipilih.'],
+  ['Pembaruan otomatis','Pilih interval; cuaca diperbarui saat YASNO terbuka dan memeriksa kesegaran saat Anda kembali.']
+ ]},
+ ar:{help:'مساعدة',helpIndicators:'مؤشرات الطقس',helpFeatures:'الإعدادات والميزات',indTitle:'مؤشرات الطقس',indIntro:'معنى كل رقم على الشاشة ومصدره.',indItems:[
+  ['درجة الحرارة والإحساس','درجة حرارة الهواء على ارتفاع 2 م ودرجة الحرارة المحسوسة: إحساس الهواء مع الرياح والرطوبة والإشعاع الشمسي.'],
+  ['الرياح والهبات','سرعة الرياح واتجاهها على ارتفاع 10 م؛ الهبات قمم قصيرة أقوى. تُظهر إبرة البوصلة من أين تهب الرياح.'],
+  ['الرطوبة ونقطة الندى','الرطوبة النسبية بالنسب المئوية. نقطة الندى هي الحرارة التي يجب أن يبرد إليها الهواء ليصبح مشبعًا.'],
+  ['الضغط','الضغط الجوي عند مستوى البحر بالوحدة المختارة. يساعد النطاق والتغير خلال 3 س و24 س على متابعة الاتجاه.'],
+  ['الهطول','إجمالي هطول اليوم بالمليمترات أو البوصات، والاحتمال بالنسبة المئوية، والثلوج بالسنتيمتر.'],
+  ['مؤشر UV','قوة الإشعاع فوق البنفسجي من 0 إلى 11+. القيم الأعلى تحتاج حماية أقوى للبشرة.'],
+  ['الرؤية والغيوم','مسافة الرؤية بالكيلومترات أو الأميال؛ النسبة المئوية تُظهر غطاء الغيوم في السماء.'],
+  ['جودة الهواء','US AQI مع PM2.5 وPM10 وO₃ وNO₂ وSO₂ وCO. القيم المنخفضة أفضل؛ اللون يدل على المستوى.'],
+  ['حبوب اللقاح','مستوى حبوب اللقاح حيث تتوفر البيانات؛ يظهر منخفضًا أو متوسطًا أو مرتفعًا أو مرتفعًا جدًا.'],
+  ['الشمس والقمر','شروق الشمس وغروبها وطول النهار وطور القمر وشروق القمر أو غروبه. الشرطة (—) تعني عدم وجود حدث اليوم أو نقص البيانات مؤقتًا.']
+ ],featTitle:'الإعدادات والميزات',featIntro:'نظرة سريعة على ما يمكن ضبطه في YASNO.',featItems:[
+  ['الوضع المصغر','عرض طقس مدمج في صفحة واحدة دون تمرير. يمكن العودة إلى العرض الكامل في أي وقت.'],
+  ['وضع كبار السن','نص وأيقونات وأزرار أكبر، وبطاقة توقعات واحدة في كل صف على الشاشات الضيقة.'],
+  ['المدن المفضلة','ضع نجمة على مدينة لإبقائها في قائمة المفضلة والتنقل بسرعة بين الأماكن المحفوظة.'],
+  ['التوقعات','حالة الطقس بالساعة، توقع 5 أو 7 أيام، تفاصيل كل يوم ورسم بياني أسبوعي للحرارة.'],
+  ['الودجات','تُحدَّث ودجات الشاشة الرئيسية وبطاقة الطقس في لوحة الإشعارات في الخلفية أثناء تحديد مدينة.'],
+  ['التحديث التلقائي','اختر فاصل التحديث؛ يُحدَّث الطقس أثناء فتح YASNO ويُفحص حداثة البيانات عند العودة.']
+ ]},
+ tr:{help:'Yardım',helpIndicators:'Hava göstergeleri',helpFeatures:'Ayarlar ve özellikler',indTitle:'Hava göstergeleri',indIntro:'Ekrandaki her sayının anlamı ve nereden geldiği.',indItems:[
+  ['Sıcaklık ve hissedilen','2 m yükseklikte hava sıcaklığı ve hissedilen sıcaklık: rüzgâr, nem ve güneş ışınımıyla havanın nasıl hissedildiği.'],
+  ['Rüzgâr ve hamleler','10 m yükseklikte rüzgâr hızı ve yönü; hamleler kısa ve daha güçlü zirvelerdir. Pusula iğnesi rüzgârın geldiği yönü gösterir.'],
+  ['Nem ve çiy noktası','Bağıl nem yüzde olarak. Çiy noktası, havanın doyuma ulaşması için soğuması gereken sıcaklıktır.'],
+  ['Basınç','Seçilen birimde deniz seviyesi basıncı. 3 saat ve 24 saatlik aralık ile değişim eğilimi izlemeye yardımcı olur.'],
+  ['Yağış','Günün toplam yağışı milimetre veya inç, olasılık yüzde ve kar kalınlığı santimetre olarak.'],
+  ['UV indeksi','0 ile 11+ arasında ultraviyole ışınım gücü. Yüksek değerler daha güçlü cilt koruması gerektirir.'],
+  ['Görüş ve bulutluluk','Görüş mesafesi kilometre veya mil olarak; yüzde gökyüzünün bulut örtüsünü gösterir.'],
+  ['Hava kalitesi','US AQI ile PM2.5, PM10, O₃, NO₂, SO₂ ve CO. Düşük değerler daha iyidir; renk seviyeyi gösterir.'],
+  ['Polen','Veri olan yerlerde polen düzeyi; düşük, orta, yüksek veya çok yüksek olarak gösterilir.'],
+  ['Güneş ve Ay','Gün doğumu, gün batımı, gündüz süresi, Ay evresi ve Ay doğuşu veya batışı. Tire (—) bugün olay olmadığını veya verinin geçici olarak eksik olduğunu belirtir.']
+ ],featTitle:'Ayarlar ve özellikler',featIntro:'YASNO’da ayarlanabileceklerin kısa özeti.',featItems:[
+  ['Mini mod','Kaydırmadan tek sayfada kompakt hava görünümü. İstediğiniz zaman tam görünüme dönün.'],
+  ['Kıdemli mod','Daha büyük yazı, simge ve kontroller; dar ekranlarda her satırda bir tahmin kartı.'],
+  ['Favori şehirler','Bir şehri yıldızlayarak favori listesinde tutun ve kayıtlı yerler arasında hızlıca geçin.'],
+  ['Tahminler','Saatlik koşullar, 5 veya 7 günlük tahmin, her günün ayrıntıları ve haftalık sıcaklık grafiği.'],
+  ['Widget’lar','Bir şehir seçiliyken ana ekran widget’ları ve bildirim panelindeki hava kartı arka planda güncellenir.'],
+  ['Otomatik yenileme','Yenileme aralığını seçin; YASNO açıkken hava güncellenir ve geri döndüğünüzde verinin tazeliği denetlenir.']
+ ]}
+};
+for(const [lang,row] of Object.entries(HELP_COPY)){
+ if(!SETTINGS_COPY[lang])continue;
+ Object.assign(SETTINGS_COPY[lang],row);
+}
 function settingsText(key){return (SETTINGS_COPY[LANG]||SETTINGS_COPY.en)[key];}

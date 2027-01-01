@@ -288,12 +288,14 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
 .span4{grid-column:span 4}.span12{grid-column:span 12}
  .metric-body,.metric-main{min-width:0;width:100%}
  .metric-body{display:block}
- .metric-range{height:5px;margin:12px 0 8px;border-radius:999px;position:relative;background:rgba(255,255,255,.1);overflow:visible}
+ .metric-range{height:8px;margin:12px 0 8px;border-radius:999px;position:relative;background:rgba(255,255,255,.1);overflow:visible}
  .metric-range::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--range-color,#91caff);opacity:.72}
- .metric-range i{position:absolute;top:50%;left:var(--position,0%);width:11px;height:11px;border:2px solid #102338;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0006;transform:translate(-50%,-50%);transition:left .45s var(--ui-ease)}
+ .metric-range i{position:absolute;top:50%;left:var(--position,0%);width:15px;height:15px;border:3px solid #102338;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0006;transform:translate(-50%,-50%);transition:left .45s var(--ui-ease)}
  .metric-range:not(.has-value) i{display:none}
  .metric-range.pressure{--range-color:linear-gradient(90deg,#60a5fa,#c4b5fd,#f0abfc)}
  .metric-range.precip{--range-color:linear-gradient(90deg,#7dd3fc,#38bdf8,#2563eb)}
+ .metric-range.uv{--range-color:linear-gradient(90deg,#39d353,#ffd166,#ff8c00,#e5383b,#9d4edd)}
+ .metric-range.cloudcover{--range-color:linear-gradient(90deg,#7dd3fc,#bfdbfe,#f8fafc)}
  .metric-compact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;margin-top:7px;color:var(--mut);font-size:12px;line-height:1.3}
 .metric-compact span{white-space:nowrap}
  .metric-compact b{color:var(--ink);font:600 12px var(--mono);white-space:nowrap;margin-left:auto}
@@ -304,6 +306,10 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
  .senior-mode .metric-card .c-big{font-size:clamp(36px,8vw,44px)}
  .metric-card .hrow2 b{white-space:nowrap}
 @media(max-width:379px){.metric-card .ctitle{gap:8px;letter-spacing:.12em}.metric-card .ctitle .ci{width:25px;height:25px}}
+ .metric-card .ctitle{overflow-wrap:normal;word-break:normal}
+ .metric-card .ctitle>span{min-width:0;overflow-wrap:normal;word-break:normal}
+ @media(min-width:390px) and (max-width:419px){.metric-card .ctitle{font-size:11px;letter-spacing:.08em;gap:8px}.metric-card .ctitle .ci{width:24px;height:24px}}
+ @media(max-width:389px){.metric-card .ctitle{font-size:10px;letter-spacing:.04em;gap:6px}.metric-card .ctitle .ci{width:24px;height:24px}}
 #chartBox{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(143,216,255,.45) transparent}
 #chart{height:auto;display:block}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font-size:12px;color:var(--mut)}
@@ -313,11 +319,6 @@ body.night #stars{display:block;animation:stars-in 2s ease both}
 #windVal{justify-content:center;text-align:center}
 .compass{width:80px;height:80px;flex:none}
 .compass .needle{transition:transform 1s cubic-bezier(.3,1.4,.4,1);transform-origin:50px 50px;transform-box:view-box}
-.sunpct{margin-top:14px;height:10px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.09)}
-.sunpct div{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#ffe066,#ff8f3f);transition:width 1.4s cubic-bezier(.3,.8,.3,1)}
-.uvscale{margin-top:16px;height:8px;border-radius:8px;background:linear-gradient(90deg,#39d353,#ffd166,#ff8c00,#e5383b,#9d4edd);position:relative}
-.uvscale b{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #0b1c2c;
-  transform:translate(-50%,-50%);left:0;transition:left 1.2s cubic-bezier(.3,.8,.3,1)}
 .gauge{position:relative;width:130px;height:72px;margin:8px auto 0}
 .gauge svg{width:100%;overflow:visible}
 .gauge .gn{transition:transform 1s cubic-bezier(.3,1.3,.4,1);transform-origin:50px 52px}
@@ -739,22 +740,6 @@ html.senior-mode .grid>.span4.metric-card .metric-body{width:100%;display:block}
   html:not(.senior-mode) #app .metric-card .c-big{font-size:clamp(26px,7.2vw,28px);gap:2px}
   html:not(.senior-mode) #app .metric-card .c-big i{font-size:clamp(10px,calc(6.36vw - 12.9px),18px);letter-spacing:0}
 }
-/* Two-line geolocation heading on narrow screens: even snowflakes and a snowdrift under the second line. */
-.city-snow{display:none}
-@media(max-width:899px){
-  .city-heading{position:relative}
-  .city-heading #cityName{position:relative;z-index:1}
-  .city-heading #favoriteToggle{position:relative;z-index:3}
-  .city-snow{display:none}
-  .city-heading.has-snow .city-snow{display:block;position:absolute;left:0;right:0;top:-5px;bottom:-5px;z-index:2;pointer-events:none;overflow:hidden;border-radius:14px}
-  .city-heading.has-snow .city-snow i{position:absolute;top:-4px;left:var(--x);width:var(--sz,4px);height:var(--sz,4px);border-radius:50%;background:#f4fbff;box-shadow:0 0 6px rgba(190,226,255,.9);opacity:0;animation:citySnowFall var(--dur,5s) linear var(--delay,0s) infinite}
-  .city-heading.has-snow .city-snow::after{content:'';position:absolute;left:3%;right:3%;bottom:1px;height:10px;border-radius:50% 50% 10px 10px/100% 100% 5px 5px;background:linear-gradient(180deg,#f5fbff 0%,rgba(222,241,255,.82) 48%,rgba(188,224,255,.2) 100%);box-shadow:0 3px 10px rgba(170,215,255,.35),0 -1px 6px rgba(235,248,255,.45);pointer-events:none}
-  @keyframes citySnowFall{0%{transform:translate3d(0,0,0);opacity:0}14%{opacity:.95}78%{opacity:.8}100%{transform:translate3d(var(--sway,8px),var(--fall,96px),0);opacity:0}}
-}
-@media(max-width:899px) and (prefers-reduced-motion:reduce){
-  .city-heading.has-snow .city-snow i{display:none}
-  .city-heading.has-snow .city-snow::after{display:none}
-}
 </style></head>
 <body>
 <div id="geoModal" style="display:none">
@@ -937,11 +922,11 @@ worldwide</small></div>
     </button>
     <button class="icoBtn senior-toggle" id="seniorToggle" type="button" aria-pressed="false"><b aria-hidden="true">Aa</b><span id="seniorLabel">Senior mode</span></button>
     <button class="icoBtn" id="weatherLegendBtn" title="Weather phenomena" data-i18n-title="weatherLegend">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10"/><path d="M7 9h10"/><path d="M7 14h10"/><path d="M7 19h10"/><circle cx="4" cy="4" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="9" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="14" r=".8" fill="currentColor" stroke="none"/><circle cx="4" cy="19" r=".8" fill="currentColor" stroke="none"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15.5a4 4 0 0 1 .5-7.97 5.5 5.5 0 0 1 10.3 1.97 3.2 3.2 0 0 1-.4 6"/><path d="m11.8 12.6-2 3.9h2.8l-1 3.1 3.1-4.4h-2.7l1-2.6Z"/><path d="M6 17.2c-.9 1.1-.9 2 0 2.9.9-.9.9-1.8 0-2.9Z"/></svg>
       <span class="icoLbl" data-i18n="weatherLegend">Weather phenomena</span>
     </button>
     <button class="icoBtn" id="legalBtn" title="Privacy Policy" data-i18n-title="privacyTitle" aria-label="Privacy Policy and SunCalc license">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M8 12h8M8 16h8"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M8 12h8M8 16h8"/></svg>
       <span class="icoLbl" data-i18n="privacyTitle">Privacy Policy</span>
     </button>
     <a class="icoBtn playBtn" id="installBtn" href="https://play.google.com/store/apps/details?id=com.github.isusloff22_source.yasno_weather" target="_blank" rel="noopener noreferrer" hidden>
@@ -1013,7 +998,7 @@ worldwide</small></div>
   <main id="main">
     <section class="hero reveal" style="--d:.08s">
       <div>
-        <div class="city-heading"><h1 class="hcity" id="cityName">—</h1><button id="favoriteToggle" class="icoBtn" type="button" hidden aria-label="Add to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg></button><span class="city-snow" id="citySnow" aria-hidden="true"></span></div>
+        <div class="city-heading"><h1 class="hcity" id="cityName">—</h1><button id="favoriteToggle" class="icoBtn" type="button" hidden aria-label="Add to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"/></svg></button></div>
         <div class="hsub" id="citySub"></div>
         <p class="hdesc" id="condText">—</p>
         <div class="hrow">
@@ -1159,7 +1144,7 @@ worldwide</small></div>
         <div class="metric-body"><div class="metric-main">
         <div class="c-big" id="uvVal">--</div>
         <div class="c-sub" id="uvLbl">—</div>
-        <div class="uvscale"><b id="uvDot"></b></div>
+        <div class="metric-range uv" id="uvScale" role="img" aria-label="UV index from 0 to 11"><i id="uvDot"></i></div>
         <div class="hrow2"><span data-i18n="solarRad">Solar radiation</span><b id="solarVal">--</b></div>
         </div></div>
       </div>
@@ -1179,7 +1164,7 @@ worldwide</small></div>
         <div class="metric-body"><div class="metric-main">
         <div class="c-big" id="visVal">--</div>
         <div class="c-sub" id="visLbl">—</div>
-        <div class="sunpct"><div id="sunBar"></div></div>
+        <div class="metric-range cloudcover" id="sunScale" role="img" aria-label="Cloud cover from 0 to 100 percent"><i></i></div>
         <div class="hrow2"><span data-i18n="clear">Clear sky</span><b id="sunPct">--%</b></div>
         </div></div>
       </div>
@@ -1243,7 +1228,7 @@ worldwide</small></div>
 'use strict';
 // APP_UPDATE_START
 // Build stamp: embedded with this HTML, never replaced by the server version.
-const APP_VERSION='2026.12.30.1';
+const APP_VERSION='2027.01.02.1';
 const APP_UPDATE_LABELS={
  en:['Updates','Check for updates','Apply now','Close','Checking…','Could not check. Connect to the internet and try again.','You have the latest version','Update ready. It will apply after all app windows are closed, or you can apply it now.','YASNO updated','Version','What’s new','Updating…','Could not apply. Try again.','An update is downloading. Check again shortly.','Not checked yet','Permanent updates button, background checks and release notes. No forced restart while viewing the forecast.'],
  ru:['Обновления','Проверить обновления','Применить сейчас','Понятно','Проверяем…','Не удалось проверить. Подключитесь к интернету и попробуйте ещё раз.','Установлена последняя версия','Обновление готово. Применится после закрытия всех окон приложения; можно применить сейчас.','YASNO обновлён','Версия','Что нового','Обновление…','Не удалось применить. Попробуйте ещё раз.','Обновление загружается. Проверьте чуть позже.','Проверка ещё не выполнялась','Постоянная кнопка обновлений, фоновая проверка и список изменений. Без внезапной перезагрузки прогноза.'],
@@ -1282,19 +1267,19 @@ tr:'• Kartlardaki yeni ölçütler: 24 saatlik en yüksek rüzgâr hamlesi, ı
 };
 // Embed the matching UPDATES.md entry for offline use and its translations.
 const openReleaseNotes={
-  "en": "• Home-screen widget: a live multi-layer atmosphere (morning, day, evening, night) with weather effects — sun glow, stars, rain, snow, frost and storm — plus exact vector weather icons from the app. One centred “Open full app” button; the card itself is not clickable.\n• Visibility units in Settings: kilometres or miles, placed right after Pressure. The choice is saved on the device and applied instantly.\n• Blocked location now shows a short universal notice and immediately opens App info; after permission is granted, returning to the app requests the location at once.\n• Audit fixes: About shows the current app version and a working Google Play link, the Google Play review button is available, widget and notification-panel switches update immediately, and the interface wording is consistent.",
-  "ru": "• Виджет на рабочем столе: живая многослойная атмосфера (утро, день, вечер, ночь) с эффектами погоды — солнечное свечение, звёзды, дождь, снег, мороз и гроза — и точные векторные иконки погоды из приложения. Одна жёлтая кнопка «Открыть полностью» по центру; фон карточки не кликабельный.\n• Единицы видимости в настройках: километры или мили, сразу после «Давления». Выбор сохраняется на устройстве и применяется мгновенно.\n• При запрещённой геолокации показывается короткое универсальное уведомление и сразу открывается экран «О приложении»; после выдачи разрешения при возврате в приложение местоположение запрашивается сразу.\n• Исправления аудита: в «О приложении» отображается актуальная версия и рабочая ссылка Google Play, кнопка отзыва в Google Play доступна, переключатели виджета и панели уведомлений обновляются сразу, а формулировки интерфейса согласованы.",
-  "es": "• Widget en la pantalla de inicio: atmósfera viva por capas (mañana, día, tarde, noche) con efectos meteorológicos — sol, estrellas, lluvia, nieve, escarcha y tormenta — e iconos vectoriales exactos de la app. Un botón central «Abrir aplicación completa»; el fondo de la tarjeta no es pulsable.\n• Unidades de visibilidad en Ajustes: kilómetros o millas, justo después de Presión. La elección se guarda en el dispositivo y se aplica al instante.\n• Si la ubicación está bloqueada, aparece un aviso breve universal y se abre Información de la app; al conceder el permiso, al volver se solicita la ubicación de inmediato.\n• Correcciones de auditoría: Acerca de muestra la versión actual y un enlace funcional a Google Play, el botón de reseñas está disponible, los interruptores del widget y del panel de notificaciones se actualizan al instante y los textos de la interfaz son coherentes.",
-  "pt": "• Widget na tela inicial: atmosfera viva em camadas (manhã, dia, tarde, noite) com efeitos do tempo — sol, estrelas, chuva, neve, geada e tempestade — e ícones vetoriais exatos do app. Um botão central «Abrir aplicativo completo»; o fundo do cartão não é clicável.\n• Unidades de visibilidade nas configurações: quilômetros ou milhas, logo após Pressão. A escolha é salva no dispositivo e aplicada na hora.\n• Com a localização bloqueada, aparece um aviso curto universal e as Informações do app abrem imediatamente; ao conceder a permissão, ao voltar o local é solicitado na hora.\n• Correções da auditoria: Sobre mostra a versão atual e um link funcional do Google Play, o botão de avaliação está disponível, os interruptores do widget e do painel de notificações atualizam na hora e os textos da interface são consistentes.",
-  "de": "• Startbildschirm-Widget: lebendige mehrschichtige Atmosphäre (Morgen, Tag, Abend, Nacht) mit Wettereffekten — Sonnenglanz, Sterne, Regen, Schnee, Frost und Gewitter — und exakten Vektor-Wettersymbolen aus der App. Eine zentrierte Schaltfläche „Vollständige App öffnen“; der Kartenhintergrund ist nicht anklickbar.\n• Sichtweiten-Einheiten in den Einstellungen: Kilometer oder Meilen, direkt nach „Luftdruck“. Die Auswahl wird auf dem Gerät gespeichert und sofort angewendet.\n• Bei blockiertem Standort erscheint ein kurzer universeller Hinweis und die App-Info öffnet sofort; nach erteilter Berechtigung wird der Standort beim Zurückkehren unmittelbar abgefragt.\n• Audit-Korrekturen: „Über“ zeigt die aktuelle App-Version und einen funktionierenden Google-Play-Link, die Google-Play-Bewertung ist verfügbar, Widget- und Benachrichtigungsschalter aktualisieren sofort, und die Oberflächentexte sind einheitlich.",
-  "fr": "• Widget d’écran d’accueil : atmosphère vivante multicouche (matin, jour, soir, nuit) avec effets météo — soleil, étoiles, pluie, neige, givre et orage — et icônes vectorielles exactes de l’application. Un bouton centré « Ouvrir l’application complète » ; le fond de la carte n’est pas cliquable.\n• Unités de visibilité dans les réglages : kilomètres ou miles, juste après Pression. Le choix est enregistré sur l’appareil et appliqué instantanément.\n• Si la position est bloquée, un court avis universel s’affiche et les infos de l’application s’ouvrent aussitôt ; après autorisation, la position est demandée dès le retour.\n• Corrections d’audit : À propos affiche la version actuelle et un lien Google Play fonctionnel, le bouton d’avis Google Play est disponible, les interrupteurs du widget et du volet de notifications réagissent immédiatement, et les textes de l’interface sont cohérents.",
-  "it": "• Widget nella schermata Home: atmosfera viva a più livelli (mattina, giorno, sera, notte) con effetti meteo — sole, stelle, pioggia, neve, brina e temporale — e icone vettoriali esatte dell’app. Un pulsante centrale «Apri app completa»; lo sfondo della scheda non è cliccabile.\n• Unità di visibilità nelle impostazioni: chilometri o miglia, subito dopo Pressione. La scelta viene salvata sul dispositivo e applicata all’istante.\n• Con la posizione bloccata appare un breve avviso universale e si aprono subito le Informazioni app; dopo aver concesso il permesso, al ritorno la posizione viene richiesta immediatamente.\n• Correzioni dell’audit: Informazioni mostra la versione attuale e un link Google Play funzionante, il pulsante recensioni è disponibile, gli interruttori di widget e pannello notifiche si aggiornano subito e i testi dell’interfaccia sono coerenti.",
-  "ja": "• ホーム画面ウィジェット：朝・昼・夕・夜の多層的な空に、太陽の光、星、雨、雪、霜、雷雨などの天気効果を重ね、アプリと同じ正確なベクター天気アイコンを表示します。中央に「完全版を開く」ボタンが1つだけあり、カード背景はクリックできません。\n• 設定に視程の単位を追加：気圧のすぐ後にキロメートルまたはマイル。選択は端末に保存され、すぐに反映されます。\n• 位置情報がブロックされている場合は短い共通の通知を表示してアプリ情報をすぐ開きます。許可後に戻ると位置情報をすぐに取得します。\n• 監査の修正：アプリ情報に現在のバージョンと有効な Google Play リンクを表示し、Google Play のレビューボタンを利用可能にし、ウィジェットと通知パネルのスイッチを即時反映し、インターフェースの文言を統一しました。",
-  "ko": "• 홈 화면 위젯: 아침·낮·저녁·밤의 다층 대기와 햇빛, 별, 비, 눈, 서리, 폭풍 효과, 앱과 동일한 정확한 벡터 날씨 아이콘을 표시합니다. 중앙에 «전체 앱 열기» 버튼 하나만 있으며 카드 배경은 클릭할 수 없습니다.\n• 설정에 가시거리 단위 추가: 기압 바로 뒤에 킬로미터 또는 마일. 선택은 기기에 저장되고 즉시 적용됩니다.\n• 위치가 차단되면 짧은 공통 안내를 표시하고 앱 정보를 즉시 엽니다. 권한을 허용한 뒤 돌아오면 위치를 바로 요청합니다.\n• 감사 수정: 앱 정보에 현재 버전과 작동하는 Google Play 링크를 표시하고, Google Play 리뷰 버튼을 사용할 수 있게 했으며, 위젯과 알림 패널 스위치가 즉시 반영되고, 인터페이스 문구를 일관되게 정리했습니다.",
-  "hi": "• होम स्क्रीन विजेट: सुबह, दिन, शाम और रात का बहुस्तरीय वातावरण, धूप, तारे, बारिश, बर्फ, पाला और तूफ़ान के प्रभाव तथा ऐप जैसे सटीक वेक्टर मौसम आइकन। बीच में केवल एक «पूरा ऐप खोलें» बटन; कार्ड की पृष्ठभूमि क्लिक करने योग्य नहीं है।\n• सेटिंग में दृश्यता इकाइयाँ: दबाव के ठीक बाद किलोमीटर या मील। चयन डिवाइस पर सहेजा जाता है और तुरंत लागू होता है।\n• स्थान अवरुद्ध होने पर छोटी सार्वभौमिक सूचना दिखती है और ऐप जानकारी तुरंत खुलती है; अनुमति देने के बाद वापस आने पर स्थान तुरंत माँगा जाता है।\n• ऑडिट सुधार: ऐप जानकारी में वर्तमान संस्करण और काम करने वाला Google Play लिंक, Google Play समीक्षा बटन उपलब्ध, विजेट और सूचना पैनल स्विच तुरंत अपडेट, और इंटरफ़ेस के शब्द एकरूप।",
-  "id": "• Widget layar utama: atmosfer berlapis yang hidup (pagi, siang, sore, malam) dengan efek cuaca — sinar matahari, bintang, hujan, salju, embun beku, dan badai — serta ikon cuaca vektor yang sama persis dengan aplikasi. Satu tombol «Buka aplikasi lengkap» di tengah; latar kartu tidak dapat diklik.\n• Satuan jarak pandang di Pengaturan: kilometer atau mil, tepat setelah Tekanan. Pilihan disimpan di perangkat dan langsung diterapkan.\n• Saat lokasi diblokir, pemberitahuan singkat universal muncul dan Info aplikasi langsung terbuka; setelah izin diberikan, lokasi langsung diminta saat kembali.\n• Perbaikan audit: Info aplikasi menampilkan versi saat ini dan tautan Google Play yang berfungsi, tombol ulasan Google Play tersedia, sakelar widget dan panel notifikasi langsung diperbarui, dan istilah antarmuka konsisten.",
-  "ar": "• ودجة الشاشة الرئيسية: أجواء حية متعددة الطبقات (صباح، نهار، مساء، ليل) مع تأثيرات الطقس — ضوء الشمس والنجوم والمطر والثلج والصقيع والعاصفة — وأيقونات طقس متجهية مطابقة للتطبيق. زر واحد في الوسط «فتح التطبيق الكامل»؛ خلفية البطاقة غير قابلة للنقر.\n• وحدات مسافة الرؤية في الإعدادات: كيلومترات أو أميال، مباشرة بعد الضغط. يُحفظ الاختيار على الجهاز ويُطبّق فورًا.\n• عند حظر الموقع تظهر ملاحظة قصيرة عامة وتُفتح معلومات التطبيق فورًا؛ وبعد منح الإذن يُطلب الموقع مباشرة عند العودة.\n• إصلاحات التدقيق: تعرض معلومات التطبيق الإصدار الحالي ورابط Google Play العامل، وزر مراجعة Google Play متاح، وتُحدّث مفاتيح الودجة ولوحة الإشعارات فورًا، وصياغة الواجهة متسقة.",
-  "tr": "• Ana ekran widget’ı: sabah, gündüz, akşam ve gece için çok katmanlı canlı atmosfer; güneş ışığı, yıldızlar, yağmur, kar, kırağı ve fırtına efektleri ile uygulamayla aynı vektör hava durumu simgeleri. Ortada tek bir «Tam uygulamayı aç» düğmesi var; kart arka planı tıklanamaz.\n• Ayarlarda görüş birimi: Basınç’tan hemen sonra kilometre veya mil. Seçim cihazda saklanır ve anında uygulanır.\n• Konum engelliyse kısa ve evrensel bir bildirim gösterilir, uygulama bilgileri hemen açılır; izin verildikten sonra geri dönüldüğünde konum anında istenir.\n• Denetim düzeltmeleri: Uygulama hakkında güncel sürüm ve çalışan Google Play bağlantısı gösterilir, Google Play yorum düğmesi kullanılabilir, widget ve bildirim paneli anahtarları anında güncellenir ve arayüz ifadeleri tutarlıdır."
+  "en": "• City heading: the decorative white snowdrift and 12 snowflakes are removed; only real weather snow on the background remains.\n• All four metric scales (precipitation, pressure, UV index, cloud cover and visibility) share one look: the same bar thickness and rounding and a white indicator dot; the formulas are unchanged.\n• Forecast and Lunar calendar day labels in 13 languages: Today (short weekday), Tomorrow (short weekday) for the city's real weekday, then short weekdays.\n• Settings now has a Help section with four cards: Weather indicators, Weather phenomena, Settings and features, Privacy Policy. Weather phenomena and Privacy Policy moved here from About; Senior mode uses larger text.\n• About: on web — Updates, Share app, review on Google Play and Report a problem; on Android — About the app with the installed version, Share app, review and Report a problem. Android also shows a one-time notification when a new version appears on Google Play.",
+  "ru": "• Заголовок города: декоративный белый сугроб и 12 снежинок убраны; остаётся только настоящий погодный снег на фоне.\n• Все четыре шкалы показателей (осадки, давление, УФ-индекс, облачность и видимость) оформлены одинаково: одна толщина и скругление полосы, белая точка-указатель; формулы расчёта не изменились.\n• Подписи дней в прогнозе и лунном календаре на 13 языках: «Сегодня (краткий день недели)» и «Завтра (краткий день недели)» по реальному дню недели города, далее — краткие дни недели.\n• В настройках появился раздел «Справка» с четырьмя карточками: «Показатели погоды», «Явления погоды», «Настройки и возможности», «Политика конфиденциальности». «Явления погоды» и «Политика конфиденциальности» перенесены сюда из «О приложении»; в режиме для старших шрифт крупнее.\n• «О приложении»: в веб-версии — обновления, «Поделиться приложением», отзыв в Google Play и сообщение о проблеме; в Android — «О приложении» с установленной версией, «Поделиться приложением», отзыв и сообщение о проблеме. В Android также приходит одноразовое уведомление о новой версии в Google Play.",
+  "es": "• Encabezado de la ciudad: se eliminan el montículo de nieve decorativo y las 12 nevadas; solo queda la nieve real del tiempo en el fondo.\n• Las cuatro escalas (precipitación, presión, índice UV, nubosidad y visibilidad) tienen el mismo aspecto: igual grosor y redondeo de la barra y punto indicador blanco; las fórmulas no cambian.\n• Etiquetas de días en el pronóstico y el calendario lunar en 13 idiomas: Hoy (día corto), Mañana (día corto) según el día real de la ciudad y luego días cortos.\n• Ajustes tiene una sección Ayuda con cuatro tarjetas: Indicadores del tiempo, Fenómenos meteorológicos, Ajustes y funciones, Política de privacidad. Fenómenos meteorológicos y Política de privacidad pasan de Acerca de a Ayuda; en modo Senior el texto es mayor.\n• Acerca de: en la versión web — Actualizaciones, Compartir aplicación, reseña en Google Play e Informar de un problema; en Android — Acerca de la aplicación con la versión instalada, Compartir aplicación, reseña e Informar de un problema. Android además muestra un aviso único cuando sale una nueva versión en Google Play.",
+  "pt": "• Cabeçalho da cidade: o monte de neve decorativo e os 12 flocos foram removidos; fica apenas a neve real do tempo no fundo.\n• As quatro escalas (precipitação, pressão, índice UV, nebulosidade e visibilidade) têm o mesmo visual: mesma espessura e arredondamento da barra e ponto indicador branco; as fórmulas não mudam.\n• Rótulos de dias na previsão e no calendário lunar em 13 idiomas: Hoje (dia curto), Amanhã (dia curto) pelo dia real da cidade e depois dias curtos.\n• As configurações têm uma seção Ajuda com quatro cartões: Indicadores do tempo, Fenômenos do tempo, Configurações e recursos, Política de Privacidade. Fenômenos do tempo e Política de Privacidade saíram de Sobre para Ajuda; no modo Sênior o texto é maior.\n• Sobre: na versão web — Atualizações, Compartilhar aplicativo, avaliação no Google Play e Relatar um problema; no Android — Sobre o aplicativo com a versão instalada, Compartilhar aplicativo, avaliação e Relatar um problema. O Android também mostra um aviso único quando há nova versão no Google Play.",
+  "de": "• Stadtüberschrift: Die dekorative Schneewehe und 12 Schneeflocken wurden entfernt; nur echter Wetterschnee im Hintergrund bleibt.\n• Alle vier Skalen (Niederschlag, Luftdruck, UV-Index, Bewölkung und Sichtweite) sehen gleich aus: gleiche Balkendicke und Rundung sowie ein weißer Indikatorpunkt; die Formeln bleiben unverändert.\n• Tagesbeschriftungen in Vorhersage und Mondkalender in 13 Sprachen: Heute (kurzer Wochentag), Morgen (kurzer Wochentag) nach dem echten Wochentag der Stadt, danach kurze Wochentage.\n• Die Einstellungen haben einen Hilfe-Bereich mit vier Karten: Wetterindikatoren, Wetterphänomene, Einstellungen und Funktionen, Datenschutzerklärung. Wetterphänomene und Datenschutzerklärung wechseln von Über zu Hilfe; im Senior-Modus ist der Text größer.\n• Über: im Web — Updates, App teilen, Bewertung bei Google Play und Problem melden; auf Android — Über die App mit der installierten Version, App teilen, Bewertung und Problem melden. Android zeigt zudem einen einmaligen Hinweis, wenn eine neue Version bei Google Play erscheint.",
+  "fr": "• En-tête de ville : le congère décorative et les 12 flocons sont supprimés ; seule la vraie neige météo reste en arrière-plan.\n• Les quatre échelles (précipitations, pression, indice UV, nébulosité et visibilité) ont le même aspect : même épaisseur et arrondi de la barre, point indicateur blanc ; les formules restent inchangées.\n• Libellés des jours dans les prévisions et le calendrier lunaire en 13 langues : Aujourd’hui (jour court), Demain (jour court) selon le vrai jour de la ville, puis jours courts.\n• Les réglages ont une section Aide avec quatre cartes : Indicateurs météo, Phénomènes météo, Paramètres et fonctions, Politique de confidentialité. Phénomènes météo et Politique de confidentialité passent de À propos à Aide ; en mode Senior le texte est plus grand.\n• À propos : sur le web — Mises à jour, Partager l’application, avis sur Google Play et Signaler un problème ; sur Android — À propos de l’application avec la version installée, Partager l’application, avis et Signaler un problème. Android affiche aussi un avis unique lorsqu’une nouvelle version arrive sur Google Play.",
+  "it": "• Intestazione città: rimossi il cumulo di neve decorativo e i 12 fiocchi; resta solo la neve reale del meteo sullo sfondo.\n• Le quattro scale (precipitazioni, pressione, indice UV, nuvolosità e visibilità) hanno lo stesso aspetto: stesso spessore e arrotondamento della barra e punto indicatore bianco; le formule non cambiano.\n• Etichette dei giorni nelle previsioni e nel calendario lunare in 13 lingue: Oggi (giorno breve), Domani (giorno breve) in base al vero giorno della città, poi giorni brevi.\n• Le impostazioni hanno una sezione Guida con quattro schede: Indicatori meteo, Fenomeni meteo, Impostazioni e funzioni, Informativa sulla privacy. Fenomeni meteo e Informativa sulla privacy passano da Info a Guida; in modalità Senior il testo è più grande.\n• Info: sul web — Aggiornamenti, Condividi app, recensione su Google Play e Segnala un problema; su Android — Informazioni sull’app con la versione installata, Condividi app, recensione e Segnala un problema. Android mostra anche un avviso unico quando arriva una nuova versione su Google Play.",
+  "ja": "• 都市見出し：装飾の雪だまりと12個の雪の結晶を削除し、背景の実際の天気の雪だけを残しました。\n• 4つのスケール（降水量、気圧、UV指数、雲量と視程）を統一：同じ太さと丸みのバー、白いインジケータードット。計算式は変更ありません。\n• 予報と月暦の日付ラベルを13言語で統一：「今日（短い曜日）」「明日（短い曜日）」は都市の実際の曜日、その後は短い曜日。\n• 設定に4つのカードがある「ヘルプ」を追加：天気の指標、天気現象、設定と機能、プライバシーポリシー。天気現象とプライバシーポリシーはアプリ情報から移動。シニアモードでは文字が大きくなります。\n• アプリ情報：Webでは更新、アプリを共有、Google Playでレビュー、問題を報告。Androidではアプリ情報（インストール版）、アプリを共有、レビュー、問題を報告。AndroidではGoogle Playに新しいバージョンがあると一度だけ通知します。",
+  "ko": "• 도시 제목: 장식용 흰 눈더미와 눈송이 12개를 제거하고 배경의 실제 날씨 눈만 남겼습니다.\n• 네 가지 눈금(강수량, 기압, 자외선 지수, 구름량과 가시거리)을 같은 모양으로 통일했습니다. 막대 두께와 둥근 정도가 같고 흰색 표시 점을 사용하며 계산식은 그대로입니다.\n• 예보와 월력의 요일 표시를 13개 언어로 통일: 도시의 실제 요일을 기준으로 「오늘 (짧은 요일)」, 「내일 (짧은 요일)」, 이후 짧은 요일.\n• 설정에 카드 네 개가 있는 도움말 구역을 추가했습니다: 날씨 지표, 날씨 현상, 설정 및 기능, 개인정보 처리방침. 날씨 현상과 개인정보 처리방침은 앱 정보에서 옮겼으며, 시니어 모드에서는 글자가 더 큽니다.\n• 앱 정보: 웹에서는 업데이트, 앱 공유, Google Play 리뷰, 문제 신고. Android에서는 설치된 버전이 표시되는 앱 정보, 앱 공유, 리뷰, 문제 신고. Android에서는 Google Play에 새 버전이 나오면 한 번만 알려 줍니다.",
+  "hi": "• शहर शीर्षक: सजावटी सफ़ेद बर्फ़ का ढेर और 12 बर्फ़ के टुकड़े हटाए गए; पृष्ठभूमि में केवल असली मौसम की बर्फ़ रहती है।\n• चारों मापदंड स्केल (वर्षा, दबाव, UV सूचकांक, बादल और दृश्यता) एक जैसे: बार की समान मोटाई और गोलाई तथा सफ़ेद संकेतक बिंदु; सूत्र अपरिवर्तित हैं।\n• पूर्वानुमान और चंद्र कैलेंडर में दिन के लेबल 13 भाषाओं में: शहर के असली दिन के अनुसार आज (संक्षिप्त दिन), कल (संक्षिप्त दिन), फिर संक्षिप्त दिन।\n• सेटिंग में चार कार्ड वाला सहायता भाग जोड़ा गया: मौसम संकेतक, मौसम परिघटनाएँ, सेटिंग और सुविधाएँ, गोपनीयता नीति। मौसम परिघटनाएँ और गोपनीयता नीति ऐप जानकारी से यहाँ आए; सीनियर मोड में अक्षर बड़े होते हैं।\n• ऐप जानकारी: वेब पर — अपडेट, ऐप साझा करें, Google Play पर समीक्षा और समस्या बताएँ; Android पर — इंस्टॉल संस्करण के साथ ऐप के बारे में, ऐप साझा करें, समीक्षा और समस्या बताएँ। Android में Google Play पर नया संस्करण आने पर एक बार सूचना भी दिखती है।",
+  "id": "• Judul kota: tumpukan salju dekoratif dan 12 keping salju dihapus; hanya salju cuaca asli di latar belakang yang tersisa.\n• Keempat skala (curah hujan, tekanan, indeks UV, tutupan awan dan jarak pandang) tampil sama: ketebalan dan lengkungan batang sama serta titik penunjuk putih; rumus tidak berubah.\n• Label hari di prakiraan dan kalender bulan dalam 13 bahasa: Hari ini (hari singkat), Besok (hari singkat) sesuai hari asli kota, lalu hari singkat.\n• Pengaturan memiliki bagian Bantuan dengan empat kartu: Indikator cuaca, Fenomena cuaca, Pengaturan dan fitur, Kebijakan Privasi. Fenomena cuaca dan Kebijakan Privasi dipindahkan dari Tentang ke Bantuan; di mode Senior teks lebih besar.\n• Tentang: di web — Pembaruan, Bagikan aplikasi, ulasan di Google Play, dan Laporkan masalah; di Android — Tentang aplikasi dengan versi terpasang, Bagikan aplikasi, ulasan, dan Laporkan masalah. Android juga menampilkan pemberitahuan sekali saat versi baru muncul di Google Play.",
+  "ar": "• عنوان المدينة: أُزيل تراكم الثلج الزخرفي و12 ندفة ثلجية؛ ولم يبقَ إلا ثلج الطقس الحقيقي في الخلفية.\n• المقاييس الأربعة (الهطول، الضغط، مؤشر الأشعة فوق البنفسجية، الغيوم والرؤية) بمظهر واحد: سماكة الشريط واستدارته متطابقة ونقطة مؤشر بيضاء؛ والمعادلات دون تغيير.\n• تسميات الأيام في التوقعات والتقويم القمري بـ13 لغة: اليوم (اليوم المختصر)، غدًا (اليوم المختصر) بحسب اليوم الفعلي للمدينة، ثم الأيام المختصرة.\n• في الإعدادات قسم مساعدة بأربع بطاقات: مؤشرات الطقس، ظواهر الطقس، الإعدادات والميزات، سياسة الخصوصية. نُقلت ظواهر الطقس وسياسة الخصوصية من حول التطبيق إلى المساعدة؛ وفي وضع كبار السن الخط أكبر.\n• حول التطبيق: على الويب — التحديثات، مشاركة التطبيق، مراجعة على Google Play والإبلاغ عن مشكلة؛ على Android — حول التطبيق مع الإصدار المثبت، مشاركة التطبيق، مراجعة والإبلاغ عن مشكلة. كما يعرض Android إشعارًا مرة واحدة عند توفر إصدار جديد على Google Play.",
+  "tr": "• Şehir başlığı: dekoratif beyaz kar yığını ve 12 kar tanesi kaldırıldı; arka planda yalnızca gerçek hava durumu karı kalıyor.\n• Dört ölçek (yağış, basınç, UV indeksi, bulutluluk ve görüş mesafesi) aynı görünümde: çubuk kalınlığı ve yuvarlaklığı aynı, beyaz gösterge noktası; formüller değişmedi.\n• Tahmin ve ay takvimi gün etiketleri 13 dilde: şehrin gerçek gününe göre Bugün (kısa gün), Yarın (kısa gün), sonra kısa günler.\n• Ayarlarda dört kartlı bir Yardım bölümü var: Hava göstergeleri, Hava olayları, Ayarlar ve özellikler, Gizlilik Politikası. Hava olayları ve Gizlilik Politikası Hakkında’dan Yardım’a taşındı; Kıdemli modda yazılar daha büyük.\n• Hakkında: web’de — Güncellemeler, Uygulamayı paylaş, Google Play’de yorum ve Sorun bildir; Android’de — yüklü sürümle Uygulama hakkında, Uygulamayı paylaş, yorum ve Sorun bildir. Android ayrıca Google Play’de yeni sürüm çıkınca bir kez bildirim gösterir."
 };
 async function loadOpenReleaseNotes(){
  if(LANG!=='ru'||!navigator.onLine)return;
@@ -5113,8 +5098,14 @@ function setTimeFormat(format){
   if(state.data&&state.place)renderAll(state.data,state.place);
 }
 function cap(s){ return s?s[0].toUpperCase()+s.slice(1):s; }
-function dayName(iso,i){ if(i===0&&iso===cityDateStr(0)) return t('today'); if(i===1&&iso===cityDateStr(1)) return t('tomorrow');
-  try{ return new Date(String(iso).slice(0,10)+'T12:00:00Z').toLocaleDateString(LANG,{weekday:'short',timeZone:'UTC'}); }catch(e){ return iso; } }
+function dayName(iso,i){
+  const ds=String(iso).slice(0,10);
+  let wd=ds;
+  try{ wd=cap(new Date(ds+'T12:00:00Z').toLocaleDateString(LANG,{weekday:'short',timeZone:'UTC'})); }catch(e){}
+  if(ds===cityDateStr(0)) return `${t('today')} (${wd})`;
+  if(ds===cityDateStr(1)) return `${t('tomorrow')} (${wd})`;
+  return wd;
+}
 function dateShort(iso){ try{ return new Date(String(iso).slice(0,10)+'T12:00:00Z').toLocaleDateString(LANG,{day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ return iso; } }
 function windDirName(deg){ return dirsArr()[Math.round(deg/22.5)%16]; }
 function uvInfo(v){ let l=0; for(const [th,i] of UV){ if(v>=th) l=i; } return t('uvL'+(l+1)); }
@@ -5173,34 +5164,6 @@ function updateCacheAge(){
  const age=Math.max(0,Math.floor((Date.now()-state.lastWeatherAt)/60000));
  $('#cacheNotice time').textContent=fmt(age)+' '+t('minShort');
 }
-function syncCitySnow(){
-  const row=document.querySelector('.city-heading'), title=document.getElementById('cityName');
-  if(!row||!title) return;
-  const narrow=typeof window.matchMedia==='function'?window.matchMedia('(max-width:899px)').matches:true;
-  const head=title.querySelector('.geoHead'), city=title.querySelector('.geoCity');
-  let two=false;
-  if(narrow&&head&&city){
-    const a=head.getBoundingClientRect(), b=city.getBoundingClientRect();
-    two=b.top-a.top>4;
-  }
-  const box=document.getElementById('citySnow');
-  if(box&&two){
-    if(box.children.length!==12){
-      box.replaceChildren();
-      for(let i=0;i<12;i++){
-        const f=document.createElement('i');
-        f.style.setProperty('--x',(((i+.5)/12)*100).toFixed(2)+'%');
-        f.style.setProperty('--sz',[4.6,3.8,3,4.2,3.4][i%5]+'px');
-        f.style.setProperty('--dur',(4.2+(i%4)*.55).toFixed(2)+'s');
-        f.style.setProperty('--delay',(-(i*0.63)).toFixed(2)+'s');
-        f.style.setProperty('--sway',((i%2?1:-1)*(6+(i%4)*2))+'px');
-        box.appendChild(f);
-      }
-    }
-    box.style.setProperty('--fall',Math.max(56,row.offsetHeight+12)+'px');
-  }
-  row.classList.toggle('has-snow',!!two);
-}
 function renderAll(data,place){
   displayedHour=clockKey(data);
   const today=displayedHour.slice(0,10),offset=data.daily.time.indexOf(today);
@@ -5252,7 +5215,6 @@ function renderAll(data,place){
       $('#cityName').textContent=primary;
     }
     fitCityTitle();
-    syncCitySnow();
     const sub=(LANG==='en' ? [place.adminEn||place.admin,place.countryEn||place.country] : [place.admin,place.country]).filter(Boolean).join(' · ');
     let subHtml=`<span>${flag(place.cc)}</span><span>${esc(sub)||t('coords')+': '+(+place.lat).toFixed(2)+'°, '+(+place.lon).toFixed(2)+'°'}</span>`;
     if(place.geo) subHtml+=`<span title="GPS">📍 ${(+place.lat).toFixed(2)}°, ${(+place.lon).toFixed(2)}°</span>`;
@@ -5456,8 +5418,7 @@ function renderMoon(){
   for(let i=0;i<7;i++){
     const ds=cityDateStr(i);
     const m=i===0?mi:moonInfo(new Date(cityWallTimeMs(ds+'T12:00:00',state.data?.timezone||state.place?.tz||'UTC')));
-    let wd;
-    try{ wd=(i===0)?t('today'):new Date(ds+'T00:00:00Z').toLocaleDateString(LANG,{weekday:'short',timeZone:'UTC'}); }catch(e){ wd=ds; }
+    const wd=dayName(ds,i);
     h+=`<div class="mday"><span class="mw">${wd}</span>${moonSVG(m.ph,false,south)}<span class="mi">${m.illum}%</span></div>`;
   }
   $('#moonStrip').innerHTML=h;
@@ -5577,8 +5538,7 @@ function renderDetails(data){
   const uvNow=jNow>=0?h.uv_index?.[jNow]:null;
   animNum($('#uvVal'),uvNow,fmt1);
   $('#uvLbl').textContent=uvNow==null?'—':uvInfo(uvNow)+(d.uv_index_max[0]>uvNow+1?` · ${t('toNoon')} ${fmt1(d.uv_index_max[0])}`:'');
-  $('#uvDot').style.left=Math.min(uvNow/11*100,100)+'%';
-  $('#uvDot').style.visibility=uvNow==null?'hidden':'visible';
+  setRange('uvScale',Number.isFinite(uvNow)?uvNow/11:NaN);
   const rad=jNow>=0?(h.shortwave_radiation||[])[jNow]:null;
   animNum($('#solarVal'),rad,v=>Number.isFinite(v)?fmt(v)+' '+t('wm2'):'—');
 
@@ -5610,7 +5570,7 @@ function renderDetails(data){
   }
   const sunPct=Number.isFinite(c.cloud_cover)?Math.max(0,Math.min(100,c.cloud_cover)):null;
   animNum($('#sunPct'),sunPct,v=>Number.isFinite(v)?fmt(v)+'%':'—');
-  $('#sunBar').style.width=(sunPct===null?0:sunPct)+'%';
+  setRange('sunScale',Number.isFinite(sunPct)?sunPct/100:NaN);
 
   renderAQ();
 }

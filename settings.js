@@ -9,13 +9,22 @@ let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=n
  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="miter" d="M10 2h4v3l1.54.64 2.12-2.13 2.83 2.83-2.13 2.12L19 10h3v4h-3l-.64 1.54 2.13 2.12-2.83 2.83-2.12-2.13L14 19v3h-4v-3l-1.54-.64-2.12 2.13-2.83-2.83 2.13-2.12L5 14H2v-4h3l.64-1.54-2.13-2.12 2.83-2.83 2.12 2.13L10 5Z"/><circle cx="12" cy="12" r="3"/></svg><span data-settings="settings"></span>';
  document.querySelector('.headerControls .icoRow').append(button);
  const modal=document.createElement('dialog');modal.id='settingsModal';modal.setAttribute('aria-labelledby','settingsTitle');
+ const line=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+ const bookIcon=line('<path d="M12 6.5C10.4 5 8.2 4.3 4.5 4.5v13c3.7-.2 5.9.5 7.5 2 1.6-1.5 3.8-2.2 7.5-2v-13c-3.7-.2-5.9.5-7.5 2Z"/><path d="M12 6.5v13"/>');
+ const indicatorsIcon=line('<circle cx="12" cy="8.6" r="3.1"/><path d="M12 2.4v1.5M12 13.3v1.5M5.9 8.6H4.4M19.6 8.6h-1.5M7.7 4.3l1 1.1M16.3 4.3l-1 1.1"/><path d="M4.5 19h15M7.5 17v4M12 17v4M16.5 17v4"/>');
+ const featuresIcon=line('<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>');
  modal.innerHTML=`<div class="settings-head"><h2 id="settingsTitle" data-settings="settings"></h2><button id="settingsClose" type="button">✕</button></div>
  <div class="settings-body">
  <section id="settingsUnits"><h3 data-i18n="units">Units of measurement</h3><div class="settings-field"><span data-settings="temperature"></span><div id="temperatureSlot"></div></div></section>
  <section id="settingsTime"><h3 data-settings="timeFormat"></h3><div class="seg" id="timeFormat" role="group"><button type="button" data-time-format="24" data-settings="time24" aria-pressed="false"></button><button type="button" data-time-format="12" data-settings="time12" aria-pressed="false"></button></div></section>
  <section><h3 data-settings="automation"></h3><label class="settings-field"><span data-settings="interval"></span><select id="refreshInterval" aria-describedby="intervalHint"></select></label><p id="intervalHint" data-settings="intervalHint"></p><button type="button" id="geoPermissionBtn"><span data-settings="permission"></span><b id="geoPermissionStatus" aria-live="polite"></b></button></section>
+ <section id="settingsHelpSection"><h3 class="settings-help-title">${bookIcon}<span data-settings="help"></span></h3><div class="settings-help-grid"><button type="button" class="settings-help-card" id="helpIndicatorsBtn">${indicatorsIcon}<span data-settings="helpIndicators"></span></button><button type="button" class="settings-help-card" id="helpFeaturesBtn">${featuresIcon}<span data-settings="helpFeatures"></span></button></div></section>
  <section id="settingsLinks"><h3 data-settings="links"></h3><div id="settingsResources"></div></section></div>`;
  document.body.append(modal);
+ const helpGrid=modal.querySelector('.settings-help-grid');
+ byId('weatherLegendBtn').classList.add('settings-help-card');
+ byId('legalBtn').classList.add('settings-help-card');
+ helpGrid.append(byId('helpIndicatorsBtn'),byId('weatherLegendBtn'),byId('helpFeaturesBtn'),byId('legalBtn'));
  modal.querySelectorAll('#timeFormat [data-time-format]').forEach(timeButton=>timeButton.addEventListener('click',()=>{
   if(typeof setTimeFormat==='function')setTimeFormat(timeButton.dataset.timeFormat);
  }));
@@ -33,7 +42,7 @@ let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=n
  byId('geoPermissionBtn').insertAdjacentHTML('afterbegin',icon('<path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path id="geoPermissionMark" d=""/>'));
  byId('refreshInterval').previousElementSibling.insertAdjacentHTML('beforebegin',icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'));
  const units=byId('unitsPanel');units.open=true;byId('settingsUnits').append(units);
- byId('settingsResources').append(byId('appUpdatesBtn'),byId('weatherLegendBtn'),byId('legalBtn'),byId('installBtn'));
+ byId('settingsResources').append(byId('appUpdatesBtn'),byId('installBtn'));
  byId('settingsLinks').append(document.querySelector('.feedback-actions'),byId('feedbackEmail'));
  const row=document.querySelector('.headerControls .icoRow');
  row.replaceChildren(languageButton,byId('geo'),button,byId('seniorToggle'),byId('refreshPageBtn'),byId('miniHeaderBtn'));
@@ -54,6 +63,8 @@ let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=n
    else openLegalModal(false);
   });
  },{capture:true}));
+ byId('helpIndicatorsBtn').addEventListener('click',()=>showSettingsTopic('ind',byId('helpIndicatorsBtn')));
+ byId('helpFeaturesBtn').addEventListener('click',()=>showSettingsTopic('feat',byId('helpFeaturesBtn')));
  byId('refreshInterval').addEventListener('change',e=>{
   autoRefreshMinutes=normalRefreshMinutes(e.target.value);
   try{localStorage.setItem('yasno-refresh-minutes',String(autoRefreshMinutes));}catch(err){}
@@ -66,11 +77,7 @@ let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=n
    if(window.YASNO_ANDROID===true){
     if(typeof openNativeAppSettings==='function')openNativeAppSettings();
    }else if(typeof t==='function'){
-    const help=document.getElementById('settingsHelp');
-    settingsHelpOpener=byId('geoPermissionBtn');
-    document.getElementById('settingsHelpTitle').textContent=settingsText('permission');
-    document.getElementById('settingsHelpText').textContent=t('geoDeniedDesc');
-    help.showModal();
+    showSettingsHelpText(settingsText('permission'),t('geoDeniedDesc'),byId('geoPermissionBtn'));
    }
    return;
   }
@@ -80,7 +87,7 @@ let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=n
  mini.innerHTML='<article class="mini-card"><h1 id="miniCity">—</h1><div id="miniIcon" aria-hidden="true"></div><p id="miniCondition">—</p><div id="miniTemperature">—</div><p><span data-i18n="feels">Feels like</span> <b id="miniFeels">—</b></p><p><span data-i18n="wind">Wind</span> <b id="miniWind">—</b></p><p id="miniUpdated" role="status">—</p><div class="mini-actions"><button id="miniFull" type="button" data-settings="full"></button></div></article>';
  document.body.append(mini);byId('miniFull').addEventListener('click',()=>setMiniMode(false));
  const help=document.createElement('dialog');help.id='settingsHelp';help.setAttribute('aria-labelledby','settingsHelpTitle');help.setAttribute('aria-describedby','settingsHelpText');
- help.innerHTML='<div class="settings-head"><h2 id="settingsHelpTitle"></h2><button id="settingsHelpClose" type="button">✕</button></div><div class="settings-body"><p id="settingsHelpText"></p></div>';
+ help.innerHTML='<div class="settings-head"><h2 id="settingsHelpTitle"></h2><button id="settingsHelpClose" type="button">✕</button></div><div class="settings-body"><p id="settingsHelpText"></p><div id="settingsHelpList" class="settings-help-list" hidden></div></div>';
  document.body.append(help);
  YasnoMotion.setupDialog(modal);YasnoMotion.setupDialog(languageModal);YasnoMotion.setupDialog(help);
  byId('settingsHelpClose').addEventListener('click',()=>YasnoMotion.closeDialog(help));
@@ -96,10 +103,36 @@ function installedYasno(){
  return androidApp||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 }
 try{window.matchMedia('(display-mode: standalone)').addEventListener('change',()=>{const play=document.getElementById('installBtn');if(play)play.hidden=installedYasno();});}catch(e){}
+function setSettingsHelpList(items){
+ const list=document.getElementById('settingsHelpList');if(!list)return;
+ const rows=Array.isArray(items)?items.filter(item=>Array.isArray(item)&&item.length>=2).map(item=>{
+  const row=document.createElement('div');row.className='settings-help-item';
+  const term=document.createElement('b');term.textContent=item[0];
+  const desc=document.createElement('p');desc.textContent=item[1];
+  row.append(term,desc);return row;
+ }):[];
+ list.replaceChildren(...rows);list.hidden=!rows.length;
+}
 function showSettingsHelp(titleKey,textKey,opener){
  const help=document.getElementById('settingsHelp');settingsHelpOpener=opener;
  document.getElementById('settingsHelpTitle').textContent=settingsText(titleKey);
  document.getElementById('settingsHelpText').textContent=settingsText(textKey);
+ setSettingsHelpList(null);
+ help.showModal();
+}
+function showSettingsHelpText(title,text,opener){
+ const help=document.getElementById('settingsHelp');settingsHelpOpener=opener;
+ document.getElementById('settingsHelpTitle').textContent=title;
+ document.getElementById('settingsHelpText').textContent=text;
+ setSettingsHelpList(null);
+ help.showModal();
+}
+function showSettingsTopic(kind,opener){
+ const indicators=kind==='ind';
+ const help=document.getElementById('settingsHelp');settingsHelpOpener=opener;
+ document.getElementById('settingsHelpTitle').textContent=settingsText(indicators?'indTitle':'featTitle');
+ document.getElementById('settingsHelpText').textContent=settingsText(indicators?'indIntro':'featIntro');
+ setSettingsHelpList(settingsText(indicators?'indItems':'featItems'));
  help.showModal();
 }
 window.addEventListener('storage',e=>{
