@@ -116,7 +116,7 @@ const HELP_COPY={
   ['Visibility and cloudiness','Visibility distance in kilometres or miles; the percentage shows cloud cover of the sky.'],
   ['Air quality','US AQI with PM2.5, PM10, O₃, NO₂, SO₂ and CO. Low values are better; the colour shows the level.'],
   ['Pollen','Pollen level where data is available; it is shown as low, moderate, high or very high.'],
-  ['Sun and Moon','Sunrise, sunset, daylight, moon phase and moonrise or moonset. A dash (—) means there is no event today or data is temporarily unavailable.']
+  ['Sun and Moon','Sunrise, sunset, daylight, moon phase and moonrise or moonset.']
  ],featTitle:'Settings and features',featIntro:'Short overview of what can be adjusted in YASNO.',featItems:[
   ['Mini mode','A compact weather screen on one page without scrolling. Switch back to the full view at any time.'],
   ['Senior mode','Larger text, icons and controls, and one forecast card per row on narrow screens.'],
@@ -135,7 +135,7 @@ const HELP_COPY={
   ['Видимость и облачность','Дальность видимости в километрах или милях; процент показывает облачность неба.'],
   ['Качество воздуха','US AQI с PM2.5, PM10, O₃, NO₂, SO₂ и CO. Низкие значения лучше; цвет показывает уровень.'],
   ['Пыльца','Уровень пыльцы там, где есть данные; показывается как низкий, средний, высокий или очень высокий.'],
-  ['Солнце и Луна','Восход, закат, длина дня, фаза Луны и восход или заход Луны. Прочерк (—) означает, что сегодня события нет или данные временно отсутствуют.']
+  ['Солнце и Луна','Восход, закат, длина дня, фаза Луны и восход или заход Луны.']
  ],featTitle:'Настройки и возможности',featIntro:'Краткий обзор того, что можно настроить в YASNO.',featItems:[
   ['Мини-режим','Компактный экран погоды на одной странице без прокрутки. Вернуться к полному виду можно в любой момент.'],
   ['Режим для старших','Крупнее шрифт, значки и элементы управления, а на узких экранах — одна карточка прогноза в строке.'],
@@ -154,7 +154,7 @@ const HELP_COPY={
   ['Visibilidad y nubosidad','Distancia de visibilidad en kilómetros o millas; el porcentaje muestra la nubosidad del cielo.'],
   ['Calidad del aire','US AQI con PM2.5, PM10, O₃, NO₂, SO₂ y CO. Los valores bajos son mejores; el color indica el nivel.'],
   ['Polen','Nivel de polen cuando hay datos; se muestra como bajo, moderado, alto o muy alto.'],
-  ['Sol y Luna','Amanecer, atardecer, luz diurna, fase lunar y salida o puesta de la Luna. Un guion (—) significa que hoy no hay evento o que faltan datos temporalmente.']
+  ['Sol y Luna','Amanecer, atardecer, luz diurna, fase lunar y salida o puesta de la Luna.']
  ],featTitle:'Ajustes y funciones',featIntro:'Resumen breve de lo que se puede ajustar en YASNO.',featItems:[
   ['Modo mini','Pantalla compacta del tiempo en una sola página sin desplazamiento. Vuelve a la vista completa cuando quieras.'],
   ['Modo senior','Texto, iconos y controles más grandes, y una tarjeta de pronóstico por fila en pantallas estrechas.'],
@@ -173,7 +173,7 @@ const HELP_COPY={
   ['Visibilidade e nebulosidade','Distância de visibilidade em quilômetros ou milhas; a porcentagem mostra a cobertura de nuvens do céu.'],
   ['Qualidade do ar','US AQI com PM2.5, PM10, O₃, NO₂, SO₂ e CO. Valores baixos são melhores; a cor indica o nível.'],
   ['Pólen','Nível de pólen onde há dados; exibido como baixo, moderado, alto ou muito alto.'],
-  ['Sol e Lua','Nascer e pôr do sol, luz do dia, fase da Lua e nascer ou pôr da Lua. Um traço (—) significa sem evento hoje ou dados temporariamente ausentes.']
+  ['Sol e Lua','Nascer e pôr do sol, luz do dia, fase da Lua e nascer ou pôr da Lua.']
  ],featTitle:'Configurações e recursos',featIntro:'Visão breve do que pode ser ajustado no YASNO.',featItems:[
   ['Modo mini','Tela compacta do tempo em uma página sem rolagem. Volte à visualização completa quando quiser.'],
   ['Modo sênior','Texto, ícones e controles maiores e um cartão de previsão por linha em telas estreitas.'],
@@ -192,7 +192,7 @@ const HELP_COPY={
   ['Sichtweite und Bewölkung','Sichtweite in Kilometern oder Meilen; der Prozentwert zeigt die Bewölkung des Himmels.'],
   ['Luftqualität','US AQI mit PM2.5, PM10, O₃, NO₂, SO₂ und CO. Niedrige Werte sind besser; die Farbe zeigt die Stufe.'],
   ['Pollen','Pollenbelastung, wo Daten vorliegen; angegeben als niedrig, mäßig, hoch oder sehr hoch.'],
-  ['Sonne und Mond','Sonnenaufgang, Sonnenuntergang, Tageslicht, Mondphase sowie Mondaufgang oder Monduntergang. Ein Strich (—) bedeutet: heute kein Ereignis oder Daten fehlen vorübergehend.']
+  ['Sonne und Mond','Sonnenaufgang, Sonnenuntergang, Tageslicht, Mondphase sowie Mondaufgang oder Monduntergang.']
  ],featTitle:'Einstellungen und Funktionen',featIntro:'Kurzer Überblick, was sich in YASNO einstellen lässt.',featItems:[
   ['Mini-Modus','Kompakte Wetteransicht auf einer Seite ohne Scrollen. Jederzeit zur vollständigen Ansicht zurückkehren.'],
   ['Seniorenmodus','Größere Schrift, Symbole und Bedienelemente sowie eine Vorhersagekarte pro Zeile auf schmalen Bildschirmen.'],
@@ -211,7 +211,7 @@ const HELP_COPY={
   ['Visibilité et nébulosité','Distance de visibilité en kilomètres ou miles ; le pourcentage indique la couverture nuageuse du ciel.'],
   ['Qualité de l’air','US AQI avec PM2.5, PM10, O₃, NO₂, SO₂ et CO. Les valeurs basses sont meilleures ; la couleur indique le niveau.'],
   ['Pollen','Niveau de pollen lorsque des données existent ; affiché comme faible, modéré, élevé ou très élevé.'],
-  ['Soleil et Lune','Lever, coucher du soleil, durée du jour, phase lunaire et lever ou coucher de la Lune. Un tiret (—) signifie aucun événement aujourd’hui ou données temporairement absentes.']
+  ['Soleil et Lune','Lever, coucher du soleil, durée du jour, phase lunaire et lever ou coucher de la Lune.']
  ],featTitle:'Paramètres et fonctions',featIntro:'Aperçu rapide de ce qui peut être ajusté dans YASNO.',featItems:[
   ['Mode mini','Vue météo compacte sur une page sans défilement. Revenir à la vue complète à tout moment.'],
   ['Mode senior','Texte, icônes et commandes plus grands, et une carte de prévision par ligne sur écrans étroits.'],
@@ -230,7 +230,7 @@ const HELP_COPY={
   ['Visibilità e nuvolosità','Distanza di visibilità in chilometri o miglia; la percentuale mostra la copertura nuvolosa del cielo.'],
   ['Qualità dell’aria','US AQI con PM2.5, PM10, O₃, NO₂, SO₂ e CO. Valori bassi sono migliori; il colore indica il livello.'],
   ['Polline','Livello di polline dove ci sono dati; mostrato come basso, moderato, alto o molto alto.'],
-  ['Sole e Luna','Alba, tramonto, luce diurna, fase lunare e sorgere o tramonto della Luna. Un trattino (—) significa nessun evento oggi o dati temporaneamente mancanti.']
+  ['Sole e Luna','Alba, tramonto, luce diurna, fase lunare e sorgere o tramonto della Luna.']
  ],featTitle:'Impostazioni e funzioni',featIntro:'Breve panoramica di ciò che si può regolare in YASNO.',featItems:[
   ['Modalità mini','Vista meteo compatta su una pagina senza scorrimento. Si torna alla vista completa in qualsiasi momento.'],
   ['Modalità senior','Testo, icone e controlli più grandi e una scheda di previsione per riga su schermi stretti.'],
@@ -249,7 +249,7 @@ const HELP_COPY={
   ['視程と雲量','視程をkmまたはマイルで表示。割合は空の雲量を示します。'],
   ['大気質','US AQIとPM2.5、PM10、O₃、NO₂、SO₂、CO。値が低いほど良く、色でレベルを示します。'],
   ['花粉','データがある地域の花粉レベル。低い・中程度・高い・非常に高いで表示します。'],
-  ['太陽と月','日の出、日の入り、昼の長さ、月相、月の出・月の入り。ダッシュ（—）は今日の出来事がない、またはデータが一時的に欠けていることを意味します。']
+  ['太陽と月','日の出、日の入り、昼の長さ、月相、月の出・月の入り。']
  ],featTitle:'設定と機能',featIntro:'YASNOで調整できる項目の簡単な一覧です。',featItems:[
   ['ミニモード','スクロールせずに1ページで見られるコンパクトな天気画面。いつでも通常表示に戻れます。'],
   ['シニアモード','文字・アイコン・操作を大きくし、狭い画面では予報カードを1行に1枚表示します。'],
@@ -268,7 +268,7 @@ const HELP_COPY={
   ['가시거리와 구름량','가시거리를 km 또는 마일로 표시. 백분율은 하늘의 구름량입니다.'],
   ['대기질','US AQI와 PM2.5, PM10, O₃, NO₂, SO₂, CO. 낮을수록 좋으며 색으로 단계를 표시합니다.'],
   ['꽃가루','자료가 있는 곳의 꽃가루 농도. 낮음, 보통, 높음, 매우 높음으로 표시합니다.'],
-  ['태양과 달','일출, 일몰, 낮 길이, 달 위상, 월출·월몰. 대시(—)는 오늘 해당 현상이 없거나 자료가 일시적으로 없음을 뜻합니다.']
+  ['태양과 달','일출, 일몰, 낮 길이, 달 위상, 월출·월몰.']
  ],featTitle:'설정 및 기능',featIntro:'YASNO에서 조정할 수 있는 항목을 간단히 정리했습니다.',featItems:[
   ['미니 모드','스크롤 없이 한 화면에서 보는 간결한 날씨 화면. 언제든 전체 화면으로 돌아갈 수 있습니다.'],
   ['시니어 모드','글자, 아이콘, 조작을 크게 하고 좁은 화면에서는 예보 카드를 한 줄에 하나씩 표시합니다.'],
@@ -287,7 +287,7 @@ const HELP_COPY={
   ['दृश्यता और बादल','दृश्यता किमी या मील में; प्रतिशत आकाश में बादलों की मात्रा दिखाता है।'],
   ['वायु गुणवत्ता','US AQI और PM2.5, PM10, O₃, NO₂, SO₂, CO। कम मान बेहतर हैं; रंग स्तर दिखाता है।'],
   ['परागकण','जहाँ डेटा उपलब्ध है वहाँ परागकण स्तर; कम, मध्यम, उच्च या बहुत उच्च दिखाया जाता है।'],
-  ['सूर्य और चंद्रमा','सूर्योदय, सूर्यास्त, दिन का प्रकाश, चंद्र कला और चंद्रमा का उदय या अस्त। डैश (—) का अर्थ है आज कोई घटना नहीं या डेटा अस्थायी रूप से अनुपलब्ध है।']
+  ['सूर्य और चंद्रमा','सूर्योदय, सूर्यास्त, दिन का प्रकाश, चंद्र कला और चंद्रमा का उदय या अस्त।']
  ],featTitle:'सेटिंग और सुविधाएँ',featIntro:'YASNO में समायोजित किए जा सकने वाले विकल्पों का संक्षिप्त विवरण।',featItems:[
   ['मिनी मोड','बिना स्क्रॉल किए एक पृष्ठ पर मौसम की छोटी स्क्रीन। कभी भी पूर्ण दृश्य पर लौटें।'],
   ['सीनियर मोड','बड़े अक्षर, आइकन और नियंत्रण, और संकरी स्क्रीन पर प्रति पंक्ति एक पूर्वानुमान कार्ड।'],
@@ -306,7 +306,7 @@ const HELP_COPY={
   ['Jarak pandang dan awan','Jarak pandang dalam kilometer atau mil; persentase menunjukkan tutupan awan di langit.'],
   ['Kualitas udara','US AQI dengan PM2.5, PM10, O₃, NO₂, SO₂, dan CO. Nilai rendah lebih baik; warna menunjukkan tingkatnya.'],
   ['Serbuk sari','Tingkat serbuk sari jika data tersedia; ditampilkan rendah, sedang, tinggi, atau sangat tinggi.'],
-  ['Matahari dan Bulan','Terbit, terbenam, lama siang, fase Bulan, serta terbit atau terbenamnya Bulan. Tanda pisah (—) berarti tidak ada peristiwa hari ini atau data sementara tidak tersedia.']
+  ['Matahari dan Bulan','Terbit, terbenam, lama siang, fase Bulan, serta terbit atau terbenamnya Bulan.']
  ],featTitle:'Pengaturan dan fitur',featIntro:'Ringkasan singkat hal yang dapat diatur di YASNO.',featItems:[
   ['Mode mini','Tampilan cuaca ringkas dalam satu halaman tanpa menggulir. Kembali ke tampilan penuh kapan saja.'],
   ['Mode senior','Teks, ikon, dan kontrol lebih besar, serta satu kartu prakiraan per baris di layar sempit.'],
@@ -325,7 +325,7 @@ const HELP_COPY={
   ['الرؤية والغيوم','مسافة الرؤية بالكيلومترات أو الأميال؛ النسبة المئوية تُظهر غطاء الغيوم في السماء.'],
   ['جودة الهواء','US AQI مع PM2.5 وPM10 وO₃ وNO₂ وSO₂ وCO. القيم المنخفضة أفضل؛ اللون يدل على المستوى.'],
   ['حبوب اللقاح','مستوى حبوب اللقاح حيث تتوفر البيانات؛ يظهر منخفضًا أو متوسطًا أو مرتفعًا أو مرتفعًا جدًا.'],
-  ['الشمس والقمر','شروق الشمس وغروبها وطول النهار وطور القمر وشروق القمر أو غروبه. الشرطة (—) تعني عدم وجود حدث اليوم أو نقص البيانات مؤقتًا.']
+  ['الشمس والقمر','شروق الشمس وغروبها وطول النهار وطور القمر وشروق القمر أو غروبه.']
  ],featTitle:'الإعدادات والميزات',featIntro:'نظرة سريعة على ما يمكن ضبطه في YASNO.',featItems:[
   ['الوضع المصغر','عرض طقس مدمج في صفحة واحدة دون تمرير. يمكن العودة إلى العرض الكامل في أي وقت.'],
   ['وضع كبار السن','نص وأيقونات وأزرار أكبر، وبطاقة توقعات واحدة في كل صف على الشاشات الضيقة.'],
@@ -344,7 +344,7 @@ const HELP_COPY={
   ['Görüş ve bulutluluk','Görüş mesafesi kilometre veya mil olarak; yüzde gökyüzünün bulut örtüsünü gösterir.'],
   ['Hava kalitesi','US AQI ile PM2.5, PM10, O₃, NO₂, SO₂ ve CO. Düşük değerler daha iyidir; renk seviyeyi gösterir.'],
   ['Polen','Veri olan yerlerde polen düzeyi; düşük, orta, yüksek veya çok yüksek olarak gösterilir.'],
-  ['Güneş ve Ay','Gün doğumu, gün batımı, gündüz süresi, Ay evresi ve Ay doğuşu veya batışı. Tire (—) bugün olay olmadığını veya verinin geçici olarak eksik olduğunu belirtir.']
+  ['Güneş ve Ay','Gün doğumu, gün batımı, gündüz süresi, Ay evresi ve Ay doğuşu veya batışı.']
  ],featTitle:'Ayarlar ve özellikler',featIntro:'YASNO’da ayarlanabileceklerin kısa özeti.',featItems:[
   ['Mini mod','Kaydırmadan tek sayfada kompakt hava görünümü. İstediğiniz zaman tam görünüme dönün.'],
   ['Kıdemli mod','Daha büyük yazı, simge ve kontroller; dar ekranlarda her satırda bir tahmin kartı.'],
@@ -354,8 +354,26 @@ const HELP_COPY={
   ['Otomatik yenileme','Yenileme aralığını seçin; YASNO açıkken hava güncellenir ve geri döndüğünüzde verinin tazeliği denetlenir.']
  ]}
 };
+const HELP_EXTRA_COPY={
+ en:{dash:['Dash (—)','A dash means that data has not loaded yet (for example, before a city is chosen or geolocation permission is granted), the event does not occur today (such as moonrise or moonset on some days), or the indicator is temporarily unavailable for the selected place.'],webFeature:['Install to home screen and offline work','Add YASNO to your home screen and open the forecast even without an internet connection.']},
+ ru:{dash:['Прочерк (—)','Прочерк означает, что данные ещё не загрузились (например, до выбора города или разрешения геолокации), событие сегодня не наступает (как восход или закат Луны в некоторые сутки) либо показатель временно недоступен для выбранного места.'],webFeature:['Установка на главный экран и офлайн-режим','Добавьте YASNO на главный экран и открывайте прогноз даже без подключения к интернету.']},
+ es:{dash:['Guion (—)','Un guion significa que los datos aún no se han cargado (por ejemplo, antes de elegir una ciudad o conceder permiso de ubicación), que el evento no ocurre hoy (como la salida o puesta de la Luna en algunos días) o que el indicador no está disponible temporalmente para el lugar seleccionado.'],webFeature:['Instalación y uso sin conexión','Añade YASNO a la pantalla de inicio y abre el pronóstico incluso sin conexión a internet.']},
+ pt:{dash:['Traço (—)','Um traço significa que os dados ainda não foram carregados (por exemplo, antes de escolher uma cidade ou permitir a localização), que o evento não ocorre hoje (como o nascer ou o pôr da Lua em alguns dias) ou que o indicador está temporariamente indisponível para o local selecionado.'],webFeature:['Instalação e uso offline','Adicione o YASNO à tela inicial e abra a previsão mesmo sem conexão com a internet.']},
+ de:{dash:['Strich (—)','Ein Strich bedeutet, dass die Daten noch nicht geladen sind (zum Beispiel vor der Stadtauswahl oder der Standortfreigabe), das Ereignis heute nicht eintritt (wie Mondaufgang oder Monduntergang an manchen Tagen) oder der Wert für den gewählten Ort vorübergehend nicht verfügbar ist.'],webFeature:['Installation und Offline-Betrieb','Füge YASNO zum Startbildschirm hinzu und öffne die Vorhersage auch ohne Internetverbindung.']},
+ fr:{dash:['Tiret (—)','Un tiret signifie que les données ne sont pas encore chargées (par exemple avant de choisir une ville ou d’autoriser la géolocalisation), que l’événement n’a pas lieu aujourd’hui (comme le lever ou le coucher de la Lune certains jours) ou que l’indicateur est temporairement indisponible pour le lieu sélectionné.'],webFeature:['Installation et mode hors ligne','Ajoutez YASNO à l’écran d’accueil et ouvrez les prévisions même sans connexion Internet.']},
+ it:{dash:['Trattino (—)','Un trattino significa che i dati non sono ancora stati caricati (per esempio prima di scegliere una città o consentire la geolocalizzazione), che l’evento non avviene oggi (come il sorgere o il tramonto della Luna in alcuni giorni) oppure che l’indicatore non è temporaneamente disponibile per il luogo selezionato.'],webFeature:['Installazione e uso offline','Aggiungi YASNO alla schermata Home e apri le previsioni anche senza connessione a Internet.']},
+ ja:{dash:['ダッシュ（—）','ダッシュは、データがまだ読み込まれていない（都市を選ぶ前や位置情報の許可前など）、今日その現象が起きない（一部の日に月の出・月の入りがないなど）、または選択した場所では指標が一時的に利用できないことを意味します。'],webFeature:['ホーム画面への追加とオフライン利用','YASNOをホーム画面に追加し、インターネットに接続していなくても予報を確認できます。']},
+ ko:{dash:['대시(—)','대시는 자료가 아직 불러오지 않은 상태(도시를 선택하기 전이나 위치 권한을 허용하기 전 등), 오늘 해당 현상이 일어나지 않음(일부 날 월출·월몰이 없는 경우 등), 또는 선택한 곳에서 지표를 일시적으로 이용할 수 없음을 뜻합니다.'],webFeature:['홈 화면 추가 및 오프라인 사용','YASNO를 홈 화면에 추가하고 인터넷 연결 없이도 예보를 확인하세요.']},
+ hi:{dash:['डैश (—)','डैश का अर्थ है कि डेटा अभी लोड नहीं हुआ है (जैसे शहर चुनने या स्थान की अनुमति देने से पहले), आज वह घटना नहीं होती (जैसे कुछ दिनों में चंद्रमा का उदय या अस्त न होना), या चुने गए स्थान के लिए संकेतक अस्थायी रूप से उपलब्ध नहीं है।'],webFeature:['होम स्क्रीन पर जोड़ें और ऑफ़लाइन उपयोग','YASNO को होम स्क्रीन पर जोड़ें और इंटरनेट कनेक्शन के बिना भी पूर्वानुमान देखें।']},
+ id:{dash:['Tanda pisah (—)','Tanda pisah berarti data belum dimuat (misalnya sebelum kota dipilih atau izin lokasi diberikan), peristiwa tidak terjadi hari ini (seperti terbit atau terbenamnya Bulan pada beberapa hari), atau indikator sementara tidak tersedia untuk tempat yang dipilih.'],webFeature:['Layar utama dan mode offline','Tambahkan YASNO ke layar utama dan buka prakiraan bahkan tanpa koneksi internet.']},
+ ar:{dash:['الشرطة (—)','تعني الشرطة أن البيانات لم تُحمَّل بعد (مثلًا قبل اختيار المدينة أو منح إذن الموقع)، أو أن الحدث لا يقع اليوم (مثل شروق القمر أو غروبه في بعض الأيام)، أو أن المؤشر غير متاح مؤقتًا للمكان المحدد.'],webFeature:['الشاشة الرئيسية والعمل دون اتصال','أضف YASNO إلى الشاشة الرئيسية وافتح التوقعات حتى دون اتصال بالإنترنت.']},
+ tr:{dash:['Tire (—)','Tire, verilerin henüz yüklenmediğini (örneğin şehir seçilmeden veya konum izni verilmeden önce), olayın bugün gerçekleşmediğini (bazı günlerde Ay doğuşu veya batışı gibi) ya da göstergenin seçilen yer için geçici olarak kullanılamadığını belirtir.'],webFeature:['Ana ekran ve çevrimdışı kullanım','YASNO’yu ana ekranınıza ekleyin ve internet bağlantısı olmadan bile tahmini açın.']}
+};
 for(const [lang,row] of Object.entries(HELP_COPY)){
  if(!SETTINGS_COPY[lang])continue;
+ const extra=HELP_EXTRA_COPY[lang]||HELP_EXTRA_COPY.en;
+ row.indItems=[...row.indItems,extra.dash];
+ row.featItemsWeb=[...row.featItems.slice(0,4),extra.webFeature,...row.featItems.slice(5)];
  Object.assign(SETTINGS_COPY[lang],row);
 }
 function settingsText(key){return (SETTINGS_COPY[LANG]||SETTINGS_COPY.en)[key];}

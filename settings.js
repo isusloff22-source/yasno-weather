@@ -11,7 +11,7 @@ let geoPermissionState='unknown', geoPermissionHandle=null, settingsHelpOpener=n
  const modal=document.createElement('dialog');modal.id='settingsModal';modal.setAttribute('aria-labelledby','settingsTitle');
  const line=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
  const bookIcon=line('<path d="M12 6.5C10.4 5 8.2 4.3 4.5 4.5v13c3.7-.2 5.9.5 7.5 2 1.6-1.5 3.8-2.2 7.5-2v-13c-3.7-.2-5.9.5-7.5 2Z"/><path d="M12 6.5v13"/>');
- const indicatorsIcon=line('<circle cx="12" cy="8.6" r="3.1"/><path d="M12 2.4v1.5M12 13.3v1.5M5.9 8.6H4.4M19.6 8.6h-1.5M7.7 4.3l1 1.1M16.3 4.3l-1 1.1"/><path d="M4.5 19h15M7.5 17v4M12 17v4M16.5 17v4"/>');
+ const indicatorsIcon=line('<path d="M9 13.5V5.5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0Z"/><path d="M12 16.8V9.5M15.5 7.5h2M15.5 10.5h1.6M15.5 13.5h2"/>');
  const featuresIcon=line('<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>');
  modal.innerHTML=`<div class="settings-head"><h2 id="settingsTitle" data-settings="settings"></h2><button id="settingsClose" type="button">✕</button></div>
  <div class="settings-body">
@@ -127,12 +127,19 @@ function showSettingsHelpText(title,text,opener){
  setSettingsHelpList(null);
  help.showModal();
 }
+function nativeAndroidApp(){
+ // Android widgets and notification-panel card exist only in the native app, not in the web/PWA build.
+ let app=window.YASNO_ANDROID===true;
+ if(!app){try{const ref=new URL(document.referrer);app=ref.protocol==='android-app:'&&ref.hostname==='com.github.isusloff22_source.yasno_weather';}catch(e){}}
+ return app;
+}
 function showSettingsTopic(kind,opener){
  const indicators=kind==='ind';
  const help=document.getElementById('settingsHelp');settingsHelpOpener=opener;
  document.getElementById('settingsHelpTitle').textContent=settingsText(indicators?'indTitle':'featTitle');
  document.getElementById('settingsHelpText').textContent=settingsText(indicators?'indIntro':'featIntro');
- setSettingsHelpList(settingsText(indicators?'indItems':'featItems'));
+ const listKey=indicators?'indItems':(nativeAndroidApp()?'featItems':'featItemsWeb');
+ setSettingsHelpList(settingsText(listKey));
  help.showModal();
 }
 window.addEventListener('storage',e=>{
