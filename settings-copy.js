@@ -110,17 +110,17 @@ const HELP_COPY={
   ['Temperature and feels-like','Air temperature at 2 m and apparent temperature: how the air feels with wind, humidity and solar radiation.'],
   ['Wind and gusts','Wind speed and direction at 10 m; gusts are stronger short peaks. The compass needle shows where the wind blows from.'],
   ['Humidity and dew point','Relative humidity in percent. Dew point is the temperature to which air must cool to reach saturation.'],
-  ['Pressure','Atmospheric pressure at sea level in the selected unit. The range and change over 3 h and 24 h help track trends.'],
-  ['Precipitation','Total precipitation for the day in millimetres or inches, probability in percent, and snowfall in centimetres.'],
+  ['Pressure','Atmospheric pressure at sea level in the selected unit. The 24 h range and 3 h change help track trends.'],
+  ['Precipitation','Total precipitation for the day in millimetres, litres per square metre or inches, probability in percent, and snowfall in centimetres.'],
   ['UV index','Strength of ultraviolet radiation from 0 to 11+. Higher values need stronger skin protection.'],
-  ['Visibility and cloudiness','Visibility distance in kilometres or miles; the percentage shows cloud cover of the sky.'],
-  ['Air quality','US AQI with PM2.5, PM10, O₃, NO₂, SO₂ and CO. Low values are better; the colour shows the level.'],
+  ['Visibility and cloudiness','Visibility distance in metres, kilometres or miles; the percentage shows cloud cover of the sky.'],
+  ['Air quality','US AQI and the European EAQI (EU AQI), based on PM2.5, PM10, O₃, NO₂, SO₂ and CO. Low values are better; the colour shows the level.'],
   ['Pollen','Pollen level where data is available; it is shown as low, moderate, high or very high.'],
   ['Sun and Moon','Sunrise, sunset, daylight, moon phase and moonrise or moonset.']
  ],featTitle:'Settings and features',featIntro:'Short overview of what can be adjusted in YASNO.',featItems:[
   ['Mini mode','A compact weather screen on one page without scrolling. Switch back to the full view at any time.'],
   ['Senior mode','Larger text, icons and controls, and one forecast card per row on narrow screens.'],
-  ['Favorite cities','Star a city to keep it in the favourite list and switch between saved places quickly.'],
+  ['Favourite cities','Star a city to keep it in the favourite list and switch between saved places quickly.'],
   ['Forecasts','Hourly conditions, 5-day or 7-day forecast, details for each day and a weekly temperature chart.'],
   ['Widgets','Home-screen widgets and the notification-panel weather card update in the background while a city is selected.'],
   ['Auto-refresh','Choose the refresh interval; weather updates while YASNO is open and checks freshness when you return.']
@@ -129,11 +129,11 @@ const HELP_COPY={
   ['Температура и ощущаемая','Температура воздуха на высоте 2 м и ощущаемая температура: как воздух воспринимается с ветром, влажностью и солнечной радиацией.'],
   ['Ветер и порывы','Скорость и направление ветра на высоте 10 м; порывы — более сильные короткие пики. Стрелка компаса показывает, откуда дует ветер.'],
   ['Влажность и точка росы','Относительная влажность в процентах. Точка росы — температура, до которой воздух должен охладиться для насыщения.'],
-  ['Давление','Атмосферное давление на уровне моря в выбранных единицах. Диапазон и изменение за 3 ч и 24 ч помогают следить за тенденцией.'],
-  ['Осадки','Сумма осадков за день в миллиметрах или дюймах, вероятность в процентах и снег в сантиметрах.'],
+  ['Давление','Атмосферное давление на уровне моря в выбранных единицах. Диапазон за 24 ч и изменение за 3 ч помогают следить за тенденцией.'],
+  ['Осадки','Сумма осадков за день в миллиметрах, литрах на квадратный метр или дюймах, вероятность в процентах и снег в сантиметрах.'],
   ['УФ-индекс','Сила ультрафиолетового излучения от 0 до 11+. При высоких значениях нужна более сильная защита кожи.'],
-  ['Видимость и облачность','Дальность видимости в километрах или милях; процент показывает облачность неба.'],
-  ['Качество воздуха','US AQI с PM2.5, PM10, O₃, NO₂, SO₂ и CO. Низкие значения лучше; цвет показывает уровень.'],
+  ['Видимость и облачность','Дальность видимости в метрах, километрах или милях; процент показывает облачность неба.'],
+  ['Качество воздуха','Индексы US AQI и европейский EAQI (EU AQI) на основе PM2.5, PM10, O₃, NO₂, SO₂ и CO. Низкие значения лучше; цвет показывает уровень.'],
   ['Пыльца','Уровень пыльцы там, где есть данные; показывается как низкий, средний, высокий или очень высокий.'],
   ['Солнце и Луна','Восход, закат, длина дня, фаза Луны и восход или заход Луны.']
  ],featTitle:'Настройки и возможности',featIntro:'Краткий обзор того, что можно настроить в YASNO.',featItems:[
@@ -148,11 +148,11 @@ const HELP_COPY={
   ['Temperatura y sensación térmica','Temperatura del aire a 2 m y temperatura aparente: cómo se siente el aire con el viento, la humedad y la radiación solar.'],
   ['Viento y ráfagas','Velocidad y dirección del viento a 10 m; las ráfagas son picos breves más fuertes. La aguja de la brújula indica de dónde sopla.'],
   ['Humedad y punto de rocío','Humedad relativa en porcentaje. El punto de rocío es la temperatura a la que el aire debe enfriarse para saturarse.'],
-  ['Presión','Presión atmosférica a nivel del mar en la unidad elegida. El rango y el cambio en 3 h y 24 h ayudan a seguir la tendencia.'],
-  ['Precipitación','Precipitación total del día en milímetros o pulgadas, probabilidad en porcentaje y nieve en centímetros.'],
+  ['Presión','Presión atmosférica a nivel del mar en la unidad elegida. El rango de 24 h y el cambio en 3 h ayudan a seguir la tendencia.'],
+  ['Precipitación','Precipitación total del día en milímetros, litros por metro cuadrado o pulgadas, probabilidad en porcentaje y nieve en centímetros.'],
   ['Índice UV','Intensidad de la radiación ultravioleta de 0 a 11+. Los valores altos exigen mayor protección de la piel.'],
-  ['Visibilidad y nubosidad','Distancia de visibilidad en kilómetros o millas; el porcentaje muestra la nubosidad del cielo.'],
-  ['Calidad del aire','US AQI con PM2.5, PM10, O₃, NO₂, SO₂ y CO. Los valores bajos son mejores; el color indica el nivel.'],
+  ['Visibilidad y nubosidad','Distancia de visibilidad en metros, kilómetros o millas; el porcentaje muestra la nubosidad del cielo.'],
+  ['Calidad del aire','Índices US AQI y EAQI europeo (EU AQI) basados en PM2.5, PM10, O₃, NO₂, SO₂ y CO. Los valores bajos son mejores; el color indica el nivel.'],
   ['Polen','Nivel de polen cuando hay datos; se muestra como bajo, moderado, alto o muy alto.'],
   ['Sol y Luna','Amanecer, atardecer, luz diurna, fase lunar y salida o puesta de la Luna.']
  ],featTitle:'Ajustes y funciones',featIntro:'Resumen breve de lo que se puede ajustar en YASNO.',featItems:[
@@ -167,11 +167,11 @@ const HELP_COPY={
   ['Temperatura e sensação térmica','Temperatura do ar a 2 m e temperatura aparente: como o ar é sentido com vento, umidade e radiação solar.'],
   ['Vento e rajadas','Velocidade e direção do vento a 10 m; as rajadas são picos curtos mais fortes. A agulha da bússola mostra de onde o vento sopra.'],
   ['Umidade e ponto de orvalho','Umidade relativa em porcentagem. O ponto de orvalho é a temperatura à qual o ar deve esfriar para ficar saturado.'],
-  ['Pressão','Pressão atmosférica ao nível do mar na unidade escolhida. A faixa e a variação em 3 h e 24 h ajudam a acompanhar a tendência.'],
-  ['Precipitação','Precipitação total do dia em milímetros ou polegadas, probabilidade em porcentagem e neve em centímetros.'],
+  ['Pressão','Pressão atmosférica ao nível do mar na unidade escolhida. A faixa de 24 h e a variação em 3 h ajudam a acompanhar a tendência.'],
+  ['Precipitação','Precipitação total do dia em milímetros, litros por metro quadrado ou polegadas, probabilidade em porcentagem e neve em centímetros.'],
   ['Índice UV','Força da radiação ultravioleta de 0 a 11+. Valores mais altos exigem maior proteção da pele.'],
-  ['Visibilidade e nebulosidade','Distância de visibilidade em quilômetros ou milhas; a porcentagem mostra a cobertura de nuvens do céu.'],
-  ['Qualidade do ar','US AQI com PM2.5, PM10, O₃, NO₂, SO₂ e CO. Valores baixos são melhores; a cor indica o nível.'],
+  ['Visibilidade e nebulosidade','Distância de visibilidade em metros, quilômetros ou milhas; a porcentagem mostra a cobertura de nuvens do céu.'],
+  ['Qualidade do ar','Índices US AQI e EAQI europeu (EU AQI) com base em PM2.5, PM10, O₃, NO₂, SO₂ e CO. Valores baixos são melhores; a cor indica o nível.'],
   ['Pólen','Nível de pólen onde há dados; exibido como baixo, moderado, alto ou muito alto.'],
   ['Sol e Lua','Nascer e pôr do sol, luz do dia, fase da Lua e nascer ou pôr da Lua.']
  ],featTitle:'Configurações e recursos',featIntro:'Visão breve do que pode ser ajustado no YASNO.',featItems:[
@@ -186,11 +186,11 @@ const HELP_COPY={
   ['Temperatur und gefühlte Temperatur','Lufttemperatur in 2 m Höhe und gefühlte Temperatur: wie sich die Luft mit Wind, Feuchtigkeit und Sonnenstrahlung anfühlt.'],
   ['Wind und Böen','Windgeschwindigkeit und -richtung in 10 m Höhe; Böen sind stärkere kurze Spitzen. Die Kompassnadel zeigt, woher der Wind weht.'],
   ['Luftfeuchtigkeit und Taupunkt','Relative Luftfeuchtigkeit in Prozent. Der Taupunkt ist die Temperatur, auf die die Luft abkühlen muss, um gesättigt zu sein.'],
-  ['Luftdruck','Luftdruck auf Meereshöhe in der gewählten Einheit. Bereich und Änderung über 3 h und 24 h zeigen den Trend.'],
-  ['Niederschlag','Gesamtniederschlag des Tages in Millimetern oder Zoll, Wahrscheinlichkeit in Prozent und Schnee in Zentimetern.'],
+  ['Luftdruck','Luftdruck auf Meereshöhe in der gewählten Einheit. Der 24-h-Bereich und die Änderung über 3 h zeigen den Trend.'],
+  ['Niederschlag','Gesamtniederschlag des Tages in Millimetern, Litern pro Quadratmeter oder Zoll, Wahrscheinlichkeit in Prozent und Schnee in Zentimetern.'],
   ['UV-Index','Stärke der ultravioletten Strahlung von 0 bis 11+. Höhere Werte brauchen stärkeren Hautschutz.'],
-  ['Sichtweite und Bewölkung','Sichtweite in Kilometern oder Meilen; der Prozentwert zeigt die Bewölkung des Himmels.'],
-  ['Luftqualität','US AQI mit PM2.5, PM10, O₃, NO₂, SO₂ und CO. Niedrige Werte sind besser; die Farbe zeigt die Stufe.'],
+  ['Sichtweite und Bewölkung','Sichtweite in Metern, Kilometern oder Meilen; der Prozentwert zeigt die Bewölkung des Himmels.'],
+  ['Luftqualität','US AQI und europäischer EAQI (EU AQI) auf Basis von PM2.5, PM10, O₃, NO₂, SO₂ und CO. Niedrige Werte sind besser; die Farbe zeigt die Stufe.'],
   ['Pollen','Pollenbelastung, wo Daten vorliegen; angegeben als niedrig, mäßig, hoch oder sehr hoch.'],
   ['Sonne und Mond','Sonnenaufgang, Sonnenuntergang, Tageslicht, Mondphase sowie Mondaufgang oder Monduntergang.']
  ],featTitle:'Einstellungen und Funktionen',featIntro:'Kurzer Überblick, was sich in YASNO einstellen lässt.',featItems:[
@@ -205,11 +205,11 @@ const HELP_COPY={
   ['Température et ressenti','Température de l’air à 2 m et température ressentie : sensation de l’air avec le vent, l’humidité et le rayonnement solaire.'],
   ['Vent et rafales','Vitesse et direction du vent à 10 m ; les rafales sont de brèves pointes plus fortes. L’aiguille de la boussole indique d’où souffle le vent.'],
   ['Humidité et point de rosée','Humidité relative en pourcentage. Le point de rosée est la température à laquelle l’air doit refroidir pour être saturé.'],
-  ['Pression','Pression atmosphérique au niveau de la mer dans l’unité choisie. La plage et l’évolution sur 3 h et 24 h indiquent la tendance.'],
-  ['Précipitations','Total des précipitations du jour en millimètres ou pouces, probabilité en pourcentage et neige en centimètres.'],
+  ['Pression','Pression atmosphérique au niveau de la mer dans l’unité choisie. La plage sur 24 h et l’évolution sur 3 h indiquent la tendance.'],
+  ['Précipitations','Total des précipitations du jour en millimètres, litres par mètre carré ou pouces, probabilité en pourcentage et neige en centimètres.'],
   ['Indice UV','Force du rayonnement ultraviolet de 0 à 11+. Les valeurs élevées demandent une meilleure protection de la peau.'],
-  ['Visibilité et nébulosité','Distance de visibilité en kilomètres ou miles ; le pourcentage indique la couverture nuageuse du ciel.'],
-  ['Qualité de l’air','US AQI avec PM2.5, PM10, O₃, NO₂, SO₂ et CO. Les valeurs basses sont meilleures ; la couleur indique le niveau.'],
+  ['Visibilité et nébulosité','Distance de visibilité en mètres, kilomètres ou miles ; le pourcentage indique la couverture nuageuse du ciel.'],
+  ['Qualité de l’air','Indices US AQI et EAQI européen (EU AQI) basés sur PM2.5, PM10, O₃, NO₂, SO₂ et CO. Les valeurs basses sont meilleures ; la couleur indique le niveau.'],
   ['Pollen','Niveau de pollen lorsque des données existent ; affiché comme faible, modéré, élevé ou très élevé.'],
   ['Soleil et Lune','Lever, coucher du soleil, durée du jour, phase lunaire et lever ou coucher de la Lune.']
  ],featTitle:'Paramètres et fonctions',featIntro:'Aperçu rapide de ce qui peut être ajusté dans YASNO.',featItems:[
@@ -224,11 +224,11 @@ const HELP_COPY={
   ['Temperatura e percepita','Temperatura dell’aria a 2 m e temperatura percepita: come si sente l’aria con vento, umidità e radiazione solare.'],
   ['Vento e raffiche','Velocità e direzione del vento a 10 m; le raffiche sono brevi picchi più forti. L’ago della bussola indica da dove soffia.'],
   ['Umidità e punto di rugiada','Umidità relativa in percentuale. Il punto di rugiada è la temperatura a cui l’aria deve raffreddarsi per saturarsi.'],
-  ['Pressione','Pressione atmosferica al livello del mare nell’unità scelta. Intervallo e variazione in 3 h e 24 h mostrano la tendenza.'],
-  ['Precipitazioni','Precipitazioni totali del giorno in millimetri o pollici, probabilità in percentuale e neve in centimetri.'],
+  ['Pressione','Pressione atmosferica al livello del mare nell’unità scelta. L’intervallo su 24 h e la variazione su 3 h mostrano la tendenza.'],
+  ['Precipitazioni','Precipitazioni totali del giorno in millimetri, litri per metro quadrato o pollici, probabilità in percentuale e neve in centimetri.'],
   ['Indice UV','Forza della radiazione ultravioletta da 0 a 11+. Valori più alti richiedono maggiore protezione della pelle.'],
-  ['Visibilità e nuvolosità','Distanza di visibilità in chilometri o miglia; la percentuale mostra la copertura nuvolosa del cielo.'],
-  ['Qualità dell’aria','US AQI con PM2.5, PM10, O₃, NO₂, SO₂ e CO. Valori bassi sono migliori; il colore indica il livello.'],
+  ['Visibilità e nuvolosità','Distanza di visibilità in metri, chilometri o miglia; la percentuale mostra la copertura nuvolosa del cielo.'],
+  ['Qualità dell’aria','Indici US AQI ed EAQI europeo (EU AQI) basati su PM2.5, PM10, O₃, NO₂, SO₂ e CO. Valori bassi sono migliori; il colore indica il livello.'],
   ['Polline','Livello di polline dove ci sono dati; mostrato come basso, moderato, alto o molto alto.'],
   ['Sole e Luna','Alba, tramonto, luce diurna, fase lunare e sorgere o tramonto della Luna.']
  ],featTitle:'Impostazioni e funzioni',featIntro:'Breve panoramica di ciò che si può regolare in YASNO.',featItems:[
@@ -243,11 +243,11 @@ const HELP_COPY={
   ['気温と体感温度','地上2 mの気温と体感温度。風・湿度・日射を考慮した空気の感じ方です。'],
   ['風と突風','地上10 mの風速と風向。突風は短時間の強いピークです。コンパスの針は風が吹いてくる方向を示します。'],
   ['湿度と露点','相対湿度（％）。露点は空気が飽和するまで冷える温度です。'],
-  ['気圧','選択した単位の海面気圧。3時間・24時間の範囲と変化で傾向を確認できます。'],
-  ['降水','その日の総降水量（mmまたはインチ）、降水確率（％）、降雪量（cm）。'],
+  ['気圧','選択した単位の海面気圧。24時間の範囲と3時間の変化で傾向を確認できます。'],
+  ['降水','その日の総降水量（mm、L/m²またはインチ）、降水確率（％）、降雪量（cm）。'],
   ['UV指数','紫外線の強さを0〜11+で表示。高い値ではより強い肌の保護が必要です。'],
-  ['視程と雲量','視程をkmまたはマイルで表示。割合は空の雲量を示します。'],
-  ['大気質','US AQIとPM2.5、PM10、O₃、NO₂、SO₂、CO。値が低いほど良く、色でレベルを示します。'],
+  ['視程と雲量','視程をm、kmまたはマイルで表示。割合は空の雲量を示します。'],
+  ['大気質','米国のUS AQIと欧州のEAQI（EU AQI）をPM2.5、PM10、O₃、NO₂、SO₂、COから算出。値が低いほど良く、色でレベルを示します。'],
   ['花粉','データがある地域の花粉レベル。低い・中程度・高い・非常に高いで表示します。'],
   ['太陽と月','日の出、日の入り、昼の長さ、月相、月の出・月の入り。']
  ],featTitle:'設定と機能',featIntro:'YASNOで調整できる項目の簡単な一覧です。',featItems:[
@@ -262,11 +262,11 @@ const HELP_COPY={
   ['기온과 체감 온도','지상 2 m 기온과 체감 온도. 바람, 습도, 일사에 따른 공기 감각을 보여 줍니다.'],
   ['바람과 돌풍','지상 10 m 풍속과 풍향. 돌풍은 짧고 강한 피크입니다. 나침반 바늘은 바람이 불어오는 방향을 나타냅니다.'],
   ['습도와 이슬점','상대 습도(%). 이슬점은 공기가 포화되도록 식어야 하는 온도입니다.'],
-  ['기압','선택한 단위의 해면 기압. 3시간·24시간 범위와 변화로 추세를 확인합니다.'],
-  ['강수','오늘 총 강수량(mm 또는 인치), 강수 확률(%), 강설량(cm).'],
+  ['기압','선택한 단위의 해면 기압. 24시간 범위와 3시간 변화로 추세를 확인합니다.'],
+  ['강수','오늘 총 강수량(mm, L/m² 또는 인치), 강수 확률(%), 강설량(cm).'],
   ['자외선 지수','자외선 세기를 0~11+로 표시. 높을수록 더 강한 피부 보호가 필요합니다.'],
-  ['가시거리와 구름량','가시거리를 km 또는 마일로 표시. 백분율은 하늘의 구름량입니다.'],
-  ['대기질','US AQI와 PM2.5, PM10, O₃, NO₂, SO₂, CO. 낮을수록 좋으며 색으로 단계를 표시합니다.'],
+  ['가시거리와 구름량','가시거리를 m, km 또는 마일로 표시. 백분율은 하늘의 구름량입니다.'],
+  ['대기질','미국 US AQI와 유럽 EAQI(EU AQI)를 PM2.5, PM10, O₃, NO₂, SO₂, CO 기준으로 산출합니다. 낮을수록 좋으며 색으로 단계를 표시합니다.'],
   ['꽃가루','자료가 있는 곳의 꽃가루 농도. 낮음, 보통, 높음, 매우 높음으로 표시합니다.'],
   ['태양과 달','일출, 일몰, 낮 길이, 달 위상, 월출·월몰.']
  ],featTitle:'설정 및 기능',featIntro:'YASNO에서 조정할 수 있는 항목을 간단히 정리했습니다.',featItems:[
@@ -281,11 +281,11 @@ const HELP_COPY={
   ['तापमान और अनुभव','2 मीटर पर हवा का तापमान और अनुभव तापमान: हवा, नमी और सौर विकिरण के साथ हवा कैसी लगती है।'],
   ['हवा और झोंके','10 मीटर पर हवा की गति और दिशा; झोंके छोटे तेज़ शिखर होते हैं। कंपास सुई दिखाती है कि हवा कहाँ से चल रही है।'],
   ['नमी और ओसांक','सापेक्ष नमी प्रतिशत में। ओसांक वह तापमान है जिस तक हवा ठंडी होने पर संतृप्त होती है।'],
-  ['दाब','चुनी गई इकाई में समुद्र तल का वायुमंडलीय दाब। 3 घंटे और 24 घंटे की सीमा व बदलाव प्रवृत्ति दिखाते हैं।'],
-  ['वर्षण','दिन की कुल वर्षण मात्रा मिमी या इंच में, संभावना प्रतिशत में और बर्फबारी सेंटीमीटर में।'],
+  ['दाब','चुनी गई इकाई में समुद्र तल का वायुमंडलीय दाब। 24 घंटे की सीमा और 3 घंटे का बदलाव प्रवृत्ति दिखाते हैं।'],
+  ['वर्षण','दिन की कुल वर्षण मात्रा मिमी, L/m² या इंच में, संभावना प्रतिशत में और बर्फबारी सेंटीमीटर में।'],
   ['UV सूचकांक','0 से 11+ तक पराबैंगनी विकिरण की तीव्रता। अधिक मान पर त्वचा की अधिक सुरक्षा ज़रूरी है।'],
-  ['दृश्यता और बादल','दृश्यता किमी या मील में; प्रतिशत आकाश में बादलों की मात्रा दिखाता है।'],
-  ['वायु गुणवत्ता','US AQI और PM2.5, PM10, O₃, NO₂, SO₂, CO। कम मान बेहतर हैं; रंग स्तर दिखाता है।'],
+  ['दृश्यता और बादल','दृश्यता मीटर, किमी या मील में; प्रतिशत आकाश में बादलों की मात्रा दिखाता है।'],
+  ['वायु गुणवत्ता','US AQI और यूरोपीय EAQI (EU AQI), PM2.5, PM10, O₃, NO₂, SO₂ और CO पर आधारित। कम मान बेहतर हैं; रंग स्तर दिखाता है।'],
   ['परागकण','जहाँ डेटा उपलब्ध है वहाँ परागकण स्तर; कम, मध्यम, उच्च या बहुत उच्च दिखाया जाता है।'],
   ['सूर्य और चंद्रमा','सूर्योदय, सूर्यास्त, दिन का प्रकाश, चंद्र कला और चंद्रमा का उदय या अस्त।']
  ],featTitle:'सेटिंग और सुविधाएँ',featIntro:'YASNO में समायोजित किए जा सकने वाले विकल्पों का संक्षिप्त विवरण।',featItems:[
@@ -300,11 +300,11 @@ const HELP_COPY={
   ['Suhu dan suhu terasa','Suhu udara 2 m dan suhu terasa: bagaimana udara terasa dengan angin, kelembapan, dan radiasi matahari.'],
   ['Angin dan hembusan','Kecepatan dan arah angin 10 m; hembusan adalah puncak singkat yang lebih kuat. Jarum kompas menunjukkan arah datangnya angin.'],
   ['Kelembapan dan titik embun','Kelembapan relatif dalam persen. Titik embun adalah suhu saat udara harus mendingin agar jenuh.'],
-  ['Tekanan','Tekanan atmosfer di permukaan laut dalam unit pilihan. Rentang dan perubahan 3 jam serta 24 jam membantu melihat tren.'],
-  ['Curah hujan','Total curah hujan hari ini dalam milimeter atau inci, peluang dalam persen, dan salju dalam sentimeter.'],
+  ['Tekanan','Tekanan atmosfer di permukaan laut dalam unit pilihan. Rentang 24 jam dan perubahan 3 jam membantu melihat tren.'],
+  ['Curah hujan','Total curah hujan hari ini dalam milimeter, liter per meter persegi, atau inci, peluang dalam persen, dan salju dalam sentimeter.'],
   ['Indeks UV','Kekuatan radiasi ultraviolet 0–11+. Nilai tinggi membutuhkan perlindungan kulit lebih kuat.'],
-  ['Jarak pandang dan awan','Jarak pandang dalam kilometer atau mil; persentase menunjukkan tutupan awan di langit.'],
-  ['Kualitas udara','US AQI dengan PM2.5, PM10, O₃, NO₂, SO₂, dan CO. Nilai rendah lebih baik; warna menunjukkan tingkatnya.'],
+  ['Jarak pandang dan awan','Jarak pandang dalam meter, kilometer, atau mil; persentase menunjukkan tutupan awan di langit.'],
+  ['Kualitas udara','Indeks US AQI dan EAQI Eropa (EU AQI) berdasarkan PM2.5, PM10, O₃, NO₂, SO₂, dan CO. Nilai rendah lebih baik; warna menunjukkan tingkatnya.'],
   ['Serbuk sari','Tingkat serbuk sari jika data tersedia; ditampilkan rendah, sedang, tinggi, atau sangat tinggi.'],
   ['Matahari dan Bulan','Terbit, terbenam, lama siang, fase Bulan, serta terbit atau terbenamnya Bulan.']
  ],featTitle:'Pengaturan dan fitur',featIntro:'Ringkasan singkat hal yang dapat diatur di YASNO.',featItems:[
@@ -319,11 +319,11 @@ const HELP_COPY={
   ['درجة الحرارة والإحساس','درجة حرارة الهواء على ارتفاع 2 م ودرجة الحرارة المحسوسة: إحساس الهواء مع الرياح والرطوبة والإشعاع الشمسي.'],
   ['الرياح والهبات','سرعة الرياح واتجاهها على ارتفاع 10 م؛ الهبات قمم قصيرة أقوى. تُظهر إبرة البوصلة من أين تهب الرياح.'],
   ['الرطوبة ونقطة الندى','الرطوبة النسبية بالنسب المئوية. نقطة الندى هي الحرارة التي يجب أن يبرد إليها الهواء ليصبح مشبعًا.'],
-  ['الضغط','الضغط الجوي عند مستوى البحر بالوحدة المختارة. يساعد النطاق والتغير خلال 3 س و24 س على متابعة الاتجاه.'],
-  ['الهطول','إجمالي هطول اليوم بالمليمترات أو البوصات، والاحتمال بالنسبة المئوية، والثلوج بالسنتيمتر.'],
+  ['الضغط','الضغط الجوي عند مستوى البحر بالوحدة المختارة. يساعد نطاق 24 ساعة والتغير خلال 3 ساعات على متابعة الاتجاه.'],
+  ['الهطول','إجمالي هطول اليوم بالمليمترات أو اللترات لكل متر مربع أو البوصات، والاحتمال بالنسبة المئوية، والثلوج بالسنتيمتر.'],
   ['مؤشر UV','قوة الإشعاع فوق البنفسجي من 0 إلى 11+. القيم الأعلى تحتاج حماية أقوى للبشرة.'],
-  ['الرؤية والغيوم','مسافة الرؤية بالكيلومترات أو الأميال؛ النسبة المئوية تُظهر غطاء الغيوم في السماء.'],
-  ['جودة الهواء','US AQI مع PM2.5 وPM10 وO₃ وNO₂ وSO₂ وCO. القيم المنخفضة أفضل؛ اللون يدل على المستوى.'],
+  ['الرؤية والغيوم','مسافة الرؤية بالأمتار أو الكيلومترات أو الأميال؛ النسبة المئوية تُظهر غطاء الغيوم في السماء.'],
+  ['جودة الهواء','مؤشرا US AQI وEAQI الأوروبي (EU AQI) مبنيان على PM2.5 وPM10 وO₃ وNO₂ وSO₂ وCO. القيم المنخفضة أفضل؛ اللون يدل على المستوى.'],
   ['حبوب اللقاح','مستوى حبوب اللقاح حيث تتوفر البيانات؛ يظهر منخفضًا أو متوسطًا أو مرتفعًا أو مرتفعًا جدًا.'],
   ['الشمس والقمر','شروق الشمس وغروبها وطول النهار وطور القمر وشروق القمر أو غروبه.']
  ],featTitle:'الإعدادات والميزات',featIntro:'نظرة سريعة على ما يمكن ضبطه في YASNO.',featItems:[
@@ -338,11 +338,11 @@ const HELP_COPY={
   ['Sıcaklık ve hissedilen','2 m yükseklikte hava sıcaklığı ve hissedilen sıcaklık: rüzgâr, nem ve güneş ışınımıyla havanın nasıl hissedildiği.'],
   ['Rüzgâr ve hamleler','10 m yükseklikte rüzgâr hızı ve yönü; hamleler kısa ve daha güçlü zirvelerdir. Pusula iğnesi rüzgârın geldiği yönü gösterir.'],
   ['Nem ve çiy noktası','Bağıl nem yüzde olarak. Çiy noktası, havanın doyuma ulaşması için soğuması gereken sıcaklıktır.'],
-  ['Basınç','Seçilen birimde deniz seviyesi basıncı. 3 saat ve 24 saatlik aralık ile değişim eğilimi izlemeye yardımcı olur.'],
-  ['Yağış','Günün toplam yağışı milimetre veya inç, olasılık yüzde ve kar kalınlığı santimetre olarak.'],
+  ['Basınç','Seçilen birimde deniz seviyesi basıncı. 24 saatlik aralık ve 3 saatlik değişim eğilimi izlemeye yardımcı olur.'],
+  ['Yağış','Günün toplam yağışı milimetre, litre/metrekare veya inç, olasılık yüzde ve kar kalınlığı santimetre olarak.'],
   ['UV indeksi','0 ile 11+ arasında ultraviyole ışınım gücü. Yüksek değerler daha güçlü cilt koruması gerektirir.'],
-  ['Görüş ve bulutluluk','Görüş mesafesi kilometre veya mil olarak; yüzde gökyüzünün bulut örtüsünü gösterir.'],
-  ['Hava kalitesi','US AQI ile PM2.5, PM10, O₃, NO₂, SO₂ ve CO. Düşük değerler daha iyidir; renk seviyeyi gösterir.'],
+  ['Görüş ve bulutluluk','Görüş mesafesi metre, kilometre veya mil olarak; yüzde gökyüzünün bulut örtüsünü gösterir.'],
+  ['Hava kalitesi','US AQI ve Avrupa EAQI (EU AQI), PM2.5, PM10, O₃, NO₂, SO₂ ve CO değerlerine dayanır. Düşük değerler daha iyidir; renk seviyeyi gösterir.'],
   ['Polen','Veri olan yerlerde polen düzeyi; düşük, orta, yüksek veya çok yüksek olarak gösterilir.'],
   ['Güneş ve Ay','Gün doğumu, gün batımı, gündüz süresi, Ay evresi ve Ay doğuşu veya batışı.']
  ],featTitle:'Ayarlar ve özellikler',featIntro:'YASNO’da ayarlanabileceklerin kısa özeti.',featItems:[
@@ -355,19 +355,19 @@ const HELP_COPY={
  ]}
 };
 const HELP_EXTRA_COPY={
- en:{dash:['Dash (—)','A dash means that data has not loaded yet (for example, before a city is chosen or geolocation permission is granted), the event does not occur today (such as moonrise or moonset on some days), or the indicator is temporarily unavailable for the selected place.'],webFeature:['Install to home screen and offline work','Add YASNO to your home screen and open the forecast even without an internet connection.']},
- ru:{dash:['Прочерк (—)','Прочерк означает, что данные ещё не загрузились (например, до выбора города или разрешения геолокации), событие сегодня не наступает (как восход или закат Луны в некоторые сутки) либо показатель временно недоступен для выбранного места.'],webFeature:['Установка на главный экран и офлайн-режим','Добавьте YASNO на главный экран и открывайте прогноз даже без подключения к интернету.']},
- es:{dash:['Guion (—)','Un guion significa que los datos aún no se han cargado (por ejemplo, antes de elegir una ciudad o conceder permiso de ubicación), que el evento no ocurre hoy (como la salida o puesta de la Luna en algunos días) o que el indicador no está disponible temporalmente para el lugar seleccionado.'],webFeature:['Instalación y uso sin conexión','Añade YASNO a la pantalla de inicio y abre el pronóstico incluso sin conexión a internet.']},
- pt:{dash:['Traço (—)','Um traço significa que os dados ainda não foram carregados (por exemplo, antes de escolher uma cidade ou permitir a localização), que o evento não ocorre hoje (como o nascer ou o pôr da Lua em alguns dias) ou que o indicador está temporariamente indisponível para o local selecionado.'],webFeature:['Instalação e uso offline','Adicione o YASNO à tela inicial e abra a previsão mesmo sem conexão com a internet.']},
- de:{dash:['Strich (—)','Ein Strich bedeutet, dass die Daten noch nicht geladen sind (zum Beispiel vor der Stadtauswahl oder der Standortfreigabe), das Ereignis heute nicht eintritt (wie Mondaufgang oder Monduntergang an manchen Tagen) oder der Wert für den gewählten Ort vorübergehend nicht verfügbar ist.'],webFeature:['Installation und Offline-Betrieb','Füge YASNO zum Startbildschirm hinzu und öffne die Vorhersage auch ohne Internetverbindung.']},
- fr:{dash:['Tiret (—)','Un tiret signifie que les données ne sont pas encore chargées (par exemple avant de choisir une ville ou d’autoriser la géolocalisation), que l’événement n’a pas lieu aujourd’hui (comme le lever ou le coucher de la Lune certains jours) ou que l’indicateur est temporairement indisponible pour le lieu sélectionné.'],webFeature:['Installation et mode hors ligne','Ajoutez YASNO à l’écran d’accueil et ouvrez les prévisions même sans connexion Internet.']},
- it:{dash:['Trattino (—)','Un trattino significa che i dati non sono ancora stati caricati (per esempio prima di scegliere una città o consentire la geolocalizzazione), che l’evento non avviene oggi (come il sorgere o il tramonto della Luna in alcuni giorni) oppure che l’indicatore non è temporaneamente disponibile per il luogo selezionato.'],webFeature:['Installazione e uso offline','Aggiungi YASNO alla schermata Home e apri le previsioni anche senza connessione a Internet.']},
- ja:{dash:['ダッシュ（—）','ダッシュは、データがまだ読み込まれていない（都市を選ぶ前や位置情報の許可前など）、今日その現象が起きない（一部の日に月の出・月の入りがないなど）、または選択した場所では指標が一時的に利用できないことを意味します。'],webFeature:['ホーム画面への追加とオフライン利用','YASNOをホーム画面に追加し、インターネットに接続していなくても予報を確認できます。']},
- ko:{dash:['대시(—)','대시는 자료가 아직 불러오지 않은 상태(도시를 선택하기 전이나 위치 권한을 허용하기 전 등), 오늘 해당 현상이 일어나지 않음(일부 날 월출·월몰이 없는 경우 등), 또는 선택한 곳에서 지표를 일시적으로 이용할 수 없음을 뜻합니다.'],webFeature:['홈 화면 추가 및 오프라인 사용','YASNO를 홈 화면에 추가하고 인터넷 연결 없이도 예보를 확인하세요.']},
- hi:{dash:['डैश (—)','डैश का अर्थ है कि डेटा अभी लोड नहीं हुआ है (जैसे शहर चुनने या स्थान की अनुमति देने से पहले), आज वह घटना नहीं होती (जैसे कुछ दिनों में चंद्रमा का उदय या अस्त न होना), या चुने गए स्थान के लिए संकेतक अस्थायी रूप से उपलब्ध नहीं है।'],webFeature:['होम स्क्रीन पर जोड़ें और ऑफ़लाइन उपयोग','YASNO को होम स्क्रीन पर जोड़ें और इंटरनेट कनेक्शन के बिना भी पूर्वानुमान देखें।']},
- id:{dash:['Tanda pisah (—)','Tanda pisah berarti data belum dimuat (misalnya sebelum kota dipilih atau izin lokasi diberikan), peristiwa tidak terjadi hari ini (seperti terbit atau terbenamnya Bulan pada beberapa hari), atau indikator sementara tidak tersedia untuk tempat yang dipilih.'],webFeature:['Layar utama dan mode offline','Tambahkan YASNO ke layar utama dan buka prakiraan bahkan tanpa koneksi internet.']},
- ar:{dash:['الشرطة (—)','تعني الشرطة أن البيانات لم تُحمَّل بعد (مثلًا قبل اختيار المدينة أو منح إذن الموقع)، أو أن الحدث لا يقع اليوم (مثل شروق القمر أو غروبه في بعض الأيام)، أو أن المؤشر غير متاح مؤقتًا للمكان المحدد.'],webFeature:['الشاشة الرئيسية والعمل دون اتصال','أضف YASNO إلى الشاشة الرئيسية وافتح التوقعات حتى دون اتصال بالإنترنت.']},
- tr:{dash:['Tire (—)','Tire, verilerin henüz yüklenmediğini (örneğin şehir seçilmeden veya konum izni verilmeden önce), olayın bugün gerçekleşmediğini (bazı günlerde Ay doğuşu veya batışı gibi) ya da göstergenin seçilen yer için geçici olarak kullanılamadığını belirtir.'],webFeature:['Ana ekran ve çevrimdışı kullanım','YASNO’yu ana ekranınıza ekleyin ve internet bağlantısı olmadan bile tahmini açın.']}
+ en:{dash:['Dash (—)','A dash means that data has not loaded yet (for example, before a city is chosen or geolocation permission is granted), the event does not occur today (such as moonrise or moonset on some days), or the indicator is temporarily unavailable for the selected place.'],webFeature:['Offline access','The last loaded forecast is saved on your device and opens even without an internet connection.']},
+ ru:{dash:['Прочерк (—)','Прочерк означает, что данные ещё не загрузились (например, до выбора города или разрешения геолокации), событие сегодня не наступает (как восход или закат Луны в некоторые сутки) либо показатель временно недоступен для выбранного места.'],webFeature:['Офлайн-доступ','Последний загруженный прогноз сохраняется на устройстве и открывается, даже когда интернета нет.']},
+ es:{dash:['Guion (—)','Un guion significa que los datos aún no se han cargado (por ejemplo, antes de elegir una ciudad o conceder permiso de ubicación), que el evento no ocurre hoy (como la salida o puesta de la Luna en algunos días) o que el indicador no está disponible temporalmente para el lugar seleccionado.'],webFeature:['Acceso sin conexión','El último pronóstico cargado se guarda en el dispositivo y se abre incluso sin conexión a internet.']},
+ pt:{dash:['Traço (—)','Um traço significa que os dados ainda não foram carregados (por exemplo, antes de escolher uma cidade ou permitir a localização), que o evento não ocorre hoje (como o nascer ou o pôr da Lua em alguns dias) ou que o indicador está temporariamente indisponível para o local selecionado.'],webFeature:['Acesso offline','A última previsão carregada fica salva no dispositivo e abre mesmo sem conexão com a internet.']},
+ de:{dash:['Strich (—)','Ein Strich bedeutet, dass die Daten noch nicht geladen sind (zum Beispiel vor der Stadtauswahl oder der Standortfreigabe), das Ereignis heute nicht eintritt (wie Mondaufgang oder Monduntergang an manchen Tagen) oder der Wert für den gewählten Ort vorübergehend nicht verfügbar ist.'],webFeature:['Offline-Zugriff','Die zuletzt geladene Vorhersage wird auf dem Gerät gespeichert und öffnet sich auch ohne Internetverbindung.']},
+ fr:{dash:['Tiret (—)','Un tiret signifie que les données ne sont pas encore chargées (par exemple avant de choisir une ville ou d’autoriser la géolocalisation), que l’événement n’a pas lieu aujourd’hui (comme le lever ou le coucher de la Lune certains jours) ou que l’indicateur est temporairement indisponible pour le lieu sélectionné.'],webFeature:['Accès hors ligne','La dernière prévision chargée est enregistrée sur l’appareil et s’ouvre même sans connexion Internet.']},
+ it:{dash:['Trattino (—)','Un trattino significa che i dati non sono ancora stati caricati (per esempio prima di scegliere una città o consentire la geolocalizzazione), che l’evento non avviene oggi (come il sorgere o il tramonto della Luna in alcuni giorni) oppure che l’indicatore non è temporaneamente disponibile per il luogo selezionato.'],webFeature:['Accesso offline','L’ultima previsione caricata viene salvata sul dispositivo e si apre anche senza connessione a Internet.']},
+ ja:{dash:['ダッシュ（—）','ダッシュは、データがまだ読み込まれていない（都市を選ぶ前や位置情報の許可前など）、今日その現象が起きない（一部の日に月の出・月の入りがないなど）、または選択した場所では指標が一時的に利用できないことを意味します。'],webFeature:['オフラインアクセス','最後に読み込んだ予報は端末に保存され、インターネットに接続していなくても開けます。']},
+ ko:{dash:['대시(—)','대시는 자료가 아직 불러오지 않은 상태(도시를 선택하기 전이나 위치 권한을 허용하기 전 등), 오늘 해당 현상이 일어나지 않음(일부 날 월출·월몰이 없는 경우 등), 또는 선택한 곳에서 지표를 일시적으로 이용할 수 없음을 뜻합니다.'],webFeature:['오프라인 접근','마지막으로 불러온 예보는 기기에 저장되며 인터넷에 연결되어 있지 않아도 열립니다.']},
+ hi:{dash:['डैश (—)','डैश का अर्थ है कि डेटा अभी लोड नहीं हुआ है (जैसे शहर चुनने या स्थान की अनुमति देने से पहले), आज वह घटना नहीं होती (जैसे कुछ दिनों में चंद्रमा का उदय या अस्त न होना), या चुने गए स्थान के लिए संकेतक अस्थायी रूप से उपलब्ध नहीं है।'],webFeature:['ऑफ़लाइन पहुँच','आख़िरी बार लोड किया गया पूर्वानुमान डिवाइस पर सहेजा जाता है और इंटरनेट कनेक्शन के बिना भी खुलता है।']},
+ id:{dash:['Tanda pisah (—)','Tanda pisah berarti data belum dimuat (misalnya sebelum kota dipilih atau izin lokasi diberikan), peristiwa tidak terjadi hari ini (seperti terbit atau terbenamnya Bulan pada beberapa hari), atau indikator sementara tidak tersedia untuk tempat yang dipilih.'],webFeature:['Akses offline','Prakiraan terakhir yang dimuat disimpan di perangkat dan terbuka meski tanpa koneksi internet.']},
+ ar:{dash:['الشرطة (—)','تعني الشرطة أن البيانات لم تُحمَّل بعد (مثلًا قبل اختيار المدينة أو منح إذن الموقع)، أو أن الحدث لا يقع اليوم (مثل شروق القمر أو غروبه في بعض الأيام)، أو أن المؤشر غير متاح مؤقتًا للمكان المحدد.'],webFeature:['الوصول دون اتصال','تُحفظ آخر توقعات تم تحميلها على الجهاز وتُفتح حتى دون اتصال بالإنترنت.']},
+ tr:{dash:['Tire (—)','Tire, verilerin henüz yüklenmediğini (örneğin şehir seçilmeden veya konum izni verilmeden önce), olayın bugün gerçekleşmediğini (bazı günlerde Ay doğuşu veya batışı gibi) ya da göstergenin seçilen yer için geçici olarak kullanılamadığını belirtir.'],webFeature:['Çevrimdışı erişim','Son yüklenen tahmin cihazda saklanır ve internet bağlantısı olmasa bile açılır.']}
 };
 for(const [lang,row] of Object.entries(HELP_COPY)){
  if(!SETTINGS_COPY[lang])continue;

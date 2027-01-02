@@ -4275,7 +4275,7 @@ function syncWeatherClock(){
     // Rebuild only on a change of hour or a solar boundary.
     if(hour!==displayedHour||daylightNow(state.data)!==displayedDaylight)
       renderAll(state.data,state.place);
-    else {updateSunArc(state.data);if(state.cached){updateCacheAge();renderComfort(state.data);renderWarnings(state.data,state.place);}}
+    else {updateSunArc(state.data);updateCacheAge();if(state.cached){renderComfort(state.data);renderWarnings(state.data,state.place);}}
   });
   refreshCurrentWeatherIfStale();
 }
@@ -5160,9 +5160,55 @@ function updateSunArc(data){
       if(e){ e.setAttribute('cx',px.toFixed(1)); e.setAttribute('cy',py.toFixed(1)); } });
     $('#sunArc').style.opacity=(now<riseT||now>setT)? .35 : 1;
 }
+const REL_AGE_LABELS={
+ en:{justNow:'just now',min:'{n} min ago',hour:'{h} h ago',hourMin:'{h} h {m} min ago',dayOne:'{n} day ago',day:'{n} days ago'},
+ ru:{justNow:'только что',min:'{n} мин назад',hour:'{h} ч назад',hourMin:'{h} ч {m} мин назад',day:'{n} дн. назад'},
+ es:{justNow:'ahora mismo',min:'hace {n} min',hour:'hace {h} h',hourMin:'hace {h} h {m} min',dayOne:'hace {n} día',day:'hace {n} días'},
+ pt:{justNow:'agora mesmo',min:'há {n} min',hour:'há {h} h',hourMin:'há {h} h {m} min',dayOne:'há {n} dia',day:'há {n} dias'},
+ de:{justNow:'gerade eben',min:'vor {n} Min.',hour:'vor {h} Std.',hourMin:'vor {h} Std. {m} Min.',dayOne:'vor {n} Tag',day:'vor {n} Tagen'},
+ fr:{justNow:'à l’instant',min:'il y a {n} min',hour:'il y a {h} h',hourMin:'il y a {h} h {m} min',dayOne:'il y a {n} jour',day:'il y a {n} jours'},
+ it:{justNow:'proprio ora',min:'{n} min fa',hour:'{h} h fa',hourMin:'{h} h {m} min fa',dayOne:'{n} giorno fa',day:'{n} giorni fa'},
+ ja:{justNow:'たった今',min:'{n}分前',hour:'{h}時間前',hourMin:'{h}時間{m}分前',day:'{n}日前'},
+ ko:{justNow:'방금 전',min:'{n}분 전',hour:'{h}시간 전',hourMin:'{h}시간 {m}분 전',day:'{n}일 전'},
+ hi:{justNow:'अभी',min:'{n} मिनट पहले',hour:'{h} घंटे पहले',hourMin:'{h} घंटे {m} मिनट पहले',day:'{n} दिन पहले'},
+ id:{justNow:'baru saja',min:'{n} mnt lalu',hour:'{h} jam lalu',hourMin:'{h} jam {m} mnt lalu',day:'{n} hari lalu'},
+ ar:{justNow:'الآن',minOne:'قبل دقيقة واحدة',minTwo:'قبل دقيقتين',minFew:'قبل {n} دقائق',min:'قبل {n} دقيقة',
+     hourOne:'قبل ساعة واحدة',hourTwo:'قبل ساعتين',hourFew:'قبل {h} ساعات',hour:'قبل {h} ساعة',
+     hourMinOne:'قبل ساعة و{m} دقيقة',hourMinFew:'قبل {h} ساعات و{m} دقيقة',hourMin:'قبل {h} ساعة و{m} دقيقة',
+     dayOne:'قبل يوم واحد',dayTwo:'قبل يومين',dayFew:'قبل {n} أيام',dayMany:'قبل {n} يومًا',day:'قبل {n} يوم'},
+ tr:{justNow:'az önce',min:'{n} dk önce',hour:'{h} sa önce',hourMin:'{h} sa {m} dk önce',day:'{n} gün önce'}
+};
+function relAgeForm(l,base,n){
+ const mod=n%100,one=l[base+'One'],two=l[base+'Two'],few=l[base+'Few'],many=l[base+'Many'];
+ if(n===1&&one)return one;
+ if(n===2&&two)return two;
+ if(mod>=3&&mod<=10&&few)return few;
+ if(mod>=11&&mod<=99&&many)return many;
+ return l[base];
+}
+function relativeAgeText(ms){
+ const l=REL_AGE_LABELS[LANG]||REL_AGE_LABELS.en;
+ const total=Math.max(0,Math.floor(ms/60000));
+ if(total<1)return l.justNow;
+ if(total<60)return relAgeForm(l,'min',total).replace('{n}',fmt(total));
+ const h=Math.floor(total/60),m=total%60;
+ if(h<24){
+  if(!m)return relAgeForm(l,'hour',h).replace('{h}',fmt(h));
+  const mod=h%100;
+  const form=h===1&&l.hourMinOne?l.hourMinOne:mod>=3&&mod<=10&&l.hourMinFew?l.hourMinFew:l.hourMin;
+  return form.replace('{h}',fmt(h)).replace('{m}',fmt(m));
+ }
+ const d=Math.max(1,Math.floor(total/1440));
+ return relAgeForm(l,'day',d).replace('{n}',fmt(d));
+}
 function updateCacheAge(){
- const age=Math.max(0,Math.floor((Date.now()-state.lastWeatherAt)/60000));
- $('#cacheNotice time').textContent=fmt(age)+' '+t('minShort');
+ const age=relativeAgeText(Date.now()-state.lastWeatherAt);
+ const upd=document.getElementById('updAt');
+ if(upd)upd.textContent=t('updated')+' '+age+(state.cached?' · '+cachedForecastLabel():'');
+ const mini=document.getElementById('miniUpdated');
+ if(mini&&upd)mini.textContent=upd.textContent;
+ const time=document.querySelector('#cacheNotice time');
+ if(time)time.textContent=age;
 }
 function renderAll(data,place){
   displayedHour=clockKey(data);
@@ -5269,11 +5315,9 @@ function renderAll(data,place){
   safe(()=>renderComfort(data));
   safe(()=>renderWarnings(data,place));
   safe(()=>{
-    const received=new Date(state.cached?c.epoch:state.lastWeatherAt);
-    const stamp=state.cached?formatCityDateTime(received,data.timezone):formatClockTime(received,data.timezone,false);
-    $('#updAt').textContent=t('updated')+' '+stamp+(state.cached?' · '+cachedForecastLabel():'');
     const notice=$('#cacheNotice');notice.hidden=!state.cached;
-    notice.firstElementChild.textContent=state.cached?'⚠ '+cachedForecastLabel()+' · '+formatCityDateTime(received,data.timezone):'';if(state.cached)updateCacheAge();
+    notice.firstElementChild.textContent=state.cached?'⚠ '+cachedForecastLabel()+' · '+formatCityDateTime(new Date(c.epoch),data.timezone):'';
+    updateCacheAge();
   });
 
   safe(()=>renderMini({...data,current:{...c,is_day:isDay}},place));
