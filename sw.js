@@ -2,8 +2,8 @@
 const CACHE='yasno-v70';
 const SCOPE=new URL(self.registration.scope);
 const DIGESTS={
-  "index.html": "R3838FCTNE2YkHb+YhBABDe3SxzGyXHjb/SuQtYI9Zg=",
-  "privacy.html": "GO35wOo8ND2+Y8gyLbM+MYWptzyEDGsRJCGwBAhX6uc=",
+  "index.html": "roq0EtyeWnbaIyfjtbLj3TGEkCIBpPX58T5n9NwQQww=",
+  "privacy.html": "QZCFCp3PqLYgHlz68K1lo8R4OcQuCLggxJPT8p/QyUM=",
   "manifest.json": "KRjJH5tD5cd9uQsi+6CbTGfUiB6vZV1+D8EXNIhX1vI=",
   "moon-times.js": "ml3p7H94jS3BPmoevhIjztz5EqG+XKfhXeWDMhOpvSg=",
   "feedback.js": "3sfuxS4PqZ/7ZiYF29ynYMuFTnyzZymC1o1jG3TnBLA=",

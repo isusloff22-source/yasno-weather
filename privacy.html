@@ -154,7 +154,7 @@ body{
 
   <div class="privf-body">
 
-    <div class="privf-updated">Last updated: 24 December 2026</div>
+    <div class="privf-updated">Last updated: 2 January 2027</div>
 
     <div class="privf-tldr"><b>TL;DR</b> — YASNO has no own backend or analytics. Preferences, consent, favourite cities, one last selected place and one last forecast are stored locally. Coordinates and city searches go directly to external services.</div>
 
@@ -166,7 +166,7 @@ body{
 
     <div class="privf-section">
       <h3>2. Data YASNO does not keep</h3>
-      <p>YASNO does not keep personal profiles or histories of your activity. It has no own backend or analytics. Requests sent directly to external providers are described in section 4.</p>
+      <p>YASNO does not keep personal profiles or histories of your activity. It has no own backend or analytics. Requests sent directly to external providers are described in sections 4 and 10.</p>
       <ul>
         <li>Your name, email, phone number or any identity</li>
         <li>Your location history</li>
@@ -179,10 +179,10 @@ body{
 
     <div class="privf-section">
       <h3>3. Location data</h3>
-      <p>If you allow geolocation, coordinates are sent directly from your device to Open-Meteo for a forecast and to Nominatim for reverse geocoding.</p>
+      <p>If you allow geolocation, coordinates are sent directly from your device to Open-Meteo for weather, air quality and pollen data and to Nominatim for reverse geocoding.</p>
       <ul>
-        <li>Coordinates are sent directly from your device to the weather API (Open-Meteo) — they never pass through our servers.</li>
-        <li>YASNO does not keep a history of your device locations. It stores the last selected place and cities you explicitly add to favourites locally, as described in section 5.</li>
+        <li>Coordinates are sent directly from your device to the Open-Meteo APIs — they never pass through our servers.</li>
+        <li>YASNO does not keep a history of your device locations. It stores only the last selected place and the cities you explicitly add to favourites locally, as described in section 5.</li>
         <li>You can always disable location in your device settings or type the city manually.</li>
         <li>YASNO does not determine your location from your IP address. If device geolocation is unavailable, it can reuse a system-cached location or the last selected place; you can also search for a city manually.</li>
       </ul>
@@ -190,14 +190,14 @@ body{
 
     <div class="privf-section">
       <h3>4. Weather data</h3>
-      <p>Forecasts are requested from Open-Meteo. City search and reverse geocoding use OpenStreetMap Nominatim.</p>
+      <p>Forecasts, air quality and pollen data are requested from Open-Meteo. City search uses Open-Meteo Geocoding and OpenStreetMap Nominatim; reverse geocoding uses OpenStreetMap Nominatim.</p>
       <ul>
         <li>Weather API (Open-Meteo): coordinates to return the weather data — current conditions and hourly and daily series: temperature, feels-like and wet-bulb temperature, humidity and dew point, wind speed, direction and gusts, pressure, cloud cover, precipitation and snow, visibility, UV index and solar radiation, sunshine duration, soil temperature, day length and sun times.</li>
-        <li>Air quality API (Open-Meteo): coordinates to return the US and European air quality indices and PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ concentrations.</li>
-        <li>Nominatim (OpenStreetMap): coordinates for reverse geocoding and the city names you type into search.</li>
+        <li>Air quality API (Open-Meteo): coordinates to return the US and European air quality indices, PM2.5 / PM10 / O₃ / NO₂ / CO / SO₂ concentrations and, where available (Europe), pollen levels for alder, birch, grass, mugwort, olive and ragweed.</li>
+        <li>City search and place names (Open-Meteo Geocoding and OpenStreetMap Nominatim): the city names you type into search are sent to both services to find matching places. When favourite city names are refreshed for the selected language, the saved place identifier or name is sent to the matching service. Nominatim also receives coordinates for reverse geocoding.</li>
         <li>Fonts are bundled with the app and loaded locally; no requests are sent to Google Fonts.</li>
       </ul>
-      <p>These providers may also receive your IP address and standard connection data. YASNO has no own backend or analytics. Nothing else is transmitted: no identifiers, no location history, no usage statistics.</p>
+      <p>These providers may also receive your IP address and standard connection data. YASNO has no own backend or analytics. Apart from the Android update check described in section 10, nothing else is transmitted: no identifiers, no location history, no usage statistics.</p>
     </div>
 
     <div class="privf-section">
@@ -205,14 +205,14 @@ body{
       <p>YASNO stores these items locally on your device:</p>
       <ul>
         <li>Selected language</li>
-        <li>Selected units of measurement (temperature °C / °F / K, wind speed, precipitation, pressure and air quality index scale)</li>
-        <li>Senior mode state (on or off), to keep the selected interface size when you reopen the app</li>
+        <li>Selected units of measurement (temperature °C / °F / K, wind speed, precipitation, pressure, visibility and air quality index scale) and 12/24-hour time format</li>
+        <li>Senior and mini mode states (on or off), to keep the selected interface size and view when you reopen the app</li>
         <li>Selected forecast refresh interval, stored only on this device. Location permission is managed by the system; viewing its status does not request coordinates.</li>
         <li>Selected forecast length (5 or 7 days)</li>
         <li>Favourite cities you explicitly save, including their names, coordinates and available region, country, time zone and place identifier. YASNO provides no account or city synchronisation; Android system backup and device transfer may copy this list as described below. You can remove cities individually from favourites or clear app data to delete the list. Opening a favourite requests its forecast from the providers described in section 4.</li>
         <li>Last viewed application release, to show release notes once</li>
         <li>The last selected place, including its coordinates, and one last forecast with its original receive time, for reuse and offline viewing</li>
-        <li>Your consent to this policy and whether the location prompt has been shown</li>
+        <li>Your consent to this policy and whether the location prompt has been shown or declined</li>
       </ul>
       <p>These items are stored locally on your device. Requests described in section 4 go directly to the named providers. The service worker does not cache API responses. Offline, YASNO shows only the last forecast it received, with its original receive time in the Updated field. Clear app data to delete the local items.</p>
       <p>On Android, depending on your system backup settings, Google backup and device transfer may include saved places (favourite cities and the last selected place, including names and coordinates), preferences and locally stored weather or widget data. These copies are managed by Android/Google, not by the developer. You can manage or delete backups in your Google account or device settings; clearing app data does not delete an existing cloud backup.</p>
@@ -240,12 +240,12 @@ body{
     </div>
 
     <div class="privf-section">
-      <h3>10. Android app: widgets</h3>
-      <p>The Android version can show widgets: a widget on the home screen and a widget in the notification panel. All of this works locally on your device:</p>
+      <h3>10. Android app: widgets and updates</h3>
+      <p>The Android version can show widgets: a widget on the home screen and a widget in the notification panel. Widgets work locally on your device; the app also checks Google Play for updates:</p>
       <ul>
-        <li>The notification-panel widget is a regular ongoing notification created locally by the app. It requires the system notification permission (POST_NOTIFICATIONS on Android 13 and newer), which can be granted or revoked at any time in the device settings.</li>
-        <li>A scheduled background update (Android WorkManager) runs about once every 90 minutes only while a widget is enabled: it requests the current weather from Open-Meteo for the saved coordinates of the last selected city — the same public provider as in section 4 — to refresh the widgets. No data is sent to the developer's servers; nothing is collected or uploaded.</li>
-        <li>Widget data (city name, coordinates, current temperature, feels-like temperature, weather icon, wind, humidity and time format) is stored locally in the app.</li>
+        <li>The notification-panel widget is a regular ongoing notification created locally by the app. It requires the system notification permission (POST_NOTIFICATIONS on Android 13 and newer), which can be granted or revoked at any time in the device settings. The same permission is used for the optional local notification about a new version on Google Play.</li>
+        <li>A scheduled background check (Android WorkManager) runs about once every 90 minutes and shortly after the app starts, while the network is available. On each run it asks Google Play In-App Updates whether a newer version of YASNO is available on Google Play and posts a local notification if one is found; Google may receive standard connection data such as your IP address. The version code already announced is stored on the device only and is excluded from backups. Only while a widget is enabled does the check request the current weather from Open-Meteo for the saved coordinates of the last selected place — the same public provider as in section 4 — to refresh the widgets. No data is sent to the developer’s servers; the developer collects and uploads nothing.</li>
+        <li>Widget data (city name, coordinates, time zone, current temperature, feels-like temperature, weather icon, wind, humidity, last update time and display settings such as language, units and time format) is stored locally in the app. Widget and notification settings, including whether the notification prompt has been shown, are stored on the device only.</li>
       </ul>
       <p>You can disable the notification-panel widget in the app Settings or remove the home-screen widget at any time. Clear app data to delete all locally stored items.</p>
     </div>
